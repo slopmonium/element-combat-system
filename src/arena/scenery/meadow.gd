@@ -16,9 +16,8 @@ var _extra: MultiMeshInstance3D
 
 
 func plant(island: IslandShape) -> void:
-	_chance.seed = SEED
 	_island = island
-	_planted = _sow(TUFTS, FLOWERS, 1.0)
+	_planted = _field(ReadyMade.take("meadow", _sow.bind(SEED, TUFTS, FLOWERS, 1.0)) as MultiMesh)
 
 
 func show_foliage(foliage: GraphicsQuality.Foliage) -> void:
@@ -26,12 +25,23 @@ func show_foliage(foliage: GraphicsQuality.Foliage) -> void:
 	_planted.multimesh.visible_instance_count = roundi(_planted.multimesh.instance_count * SHARES[foliage])
 	var is_lush := foliage == GraphicsQuality.Foliage.LUSH
 	if is_lush and _extra == null:
-		_extra = _sow(EXTRA_TUFTS, EXTRA_FLOWERS, 0.85)
+		_extra = _field(_sow(SEED + 1, EXTRA_TUFTS, EXTRA_FLOWERS, 0.85))
 	if _extra:
 		_extra.visible = is_lush
 
 
-func _sow(tufts: int, flowers: int, height: float) -> MultiMeshInstance3D:
+func _field(plants: MultiMesh) -> MultiMeshInstance3D:
+	var instance := MultiMeshInstance3D.new()
+	instance.multimesh = plants
+	instance.material_override = WorldMaterial.of(WorldMaterial.GRASS)
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(instance)
+	return instance
+
+
+func _sow(seed: int, tufts: int, flowers: int, height: float) -> MultiMesh:
+	_chance.seed = seed
 	var places: Array[Transform3D] = []
 	var kinds: PackedColorArray = []
 	while places.size() < tufts + flowers:
@@ -49,9 +59,10 @@ func _sow(tufts: int, flowers: int, height: float) -> MultiMeshInstance3D:
 		places.append(Transform3D(basis, Vector3(flat.x, ground, flat.y)))
 		kinds.append(Color(_chance.randf(), 1.0 if is_flower else 0.0, 0.0, 0.0))
 	_shuffle_together(places, kinds)
-	var field := _scattered(places, kinds)
-	add_child(field)
-	return field
+	var crowd := Crowd.new(_tuft())
+	for index in places.size():
+		crowd.add(places[index], kinds[index])
+	return crowd.gather()
 
 
 ## Mixes flowers in among the grass, so that thinning takes some of both.
@@ -69,23 +80,6 @@ func _shuffle_together(places: Array[Transform3D], kinds: PackedColorArray) -> v
 ## Only near the walls, and rarely.
 func _grows_in_court(ring: float, is_flower: bool) -> bool:
 	return not is_flower and ring < Court.APOTHEM and _chance.randf() < 0.5 * pow(smoothstep(0.68, 1.0, ring / Court.APOTHEM), 3.0)
-
-
-func _scattered(places: Array[Transform3D], kinds: PackedColorArray) -> MultiMeshInstance3D:
-	var many := MultiMesh.new()
-	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.use_custom_data = true
-	many.mesh = _tuft()
-	many.instance_count = places.size()
-	for index in places.size():
-		many.set_instance_transform(index, places[index])
-		many.set_instance_custom_data(index, kinds[index])
-	var instance := MultiMeshInstance3D.new()
-	instance.multimesh = many
-	instance.material_override = WorldMaterial.of(WorldMaterial.GRASS)
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	return instance
 
 
 ## Five curved blades. Red holds the height along a blade.

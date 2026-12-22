@@ -32,7 +32,7 @@ func _init(size: Vector2, material: Material, wall_gap: float) -> void:
 		_breezes.append(breeze)
 		_spots.append(sheet.place(column, ROWS / 2))
 	var cloth := MeshInstance3D.new()
-	cloth.mesh = _woven(sheet, size)
+	cloth.mesh = ReadyMade.take("banner_%.1f_%.1f" % [size.x, size.y], _woven.bind(sheet, size))
 	cloth.material_override = material
 	cloth.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	add_child(cloth)

@@ -6,6 +6,13 @@ const SEED := 11
 
 
 func _ready() -> void:
+	var walls := MeshInstance3D.new()
+	walls.mesh = ReadyMade.take("ruins", _build)
+	walls.material_override = WorldMaterial.stone(0.75)
+	add_child(walls)
+
+
+func _build() -> ArrayMesh:
 	var chance := RandomNumberGenerator.new()
 	chance.seed = SEED
 	var part := PartMesh.new()
@@ -13,7 +20,7 @@ func _ready() -> void:
 		_add_parapet(part, emblem, chance)
 		_add_column(part, Court.corner_after(emblem) * 1.035, chance)
 	_add_rubble(part, chance)
-	add_child(part.faceted().build(WorldMaterial.stone(0.75)))
+	return part.faceted().mesh()
 
 
 func _add_parapet(part: PartMesh, emblem: Emblem.Id, chance: RandomNumberGenerator) -> void:

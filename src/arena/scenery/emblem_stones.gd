@@ -12,7 +12,7 @@ var _banners: Dictionary[Emblem.Id, ShaderMaterial] = {}
 
 
 func _ready() -> void:
-	var stone := _stone_mesh()
+	var stone: ArrayMesh = ReadyMade.take("emblem_stone", _stone_mesh)
 	var material := WorldMaterial.stone(0.35)
 	for emblem in Emblem.ALL:
 		var body := MeshInstance3D.new()
@@ -76,6 +76,7 @@ func _banner(emblem: Emblem.Id) -> Banner:
 func _crest(emblem: Emblem.Id) -> MeshInstance3D:
 	var glow := StandardMaterial3D.new()
 	glow.albedo_color = EmblemCatalog.color_of(emblem)
+	glow.specular_mode = BaseMaterial3D.SPECULAR_DISABLED # the same shader as the inlays in the floor
 	glow.emission_enabled = true
 	glow.emission = EmblemCatalog.color_of(emblem)
 	glow.emission_energy_multiplier = DIM

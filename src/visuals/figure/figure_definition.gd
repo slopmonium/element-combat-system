@@ -27,3 +27,12 @@ enum Gaze { CALM, SHARP, GENTLE, BRIGHT, COOL }
 @export var under := Color("2c2733")
 @export var metal := Color("b9b4ad")
 @export var trim := Color("c9a25a")
+
+
+## The same for equal looks, and different as soon as anything about them differs.
+func fingerprint() -> String:
+	var choices := []
+	for property in get_property_list():
+		if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			choices.append(get(property.name))
+	return var_to_str(choices).md5_text().left(12)

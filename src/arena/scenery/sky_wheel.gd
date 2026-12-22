@@ -17,7 +17,10 @@ func _ready() -> void:
 		# Seen from the court, Crown is on top and the rest follow clockwise.
 		segment.rotation.z = -emblem * TAU / Emblem.COUNT
 		add_child(segment)
-		segment.add_child(_beam(emblem).build(stone))
+		var beam := MeshInstance3D.new()
+		beam.mesh = ReadyMade.take("wheel_beam_%d" % emblem, _beam.bind(emblem))
+		beam.material_override = stone
+		segment.add_child(beam)
 		segment.add_child(_crest(emblem))
 		segment.add_child(Hover.new(0.7, 17.0, 0.35, emblem * 1.1))
 		_add_shards(segment.basis, emblem, stone)
@@ -30,7 +33,7 @@ func show_ruler(ruler: Emblem.Id) -> void:
 
 
 ## One straight side of the hexagon, chipped differently for each emblem.
-func _beam(emblem: Emblem.Id) -> PartMesh:
+func _beam(emblem: Emblem.Id) -> ArrayMesh:
 	var side := RADIUS / cos(PI / 6.0)
 	var chance := RandomNumberGenerator.new()
 	chance.seed = emblem + 2
@@ -42,7 +45,7 @@ func _beam(emblem: Emblem.Id) -> PartMesh:
 	part.box(Vector3(right - left - 2.4, 0.3, 2.1), WorldMaterial.GOLD, Vector3((left + right) / 2.0, RADIUS - 1.3, 0))
 	for end: float in [left, right]:
 		part.box(Vector3(1.8, 1.9, 1.5), WorldMaterial.WORN, Vector3(end, RADIUS + chance.randf_range(-0.5, 0.5), 0), Vector3(0, 0, chance.randf_range(-24, 24)))
-	return part.faceted()
+	return part.faceted().mesh()
 
 
 ## Pieces that broke off and float beside their segment, each at its own pace.
@@ -65,6 +68,7 @@ func _crest(emblem: Emblem.Id) -> MeshInstance3D:
 	var glow := StandardMaterial3D.new()
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
 	glow.albedo_color = color
+	glow.specular_mode = BaseMaterial3D.SPECULAR_DISABLED # the same shader as the inlays in the floor
 	glow.emission_enabled = true
 	glow.emission = color
 	glow.emission_energy_multiplier = DIM

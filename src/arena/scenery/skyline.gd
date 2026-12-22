@@ -73,19 +73,26 @@ func _add_island(place: Vector4, index: int) -> void:
 	# The larger, the slower. Rising and falling further makes up for the distance.
 	island.add_child(Hover.new(place.w * 0.11, 7.0 + place.w * 0.28, 0.9, index * 2.4))
 	var shape := IslandShape.new(place.w, place.w * 1.25, 40 + index)
-	_place(shape.turf(), WorldMaterial.turf(), Vector3.ZERO, island)
-	_place(shape.rock(), WorldMaterial.cliff(0.4, 16.0), Vector3.ZERO, island)
+	_place(ReadyMade.take("isle_%d_turf" % index, shape.turf), WorldMaterial.turf(), Vector3.ZERO, island)
+	_place(ReadyMade.take("isle_%d_rock" % index, shape.rock), WorldMaterial.cliff(0.4, 16.0), Vector3.ZERO, island)
 	for grown in 2 + index % 2:
 		var tree := BlossomTree.new(60 + index * 4 + grown, 36)
 		var out := Vector2.from_angle(_chance.randf() * TAU) * place.w * _chance.randf_range(0.2, 0.6)
 		tree.position = Vector3(out.x, 0, out.y)
 		tree.scale = Vector3.ONE * place.w * 0.14
 		island.add_child(tree)
-	var ruin := PartMesh.new()
+	_place(_ruin(place.w, index), WorldMaterial.stone(0.2), Vector3.ZERO, island)
+
+
+## Three columns still standing.
+func _ruin(wide: float, seed: int) -> ArrayMesh:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = seed
+	var part := PartMesh.new()
 	for column in 3:
-		var tall := place.w * _chance.randf_range(0.35, 0.95)
-		ruin.cone(place.w * 0.045, place.w * 0.05, tall, WorldMaterial.PALE, Vector3((column - 1) * place.w * 0.24, tall / 2.0, -place.w * 0.1))
-	_place(ruin.mesh(), WorldMaterial.stone(0.2), Vector3.ZERO, island)
+		var tall := wide * chance.randf_range(0.35, 0.95)
+		part.cone(wide * 0.045, wide * 0.05, tall, WorldMaterial.PALE, Vector3((column - 1) * wide * 0.24, tall / 2.0, -wide * 0.1))
+	return part.mesh()
 
 
 func _place(mesh: Mesh, material: Material, at: Vector3, parent: Node3D) -> MeshInstance3D:

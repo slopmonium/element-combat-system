@@ -13,8 +13,8 @@ const TREES: PackedVector2Array = [Vector2(-38, 23.5), Vector2(33, 24.0), Vector
 
 func _ready() -> void:
 	var shape := IslandShape.new(RADIUS, DEPTH, SEED)
-	_add(shape.turf(), WorldMaterial.turf())
-	_add(shape.rock(), WorldMaterial.cliff(0.5, 9.0))
+	_add(ReadyMade.take("home_turf", shape.turf), WorldMaterial.turf())
+	_add(ReadyMade.take("home_rock", shape.rock), WorldMaterial.cliff(0.5, 9.0))
 	meadow.plant(shape)
 	for index in TREES.size():
 		var angle := deg_to_rad(TREES[index].x)
