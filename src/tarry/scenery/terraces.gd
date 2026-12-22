@@ -7,6 +7,11 @@ const WALK := 4.6 # how wide the walk along the top of a wall is
 const COURSE := 1.02
 const PAVED := 0.05 # how far paving lies above the turf
 
+const UPPER_STREETS: Array[Rect2] = [Rect2(-TownPlan.STREET, TownPlan.UPPER_EDGE, 10, 78), Rect2(-44, 34.6, 39, 5.2), Rect2(5, 40.4, 38, 5.0)]
+const MIDDLE_STREETS: Array[Rect2] = [Rect2(-TownPlan.STREET, TownPlan.MIDDLE_EDGE, 10, 26), Rect2(-24, 1.4, 19, 5.2), Rect2(5, 3.0, 19, 4.6)]
+const FOUNTAIN_PLACE := Vector2(0, 4)
+const FOUNTAIN_REACH := 11.5
+
 
 func _ready() -> void:
 	add_child(Structure.fixed("tarry_terraces", _raise, TarryMaterial.built()))
@@ -84,14 +89,12 @@ func _stairs(m: Masonry, chance: RandomNumberGenerator, edge: float, low: float,
 func _pave(m: Masonry) -> void:
 	var upper := TownPlan.UPPER + PAVED
 	var middle := TownPlan.MIDDLE + PAVED
-	_lay(m, Rect2(-TownPlan.STREET, TownPlan.UPPER_EDGE, 10, 78), upper)
-	_lay(m, Rect2(-44, 34.6, 39, 5.2), upper)
-	_lay(m, Rect2(5, 40.4, 38, 5.0), upper)
-	_lay(m, Rect2(-TownPlan.STREET, TownPlan.MIDDLE_EDGE, 10, 26), middle)
-	_lay(m, Rect2(-24, 1.4, 19, 5.2), middle)
-	_lay(m, Rect2(5, 3.0, 19, 4.6), middle)
-	_ring(m, Vector2(0, 4), 0.0, 11.5, middle + 0.01, func(_at: Vector2) -> bool: return true)
-	_ring(m, TownPlan.SQUARE, TownPlan.PIT_RADIUS - 0.4, TownPlan.SQUARE_RADIUS, TownPlan.LOWER, func(at: Vector2) -> bool: return not TownPlan.INN.has_point(at))
+	for street in UPPER_STREETS:
+		_lay(m, street, upper)
+	for street in MIDDLE_STREETS:
+		_lay(m, street, middle)
+	_ring(m, FOUNTAIN_PLACE, 0.0, FOUNTAIN_REACH, func(_away: float) -> float: return middle + 0.01, func(_at: Vector2) -> bool: return true)
+	_ring(m, TownPlan.SQUARE, TownPlan.PIT_RADIUS - 0.4, TownPlan.SQUARE_RADIUS, Hollow.height, func(at: Vector2) -> bool: return not TownPlan.INN.has_point(at))
 
 
 ## Flat stretches need no corners in between: the pattern is the shader's.
@@ -99,17 +102,25 @@ func _lay(m: Masonry, field: Rect2, high: float) -> void:
 	var part := PartMesh.new()
 	for corner: Vector2 in [field.position, Vector2(field.end.x, field.position.y), field.end, Vector2(field.position.x, field.end.y)]:
 		part.vertices.append(Vector3(corner.x, high, corner.y))
+		part.normals.append(Vector3.UP)
 	_finish(m, part, [0, 1, 2, 0, 2, 3])
 
 
-func _ring(m: Masonry, middle: Vector2, inner: float, outer: float, high: float, keeps: Callable) -> void:
+## Paving around [param middle]. [param height] gives its height so far from there, and
+## [param keeps] tells which places are paved.
+func _ring(m: Masonry, middle: Vector2, inner: float, outer: float, height: Callable, keeps: Callable) -> void:
 	const AROUND := 96
 	var part := PartMesh.new()
 	var rings := ceili((outer - inner) / 0.9)
 	for ring in rings + 1:
+		var away := lerpf(inner, outer, float(ring) / rings)
+		var high: float = height.call(away)
+		var climb: float = (height.call(away + 0.1) - height.call(away - 0.1)) / 0.2
 		for step in AROUND:
-			var at := middle + Vector2.from_angle(TAU * step / AROUND) * lerpf(inner, outer, float(ring) / rings)
+			var out := Vector2.from_angle(TAU * step / AROUND)
+			var at := middle + out * away
 			part.vertices.append(Vector3(at.x, high, at.y))
+			part.normals.append(Vector3(-out.x * climb, 1.0, -out.y * climb).normalized())
 	var corners: Array[int] = []
 	for ring in rings:
 		for step in AROUND:
@@ -123,7 +134,6 @@ func _ring(m: Masonry, middle: Vector2, inner: float, outer: float, high: float,
 
 func _finish(m: Masonry, part: PartMesh, corners: Array[int]) -> void:
 	for index in part.vertices.size():
-		part.normals.append(Vector3.UP)
 		part.colors.append(Color.WHITE)
 	part.indices = PackedInt32Array(corners)
 	m.shape(part)

@@ -8,6 +8,8 @@ extends RefCounted
 var vertices: PackedVector3Array = []
 var normals: PackedVector3Array = []
 var colors: PackedColorArray = []
+## Where on a pattern each vertex lies. Empty for shapes without one. See [Grain].
+var uvs: PackedVector2Array = []
 var indices: PackedInt32Array = []
 
 
@@ -24,7 +26,7 @@ func add(shape: Mesh, color: Color, at: Vector3, rotation_degrees := Vector3.ZER
 ## Copies another part in, moved.
 func merge(other: PartMesh, placed: Transform3D) -> PartMesh:
 	var turned := Transform3D(placed.basis.inverse().transposed(), Vector3.ZERO)
-	_append(placed * other.vertices, turned * other.normals, other.colors, other.indices)
+	_append(placed * other.vertices, turned * other.normals, other.colors, other.indices, other.uvs)
 	return self
 
 
@@ -139,6 +141,8 @@ func faceted() -> PartMesh:
 			flat.vertices.append(vertices[indices[corner + offset]])
 			flat.normals.append(normal)
 			flat.colors.append(colors[indices[corner + offset]])
+			if not uvs.is_empty():
+				flat.uvs.append(uvs[indices[corner + offset]])
 			flat.indices.append(corner + offset)
 	return flat
 
@@ -152,6 +156,8 @@ func mesh() -> ArrayMesh:
 		arrays[Mesh.ARRAY_NORMAL] = normals
 		arrays[Mesh.ARRAY_COLOR] = colors
 		arrays[Mesh.ARRAY_INDEX] = indices
+		if not uvs.is_empty():
+			arrays[Mesh.ARRAY_TEX_UV] = uvs
 		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return result
 
@@ -238,8 +244,12 @@ static func _filled(color: Color, count: int) -> PackedColorArray:
 	return result
 
 
-func _append(new_vertices: PackedVector3Array, new_normals: PackedVector3Array, new_colors: PackedColorArray, new_indices: PackedInt32Array) -> void:
+func _append(new_vertices: PackedVector3Array, new_normals: PackedVector3Array, new_colors: PackedColorArray, new_indices: PackedInt32Array, new_uvs := PackedVector2Array()) -> void:
 	var offset := vertices.size()
+	if not (uvs.is_empty() and new_uvs.is_empty()):
+		uvs.resize(offset)
+		uvs.append_array(new_uvs)
+		uvs.resize(offset + new_vertices.size())
 	vertices.append_array(new_vertices)
 	normals.append_array(new_normals)
 	colors.append_array(new_colors)

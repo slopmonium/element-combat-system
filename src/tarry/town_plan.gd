@@ -23,7 +23,7 @@ const MIDDLE_FIELD := Rect2(-62, MIDDLE_EDGE, 106, UPPER_EDGE - MIDDLE_EDGE)
 const SQUARE := Vector2(0, -44)
 const SQUARE_RADIUS := 40.0
 const PIT_RADIUS := 12.0
-const PIT_DEPTH := 9.0
+const PIT_FLOOR := -9.0
 ## Where the ground begins to rise into the wave, and where the wave stands.
 const SLOPE_RADIUS := 38.0
 const WAVE_RADIUS := 54.0

@@ -4,9 +4,7 @@ extends StaticBody3D
 ## Terrace walls stand where it is steep.
 
 const CELL := 3.0
-const WEST := -141.0
-const SOUTH_EAST := Vector2(141, 142)
-const NORTH := -155.0
+const AREA := Rect2(-141, -155, 282, 297)
 const SEED := 21
 
 static var _noise := _make_noise()
@@ -59,11 +57,11 @@ static func _is_open(at: Vector2) -> bool:
 
 func _build() -> ArrayMesh:
 	var part := PartMesh.new()
-	var columns := int((SOUTH_EAST.x - WEST) / CELL) + 1
-	var rows := int((SOUTH_EAST.y - NORTH) / CELL) + 1
+	var columns := _corners().x
+	var rows := _corners().y
 	for row in rows:
 		for column in columns:
-			var at := Vector2(WEST + column * CELL, NORTH + row * CELL)
+			var at := AREA.position + Vector2(column, row) * CELL
 			part.vertices.append(Vector3(at.x, height(at), at.y))
 			var east := height(at + Vector2(1.0, 0)) - height(at - Vector2(1.0, 0))
 			var south := height(at + Vector2(0, 1.0)) - height(at - Vector2(0, 1.0))
@@ -71,12 +69,26 @@ func _build() -> ArrayMesh:
 			part.colors.append(Color.WHITE)
 	for row in rows - 1:
 		for column in columns - 1:
-			var at := Vector2(WEST + (column + 0.5) * CELL, NORTH + (row + 0.5) * CELL)
+			var at := AREA.position + Vector2(column + 0.5, row + 0.5) * CELL
 			if not _is_open(at):
 				continue
 			var a := row * columns + column
 			part.indices.append_array([a, a + 1, a + columns, a + 1, a + columns + 1, a + columns])
 	return part.mesh()
+
+
+static func _corners() -> Vector2i:
+	return Vector2i(AREA.size / CELL) + Vector2i.ONE
+
+
+## The height at each corner of the ground, as a picture for shaders.
+static func lie() -> Image:
+	var size := _corners()
+	var picture := Image.create_empty(size.x, size.y, false, Image.FORMAT_RF)
+	for row in size.y:
+		for column in size.x:
+			picture.set_pixel(column, row, Color(height(AREA.position + Vector2(column, row) * CELL), 0, 0))
+	return picture
 
 
 static func _make_noise() -> FastNoiseLite:

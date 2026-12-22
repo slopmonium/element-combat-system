@@ -14,17 +14,39 @@ const FROM_SQUARE := 33.0
 
 
 func _ready() -> void:
-	_add("tarry_houses_upper", UPPER, TownPlan.UPPER, 100)
-	_add("tarry_houses_middle", MIDDLE, TownPlan.MIDDLE, 200)
+	for row in _rows():
+		add_child(Structure.fixed(row.title, func(m: Masonry) -> void:
+			row.visit(func(house: Cottage, at: Vector3, degrees: float) -> void:
+				m.at(at, -degrees, func() -> void: house.raise(m))), TarryMaterial.built()))
+
+
+## Calls [param work] with every house, where it stands, and how far it is turned.
+static func each(work: Callable) -> void:
+	for row in _rows():
+		row.visit(work)
+
+
+static func _rows() -> Array[Row]:
 	var around: Array[Vector3] = []
 	for degrees in SQUARE:
 		var at := TownPlan.SQUARE + Vector2.from_angle(deg_to_rad(degrees)) * FROM_SQUARE
 		around.append(Vector3(at.x, at.y, degrees - 90.0))
-	_add("tarry_houses_square", around, TownPlan.LOWER, 300)
+	return [Row.new("tarry_houses_upper", UPPER, TownPlan.UPPER, 100), Row.new("tarry_houses_middle", MIDDLE, TownPlan.MIDDLE, 200), Row.new("tarry_houses_square", around, TownPlan.LOWER, 300)]
 
 
-func _add(title: String, places: Array[Vector3], level: float, seed: int) -> void:
-	add_child(Structure.fixed(title, func(m: Masonry) -> void:
-		for index in places.size():
-			var place := places[index]
-			m.at(Vector3(place.x, level, place.y), -place.z, func() -> void: Cottage.new(seed + index).raise(m)), TarryMaterial.built()))
+## The houses of one terrace.
+class Row:
+	var title: String
+	var _places: Array[Vector3]
+	var _level: float
+	var _seed: int
+
+	func _init(name: String, places: Array[Vector3], level: float, seed: int) -> void:
+		title = name
+		_places = places
+		_level = level
+		_seed = seed
+
+	func visit(work: Callable) -> void:
+		for index in _places.size():
+			work.call(Cottage.new(_seed + index), Vector3(_places[index].x, _level, _places[index].y), _places[index].z)

@@ -77,7 +77,7 @@ func test_anywhere_else_it_is_too_early() -> void:
 	_look_away()
 	await _tarry.pass_time(LampWatch.PATIENCE + 0.2)
 	check(not _lamp.is_lit, "went out")
-	await _tarry.pass_time(3.0)
+	await _tarry.pass_time(4.5) # until the words are gone
 	check(_lamp.is_lit and _lamp.hook == _hook("Pit"), "everything is as it was")
 	check_equal(quiet, [true, false] as Array[bool], "the music fell silent, and went on")
 	var star: Node3D = _tarry.part(^"Star")

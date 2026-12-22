@@ -21,6 +21,8 @@ const REACH: PackedFloat32Array = [28.0, 36.0, 48.0, 90.0]
 ## How bright the painted shade is. Less makes a harder light, as at night.
 @export var shade := 1.0
 @export var haze := Color(1.0, 0.9, 0.8)
+## How much of the sky's light Forward+ keeps. Less leaves dark things dark, as at night.
+@export var sky_share := 1.0
 
 ## The share of the sun's light that is left.
 var dimming := 1.0:
@@ -85,7 +87,7 @@ func _show_global_light(global_light: GraphicsQuality.GlobalLight) -> void:
 	_strength = BOUNCED_SUN if _air.sdfgi_enabled else ADVANCED_SUN
 	_shine()
 	RenderingServer.global_shader_parameter_set(&"shade_fill", shade * (BOUNCED_SHADE if _air.sdfgi_enabled else 1.0))
-	_air.ambient_light_energy = _ambient_energy * ADVANCED_AMBIENT
+	_air.ambient_light_energy = _ambient_energy * ADVANCED_AMBIENT * sky_share
 	var fine := global_light == Kind.SDFGI_FINE
 	RenderingServer.gi_set_use_half_resolution(not fine)
 	RenderingServer.environment_set_sdfgi_ray_count(RenderingServer.ENV_SDFGI_RAY_COUNT_64 if fine else RenderingServer.ENV_SDFGI_RAY_COUNT_16)

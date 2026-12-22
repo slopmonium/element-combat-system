@@ -2,8 +2,8 @@ class_name BlossomTree
 extends Node3D
 ## A windswept tree with a blossom canopy.
 
-const LEAVES := preload("res://assets/shaders/world/leaves.gdshader")
-const CLUMP: Texture2D = preload("res://assets/textures/leaves.png")
+const SHADE := Color(0.72, 0.30, 0.38)
+const BRIGHT := Color(1.0, 0.68, 0.52)
 const BARK := Color("7d6068")
 ## How far it leans in the wind, for each metre of height squared.
 const GIVE := 0.0065
@@ -17,7 +17,7 @@ func _init(seed: int, clumps := 110) -> void:
 	_chance.seed = seed
 	var title := "tree_%d_%d_" % [seed, clumps]
 	_add_wood(ReadyMade.take(title + "wood", _grow) as ArrayMesh)
-	_add_canopy(ReadyMade.take(title + "canopy", _clothe.bind(clumps)) as MultiMesh) # needs the masses
+	add_child(Canopy.show(ReadyMade.take(title + "canopy", _clothe.bind(clumps)) as MultiMesh, Canopy.material(SHADE, BRIGHT))) # needs the masses
 
 
 func _add_wood(mesh: ArrayMesh) -> void:
@@ -27,17 +27,6 @@ func _add_wood(mesh: ArrayMesh) -> void:
 	bark.set_shader_parameter(&"give", GIVE)
 	wood.material_override = bark
 	add_child(wood)
-
-
-func _add_canopy(leaves: MultiMesh) -> void:
-	var canopy := MultiMeshInstance3D.new()
-	canopy.multimesh = leaves
-	var material := ShaderMaterial.new()
-	material.shader = LEAVES
-	material.set_shader_parameter(&"leaves", CLUMP)
-	canopy.material_override = material
-	canopy.gi_mode = GeometryInstance3D.GI_MODE_DISABLED # the clumps turn with the camera
-	add_child(canopy)
 
 
 ## Trunk and branches. Leaves the masses behind.
@@ -57,18 +46,7 @@ func _grow() -> ArrayMesh:
 
 
 func _clothe(clumps: int) -> MultiMesh:
-	var middle := Vector3.ZERO
-	for mass in _masses:
-		middle += Vector3(mass.x, mass.y, mass.z) / _masses.size()
-	var card := QuadMesh.new()
-	card.size = Vector2.ONE * 1.0
-	var crowd := Crowd.new(card, true)
-	for index in clumps:
-		var mass := _masses[index % _masses.size()]
-		var out := Vector3(_chance.randfn(), _chance.randfn() * 0.8 + 0.15, _chance.randfn()).normalized()
-		var at := Vector3(mass.x, mass.y, mass.z) + out * mass.w * _chance.randf_range(0.55, 0.95) * Vector3(1, 0.72, 1)
-		var outward := (out + (at - middle).normalized()).normalized()
-		var size := _chance.randf_range(1.3, 2.0)
-		var facing := Color(outward.x * 0.5 + 0.5, outward.y * 0.5 + 0.5, outward.z * 0.5 + 0.5, clampf((at.y - middle.y) * 0.3 + 0.5, 0.0, 1.0))
-		crowd.add(Transform3D(Basis.from_scale(Vector3.ONE * size), at), facing, Color(GIVE * at.y * at.y / size, 0, 0))
-	return crowd.gather()
+	var leaves := Canopy.crowd()
+	Canopy.clothe(_masses, clumps, _chance, func(at: Vector3, wide: float, outward: Vector3, light: float) -> void:
+		Canopy.add(leaves, at, wide, outward, light, GIVE * at.y * at.y))
+	return leaves.gather()

@@ -39,6 +39,12 @@ static func to_nest() -> Array[Vector3]:
 	return [Vector3(23.3, 50.2, -55.4), _stone(10), _stone(11), _stone(12), Vector3(40, 34.3, -70), Vector3(41.4, 36, -72.4)]
 
 
+## Down to the table and up again beside the scaffold.
+static func through_the_crater() -> Array[Vector3]:
+	var low := -Hollow.DEPTH
+	return [Vector3(0, 0, -21), Vector3(0, low, -30.5), Vector3(0, low, -40), Vector3(0, low, -30.5), Vector3(-10.5, low, -34.5), Vector3(-14, low, -44), Vector3(-24.5, 0, -47)]
+
+
 static func to_pit() -> Array[Vector3]:
 	return [Vector3(-16, 0, -26.5), Vector3(-19, 0, -28.6), Vector3(-24.2, 0.1, -28.6), Vector3(-24.2, 0.1, -24.2), Vector3(-29.6, 0.1, -24.1), Vector3(-32.1, 0.1, -24.4), Vector3(-32.1, -4.6, -32.4), Vector3(-25, -4.6, -32.2), Vector3(-20.4, -4.6, -31.6), Vector3(-10.8, -9, -38.8), Vector3(-4, -9, -42)]
 

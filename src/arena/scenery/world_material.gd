@@ -40,6 +40,13 @@ static func cliff(mossiness: float, span: float) -> ShaderMaterial:
 	return _rough(STONE, ROCK, span, mossiness)
 
 
+## Forward+ draws grass among what can be seen through, so it has to come before the rest of that.
+static func grass() -> ShaderMaterial:
+	var material := of(GRASS)
+	material.render_priority = -5
+	return material
+
+
 static func bark() -> ShaderMaterial:
 	return _rough(STONE, BARK, 1.6, 0.0)
 

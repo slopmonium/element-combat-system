@@ -36,5 +36,5 @@ vec3 weathered(vec3 color, Relief relief, float amount) {
 	vec3 worn = color * (0.90 + 0.20 * relief.tone);
 	worn = mix(worn, worn * vec3(0.66, 0.60, 0.78), hollow * 0.42);
 	worn = mix(worn, worn * vec3(1.14, 1.10, 1.02), ridge * 0.5);
-	return mix(color, worn, amount * 0.6);
+	return mix(color, worn, amount);
 }

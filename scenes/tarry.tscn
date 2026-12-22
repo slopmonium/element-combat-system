@@ -3,7 +3,13 @@
 [ext_resource type="Script" path="res://src/tarry/tarry.gd" id="tarry"]
 [ext_resource type="Script" path="res://src/arena/atmosphere.gd" id="atmosphere"]
 [ext_resource type="Script" path="res://src/tarry/starlight.gd" id="starlight"]
+[ext_resource type="Script" path="res://src/tarry/still_air.gd" id="air"]
+[ext_resource type="Script" path="res://src/tarry/landmarks/scree.gd" id="scree"]
+[ext_resource type="Script" path="res://src/tarry/landmarks/thicket.gd" id="thicket"]
+[ext_resource type="Script" path="res://src/tarry/landmarks/hill_grove.gd" id="grove"]
+[ext_resource type="Script" path="res://src/tarry/landmarks/broken_paving.gd" id="paving"]
 [ext_resource type="Script" path="res://src/tarry/scenery/land.gd" id="land"]
+[ext_resource type="Script" path="res://src/tarry/greenery/pasture.gd" id="pasture"]
 [ext_resource type="Script" path="res://src/tarry/scenery/terraces.gd" id="terraces"]
 [ext_resource type="Script" path="res://src/tarry/scenery/earth_wave.gd" id="wave"]
 [ext_resource type="Script" path="res://src/tarry/scenery/fallen_star.gd" id="star"]
@@ -114,7 +120,7 @@ fog_light_color = Color(0.36, 0.27, 0.48, 1)
 fog_density = 0.0026
 fog_sky_affect = 0.0
 
-[node name="Tarry" type="Node3D" node_paths=PackedStringArray("atmosphere", "drops", "trace", "keeper", "lure", "road_end", "sounds", "room")]
+[node name="Tarry" type="Node3D" node_paths=PackedStringArray("atmosphere", "pasture", "drops", "trace", "keeper", "lure", "road_end", "sounds", "room")]
 script = ExtResource("tarry")
 room = NodePath("StarRoom")
 sounds = NodePath("Sounds")
@@ -124,6 +130,7 @@ keeper = NodePath("Night/Keeper")
 drops = NodePath("Drops")
 trace = NodePath("WalkerTrace")
 atmosphere = NodePath("Atmosphere")
+pasture = NodePath("Pasture")
 arrival = Vector3(0, 10.3, 78)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -144,11 +151,15 @@ script = ExtResource("starlight")
 light = NodePath("../Light")
 world = NodePath("../WorldEnvironment")
 
+[node name="StillAir" type="Node" parent="."]
+script = ExtResource("air")
+
 [node name="Atmosphere" type="Node" parent="." node_paths=PackedStringArray("world", "sun")]
 script = ExtResource("atmosphere")
 world = NodePath("../WorldEnvironment")
 sun = NodePath("../Light")
 shade = 0.6
+sky_share = 0.7
 haze = Color(0.85, 0.75, 1, 1)
 
 [node name="Star" type="Node3D" parent="."]
@@ -157,6 +168,9 @@ script = ExtResource("star")
 
 [node name="Land" type="StaticBody3D" parent="."]
 script = ExtResource("land")
+
+[node name="Pasture" type="Node3D" parent="."]
+script = ExtResource("pasture")
 
 [node name="Terraces" type="Node3D" parent="."]
 script = ExtResource("terraces")
@@ -203,11 +217,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26.5, 0, -28.5)
 script = ExtResource("inn")
 
 [node name="WatchPit" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -3.2, -44)
 script = ExtResource("watchpit")
 
 [node name="LongTable" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.05, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -3.15, -44)
 script = ExtResource("longtable")
 
 [node name="HalfChurch" type="Node3D" parent="."]
@@ -231,6 +245,19 @@ script = ExtResource("perch")
 
 [node name="Trees" type="Node3D" parent="."]
 script = ExtResource("trees")
+
+[node name="HillGrove" type="Node3D" parent="."]
+script = ExtResource("grove")
+
+[node name="Thicket" type="Node3D" parent="."]
+script = ExtResource("thicket")
+
+[node name="BrokenPaving" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -44)
+script = ExtResource("paving")
+
+[node name="Scree" type="Node3D" parent="."]
+script = ExtResource("scree")
 
 [node name="RoadEnd" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 97)
@@ -407,10 +434,11 @@ water = NodePath("../../Water")
 [node name="Curtain" type="CanvasLayer" parent="Night"]
 script = ExtResource("curtain")
 
-[node name="Slumber" type="Node" parent="Night" node_paths=PackedStringArray("star", "starlight", "atmosphere", "drops", "water")]
+[node name="Slumber" type="Node" parent="Night" node_paths=PackedStringArray("star", "starlight", "air", "atmosphere", "drops", "water")]
 script = ExtResource("slumber")
 star = NodePath("../../Star")
 starlight = NodePath("../../Starlight")
+air = NodePath("../../StillAir")
 atmosphere = NodePath("../../Atmosphere")
 drops = NodePath("../../Drops")
 water = NodePath("../../Water")

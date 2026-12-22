@@ -11,7 +11,7 @@ static func fill(body: PhysicsBody3D, title: String, raise: Callable, material: 
 	body.collision_layer = LAYERS
 	body.collision_mask = 0
 	var built := _once(raise)
-	_show_both(body, title, built, material)
+	_show_all(body, title, built, material)
 	var shape: ConcavePolygonShape3D = ReadyMade.take(title + "_solid", func() -> Shape3D: return built.call().collision())
 	if not shape.get_faces().is_empty():
 		var collider := CollisionShape3D.new()
@@ -29,7 +29,7 @@ static func fixed(title: String, raise: Callable, material: Material) -> StaticB
 ## Something built the same way that nobody bumps into.
 static func seen(title: String, raise: Callable, material: Material) -> Node3D:
 	var node := Node3D.new()
-	_show_both(node, title, _once(raise), material)
+	_show_all(node, title, _once(raise), material)
 	return node
 
 
@@ -53,9 +53,11 @@ static func _once(raise: Callable) -> Callable:
 		return works[0]
 
 
-static func _show_both(node: Node3D, title: String, built: Callable, material: Material) -> void:
+static func _show_all(node: Node3D, title: String, built: Callable, material: Material) -> void:
 	_show(node, ReadyMade.take(title, func() -> Mesh: return built.call().part.mesh()), material)
 	_show(node, ReadyMade.take(title + "_glow", func() -> Mesh: return built.call().glow.mesh()), shine())
+	_show_plants(node, ReadyMade.take(title + "_leaves", func() -> MultiMesh: return built.call().leaves.gather()), TarryMaterial.leaves())
+	_show_plants(node, ReadyMade.take(title + "_tufts", func() -> MultiMesh: return built.call().tufts.gather()), TarryMaterial.sod())
 
 
 static func _show(body: Node3D, mesh: Mesh, material: Material) -> void:
@@ -65,5 +67,14 @@ static func _show(body: Node3D, mesh: Mesh, material: Material) -> void:
 	seen.mesh = mesh
 	seen.material_override = material
 	if material == _shine:
+		seen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.add_child(seen)
+
+
+static func _show_plants(body: Node3D, plants: MultiMesh, material: Material) -> void:
+	if plants.instance_count == 0:
+		return
+	var seen := Canopy.show(plants, material)
+	if material == TarryMaterial.sod():
 		seen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	body.add_child(seen)

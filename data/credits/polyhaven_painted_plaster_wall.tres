@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_n7xhk"]
+
+[resource]
+script = ExtResource("1_n7xhk")
+kind = 2
+title = "Painted Plaster Wall"
+author = "Poly Haven"
+link = "https://polyhaven.com/a/painted_plaster_wall"
+licence = "CC0"
+licence_link = "https://creativecommons.org/publicdomain/zero/1.0/"
+changes = "repainted"

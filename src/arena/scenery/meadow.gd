@@ -33,7 +33,7 @@ func show_foliage(foliage: GraphicsQuality.Foliage) -> void:
 func _field(plants: MultiMesh) -> MultiMeshInstance3D:
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = plants
-	instance.material_override = WorldMaterial.of(WorldMaterial.GRASS)
+	instance.material_override = WorldMaterial.grass()
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(instance)
@@ -59,7 +59,7 @@ func _sow(seed: int, tufts: int, flowers: int, height: float) -> MultiMesh:
 		places.append(Transform3D(basis, Vector3(flat.x, ground, flat.y)))
 		kinds.append(Color(_chance.randf(), 1.0 if is_flower else 0.0, 0.0, 0.0))
 	_shuffle_together(places, kinds)
-	var crowd := Crowd.new(_tuft())
+	var crowd := Crowd.new(GrassTuft.build(_chance))
 	for index in places.size():
 		crowd.add(places[index], kinds[index])
 	return crowd.gather()
@@ -80,25 +80,3 @@ func _shuffle_together(places: Array[Transform3D], kinds: PackedColorArray) -> v
 ## Only near the walls, and rarely.
 func _grows_in_court(ring: float, is_flower: bool) -> bool:
 	return not is_flower and ring < Court.APOTHEM and _chance.randf() < 0.5 * pow(smoothstep(0.68, 1.0, ring / Court.APOTHEM), 3.0)
-
-
-## Five curved blades. Red holds the height along a blade.
-func _tuft() -> ArrayMesh:
-	var part := PartMesh.new()
-	for blade in 5:
-		var angle := TAU * blade / 5.0 + _chance.randf_range(-0.4, 0.4)
-		var out := Vector3(cos(angle), 0, sin(angle))
-		var side := out.cross(Vector3.UP) * _chance.randf_range(0.022, 0.036)
-		var tall := _chance.randf_range(0.26, 0.52)
-		var foot := out * _chance.randf_range(0.02, 0.14)
-		var lean := _chance.randf_range(0.08, 0.24)
-		var first := part.vertices.size()
-		for step in 3:
-			var along := step / 2.0
-			var at := foot + out * lean * along * along + Vector3.UP * tall * along
-			for edge: float in ([-1.0, 1.0] if step < 2 else [0.0]):
-				part.vertices.append(at + side * edge * (1.0 - along * 0.35))
-				part.normals.append(Vector3.UP)
-				part.colors.append(Color(along, 0, 0))
-		part.indices.append_array([first, first + 1, first + 2, first + 1, first + 3, first + 2, first + 2, first + 3, first + 4])
-	return part.mesh()

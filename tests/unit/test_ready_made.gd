@@ -15,7 +15,7 @@ func test_a_figure_is_named_after_what_it_looks_like() -> void:
 
 
 func test_a_crowd_keeps_places_and_tints() -> void:
-	var crowd := Crowd.new(BoxMesh.new(), true)
+	var crowd := Crowd.new(BoxMesh.new())
 	var place := Transform3D(Basis(Vector3.UP, 0.7).scaled(Vector3.ONE * 1.5), Vector3(1, 2, 3))
 	crowd.add(place, Color(0.1, 0.2, 0.3, 0.4), Color.RED)
 	var numbers := crowd.gather().buffer

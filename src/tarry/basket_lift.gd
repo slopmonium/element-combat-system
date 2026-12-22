@@ -5,7 +5,7 @@ extends Node3D
 
 signal set_off(at: Vector3)
 
-const DROP := TownPlan.PERCH_HEIGHT - 0.22
+const DROP := TownPlan.PERCH_HEIGHT + Hollow.DEPTH - 0.32
 const SPEED := 7.5
 const SECONDS := DROP / SPEED
 const SIZE := 1.7
@@ -78,7 +78,7 @@ func _crane(m: Masonry) -> void:
 		m.trim(Vector3(1.7, 0.16, 0.16), TarryPaint.TIMBER, Vector3(-0.5, 3.2, side * 1.1))
 	m.block(Vector3(0.2, 0.2, 2.6), TarryPaint.TIMBER, Vector3(0, 3.35, 0))
 	Household.rope(m, Vector3(0, 3.3, 0), Vector3(0, 0.4 - DROP, 0), 0.06)
-	m.block(Vector3(SIZE + 0.9, 0.16, SIZE + 0.9), TarryPaint.STONE, Vector3(0, -DROP - 0.22, 0))
+	m.block(Vector3(SIZE + 0.9, 0.5, SIZE + 0.9), TarryPaint.STONE, Vector3(0, -DROP - 0.39, 0))
 
 
 func _weave(m: Masonry) -> void:

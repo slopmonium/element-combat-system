@@ -18,6 +18,10 @@ func test_through_the_town() -> void:
 	await _walk(TarryWays.town())
 
 
+func test_through_the_crater() -> void:
+	await _walk(TarryWays.through_the_crater())
+
+
 func test_up_the_scaffold() -> void:
 	await _walk(TarryWays.scaffold())
 

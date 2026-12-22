@@ -10,11 +10,10 @@ render_mode specular_disabled;
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform vec4 moss : source_color = vec4(0.52, 0.56, 0.27, 1.0);
 uniform float mossiness = 0.55;
-uniform float grain = 0.14;
+uniform float grain = 0.22;
 uniform sampler2D scan : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float span = 3.0; // metres until the scan repeats
 uniform float depth = 1.0;
-uniform float wear = 1.0; // how much of the scan's own light and dark shows
 uniform float give = 0.0; // how far it leans in the wind, for each metre of height squared
 
 varying vec3 place;
@@ -48,7 +47,7 @@ void fragment() {
 	if (surface_detail > 0.0) {
 		Relief relief = relief_around(scan, place / span, side);
 		float shown = surface_detail * (1.0 - growth * 0.6) * (1.0 - metal);
-		color = weathered(color, relief, shown * wear);
+		color = weathered(color, relief, shown);
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * relief.lean, 0.0)).xyz * depth * shown);
 		METALLIC = metal * surface_detail * 0.3;
 		ROUGHNESS = mix(0.9, 0.4, metal * surface_detail);

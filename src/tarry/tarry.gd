@@ -3,6 +3,7 @@ extends Place
 ## The town of Tarry, one night long.
 
 @export var atmosphere: Atmosphere
+@export var pasture: Pasture
 @export var drops: HangingDrops
 @export var trace: WalkerTrace
 @export var keeper: LampKeeper
@@ -48,5 +49,6 @@ func streams() -> Array[AudioStream]:
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:
 	atmosphere.show_quality(quality, advanced)
+	pasture.show_foliage(quality.foliage)
 	drops.show_effects(quality.effects)
 	WorldMaterial.show_detail(quality.surface_detail, quality.reflections != GraphicsQuality.Reflections.OFF)

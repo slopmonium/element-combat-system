@@ -30,6 +30,33 @@ func _raise(m: Masonry) -> void:
 	_sign(m, Vector3(w + 0.2, 3.3, -2.6))
 	_taproom(m, chance)
 	_cellar(m)
+	_dress(m, w, d)
+
+
+## The front as guests should see it: flowers, somewhere to sit, and ivy at the corners.
+func _dress(m: Masonry, w: float, d: float) -> void:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 41
+	var trimmings := CottageTrimmings.new(26)
+	trimmings.eaves(m, SIZE.x + 0.7, SIZE.y + 0.7, HIGH + 3.0, 0.88)
+	m.at(Vector3.ZERO, -90.0, func() -> void:
+		for along: float in [-3.55, 3.55]:
+			trimmings.flower_box(m, Vector3(along, 0.92, -w - 0.27), 1.5, 1.0)
+		for along: float in [-3.5, 3.5]:
+			trimmings.flower_box(m, Vector3(along, HIGH + 1.06, -w - 0.5), 1.1, 1.0)
+		for post: float in [-5.3, -1.95, 1.95, 5.3]:
+			m.trim(Vector3(0.24, HIGH, 0.14), TarryPaint.TIMBER, Vector3(post, HIGH / 2.0, -w - 0.14))
+			var inward := signf(3.6 - absf(post)) * signf(post)
+			m.trim(Vector3(0.16, 1.1, 0.1), TarryPaint.TIMBER, Vector3(post + inward * 0.38, HIGH - 0.42, -w - 0.13), Vector3(0, 0, -inward * 45.0))
+		m.block(Vector3(1.9, 0.1, 0.44), TarryPaint.WOOD, Vector3(2.4, 0.5, -w - 0.7))
+		for leg: float in [-0.75, 0.75]:
+			m.trim(Vector3(0.1, 0.46, 0.38), TarryPaint.TIMBER, Vector3(2.4 + leg, 0.24, -w - 0.7)))
+	Household.barrel(m, Vector3(w + 0.7, 0.03, -2.0), 1.1)
+	Household.barrel(m, Vector3(w + 0.75, 0.03, -4.9), 1.0)
+	Ivy.climb(m, Vector3(w + 0.16, 0.0, d - 0.5), Vector3.BACK, Vector3.RIGHT, Vector2(1.7, 3.1), chance)
+	Ivy.climb(m, Vector3(w - 2.2, 0.0, d + 0.16), Vector3.RIGHT, Vector3.BACK, Vector2(3.6, 3.1), chance)
+	Ivy.climb(m, Vector3(-3.6, 0.0, -d - 0.16), Vector3.RIGHT, Vector3.FORWARD, Vector2(2.8, 3.1), chance, true)
+	Shrub.grow(m, Vector3(w + 0.8, 0.0, d + 0.4), 0.65, chance)
 
 
 ## Whole, but for the hole over the steps.

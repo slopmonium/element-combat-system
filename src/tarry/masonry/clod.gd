@@ -31,9 +31,27 @@ static func raise(m: Masonry, size: Vector2, deep: float, seed: int, turf := tru
 	var cut := part.faceted()
 	m.shape(cut)
 	m.solid(cut)
+	if turf:
+		_dress(m, size, seed)
+
+
+## Grass on top, and roots below that hold on to nothing.
+static func _dress(m: Masonry, size: Vector2, seed: int) -> void:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = seed
+	for tuft in roundi(size.x * size.y * 3.4):
+		var way := Vector2.from_angle(chance.randf() * TAU) * sqrt(chance.randf())
+		var at := way * size * 0.5
+		m.tuft(Vector3(at.x, -0.03 - 0.06 * smoothstep(0.8, 1.0, way.length()), at.y), chance.randf_range(0.5, 0.95) * lerpf(0.75, 1.3, way.length()), chance, chance.randf() < 0.1)
+	for root in roundi(size.x * 2.2):
+		var way := Vector2.from_angle(chance.randf() * TAU)
+		var from := Vector3(way.x * size.x * 0.44, -0.25, way.y * size.y * 0.44)
+		var down := from * Vector3(1.05, 1, 1.05) + Vector3.DOWN * chance.randf_range(0.4, 1.3)
+		var bend := (from + down) / 2.0 + Vector3(chance.randf_range(-0.3, 0.3), 0, chance.randf_range(-0.3, 0.3))
+		m.shape(PartMesh.new().sweep([from, bend, down], [0.05, 0.035, 0.01], TarryPaint.BARK, Vector3.BACK if absf(way.x) > 0.5 else Vector3.RIGHT, 1.0, 4))
 
 
 static func _tone(row: int, turf: bool) -> Color:
 	if row < 3:
-		return TarryPaint.TURF if turf else TarryPaint.STONE
+		return TarryPaint.SOD if turf else TarryPaint.STONE
 	return TarryPaint.SOIL[row - 3]

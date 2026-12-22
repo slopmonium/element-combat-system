@@ -3,6 +3,8 @@
 The scans keep their relief but lose their colour and their small noise, so that they fit
 the painted look. Each becomes one tileable texture:
 R, G: how the surface leans along u and v, B: hollows (dark) and ridges (bright), A: tone.
+What Tarry is built of comes as one picture with a square for each, which Godot cuts into the
+layers of a texture array.
 
 Scans are downloaded once, into tools/textures/scans."""
 import json
@@ -23,6 +25,16 @@ SURFACES = {
     'bark': ('sakura_bark', 5, 2.4),
     'turf': ('forrest_ground_01', 5, 2.0),
 }
+# The layers of tarry.png, from the top. built.gdshader counts them the same way.
+TARRY = [
+    ('rock_face_03', 7, 1.2),
+    ('painted_plaster_wall', 8, 2.2),
+    ('rough_wood', 4, 1.5),
+    ('roof_slates_02', 3, 1.6),
+    ('rocks_ground_02', 6, 1.6),
+    ('sakura_bark', 5, 2.4),
+]
+SHADES = 64  # for each channel, which halves the file
 
 
 def fetch(url):
@@ -90,3 +102,8 @@ if __name__ == '__main__':
     for surface, recipe in SURFACES.items():
         repaint(*recipe).save(OUT_DIR / f'{surface}.png', optimize=True)
         print(surface)
+    strip = Image.new('RGBA', (SIZE, SIZE * len(TARRY)))
+    for layer, recipe in enumerate(TARRY):
+        strip.paste(repaint(*recipe).point(lambda value: round(value / 255 * (SHADES - 1)) * 255 // (SHADES - 1)), (0, SIZE * layer))
+    strip.save(OUT_DIR / 'tarry.png', optimize=True)
+    print('tarry')

@@ -151,7 +151,7 @@ func _shape_shell(kind: Shell) -> PartMesh:
 		Shell.DRAWERS:
 			_shape_drawers(part)
 		Shell.BARREL:
-			part.merge(PartMesh.new().loft([[0.0, 0.40, 0.40], [0.12, 0.45, 0.45], [0.5, 0.52, 0.52], [0.88, 0.45, 0.45], [1.0, 0.40, 0.40], [0.96, 0.36, 0.36], [0.94, 0.01, 0.01]], TarryPaint.WOOD, 14), Transform3D(Basis.from_euler(Vector3(0.42, 0, 0.10)), Vector3(0, -0.05, -0.05)))
+			part.merge(PartMesh.new().loft([[0.0, 0.40, 0.40], [0.12, 0.45, 0.45], [0.5, 0.52, 0.52], [0.88, 0.45, 0.45], [1.0, 0.40, 0.40], [0.96, 0.36, 0.36], [0.94, 0.01, 0.01]], FigurePaint.cloth(TarryPaint.WOOD), 14), Transform3D(Basis.from_euler(Vector3(0.42, 0, 0.10)), Vector3(0, -0.05, -0.05)))
 			for hoop: float in [0.16, 0.5, 0.84]:
 				var wide := 0.53 - absf(hoop - 0.5) * 0.18
 				part.merge(PartMesh.new().loft([[hoop - 0.04, wide, wide], [hoop + 0.04, wide, wide]], FigurePaint.metal(TarryPaint.IRON), 14), Transform3D(Basis.from_euler(Vector3(0.42, 0, 0.10)), Vector3(0, -0.05, -0.05)))
@@ -160,22 +160,22 @@ func _shape_shell(kind: Shell) -> PartMesh:
 			for course in 5:
 				for corner in 4:
 					var turn := corner * PI / 2.0 + course % 2 * 0.06
-					var tone := TarryPaint.STONE.lerp(TarryPaint.PALE_STONE, float((course * 3 + corner * 5) % 7) / 7.0)
+					var tone := FigurePaint.cloth(TarryPaint.STONE.lerp(TarryPaint.PALE_STONE, float((course * 3 + corner * 5) % 7) / 7.0))
 					part.merge(PartMesh.new().box(Vector3(0.52, 0.20, 0.27), tone, Vector3(0.13, 0.1 + course * 0.21, 0.26)), stand * Transform3D(Basis(Vector3.UP, turn), Vector3.ZERO))
-			part.merge(PartMesh.new().box(Vector3(0.94, 0.12, 0.94), TarryPaint.PALE_STONE, Vector3(0, 1.10, 0)), stand)
-			part.merge(PartMesh.new().cone(0.15, 0.19, 0.34, TarryPaint.ACCENTS[0], Vector3(0.12, 1.30, 0.1)), stand)
+			part.merge(PartMesh.new().box(Vector3(0.94, 0.12, 0.94), FigurePaint.cloth(TarryPaint.PALE_STONE), Vector3(0, 1.10, 0)), stand)
+			part.merge(PartMesh.new().cone(0.15, 0.19, 0.34, FigurePaint.cloth(TarryPaint.ACCENTS[0]), Vector3(0.12, 1.30, 0.1)), stand)
 	return part
 
 
 ## Somebody's chest of drawers. One of them is open, and has a sock in it.
 func _shape_drawers(part: PartMesh) -> void:
 	var chest := PartMesh.new()
-	chest.box(Vector3(1.0, 1.05, 0.62), TarryPaint.WOOD, Vector3(0, 0.52, 0))
-	chest.box(Vector3(1.10, 0.07, 0.72), TarryPaint.BOARD, Vector3(0, 1.08, 0))
+	chest.box(Vector3(1.0, 1.05, 0.62), FigurePaint.cloth(TarryPaint.WOOD), Vector3(0, 0.52, 0))
+	chest.box(Vector3(1.10, 0.07, 0.72), FigurePaint.cloth(TarryPaint.BOARD), Vector3(0, 1.08, 0))
 	for row in 3:
 		var out := 0.22 if row == 2 else 0.0
-		chest.box(Vector3(0.86, 0.27, 0.10 + out), TarryPaint.BOARD.darkened(0.08), Vector3(0, 0.20 + row * 0.33, -0.31 - out / 2.0))
+		chest.box(Vector3(0.86, 0.27, 0.10 + out), FigurePaint.cloth(TarryPaint.BOARD.darkened(0.08)), Vector3(0, 0.20 + row * 0.33, -0.31 - out / 2.0))
 		for knob: float in [-0.22, 0.22]:
 			chest.ball(0.035, FigurePaint.metal(TarryPaint.BRASS), Vector3(knob, 0.20 + row * 0.33, -0.39 - out))
-	chest.box(Vector3(0.16, 0.24, 0.05), TarryPaint.LINNET_BLUE.darkened(0.1), Vector3(0.26, 0.80, -0.62), Vector3(0, 0, 9))
+	chest.box(Vector3(0.16, 0.24, 0.05), FigurePaint.cloth(TarryPaint.LINNET_BLUE.darkened(0.1)), Vector3(0.26, 0.80, -0.62), Vector3(0, 0, 9))
 	part.merge(chest, Transform3D(Basis.from_euler(Vector3(0.16, 0.0, 0.11)), Vector3(0, -0.04, 0.10)))

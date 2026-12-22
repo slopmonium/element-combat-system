@@ -2,49 +2,60 @@ class_name TarryMaterial
 ## Materials of Tarry. Whatever looks alike shares one, which keeps the number of shaders and
 ## draw calls low.
 
+const BUILT := preload("res://assets/shaders/tarry/built.gdshader")
 const COBBLE := preload("res://assets/shaders/tarry/cobble.gdshader")
+const SCANS: TextureLayered = preload("res://assets/textures/surfaces/tarry.png")
 
 static var _kept: Dictionary[StringName, ShaderMaterial] = {}
 
 
-## Walls, timber, roofs and whatever else has its colour painted on.
+## Walls, timber, roofs, rock and torn earth. [TarryStuff] tells them apart.
 static func built() -> ShaderMaterial:
 	return _keep(&"built", func() -> ShaderMaterial:
-		var material := WorldMaterial.stone(0.0)
-		material.set_shader_parameter(&"moss", TarryPaint.TURF)
-		return _calm(material, 0.022))
-
-
-## Bare earth and rock, thrown up or torn open.
-static func earth() -> ShaderMaterial:
-	return _keep(&"earth", func() -> ShaderMaterial:
-		var material := WorldMaterial.cliff(0.0, 7.0)
-		material.set_shader_parameter(&"moss", TarryPaint.TURF)
-		return _calm(material, 0.07))
+		var material := WorldMaterial.of(BUILT)
+		material.set_shader_parameter(&"scans", SCANS)
+		material.set_shader_parameter(&"moss", TarryPaint.MOSS)
+		return material)
 
 
 static func turf() -> ShaderMaterial:
 	return _keep(&"turf", func() -> ShaderMaterial:
 		var material := WorldMaterial.turf()
-		material.set_shader_parameter(&"dark", TarryPaint.TURF.darkened(0.14))
-		material.set_shader_parameter(&"bright", TarryPaint.TURF.lightened(0.07))
-		material.set_shader_parameter(&"broad", 0.018)
-		material.set_shader_parameter(&"speckle", 0.04)
-		material.set_shader_parameter(&"wear", 0.15)
+		material.set_shader_parameter(&"dark", TarryPaint.TURF)
+		material.set_shader_parameter(&"bright", TarryPaint.BRIGHT_TURF)
 		return material)
 
 
 static func cobble() -> ShaderMaterial:
 	return _keep(&"cobble", func() -> ShaderMaterial:
 		var material := WorldMaterial.of(COBBLE)
+		material.set_shader_parameter(&"scan", WorldMaterial.ROCK)
+		material.set_shader_parameter(&"moss", TarryPaint.MOSS)
 		return material)
 
 
-## Broad, clean areas of colour, with only a hint of what they are made of.
-static func _calm(material: ShaderMaterial, grain: float) -> ShaderMaterial:
-	material.set_shader_parameter(&"grain", grain)
-	material.set_shader_parameter(&"wear", 0.22)
-	material.set_shader_parameter(&"depth", 0.35)
+## Trees, shrubs and ivy.
+static func leaves() -> ShaderMaterial:
+	return _keep(&"leaves", func() -> ShaderMaterial:
+		var material := Canopy.material(TarryPaint.LEAF_SHADE, TarryPaint.LEAF_BRIGHT)
+		material.set_shader_parameter(&"other_shade", TarryPaint.TURNED_SHADE)
+		material.set_shader_parameter(&"other_bright", TarryPaint.TURNED_BRIGHT)
+		return material)
+
+
+## Grass that stays on what it grows on, wherever that goes.
+static func sod() -> ShaderMaterial:
+	return _keep(&"sod", grass)
+
+
+## A new one each time, since every field of grass lies on its own ground.
+static func grass() -> ShaderMaterial:
+	var material := WorldMaterial.grass()
+	material.set_shader_parameter(&"root", TarryPaint.TURF)
+	material.set_shader_parameter(&"tip", TarryPaint.GRASS_TIP)
+	material.set_shader_parameter(&"petal", TarryPaint.PETAL)
+	material.set_shader_parameter(&"other_petal", TarryPaint.OTHER_PETAL)
+	material.set_shader_parameter(&"grain", TarryPaint.GRAIN)
 	return material
 
 

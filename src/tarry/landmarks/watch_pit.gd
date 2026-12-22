@@ -4,20 +4,25 @@ extends Landmark
 ## inn's cellar.
 
 const RADIUS := TownPlan.PIT_RADIUS
-const DEEP := TownPlan.PIT_DEPTH
+## From the boards down to the floor.
+const DEEP := -Hollow.DEPTH - TownPlan.PIT_FLOOR
 const SIDES := 28
 ## Where the way from the cellar comes out of the cellar's wall, and where it ends, seen from
 ## the middle of the pit.
-const FROM := Vector3(-19.5, -4.6, 12.4)
+const FROM := Vector3(-19.5, -4.6 + Hollow.DEPTH, 12.4)
 const MOUTH := 360.0 * 12.0 / SIDES # degrees, clockwise from east
 const PORTRAITS := 34
+const SEEN_WITHIN := 48.0
 const CLAY := Color("7d6a86")
 
 
 func _raise(m: Masonry) -> void:
-	var chance := RandomNumberGenerator.new()
-	chance.seed = 90
-	_lid(m, chance)
+	_lid(m, _seeded())
+
+
+## Everything below the lid, which is drawn only for those who are near.
+func _dig(m: Masonry) -> void:
+	var chance := _seeded()
 	m.block(Vector3(RADIUS * 2.0 + 1.0, 0.4, RADIUS * 2.0 + 1.0), CLAY, Vector3(0, -DEEP - 0.2, 0))
 	_walls(m, chance)
 	_passage(m)
@@ -142,13 +147,23 @@ func _marks(m: Masonry) -> void:
 	var pole := deg_to_rad(MOUTH - 14.0)
 	var at := Vector3(cos(pole), 0, sin(pole)) * (RADIUS - 0.35)
 	m.trim(Vector3(0.16, DEEP - 0.4, 0.16), TarryPaint.PALE_STONE, at + Vector3.DOWN * DEEP / 2.0)
-	for foot in 24:
+	for foot in int((DEEP - 0.9) / 0.35):
 		m.trim(Vector3(0.3, 0.05, 0.3), TarryPaint.ACCENTS[0], at + Vector3.DOWN * (0.5 + foot * 0.35))
 
 
 func _furnish() -> void:
+	var below := Structure.fixed("tarry_watch_pit_below", _dig, TarryMaterial.built())
+	for shape: GeometryInstance3D in below.find_children("*", "GeometryInstance3D", true, false):
+		shape.visibility_range_end = SEEN_WITHIN
+	add_child(below)
 	var toward := func(degrees: float, away: float, high: float) -> Vector3:
 		return Vector3(cos(deg_to_rad(degrees)) * away, high - DEEP, sin(deg_to_rad(degrees)) * away)
 	_write("Eyes on it.\nIf you must sleep, hang a picture.", toward.call(MOUTH + 12.0, RADIUS - 0.6, 1.4), 3.0)
 	_write("Every foot down\nis a foot longer.", toward.call(MOUTH - 14.0, RADIUS - 0.8, 1.2), 2.4)
 	_write("Tomas and Ada, till midnight.\nThe Greys. The Greys again.\nOld Pell, who nods off. Sit with him.\nLinnet.\nLinnet.\nLinnet.", toward.call(MOUTH + 60.0, RADIUS - 1.2, 1.2), 2.6)
+
+
+static func _seeded() -> RandomNumberGenerator:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 90
+	return chance

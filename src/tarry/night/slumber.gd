@@ -8,6 +8,7 @@ const DIMMEST := 0.55
 
 @export var star: FallenStar
 @export var starlight: Starlight
+@export var air: StillAir
 @export var atmosphere: Atmosphere
 @export var drops: HangingDrops
 @export var water: StillWater
@@ -29,6 +30,7 @@ func fall_asleep(seconds: float) -> void:
 func _show() -> void:
 	star.awake = 1.0 - depth
 	starlight.awake = 1.0 - depth
+	air.awake = 1.0 - depth
 	atmosphere.dimming = lerpf(1.0, DIMMEST, depth)
 	atmosphere.sun.light_color = _daylight.lerp(MOONLIGHT, depth)
 	drops.falling = smoothstep(0.55, 1.0, depth)

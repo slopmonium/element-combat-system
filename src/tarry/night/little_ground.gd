@@ -39,12 +39,13 @@ static func rim() -> ArrayMesh:
 			part.normals.append(Vector3(out.x, -0.2, out.y).normalized())
 			part.colors.append(TarryPaint.SOIL[mini(layer, 3)])
 	_weave(part, LAYERS)
+	Grain.lay(part)
 	return part.mesh()
 
 
-## Where the square's paving has a hole today.
+## The square was level then.
 static func paving() -> ArrayMesh:
-	var wide := TownPlan.PIT_RADIUS + 1.0
+	var wide := Hollow.RIM_RADIUS + 0.4
 	return PartMesh.new().loft([[0.03, wide, wide], [0.03, 0.01, 0.01]], Color.WHITE, 28).mesh()
 
 

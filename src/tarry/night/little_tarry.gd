@@ -6,14 +6,14 @@ extends Node3D
 signal lamp_put_out
 
 const SCALE := 1.0 / 35.0
-const WHOLE: PackedStringArray = ["Terraces", "Houses", "TownGate", "LamplighterHouse", "MeasurerHouse", "Graveyard", "Fountain", "Ropewalk", "Schoolyard", "Inn", "LampPosts", "LongTable", "HalfChurch", "Trees"]
+const WHOLE: PackedStringArray = ["Terraces", "Houses", "TownGate", "LamplighterHouse", "MeasurerHouse", "Graveyard", "Fountain", "Ropewalk", "Schoolyard", "Inn", "LampPosts", "HalfChurch", "Trees", "Thicket"]
 ## The rounds of whoever puts out the lamps, street by street, the last one at home.
 const ROUNDS: Array[PackedInt32Array] = [[0, 1], [7, 8, 9, 10], [13, 15], [16, 18], [14, 17, 3], [2, 4, 5, 6, 11, 12]]
 const HOME := Vector3(6.15, 12.7, 37.55)
 const ROUND_TIME := 1.15
 
 var _rounds: Array[MeshInstance3D] = []
-var _windows: Array[MeshInstance3D] = []
+var _windows: Array[GeometryInstance3D] = []
 var _cobbles: ShaderMaterial = TarryMaterial.cobble().duplicate()
 
 
@@ -22,40 +22,50 @@ func build(town: Node3D) -> void:
 	_cobbles.set_shader_parameter(&"model", 1.0 / SCALE)
 	for title in WHOLE:
 		var original: Node3D = town.get_node(NodePath(title))
-		for shape: MeshInstance3D in original.find_children("*", "MeshInstance3D", true, false):
-			_copy(shape, town.global_transform.affine_inverse() * shape.global_transform)
+		_copy(original, func(shape: Node3D) -> Transform3D: return town.global_transform.affine_inverse() * shape.global_transform)
 	_mend(town)
 	_add(ReadyMade.take("tarry_little_turf", LittleGround.turf), TarryMaterial.turf(), Transform3D.IDENTITY)
-	_add(ReadyMade.take("tarry_little_rim", LittleGround.rim), TarryMaterial.earth(), Transform3D.IDENTITY)
+	_add(ReadyMade.take("tarry_little_rim", LittleGround.rim), TarryMaterial.built(), Transform3D.IDENTITY)
 	_add(ReadyMade.take("tarry_little_paving", LittleGround.paving), TarryMaterial.cobble(), Transform3D(Basis.IDENTITY, Vector3(0, 0, -44)))
 	for posts in ROUNDS:
 		_rounds.append(_lamps(posts))
 	_rounds.append(_lamp_at([HOME]))
 
 
-## What flew off is back where it belongs.
+## What flew off or sank is back where it belongs.
 func _mend(town: Node3D) -> void:
-	for shape: MeshInstance3D in town.get_node(^"Hung/HungChurch").find_children("*", "MeshInstance3D", true, false):
-		_copy(shape, Transform3D(Basis(Vector3.UP, PI / 2.0) * Basis(Vector3.BACK, PI), Vector3(31, 6.0, -45)))
-	for shape: MeshInstance3D in town.get_node(^"Hung/HungHouse").find_children("*", "MeshInstance3D", true, false):
-		_copy(shape, Transform3D(Basis(Vector3.UP, 0.4), Vector3(-25, 0.0, -58)))
+	var raised := town.global_transform.affine_inverse().translated(Vector3.UP * Hollow.DEPTH)
+	_copy(town.get_node(^"LongTable"), func(shape: Node3D) -> Transform3D: return raised * shape.global_transform)
+	_copy(town.get_node(^"Hung/HungChurch"), func(_shape: Node3D) -> Transform3D: return Transform3D(Basis(Vector3.UP, PI / 2.0) * Basis(Vector3.BACK, PI), Vector3(31, 6.0, -45)))
+	_copy(town.get_node(^"Hung/HungHouse"), func(_shape: Node3D) -> Transform3D: return Transform3D(Basis(Vector3.UP, 0.4), Vector3(-25, 0.0, -58)))
 
 
-func _copy(shape: MeshInstance3D, at: Transform3D) -> void:
-	var small := _add(shape.mesh, shape.material_override, at)
-	if shape.material_override == Structure.shine():
-		_windows.append(small)
+## Everything seen of one part of the town, except for its grass, which is too fine.
+## [param place] says where in the town each piece of it stands.
+func _copy(original: Node3D, place: Callable) -> void:
+	for shape: GeometryInstance3D in original.find_children("*", "GeometryInstance3D", true, false):
+		if shape.material_override == TarryMaterial.sod() or shape.material_override == null:
+			continue
+		var small := shape.duplicate() as GeometryInstance3D
+		_place(small, place.call(shape))
+		if shape.material_override == Structure.shine():
+			_windows.append(small)
 
 
-func _add(mesh: Mesh, material: Material, at: Transform3D) -> MeshInstance3D:
+func _add(mesh: Mesh, material: Material, at: Transform3D) -> void:
 	var small := MeshInstance3D.new()
 	small.mesh = mesh
-	small.material_override = _cobbles if material == TarryMaterial.cobble() else material
+	small.material_override = material
+	_place(small, at)
+
+
+func _place(small: GeometryInstance3D, at: Transform3D) -> void:
+	if small.material_override == TarryMaterial.cobble():
+		small.material_override = _cobbles
 	small.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	small.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	small.transform = Transform3D(Basis.from_scale(Vector3.ONE * SCALE), Vector3.ZERO) * at
 	add_child(small)
-	return small
 
 
 func _lamps(posts: PackedInt32Array) -> MeshInstance3D:

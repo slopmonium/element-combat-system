@@ -26,6 +26,21 @@ func _raise(m: Masonry) -> void:
 	_letters(m, Vector3(0, 5.75, 0.2))
 	_milestone(m, Vector3(-6.4, 0, 20))
 	_rail(m)
+	_overgrow(m)
+
+
+func _overgrow(m: Masonry) -> void:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 58
+	for side: float in [-1.0, 1.0]:
+		Ivy.climb(m, Vector3(side * 6.3, 0, 0.86), Vector3.RIGHT, Vector3.BACK, Vector2(1.5, 4.3 + side * 0.6), chance)
+		Ivy.climb(m, Vector3(side * 6.3, 0, -0.86), Vector3.RIGHT, Vector3.FORWARD, Vector2(1.4, 3.4 - side), chance)
+		for clump in 4:
+			var along := side * (8.6 + clump * 3.1 + chance.randf_range(-0.5, 0.5))
+			var out := Vector3.BACK if clump % 2 else Vector3.FORWARD
+			Ivy.hang(m, Vector3(along, 2.12, out.z * 0.62), Vector3.RIGHT, out, Vector2(chance.randf_range(1.4, 2.8), chance.randf_range(0.9, 2.0)), chance, clump == 2)
+		Shrub.grow(m, Vector3(side * 9.8, -0.05, 1.3), 0.75, chance)
+		Shrub.grow(m, Vector3(side * 16.5, -0.05, 1.4), 0.95, chance, side > 0.0)
 
 
 ## TARRY, in strokes of wood.

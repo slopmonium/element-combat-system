@@ -24,6 +24,11 @@ func _raise(m: Masonry) -> void:
 	_bare_frame(m, Vector3(0.95, 0.2, -d))
 	_inside(m)
 	Household.ladder(m, Vector3(-w - 0.45, 0, 0.3), Vector3(0, 0, -9), 3.4)
+	var green := RandomNumberGenerator.new()
+	green.seed = 7
+	Ivy.climb(m, Vector3(w + 0.12, 0, 0.9), Vector3.BACK, Vector3.RIGHT, Vector2(2.6, 2.9), green)
+	Shrub.grow(m, Vector3(-w + 0.4, -0.05, -d - 0.7), 0.5, green)
+	Shrub.grow(m, Vector3(w + 0.5, -0.05, -d + 0.2), 0.6, green, true)
 	# A long pole with a snuffer, as whoever puts out lamps would use.
 	m.trim(Vector3(0.05, 3.4, 0.05), TarryPaint.WOOD, Vector3(-w - 0.3, 1.65, -1.2), Vector3(4, 0, -6))
 	m.trim(Vector3(0.14, 0.2, 0.14), TarryPaint.BRASS, Vector3(-w - 0.12, 3.3, -1.09), Vector3(4, 0, -6))

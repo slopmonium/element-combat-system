@@ -12,6 +12,8 @@ const BLAST_REACH := 7.0
 const BLAST_SPEED := 30.0
 
 static var _seconds := 0.0
+## 1 while the air moves by itself.
+static var _life := 1.0
 static var _blasts: Array[Vector4] = [] # a place, and when
 static var _strengths: PackedFloat32Array = []
 
@@ -21,13 +23,20 @@ static func advance(delta: float) -> void:
 	_seconds += delta
 
 
+## Stops the air in the middle of a gust that spread from [param from]. What is rooted stays
+## bent, and whoever moves meets still air. With a [param firmness] of 0 it blows again.
+static func hold(from: Vector3, firmness := 1.0) -> void:
+	_life = 1.0 - firmness
+	RenderingServer.global_shader_parameter_set(&"held_gust", Vector4(from.x, from.y, from.z, firmness))
+
+
 static func now() -> float:
 	return _seconds
 
 
 ## Direction times strength at a place. Strength is about 1 in an ordinary gust.
 static func at(place: Vector3) -> Vector3:
-	return TOWARD * gust(place, _seconds) + _blast(place)
+	return TOWARD * gust(place, _seconds) * _life + _blast(place)
 
 
 ## Pushes the air away from a place. 1 is a heavy blow.

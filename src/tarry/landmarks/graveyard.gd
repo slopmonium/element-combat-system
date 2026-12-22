@@ -25,6 +25,18 @@ func _raise(m: Masonry) -> void:
 			_grave(m, Vector3(-4.6 + column * 2.9, 0, -2.9 + row * 5.0), chance)
 	_unused(m, Vector3(-4.6 + 3 * 2.9, 0, 2.1))
 	_tree(m, Vector3(6.6, 0, -3.8))
+	_overgrow(m, w, d)
+
+
+func _overgrow(m: Masonry, w: float, d: float) -> void:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 51
+	for along: float in [-6.0, -1.4, 4.2]:
+		Ivy.hang(m, Vector3(along, 1.05, -d - 0.3), Vector3.RIGHT, Vector3.FORWARD, Vector2(chance.randf_range(1.8, 3.2), 1.1), chance)
+		Ivy.hang(m, Vector3(along + 1.5, 1.05, d + 0.3), Vector3.RIGHT, Vector3.BACK, Vector2(chance.randf_range(1.6, 2.6), 1.1), chance, along > 4.0)
+	Ivy.climb(m, Vector3(-w - 0.42, 0, 1.6), Vector3.BACK, Vector3.LEFT, Vector2(0.9, 1.7), chance)
+	Ivy.hang(m, Vector3(-w - 0.3, 1.05, -3.6), Vector3.BACK, Vector3.LEFT, Vector2(2.2, 1.1), chance)
+	Shrub.grow(m, Vector3(-w + 1.1, -0.05, d - 1.1), 0.6, chance)
 
 
 func _grave(m: Masonry, at: Vector3, chance: RandomNumberGenerator) -> void:
@@ -34,7 +46,7 @@ func _grave(m: Masonry, at: Vector3, chance: RandomNumberGenerator) -> void:
 		var tall := chance.randf_range(0.75, 1.15)
 		m.block(Vector3(0.8, tall, 0.2), tone, Vector3(0, tall / 2.0 - 0.1, 0))
 		m.shape(PartMesh.new().cone(0.4, 0.4, 0.2, tone, Vector3(0, tall - 0.1, 0), Vector3(90, 0, 0))))
-	m.trim(Vector3(0.95, 0.22, 1.9), TarryPaint.TURF.darkened(0.08), at + Vector3(0, 0.02, 0.2), Vector3(0, tilt.y, 0))
+	m.trim(Vector3(0.95, 0.22, 1.9), TarryPaint.SOD.darkened(0.08), at + Vector3(0, 0.02, 0.2), Vector3(0, tilt.y, 0))
 
 
 ## The heap beside it still has the spade in it.
@@ -55,7 +67,7 @@ func _unused(m: Masonry, at: Vector3) -> void:
 
 
 func _tree(m: Masonry, at: Vector3) -> void:
-	StillTree.new(8, 5.2).raise(m, at)
+	StillTree.new(8, 5.2, true).raise(m, at)
 
 
 func _furnish() -> void:

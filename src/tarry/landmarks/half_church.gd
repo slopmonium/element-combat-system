@@ -32,6 +32,23 @@ func _raise(m: Masonry) -> void:
 			else:
 				m.trim(Vector3(0.6, 0.02, 3.2), TarryPaint.STONE.lightened(0.06), at + Vector3(0, 0.01, 0))
 	_knot(m)
+	_overgrow(m, w, d)
+
+
+## Ivy got here before the star did. What broke off since lies where it fell.
+func _overgrow(m: Masonry, w: float, d: float) -> void:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 82
+	Ivy.climb(m, Vector3(-1.6, 0.2, -d - 0.34), Vector3.RIGHT, Vector3.FORWARD, Vector2(3.6, 3.4), chance)
+	Ivy.climb(m, Vector3(4.6, 0.2, d + 0.34), Vector3.RIGHT, Vector3.BACK, Vector2(3.0, 2.8), chance)
+	Ivy.climb(m, Vector3(-w - 0.34, 0.2, 3.9), Vector3.BACK, Vector3.LEFT, Vector2(2.4, 2.1), chance, true)
+	Ivy.climb(m, Vector3(w + 0.34, 0.2, -2.0), Vector3.BACK, Vector3.RIGHT, Vector2(4.0, 5.0), chance)
+	for rock in 22:
+		var around := Vector2.from_angle(chance.randf() * TAU)
+		var at := Vector3(around.x * (w + chance.randf_range(0.9, 2.8)), 0.1, around.y * (d + chance.randf_range(0.9, 2.4)))
+		if at.x > -w or absf(at.z) > 2.4:
+			var wide := chance.randf_range(0.2, 0.75)
+			Boulder.raise(m, at, Vector3(1.2, 0.8, 1.0) * wide, 80 + rock, TarryPaint.PALE_STONE.lerp(TarryPaint.STONE, chance.randf()))
 
 
 ## Stones still stand on each other up to where it broke.
