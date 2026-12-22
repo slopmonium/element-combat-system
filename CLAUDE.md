@@ -1,6 +1,6 @@
 # Element Combat System
 
-Godot 4.8, typed GDScript. Desktop builds use the Forward+ renderer, the single-threaded web export uses GL Compatibility, and both must look right. Read `docs/DESIGN.md` before changing how combat works: it records decisions the owner made, and what was left for later.
+Godot 4.8, typed GDScript. Desktop builds use the Forward+ renderer, the single-threaded web export uses GL Compatibility, and both must look right. Read `docs/DESIGN.md` before changing how combat or a place works: it records decisions the owner made, and what was left for later. `docs/NOT_YET_SPOILERS.md` holds the story and the secret of Tarry. The owner wants to find them out by playing: never mention them in chat, commit messages or other documents.
 
 ## Commands
 
@@ -24,7 +24,10 @@ Dependencies point downward only.
 | `src/loading` | loading steps, taken a few per picture | nothing else |
 | `src/combat`, `src/abilities` | hits, reactions, statuses, timed actions | the above |
 | `src/actors`, `src/team` | bodies, enemy AI, the player's team | the above |
-| `src/visuals`, `src/ui`, `src/arena`, `src/camera` | everything seen | listens to the above, never decides outcomes |
+| `src/interaction` | what can be used or read in the world | the above |
+| `src/places` | what a place is, travelling between places, who lives there | the above |
+| `src/visuals`, `src/ui`, `src/arena`, `src/camera` | everything seen, `src/arena` being the Council Court | listens to the above, never decides outcomes |
+| `src/tarry` | the place "Not Yet": its scenery, creatures, rule and secret | all of the above |
 | `src/audio` | everything heard | listens to all of the above, never decides outcomes |
 | `src/sandbox` | connects it all | everything |
 
@@ -34,6 +37,8 @@ Dependencies point downward only.
 - `Battle` is the hub. Presentation reacts to its signals. Combat code never refers to visuals or interface.
 - Content belongs in `data/*.tres`, not in code.
 - Never use `[editable path=...]` in a scene. Exporting writes layout resets onto the inner nodes, so the build breaks while the editor looks fine. Give the inner scene's root exports instead, as `Hud` does.
+- A place is a scene with a `Place` on its root, a `data/places` file and a `data/sounds/places` file. The sandbox knows only `Place`. What a place builds late goes in `build_the_rest`, and its sounds in `streams`.
+- Physics run on Jolt. Large solid shapes are single trimeshes built by `Structure`, which is much cheaper than many boxes.
 - Enemies and players share the same combat code. Differences go in data, such as `AfflictEffect.player_status`.
 - The interface follows Arcane UI. Colours and fonts come from the tokens in `src/ui/arcane/arcane.gd`, never from hex values in a widget. After changing a token or `arcane_theme.gd`, run `godot --headless --path . --script res://tools/sync_theme.gd`. Gold is for the one main action of a view, highlights are tinted rather than solid, and numbers use the mono font.
 - Everything seen is built in code: `src/visuals/shapes/PartMesh` makes shapes, `src/visuals/figure` the characters, `src/arena/scenery` the world. What floats gets a `Hover` child. A mesh's vertex alpha says what a surface is made of: use `FigurePaint` for figures.
@@ -46,6 +51,13 @@ Dependencies point downward only.
 - The game starts in `scenes/loading.tscn`. Work that would stall the game is a `LoadingStep` from `Sandbox.preparations`. Reading files belongs before the first picture: later, every check for a missing file costs a browser much more, and Godot makes thousands. `web/loading.js` and `LoadingScreen` look the same and change together.
 - Whatever is drawn for the first time stalls a browser while its shader compiles. A new effect needs its material in `EffectSamples`, and a test checks the shaders in `assets/shaders/effects`. Godot also drops the shader of a `ParticleProcessMaterial` or `StandardMaterial3D` with its last user, so what comes and goes during a fight keeps one in a static variable, as `ParticleBurst` does.
 - Every material kind costs a browser about five shader programs at the start. Reuse a shader before adding one: `FigureMaterial.for_prop` paints small objects.
+- Tarry's buildings and landmarks extend `Landmark` and are built by a `Masonry`, in `_raise`: `block` is solid, `trim` is only seen, `bar` is only solid, `leaf` and `tuft` grow on it. Their colours come from `TarryPaint`, whose alpha says what they are made of (`TarryStuff`). `Grain` lays the pattern along each piece, so nothing needs texture coordinates.
+- Measurements that several parts of Tarry share are in `TownPlan` and `Hollow`. Routes in `tests/tarry_ways.gd` are walked by a test: after moving anything one can stand on, run `test_tarry`.
+- `LittleTarry` copies parts of Tarry by the names of their nodes. A new landmark near the town belongs in its list, one in the hills does not.
+- Grass in Tarry stands around the camera (`Pasture`) and asks `TarryGrowth` where it may grow. Mark new floors there, and a test looks for grass that comes through one.
+- `Wind.hold` stops the air in the middle of a gust, for a whole place (`StillAir`).
+- Many copies of one mesh go through `Crowd`, which always stores a colour: Compatibility reads one from every `MultiMesh`, and finds garbage where there is none.
+- Grass takes no ambient occlusion and casts no shadow. In Forward+ that needs `ALPHA`, so it is drawn among see-through things, and `WorldMaterial.grass()` puts it before them.
 - Everything the air moves asks the same breeze: `Wind` in scripts, `wind.gdshaderinc` in shaders. Keep their formulas equal.
 - What goes on during a freeze (`BattleClock.freeze`), such as camera shake, measures time with a `Stopwatch`. `delta / Engine.time_scale` is wrong on the frame a freeze begins.
 - Emblem colours are never baked into figure meshes. Tinted parts hold a brightness and the shader applies the tint, so a mesh is built once per look.

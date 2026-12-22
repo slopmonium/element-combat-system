@@ -18,6 +18,19 @@ Six emblems sit in a circle: **Crown, Cradle, Fang, Torch, Road, Veil**.
 
 Enemies hold emblems too. They mark you, react on you and rally for their own side.
 
+## Places
+
+The menu's Places page travels between them.
+
+- **The Council Court** is the sandbox: a ruin in the evening sky to try out teams, reactions and enemies.
+- **Not Yet** is a place to explore. Something is about to land on the town of Tarry, and has been for quite a while. Walk, climb and look around: hardly anything is explained, and there is something to find at the end. Ideologies play no part there, and only a few wild creatures get in the way.
+
+![The gate of Tarry](docs/not_yet.jpg)
+
+What happened in Tarry is written down in [docs/NOT_YET_SPOILERS.md](docs/NOT_YET_SPOILERS.md). It gives everything away, so play first.
+
+## Controls
+
 | Action | Keyboard | Controller | Touch |
 |---|---|---|---|
 | Move | W A S D | left stick | left side of the screen |
@@ -26,7 +39,8 @@ Enemies hold emblems too. They mark you, react on you and rally for their own si
 | Skill | E | Y | emblem |
 | Ultimate | Q | RT | ringed emblem |
 | Dodge, hold to sprint | Shift | B | gust of wind |
-| Jump | Space | A | double chevron |
+| Jump, and climb onto a ledge in reach | Space | A | double chevron |
+| Use what is close by | F | LT | the button that appears |
 | Swap, and parry on a gold flash | 1 2 3 | LB, RB | tap a portrait |
 | Menu | Tab | Start | menu button |
 
@@ -50,7 +64,7 @@ Godot's browser builds can only use its Compatibility renderer. The desktop buil
 
 ## Sound
 
-The calm track gives way to the battle track when an enemy comes near, and returns a few seconds after the last one falls. A battle track that is interrupted for less than a minute and a half goes on where it stopped. When an ideology takes over, the music steps back for a flourish. The menu's Sound page sets the volume.
+The calm track gives way to the battle track when an enemy comes near, and returns a few seconds after the last one falls. A battle track that is interrupted for less than a minute and a half goes on where it stopped. When an ideology takes over, the music steps back for a flourish. Tarry has a calm track of its own. The menu's Sound page sets the volume.
 
 ## Running it
 
@@ -82,6 +96,8 @@ Content is data. Files placed in these folders are picked up without code change
 - **An ability:** a list of timed cues (strike, shoot, leave a field, mend, empower, rally) plus its duration, movement and cost. For something new, extend `AbilityCue`.
 - **A reaction:** each file in `data/reactions/` is a list of effects. Reorder them, retune them, or extend `ReactionEffect`.
 - **Balance of the arena:** `data/tuning/compass.tres`.
+
+- **A place:** a scene with a script that extends `Place` on its root, and a file in `data/places/` that names it. It appears in the menu's Places page. It also needs a file with the same `id` in `data/sounds/places/`, for its music and wind.
 
 ### Animating the built-in figures
 
@@ -143,7 +159,11 @@ The game also uses the work below, which keeps its own licence. The menu's Credi
 | [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [Forrest Ground 01](https://polyhaven.com/a/forrest_ground_01) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
+| [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
 | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
+| [Rocks Ground 02](https://polyhaven.com/a/rocks_ground_02) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
+| [Roof Slates 02](https://polyhaven.com/a/roof_slates_02) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
+| [Rough Wood](https://polyhaven.com/a/rough_wood) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
 | [Sakura Bark](https://polyhaven.com/a/sakura_bark) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
 | [Geist and Geist Mono](https://vercel.com/font) | Vercel and basement.studio | [SIL Open Font License](https://openfontlicense.org) | unchanged |
 | [Cinzel](https://github.com/NDISCOVER/Cinzel) | the Cinzel project authors | [SIL Open Font License](https://openfontlicense.org) | unchanged |

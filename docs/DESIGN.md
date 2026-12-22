@@ -86,6 +86,28 @@ Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and
 
 Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them can hold any emblem.
 
+## Places
+
+The game holds several places, chosen on the menu's Places page. A place knows its scenery, its creatures, where one arrives and what it wants to sound like. The game knows a place only by that, so a new one needs no change to it.
+
+- **The Council Court** is where the ideologies are fought over, and the place to try things out.
+- **Not Yet** is the opposite: a place to explore, with an atmosphere, a history and a rule of its own. The emblems play no part in it, so the compass stays away unless somebody fights.
+
+### Not Yet
+
+A star was about to fall on the town of Tarry, and stopped in the air above its roofs. The crater below it is still being made.
+
+- **The way through:** the valley is laid out along one line of sight. From the gate one sees the star over the main street, and every level hides the next. The town climbs down in three terraces to a square that has sunk into a bowl, behind which the ground stands up like a wave. From there the way goes up, over a scaffold and what hangs in the air, and spirals around the star.
+- **Landmarks are visible from afar and from each other,** so that one always sees where one could go next. Each has something to look at, something to read or something to reach. Side ways end in a view, and a lift shortens the way back.
+- **One rule:** things weigh less the nearer they are to the star, so jumps grow longer on the way up. Ledges can be climbed anywhere in the game.
+- **Hints, not a story.** What happened is told by what stands around and by a few words that people left. Nothing explains it, and the parts are far from each other.
+- **The secret** is something to understand rather than a lock with a key: what to use, how, and where. Everything needed can be known from the start, and nothing has to be collected.
+- **A few wild creatures,** which guard their own corner and give up on whoever leaves it. They hold no emblem.
+- **One palette:** violet shade, cream light, teal green, one orange star and one blue. `TarryPaint` holds it. A colour table, a little saturation and a vignette pull it together.
+- **The air stands still.** Grass, leaves and smoke are held in the middle of a gust, and move only where someone passes.
+
+The whole story and the solution are in [NOT_YET_SPOILERS.md](NOT_YET_SPOILERS.md), away from everything else on purpose.
+
 ## Look
 
 - **Setting:** a ruined council court on a floating island at golden hour, above a sea of clouds. The arena is bright so that the dark interface stands out. Whoever rules tints the sky, clouds and floor.
@@ -93,6 +115,9 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 - **Interface:** [Arcane UI](https://github.com/slopmonium/arcane-ui). Gold marks one thing per view.
 
 ## Movement and impact
+
+- Whoever moves against a wall in the air climbs onto it, if its edge is no more than a little above the head. Low steps are taken without stopping.
+- Whoever falls out of the world comes back where they last stood firmly.
 
 - Every blow has a wind-up, a fast strike and a held follow-through, each with its own silhouette. Weapons are held in two hands where they are heavy enough to need it.
 - A blow that the player deals or takes freezes the world for a few frames: 0.045 s for a light one, 0.09 s for a heavy one, 0.13 s for the last. Light blows in quick succession freeze it only once, so a flurry keeps its pace.
@@ -104,6 +129,7 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 
 - **Two renderers.** The browser can only run Compatibility, so SDFGI and the like exist only in the Windows and Linux builds, which use Forward+. Browser players see Ultra greyed out, with a link to the download.
 - **Subtle surfaces.** Relief and shine support the painted look and never replace it. The relief comes from scans, recoloured and simplified until they look brushed. Characters stay clean and cel-shaded, as in Genshin, so that they stand out.
+- **Grass is lit like in anime games.** Its normals point up like the ground's, it casts no shadow, and ambient occlusion passes it by. Its roots still lie in the shadows of other things while its tips catch light, or bright blades would stand on dark ground.
 - **Releases** are made from version tags only.
 
 ## Sound
@@ -113,13 +139,14 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 - **A takeover has a flourish:** the battle track's own last chord over a gong, while the score steps back.
 - **Warnings can be heard.** The gold flash rings high, the red one low, so a parry can be timed by ear.
 - **Every emblem has its own sound,** and so does each kind of reaction.
+- **Every place has its own calm track and its own wind,** and may ask for silence. Fights sound the same everywhere.
 - **Free licences only,** and every author is named on the menu's Credits page and in the README, including those who do not ask for it.
 
 ## Loading
 
 - **Shapes are packed ready-made.** Figures, ruins, islands, trees, banners and the meadow are built by code. An export does that once and packs the results, about two megabytes. In the editor they are built on the spot, so they are never out of date. Animations stay code: a pose costs almost nothing to work out.
 - **Two bars that look like one.** The web page's bar covers the download, up to 40 %, and creeps on while the engine starts. The game takes over from there with the same picture, and moves on as shaders and sounds become ready.
-- **Shaders are prepared behind the loading screen.** The world is shown one kind of surface at a time, and every effect a fight can show is drawn once, too small to see. Without this the first slash, projectile and field each stopped a browser for a moment.
+- **Shaders are prepared behind the loading screen.** Travelling to another place goes through the same screen. The world is shown one kind of surface at a time, and every effect a fight can show is drawn once, too small to see. Without this the first slash, projectile and field each stopped a browser for a moment.
 - **The official engine stays.** Godot's browser renderer compiles four or five versions of every shader and uses one or two, which is most of what is left of the wait. Only an engine built for this game could skip them, and that was not worth maintaining.
 
 ## Decided for later
