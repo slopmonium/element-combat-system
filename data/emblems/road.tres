@@ -7,4 +7,4 @@ script = ExtResource("1_cr3db")
 emblem = 4
 display_name = "Road"
 ideals = "Freedom, trade, exile."
-color = Color(0.24705882, 0.62352943, 0.8784314, 1)
+color = Color(0.447059, 0.662745, 0.949020, 1)

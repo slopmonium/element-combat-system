@@ -1,6 +1,6 @@
 class_name EmblemIcon
 extends Control
-## Shows one emblem as a medallion.
+## Shows one emblem on a tinted tile.
 
 @export var emblem: Emblem.Id = Emblem.Id.CROWN:
 	set(value):
@@ -15,4 +15,4 @@ func _init(shown: Emblem.Id = Emblem.Id.CROWN, side := 28.0) -> void:
 
 
 func _draw() -> void:
-	UiStyle.draw_medallion(self, emblem, size / 2.0, minf(size.x, size.y) / 2.0)
+	ArcanePaint.emblem_tile(self, emblem, size / 2.0, minf(size.x, size.y))

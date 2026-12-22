@@ -72,6 +72,8 @@ func _draw() -> void:
 	var resting := Vector2(150, size.y - 140)
 	var centre := _origin if _finger >= 0 else resting
 	var strength := 1.0 if _finger >= 0 else 0.45
-	draw_circle(centre, REACH, Color(UiStyle.INK, 0.4 * strength), true, -1.0, true)
-	draw_circle(centre, REACH, Color(UiStyle.PARCHMENT, 0.55 * strength), false, 2.0, true)
-	draw_circle(centre + _tilt * REACH, 30.0, Color(UiStyle.PARCHMENT, 0.75 * strength), true, -1.0, true)
+	draw_circle(centre, REACH, Color(Arcane.CARD, 0.5 * strength), true, -1.0, true)
+	draw_circle(centre, REACH, Color(Arcane.FOREGROUND, 0.4 * strength), false, 1.5, true)
+	for step in 4:
+		ArcanePaint.diamond(self, centre + Vector2.from_angle(step * PI / 2.0) * REACH, 4.0, Color(Arcane.PRIMARY, 0.9 * strength))
+	draw_circle(centre + _tilt * REACH, 30.0, Color(Arcane.FOREGROUND, 0.8 * strength), true, -1.0, true)

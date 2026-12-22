@@ -7,4 +7,4 @@ script = ExtResource("1_b22k7")
 emblem = 1
 display_name = "Cradle"
 ideals = "Family, shelter, loyalty."
-color = Color(0.8980392, 0.5294118, 0.65882355, 1)
+color = Color(0.941176, 0.615686, 0.721569, 1)

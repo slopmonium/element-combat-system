@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dpqfrdpot2xma"
-path="res://.godot/imported/AlegreyaSans-Medium.ttf-b08635d81291c3b640fcee7a2823ec07.fontdata"
+uid="uid://b2h4pip5nbn13"
+path="res://.godot/imported/Geist-Variable.woff2-5b87d7e6c4b16b67b9c6461264bfe4aa.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/AlegreyaSans-Medium.ttf"
-dest_files=["res://.godot/imported/AlegreyaSans-Medium.ttf-b08635d81291c3b640fcee7a2823ec07.fontdata"]
+source_file="res://assets/fonts/Geist-Variable.woff2"
+dest_files=["res://.godot/imported/Geist-Variable.woff2-5b87d7e6c4b16b67b9c6461264bfe4aa.fontdata"]
 
 [params]
 

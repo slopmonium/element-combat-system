@@ -35,12 +35,19 @@ func _choose(emblem: Emblem.Id) -> void:
 func _draw() -> void:
 	var centre := size / 2.0
 	var radius := minf(size.x, size.y) / 2.0 * 0.84
+	WheelPainter.draw_disc(self, centre, radius, Arcane.MUTED)
+	WheelPainter.draw_sector(self, current, centre, radius, Color(EmblemCatalog.color_of(current), 0.2))
+	WheelPainter.draw_spokes(self, centre, radius, Arcane.INPUT, 1.0)
+	WheelPainter.draw_outline(self, centre, radius, Color(Arcane.PRIMARY, 0.9 if has_focus() else 0.45), 1.5)
 	for emblem in Emblem.ALL:
-		var color := EmblemCatalog.color_of(emblem)
-		var selected := emblem == current
-		WheelPainter.draw_sector(self, emblem, centre, radius, color.darkened(0.1 if selected else 0.62))
-		var at := centre + Emblem.direction(emblem) * radius * 0.62
-		var ink := UiStyle.INK if selected else color
-		EmblemGlyph.draw(self, emblem, at - Vector2(0, 10), radius * 0.17, ink)
-		UiStyle.draw_centred(self, UiStyle.STRONG, at + Vector2(0, 23), EmblemCatalog.name_of(emblem), 17, UiStyle.INK if selected else UiStyle.PARCHMENT, 0)
-	WheelPainter.draw_outline(self, centre, radius, UiStyle.BRASS if not has_focus() else UiStyle.PARCHMENT, 2.5)
+		_draw_label(emblem, centre + Emblem.direction(emblem) * radius * 0.62, radius * 0.17)
+	var color := EmblemCatalog.color_of(current)
+	var edge := WheelPainter.corners(current, radius)
+	draw_polyline([centre, centre + edge[0], centre + edge[1], centre], color, 2.0, true)
+
+
+func _draw_label(emblem: Emblem.Id, at: Vector2, glyph_radius: float) -> void:
+	var selected := emblem == current
+	EmblemGlyph.draw(self, emblem, at - Vector2(0, 10), glyph_radius, EmblemCatalog.color_of(emblem))
+	var ink := Arcane.FOREGROUND if selected else Arcane.MUTED_FOREGROUND
+	ArcanePaint.text(self, Arcane.SANS_STRONG, at + Vector2(0, 23), EmblemCatalog.name_of(emblem), 14, ink, ArcanePaint.CENTRE)

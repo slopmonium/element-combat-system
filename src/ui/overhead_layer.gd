@@ -27,17 +27,16 @@ func _draw_plate(camera: Camera3D, combatant: Combatant) -> void:
 	if camera.is_position_behind(above) or camera.global_position.distance_to(above) > FADE_DISTANCE:
 		return
 	var at := camera.unproject_position(above)
-	var bar := Rect2(at.x - WIDTH / 2.0, at.y, WIDTH, 7)
+	var bar := Rect2(at.x - WIDTH / 2.0, at.y, WIDTH, 6)
 	var tamed := combatant.allegiance() == Faction.Id.PLAYER
-	UiStyle.draw_bar(self, bar, combatant.health.ratio(), UiStyle.HEALTH_PLAYER if tamed else UiStyle.HEALTH)
+	ArcanePaint.box(self, bar.grow(2.0), Color(Arcane.BACKGROUND, 0.75), Color.TRANSPARENT, 5, 0)
+	ArcanePaint.bar(self, bar, combatant.health.ratio(), Arcane.SUCCESS if tamed else Arcane.HEALTH)
 	if combatant.health.shield > 0.0:
-		draw_rect(Rect2(bar.position, Vector2(WIDTH * minf(combatant.health.shield / combatant.health.maximum, 1.0), 3)), UiStyle.SHIELD)
-	UiStyle.draw_medallion(self, combatant.emblem, bar.position + Vector2(-13, 3.5), 11.0)
-	_draw_mark(combatant, at + Vector2(0, -24))
-	_draw_announcement(actor, at + Vector2(0, -52))
-	var names := combatant.statuses.active().map(func(status: StatusDefinition) -> String: return status.display_name)
-	if not names.is_empty():
-		UiStyle.draw_centred(self, UiStyle.STRONG, at + Vector2(0, 19), ", ".join(names), 15, UiStyle.PARCHMENT, 5)
+		ArcanePaint.bar(self, bar, minf(combatant.health.shield / combatant.health.maximum, 1.0), Color(Arcane.RARE, 0.85), Color.TRANSPARENT)
+	ArcanePaint.emblem_tile(self, combatant.emblem, bar.position + Vector2(-15, 3), 22.0)
+	_draw_mark(combatant, at + Vector2(0, -26))
+	_draw_announcement(actor, at + Vector2(0, -56))
+	_draw_conditions(combatant, at + Vector2(0, 20))
 
 
 ## The mark, with a ring that empties as it fades.
@@ -46,15 +45,22 @@ func _draw_mark(combatant: Combatant, at: Vector2) -> void:
 	if mark.emblem == Emblem.Id.NONE:
 		return
 	var color := EmblemCatalog.color_of(mark.emblem)
-	draw_circle(at, 17.0, UiStyle.INK, true, -1.0, true)
+	draw_circle(at, 17.0, Color(Arcane.CARD, 0.92), true, -1.0, true)
+	draw_circle(at, 15.5, Color(color, 0.25), false, 3.0, true)
 	draw_arc(at, 15.5, -PI / 2.0, -PI / 2.0 + TAU * mark.time_left / MarkSlot.DURATION, 28, color, 3.0, true)
-	EmblemGlyph.draw(self, mark.emblem, at, 9.5, color)
+	EmblemGlyph.draw(self, mark.emblem, at, 9.0, color)
 
 
 func _draw_announcement(actor: Actor, at: Vector2) -> void:
 	if not actor.abilities.is_busy() or not actor.abilities.current.ability.announced:
 		return
 	var ability := actor.abilities.current.ability
-	var color := EmblemCatalog.color_of(actor.combatant.emblem).lightened(0.2)
-	UiStyle.draw_centred(self, UiStyle.STRONG, at, ability.display_name, 18, color)
-	UiStyle.draw_bar(self, Rect2(at.x - 34, at.y + 12, 68, 4), actor.abilities.elapsed / ability.duration, color)
+	var color := EmblemCatalog.color_of(actor.combatant.emblem)
+	ArcanePaint.text(self, Arcane.SANS_STRONG, at, ability.display_name, 16, color.lightened(0.25), ArcanePaint.CENTRE, 6)
+	ArcanePaint.bar(self, Rect2(at.x - 34, at.y + 12, 68, 4), actor.abilities.elapsed / ability.duration, color)
+
+
+func _draw_conditions(combatant: Combatant, at: Vector2) -> void:
+	var names := combatant.statuses.active().map(func(status: StatusDefinition) -> String: return status.display_name)
+	if not names.is_empty():
+		ArcanePaint.text(self, Arcane.SANS_STRONG, at, ", ".join(names), 13, Arcane.FOREGROUND, ArcanePaint.CENTRE, 5)

@@ -25,7 +25,7 @@ func _ready() -> void:
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.reactions.reacted.connect(_on_reacted)
 	battle.parried.connect(func(by: Combatant, _attacker: Combatant) -> void:
-		_add("Parry", by.position + Vector3.UP * 2.2, BattleVfx.GOLD, 40, UiStyle.DISPLAY, 0.9))
+		_add("Parry", by.position + Vector3.UP * 2.2, Arcane.PRIMARY.lightened(0.25), 38, Arcane.DISPLAY, 0.9))
 
 
 func _process(delta: float) -> void:
@@ -46,32 +46,32 @@ func _draw() -> void:
 		var rise := entry.drift * (1.0 - pow(1.0 - progress, 2.0))
 		var pop := 1.0 + 0.5 * maxf(1.0 - progress * 7.0, 0.0)
 		var color := Color(entry.color, 1.0 - smoothstep(0.65, 1.0, progress))
-		UiStyle.draw_centred(self, entry.font, camera.unproject_position(entry.at) + rise, entry.text, int(entry.size * pop), color)
+		ArcanePaint.text(self, entry.font, camera.unproject_position(entry.at) + rise, entry.text, int(entry.size * pop), color, ArcanePaint.CENTRE, 7)
 
 
 func _on_dealt(report: HitReport) -> void:
 	var against_player := report.victim.faction == Faction.Id.PLAYER
 	if against_player and not report.victim.on_field:
 		return
-	var color := UiStyle.HEALTH.lightened(0.15) if against_player else UiStyle.PARCHMENT
-	var number_size := 24
+	var color := Arcane.HEALTH.lightened(0.15) if against_player else Arcane.FOREGROUND
+	var number_size := 22
 	match report.kind:
 		HitReport.Kind.REACTION:
 			color = EmblemCatalog.color_of(report.emblem).lightened(0.3)
-			number_size = 34
+			number_size = 31
 		HitReport.Kind.ECHO, HitReport.Kind.SHARED, HitReport.Kind.BURN:
 			color = EmblemCatalog.color_of(report.emblem).lightened(0.3)
-			number_size = 19
+			number_size = 17
 		_:
 			if report.heavy:
-				number_size = 32
+				number_size = 29
 	var at := report.position + Vector3(randf_range(-0.5, 0.5), randf_range(1.2, 1.8), randf_range(-0.5, 0.5))
-	_add(str(roundi(report.amount)), at, color, number_size, UiStyle.STRONG, 0.75)
+	_add(str(roundi(report.amount)), at, color, number_size, Arcane.MONO, 0.75)
 
 
 func _on_reacted(report: ReactionReport) -> void:
 	var color := EmblemCatalog.color_of(report.trigger).lightened(0.2)
-	_add(report.definition.display_name, report.position + Vector3.UP * 2.5, color, 46, UiStyle.DISPLAY, 1.4)
+	_add(report.definition.display_name, report.position + Vector3.UP * 2.5, color, 40, Arcane.DISPLAY, 1.4)
 
 
 func _add(text: String, at: Vector3, color: Color, text_size: int, font: Font, lifetime: float) -> void:

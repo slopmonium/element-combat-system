@@ -9,6 +9,9 @@ signal restore_requested
 signal opened
 signal closed
 
+## In the order of the tabs.
+const TAB_ICONS: Array[Texture2D] = [Icons.ENEMIES, Icons.TEAM, Icons.LOG, Icons.CODEX, Icons.CONTROLS]
+
 @export var tabs: TabContainer
 @export var enemy_page: EnemyPage
 @export var team_page: TeamPage
@@ -19,6 +22,8 @@ var _opened_at := 0
 
 func _ready() -> void:
 	hide()
+	for page in TAB_ICONS.size():
+		tabs.set_tab_icon(page, TAB_ICONS[page])
 	enemy_page.spawn_requested.connect(func(definition: EnemyDefinition, emblem: Emblem.Id, count: int) -> void:
 		spawn_requested.emit(definition, emblem, count))
 	enemy_page.clear_requested.connect(func() -> void: clear_requested.emit())

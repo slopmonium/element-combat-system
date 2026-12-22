@@ -7,4 +7,4 @@ script = ExtResource("1_711ad")
 emblem = 3
 display_name = "Torch"
 ideals = "Revolt, chaos, upheaval."
-color = Color(0.8980392, 0.28235295, 0.1764706, 1)
+color = Color(0.898039, 0.282353, 0.301961, 1)

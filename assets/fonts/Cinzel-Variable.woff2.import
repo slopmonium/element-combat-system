@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://7ysyqcwjlmi"
-path="res://.godot/imported/AlegreyaSans-ExtraBold.ttf-4163580433febf3231edaf56aa3b33e3.fontdata"
+uid="uid://bvdv4xapgc6cf"
+path="res://.godot/imported/Cinzel-Variable.woff2-a099f450bfd1bd19413cdb83a781636c.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/AlegreyaSans-ExtraBold.ttf"
-dest_files=["res://.godot/imported/AlegreyaSans-ExtraBold.ttf-4163580433febf3231edaf56aa3b33e3.fontdata"]
+source_file="res://assets/fonts/Cinzel-Variable.woff2"
+dest_files=["res://.godot/imported/Cinzel-Variable.woff2-a099f450bfd1bd19413cdb83a781636c.fontdata"]
 
 [params]
 

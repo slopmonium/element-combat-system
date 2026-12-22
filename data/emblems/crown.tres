@@ -7,4 +7,4 @@ script = ExtResource("1_2fmlw")
 emblem = 0
 display_name = "Crown"
 ideals = "Authority, law, hierarchy."
-color = Color(0.9019608, 0.7019608, 0.14509805, 1)
+color = Color(0.839216, 0.682353, 0.360784, 1)

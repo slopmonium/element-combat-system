@@ -6,6 +6,7 @@ extends Node
 @export var game_layer: Control
 @export var touch_layer: Control
 @export var menu_button: Button
+@export var menu_key: KeyCap
 @export var click_prompt: Control
 @export var side_feed: Control
 
@@ -29,7 +30,7 @@ func _refresh() -> void:
 	game_layer.visible = not menu.visible
 	touch_layer.visible = is_touch
 	side_feed.visible = not is_touch or get_viewport().get_visible_rect().size.x > 1100.0
-	menu_button.text = "Menu" if is_touch else "Menu  (%s)" % InputPrompts.label(&"menu", devices.current)
+	menu_key.key = InputPrompts.label(&"menu", devices.current)
 	click_prompt.visible = with_mouse and not menu.visible and not MouseInput.is_captured()
 	player_input.enabled = not menu.visible
 	if menu.visible or not with_mouse:

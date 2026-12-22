@@ -10,6 +10,7 @@ var _group := ButtonGroup.new()
 
 
 func _ready() -> void:
+	add_theme_constant_override(&"separation", 10)
 	for emblem in Emblem.ALL:
 		var button := Button.new()
 		button.toggle_mode = true
@@ -26,15 +27,15 @@ func _face(emblem: Emblem.Id) -> Control:
 	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	face.alignment = BoxContainer.ALIGNMENT_CENTER
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	face.add_theme_constant_override(&"separation", 2)
-	var icon := EmblemIcon.new(emblem, 40.0)
+	face.add_theme_constant_override(&"separation", 5)
+	var icon := EmblemIcon.new(emblem, 38.0)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	face.add_child(icon)
 	var label := Label.new()
 	label.text = EmblemCatalog.name_of(emblem)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_override(&"font", UiStyle.STRONG)
-	label.add_theme_font_size_override(&"font_size", 17)
+	label.add_theme_font_override(&"font", Arcane.SANS_STRONG)
+	label.add_theme_font_size_override(&"font_size", 14)
 	face.add_child(label)
 	return face
 

@@ -8,7 +8,7 @@ enum Symbol { ATTACK, DODGE, JUMP, SKILL, ULTIMATE }
 @export var action: StringName
 @export var symbol: Symbol = Symbol.ATTACK
 
-var accent := UiStyle.PARCHMENT:
+var accent := Arcane.FOREGROUND:
 	set(value):
 		accent = value
 		queue_redraw()
@@ -66,52 +66,68 @@ func _radius() -> float:
 func _draw() -> void:
 	var centre := size / 2.0
 	var radius := _radius()
-	var ready := cooldown_left <= 0.0 and charge >= 1.0
-	draw_circle(centre, radius, Color(UiStyle.INK, 0.72 if _finger < 0 else 0.92), true, -1.0, true)
+	var usable := cooldown_left <= 0.0 and charge >= 1.0
+	if symbol == Symbol.ATTACK:
+		_draw_main(centre, radius)
+	else:
+		_draw_face(centre, radius, usable)
+	if cooldown_left > 0.0:
+		draw_arc(centre, radius - 1.5, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - cooldown_ratio), 48, accent, 3.0, true)
+		ArcanePaint.text(self, Arcane.MONO, centre, "%.1f" % cooldown_left, int(radius * 0.55), Arcane.FOREGROUND, ArcanePaint.CENTRE)
+	if prompt:
+		ArcanePaint.key(self, centre + Vector2(0, radius + 5.0), prompt)
+
+
+## The one gold control: attacking is what you do most.
+func _draw_main(centre: Vector2, radius: float) -> void:
+	var pressed := _finger >= 0
+	draw_circle(centre, radius, Color(Arcane.BACKGROUND, 0.5), true, -1.0, true)
+	draw_circle(centre, radius - 4.0, Color(Arcane.PRIMARY.darkened(0.15 if pressed else 0.0), 0.94), true, -1.0, true)
+	ArcanePaint.icon(self, Icons.ATTACK, centre, radius * 0.92, Arcane.PRIMARY_FOREGROUND)
+
+
+func _draw_face(centre: Vector2, radius: float, usable: bool) -> void:
+	var tinted := symbol in [Symbol.SKILL, Symbol.ULTIMATE]
+	var strength := 0.24 if _finger >= 0 else (0.13 if usable and tinted else 0.0)
+	draw_circle(centre, radius, Color(Arcane.CARD.lerp(accent, strength), 0.85), true, -1.0, true)
 	if charge < 1.0:
 		_draw_charge(centre, radius)
-	elif symbol == Symbol.ULTIMATE and ready:
-		draw_circle(centre, radius - 3.0, Color(accent, 0.28 + 0.12 * sin(Time.get_ticks_msec() / 160.0)), true, -1.0, true)
-	draw_circle(centre, radius - 1.5, Color(accent, 0.95 if ready else 0.35), false, 2.5, true)
-	_draw_symbol(centre, radius * 0.5, Color(accent.lightened(0.25), 1.0 if ready else 0.4))
-	if cooldown_left > 0.0:
-		draw_arc(centre, radius - 1.5, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - cooldown_ratio), 40, accent, 3.0, true)
-		UiStyle.draw_centred(self, UiStyle.STRONG, centre, "%.1f" % cooldown_left, int(radius * 0.62), UiStyle.PARCHMENT)
-	if prompt:
-		UiStyle.draw_centred(self, UiStyle.STRONG, centre + Vector2(0, radius + 13.0), prompt, 17, UiStyle.PARCHMENT)
+	elif symbol == Symbol.ULTIMATE and usable:
+		_draw_readiness(centre, radius)
+	var edge := Color(accent, 0.75) if tinted and usable else Arcane.INPUT.lightened(0.15)
+	draw_circle(centre, radius - 1.0, edge, false, 2.0 if tinted and usable else 1.5, true)
+	if cooldown_left <= 0.0:
+		_draw_symbol(centre, radius, 1.0 if usable else 0.4)
+
+
+## A slow pulse and a turning ring of diamonds say that the ultimate is ready.
+func _draw_readiness(centre: Vector2, radius: float) -> void:
+	var seconds := Time.get_ticks_msec() / 1000.0
+	draw_circle(centre, radius - 2.0, Color(accent, 0.16 + 0.1 * sin(seconds * 5.0)), true, -1.0, true)
+	for step in 6:
+		ArcanePaint.diamond(self, centre + Vector2.from_angle(seconds * 0.7 + step * TAU / 6.0) * radius, 4.0, accent)
 
 
 ## Fills from the bottom like a vessel.
 func _draw_charge(centre: Vector2, radius: float) -> void:
-	var inner := radius - 3.0
+	var inner := radius - 2.0
 	var angle := acos(1.0 - 2.0 * clampf(charge, 0.0, 1.0))
 	if angle < 0.1:
 		return
 	var points: PackedVector2Array = []
 	for step in 25:
 		points.append(centre + Vector2.from_angle(PI / 2.0 - angle + 2.0 * angle * step / 24.0) * inner)
-	draw_colored_polygon(points, Color(accent.darkened(0.35), 0.75))
+	draw_colored_polygon(points, Color(accent, 0.22))
 
 
-func _draw_symbol(centre: Vector2, extent: float, color: Color) -> void:
+func _draw_symbol(centre: Vector2, radius: float, strength: float) -> void:
 	match symbol:
-		Symbol.ATTACK:
-			for turn: float in [-0.75, 0.75]:
-				var along := Vector2.from_angle(-PI / 2.0 + turn) * extent * 1.15
-				draw_line(centre - along * 0.8, centre + along, color, extent * 0.17, true)
-				var guard := along.orthogonal().normalized() * extent * 0.3
-				draw_line(centre - along * 0.42 - guard, centre - along * 0.42 + guard, color, extent * 0.14, true)
 		Symbol.DODGE:
-			for offset: float in [-0.55, 0.0, 0.55]:
-				var tip := centre + Vector2((offset + 0.35) * extent, 0)
-				draw_polyline([tip + Vector2(-0.42, -0.62) * extent, tip, tip + Vector2(-0.42, 0.62) * extent], color, extent * 0.16, true)
+			ArcanePaint.icon(self, Icons.DODGE, centre, radius * 0.95, Color(Arcane.FOREGROUND, strength))
 		Symbol.JUMP:
-			draw_polyline([centre + Vector2(-0.6, -0.05) * extent, centre + Vector2(0, -0.75) * extent, centre + Vector2(0.6, -0.05) * extent], color, extent * 0.18, true)
-			draw_line(centre + Vector2(0, -0.65) * extent, centre + Vector2(0, 0.75) * extent, color, extent * 0.18, true)
+			ArcanePaint.icon(self, Icons.JUMP, centre, radius * 1.0, Color(Arcane.FOREGROUND, strength))
 		Symbol.SKILL:
-			EmblemGlyph.draw(self, emblem, centre, extent, color)
+			EmblemGlyph.draw(self, emblem, centre, radius * 0.48, Color(accent, strength))
 		Symbol.ULTIMATE:
-			for step in 12:
-				var ray := Vector2.from_angle(step * TAU / 12.0)
-				draw_line(centre + ray * extent * 1.05, centre + ray * extent * 1.4, color, 2.0, true)
-			EmblemGlyph.draw(self, emblem, centre, extent * 0.85, color)
+			draw_circle(centre, radius * 0.7, Color(accent, 0.5 * strength), false, 1.2, true)
+			EmblemGlyph.draw(self, emblem, centre, radius * 0.42, Color(accent, strength))

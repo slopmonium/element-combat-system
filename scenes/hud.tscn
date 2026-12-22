@@ -20,6 +20,16 @@
 [ext_resource type="Script" path="res://src/ui/sandbox/codex_page.gd" id="codex"]
 [ext_resource type="Script" path="res://src/ui/sandbox/controls_page.gd" id="controls"]
 
+[ext_resource type="Script" path="res://src/ui/arcane/corner_frame.gd" id="corners"]
+[ext_resource type="Script" path="res://src/ui/arcane/ornament.gd" id="ornament"]
+[ext_resource type="Script" path="res://src/ui/arcane/key_cap.gd" id="key"]
+[ext_resource type="Shader" path="res://assets/shaders/ui/starfield.gdshader" id="stars"]
+[ext_resource type="Texture2D" path="res://assets/icons/menu.svg" id="menu_icon"]
+[ext_resource type="Texture2D" path="res://assets/icons/play.svg" id="play_icon"]
+
+[sub_resource type="ShaderMaterial" id="starfield"]
+shader = ExtResource("stars")
+
 [node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area")]
 process_mode = 3
 script = ExtResource("hud")
@@ -87,21 +97,21 @@ script = ExtResource("announcer")
 [node name="Compass" type="Control" parent="Game"]
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -72.0
+offset_left = -58.0
 offset_top = 8.0
-offset_right = 72.0
-offset_bottom = 152.0
+offset_right = 58.0
+offset_bottom = 124.0
 mouse_filter = 2
 script = ExtResource("compass")
 
 [node name="Party" type="VBoxContainer" parent="Game"]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -212.0
-offset_top = 56.0
+offset_left = -210.0
+offset_top = 16.0
 offset_right = -14.0
-offset_bottom = 240.0
-theme_override_constants/separation = 4
+offset_bottom = 200.0
+theme_override_constants/separation = 6
 mouse_filter = 2
 script = ExtResource("party")
 
@@ -110,10 +120,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -165.0
-offset_top = -62.0
-offset_right = 165.0
-offset_bottom = -20.0
+offset_left = -170.0
+offset_top = -74.0
+offset_right = 170.0
+offset_bottom = -16.0
 mouse_filter = 2
 script = ExtResource("vitals")
 
@@ -203,10 +213,20 @@ touch_only = [NodePath("../Attack"), NodePath("../Jump"), NodePath("../Dodge")]
 [node name="MenuButton" type="Button" parent="Game"]
 offset_left = 16.0
 offset_top = 14.0
-offset_right = 136.0
-offset_bottom = 58.0
+offset_right = 156.0
+offset_bottom = 56.0
 focus_mode = 0
 text = "Menu"
+icon = ExtResource("menu_icon")
+alignment = 0
+
+[node name="Key" type="Control" parent="Game/MenuButton"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_right = -8.0
+script = ExtResource("key")
 
 [node name="ClickPrompt" type="Label" parent="Game"]
 anchor_left = 0.5
@@ -218,6 +238,8 @@ offset_top = -24.0
 offset_right = 250.0
 offset_bottom = 24.0
 theme_type_variation = &"Heading"
+theme_override_colors/font_outline_color = Color(0.055, 0.051, 0.071, 0.9)
+theme_override_constants/outline_size = 6
 text = "Click to take control"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -237,31 +259,45 @@ resume_button = NodePath("Panel/Layout/Bar/Resume")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.06, 0.05, 0.07, 0.6)
+material = SubResource("starfield")
+color = Color(0.055, 0.051, 0.071, 0.78)
 
 [node name="Panel" type="PanelContainer" parent="Menu"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -485.0
-offset_top = -270.0
-offset_right = 485.0
-offset_bottom = 270.0
+offset_left = -500.0
+offset_top = -290.0
+offset_right = 500.0
+offset_bottom = 290.0
 
 [node name="Layout" type="VBoxContainer" parent="Menu/Panel"]
-theme_override_constants/separation = 8
+theme_override_constants/separation = 12
 
 [node name="Bar" type="HBoxContainer" parent="Menu/Panel/Layout"]
 
-[node name="Title" type="Label" parent="Menu/Panel/Layout/Bar"]
+[node name="Titles" type="VBoxContainer" parent="Menu/Panel/Layout/Bar"]
 size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Eyebrow" type="Label" parent="Menu/Panel/Layout/Bar/Titles"]
+theme_type_variation = &"Eyebrow"
+text = "SANDBOX"
+
+[node name="Title" type="Label" parent="Menu/Panel/Layout/Bar/Titles"]
 theme_type_variation = &"Title"
 text = "Training ground"
 
 [node name="Resume" type="Button" parent="Menu/Panel/Layout/Bar"]
-custom_minimum_size = Vector2(130, 44)
+custom_minimum_size = Vector2(0, 44)
+size_flags_vertical = 4
+theme_type_variation = &"PrimaryButton"
 text = "Resume"
+icon = ExtResource("play_icon")
+
+[node name="Ornament" type="Control" parent="Menu/Panel/Layout"]
+script = ExtResource("ornament")
 
 [node name="Tabs" type="TabContainer" parent="Menu/Panel/Layout"]
 size_flags_vertical = 3
@@ -282,11 +318,23 @@ script = ExtResource("codex")
 [node name="Controls" type="RichTextLabel" parent="Menu/Panel/Layout/Tabs"]
 script = ExtResource("controls")
 
-[node name="Visibility" type="Node" parent="." node_paths=PackedStringArray("menu", "game_layer", "touch_layer", "menu_button", "click_prompt", "side_feed")]
+[node name="Corners" type="Control" parent="Menu"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -290.0
+offset_right = 500.0
+offset_bottom = 290.0
+script = ExtResource("corners")
+
+[node name="Visibility" type="Node" parent="." node_paths=PackedStringArray("menu", "game_layer", "touch_layer", "menu_button", "menu_key", "click_prompt", "side_feed")]
 script = ExtResource("visibility")
 menu = NodePath("../Menu")
 game_layer = NodePath("../Game")
 touch_layer = NodePath("../Game/Touch")
 menu_button = NodePath("../Game/MenuButton")
+menu_key = NodePath("../Game/MenuButton/Key")
 click_prompt = NodePath("../Game/ClickPrompt")
 side_feed = NodePath("../Game/Feed")

@@ -2,7 +2,8 @@ class_name PartySlot
 extends Control
 ## One team member's portrait: emblem, name, health, energy. Tapping it swaps.
 
-const HEIGHT := 58.0
+const HEIGHT := 56.0
+const TILE := 40.0
 
 var member: Actor
 var is_active := false
@@ -36,19 +37,16 @@ func _draw() -> void:
 	if not is_instance_valid(member) or member.combatant.health == null:
 		return
 	var combatant := member.combatant
-	var color := EmblemCatalog.color_of(combatant.emblem)
-	var medal := Vector2(size.x - 28.0, HEIGHT / 2.0)
 	var alive := combatant.is_alive()
-	var plate := Rect2(12, 7, size.x - 40.0, HEIGHT - 14.0)
-	draw_rect(plate, Color(UiStyle.INK, 0.8 if is_active else 0.5))
-	if is_active:
-		draw_rect(Rect2(plate.position, Vector2(4, plate.size.y)), color)
-	UiStyle.draw_medallion(self, combatant.emblem, medal, 25.0, not alive)
-	var charge := combatant.energy.current / combatant.energy.maximum
-	if alive and charge > 0.0:
-		draw_arc(medal, 25.0, -PI / 2.0, -PI / 2.0 + TAU * charge, 36, UiStyle.ENERGY, 3.5, true)
-	var text := UiStyle.PARCHMENT if alive else UiStyle.FADED
-	draw_string(UiStyle.STRONG, Vector2(24, 28), combatant.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, text)
+	var card := Rect2(0.0 if is_active else 14.0, 1, size.x - (0.0 if is_active else 14.0), HEIGHT - 2.0)
+	ArcanePaint.card(self, card, Color(Arcane.PRIMARY, 0.8) if is_active else Arcane.BORDER)
+	var tile := Vector2(card.end.x - 8.0 - TILE / 2.0, card.get_center().y)
+	ArcanePaint.emblem_tile(self, combatant.emblem, tile, TILE, not alive)
+	var left := card.position.x + 12.0
+	var right := tile.x - TILE / 2.0 - 10.0
+	var ink := Arcane.FOREGROUND if alive else Arcane.MUTED_FOREGROUND
+	ArcanePaint.text(self, Arcane.SANS_STRONG, Vector2(left, 17), combatant.display_name, 15, ink)
 	if prompt:
-		draw_string(UiStyle.BODY, Vector2(size.x - 82, 28), prompt, HORIZONTAL_ALIGNMENT_RIGHT, 24, 16, UiStyle.FADED)
-	UiStyle.draw_bar(self, Rect2(24, 36, size.x - 82.0, 6), combatant.health.ratio(), UiStyle.HEALTH_PLAYER)
+		ArcanePaint.key(self, Vector2(right - 9.0, 17), prompt, 11)
+	ArcanePaint.bar(self, Rect2(left, 32, right - left, 6), combatant.health.ratio(), Arcane.HEALTH)
+	ArcanePaint.bar(self, Rect2(left, 42, right - left, 4), combatant.energy.current / combatant.energy.maximum, Arcane.MANA)

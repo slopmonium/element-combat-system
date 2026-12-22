@@ -32,29 +32,30 @@ func _draw() -> void:
 		return
 	var centre := size / 2.0
 	var radius := minf(size.x, size.y) / 2.0 * 0.86
-	WheelPainter.draw_outline(self, centre, radius + 3.0, Color(UiStyle.INK, 0.9), 8.0)
+	WheelPainter.draw_disc(self, centre, radius + 5.0, Color(Arcane.CARD, 0.88))
 	for emblem in Emblem.ALL:
 		_draw_sector(emblem, centre, radius)
-	WheelPainter.draw_outline(self, centre, radius, UiStyle.BRASS, 2.0)
-	WheelPainter.draw_outline(self, centre, radius * _tuning.claim_threshold, Color(UiStyle.PARCHMENT, 0.55), 1.5)
+	WheelPainter.draw_spokes(self, centre, radius, Arcane.INPUT, 1.0)
+	WheelPainter.draw_outline(self, centre, radius * _tuning.claim_threshold, Color(Arcane.FOREGROUND, 0.28), 1.0)
+	WheelPainter.draw_outline(self, centre, radius + 5.0, Color(Arcane.PRIMARY, 0.75), 1.5)
 	_draw_marker(centre, radius)
 
 
 func _draw_sector(emblem: Emblem.Id, centre: Vector2, radius: float) -> void:
 	var color := EmblemCatalog.color_of(emblem)
-	var rules := emblem == _compass.ruler
-	var fill := color.darkened(0.62)
-	if rules:
-		fill = fill.lerp(color.darkened(0.12), _rule_glow)
-	WheelPainter.draw_sector(self, emblem, centre, radius, Color(fill, 0.92))
-	var glyph_color := UiStyle.INK if rules else color
-	EmblemGlyph.draw(self, emblem, centre + Emblem.direction(emblem) * radius * 0.76, radius * 0.17, glyph_color)
+	var glow := _rule_glow if emblem == _compass.ruler else 0.0
+	WheelPainter.draw_sector(self, emblem, centre, radius, Color(color, 0.1 + 0.4 * glow))
+	if glow > 0.0:
+		var edge := WheelPainter.corners(emblem, radius)
+		draw_line(centre + edge[0], centre + edge[1], Color(color, glow), 2.5, true)
+	var ink := color.lerp(Arcane.FOREGROUND, 0.75 * glow)
+	EmblemGlyph.draw(self, emblem, centre + Emblem.direction(emblem) * radius * 0.77, radius * 0.165, ink)
 
 
 func _draw_marker(centre: Vector2, radius: float) -> void:
 	for index in _trail.size():
 		var strength := float(index) / _trail.size()
-		draw_circle(centre + _trail[index] * radius, 4.0 * strength, Color(UiStyle.PARCHMENT, 0.3 * strength))
+		draw_circle(centre + _trail[index] * radius, 3.2 * strength, Color(Arcane.PRIMARY, 0.3 * strength))
 	var at := centre + _shown * radius
-	draw_circle(at, 7.5, UiStyle.INK, true, -1.0, true)
-	draw_circle(at, 5.5, UiStyle.PARCHMENT, true, -1.0, true)
+	ArcanePaint.diamond(self, at, 7.5, Arcane.BACKGROUND)
+	ArcanePaint.diamond(self, at, 5.0, Arcane.PRIMARY)

@@ -22,9 +22,9 @@ Enemies hold emblems too. They mark you, react on you and rally for their own si
 | Camera | mouse | right stick | drag on the right |
 | Attack, hold to charge | left click | X | crossed blades |
 | Skill | E | Y | emblem |
-| Ultimate | Q | RT | emblem with rays |
-| Dodge, hold to sprint | Shift | B | chevrons |
-| Jump | Space | A | arrow |
+| Ultimate | Q | RT | ringed emblem |
+| Dodge, hold to sprint | Shift | B | gust of wind |
+| Jump | Space | A | double chevron |
 | Swap, and parry on a gold flash | 1 2 3 | LB, RB | tap a portrait |
 | Menu | Tab | Start | menu button |
 
@@ -71,4 +71,4 @@ Every push is tested and exported by GitHub Actions. Pushes to the default branc
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The fonts in `assets/fonts` are under the SIL Open Font License, included next to them.
+The code is under the [MIT licence](LICENSE). The interface follows [Arcane UI](https://github.com/slopmonium/arcane-ui) (MIT). The fonts in `assets/fonts` are under the SIL Open Font License and the [Lucide](https://lucide.dev) icons in `assets/icons` under the ISC licence, both included next to them.

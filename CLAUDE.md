@@ -29,4 +29,5 @@ Dependencies point downward only.
 - Content belongs in `data/*.tres`, not in code.
 - Never use `[editable path=...]` in a scene. Exporting writes layout resets onto the inner nodes, so the build breaks while the editor looks fine. Give the inner scene's root exports instead, as `Hud` does.
 - Enemies and players share the same combat code. Differences go in data, such as `AfflictEffect.player_status`.
+- The interface follows Arcane UI. Colours and fonts come from the tokens in `src/ui/arcane/arcane.gd`, never from hex values in a widget. After changing a token or `arcane_theme.gd`, run `godot --headless --path . --script res://tools/sync_theme.gd`. Gold is for the one main action of a view, highlights are tinted rather than solid, and numbers use the mono font.
 - After changing the interface or input, check an exported build in a browser, not just the tests.

@@ -86,3 +86,17 @@ func test_no_scene_edits_the_inside_of_another() -> void:
 	for file in ResourceLoader.list_directory("res://scenes"):
 		var text := FileAccess.get_file_as_string("res://scenes/" + file)
 		check(not text.contains("[editable path="), "%s leaves its instances closed" % file)
+
+
+func test_the_saved_theme_matches_the_design_tokens() -> void:
+	var saved: Theme = load(ArcaneTheme.PATH)
+	var built := ArcaneTheme.build()
+	for type in built.get_color_type_list():
+		for color in built.get_color_list(type):
+			check_equal(saved.get_color(color, type).to_html(), built.get_color(color, type).to_html(), "%s %s" % [type, color])
+	for type in built.get_stylebox_type_list():
+		for box in built.get_stylebox_list(type):
+			var made := built.get_stylebox(box, type) as StyleBoxFlat
+			var kept := saved.get_stylebox(box, type) as StyleBoxFlat
+			if made and kept:
+				check_equal(kept.bg_color.to_html(), made.bg_color.to_html(), "%s %s" % [type, box])
