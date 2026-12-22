@@ -1,0 +1,92 @@
+# Design
+
+Third-person action RPG combat where the "elements" are ideologies. This records what was decided and why, so later work can extend it without re-deciding it.
+
+## The wheel
+
+Six emblems in a circle. Position is meaning: the distance between two emblems decides how they react.
+
+| # | Emblem | Creed | Stands for | Opposite |
+|---|--------|-------|------------|----------|
+| 0 | Crown  | Obey.   | authority, law, hierarchy     | Torch |
+| 1 | Cradle | Belong. | family, shelter, loyalty      | Road  |
+| 2 | Fang   | Hunger. | instinct, predation, the wild | Veil  |
+| 3 | Torch  | Defy.   | revolt, chaos, upheaval       | Crown |
+| 4 | Road   | Wander. | freedom, trade, exile         | Cradle|
+| 5 | Veil   | Know.   | secrets, study, the occult    | Fang  |
+
+## Layer 1: marks and reactions
+
+Some attacks leave their emblem's **mark** on the victim. A different emblem landing on a marked victim causes a **reaction**. Both marks are consumed, and for a moment the victim cannot be marked again.
+
+| Distance | Family | What it does |
+|---|---|---|
+| 1, neighbours | **Accord**  | helps the attacker's side, plus a small damaging pulse |
+| 2             | **Tension** | controls or weakens the victim |
+| 3, opposites  | **Schism**  | heavy damage |
+
+| Accord | | Tension | | Schism | |
+|---|---|---|---|---|---|
+| Crown + Cradle | Covenant: shield | Crown + Fang | Taming: fights for you | Crown + Torch | Revolution: one huge hit, victim then takes more damage |
+| Cradle + Fang | Pack: hits are echoed | Cradle + Torch | Feud: damage shared with allies | Cradle + Road | Estrangement: expanding ring |
+| Fang + Torch | Frenzy: attack speed | Fang + Road | Stampede: dragged together, slowed | Fang + Veil | Madness: flurry of ruptures |
+| Torch + Road | Plunder: steal energy | Torch + Veil | Heresy: burns, spreads | | |
+| Road + Veil | Pilgrimage: cooldowns cut | Road + Crown | Exile: hurled away, dazed | | |
+| Veil + Crown | Doctrine: damage up | Veil + Cradle | Lullaby: sleeps, next hit is huge | | |
+
+Rules:
+- **Symmetric.** Enemies mark you and react on you with the same code. Tension has a milder version for players that never removes control completely.
+- Marking an enemy with the emblem it already holds is allowed and does nothing special.
+- How often a character marks is part of its kit (see Roster).
+
+## Layer 2: the compass
+
+A marker moves inside the wheel. Each reaction pushes it toward the emblem that **triggered** the reaction (the second one), by the same amount whichever family it was. So opposites cancel, and neighbours help each other. The marker drifts back to the centre.
+
+Far enough out, that emblem **rules**. Followers of the ruler get its law in full, neighbours get half, two apart get nothing, and the opposite deals 20% less damage. This applies to characters and enemies alike.
+
+| Ruler | Law |
+|---|---|
+| Crown  | consecutive hits on one target do more and more damage |
+| Cradle | part of the damage you deal becomes a shield |
+| Fang   | more damage to wounded targets; defeats heal you |
+| Torch  | faster attacks, but you take more damage |
+| Road   | faster movement; the first hit after a dodge or swap is stronger |
+| Veil   | skills recharge faster, more energy |
+
+Enemies contest the compass by reacting on you, and by **rallying**: a visible chant that pushes the compass toward their emblem unless it is interrupted. Rallying exists because a group that shares one emblem could never react, and so could never fight for the arena.
+
+### Regime change
+
+If your side contributed most of the push, a change of ruler pays out by distance from the previous ruler. Enemy-caused changes pay nothing.
+
+| Change | From | Payoff |
+|---|---|---|
+| Founding   | nobody    | small shockwave |
+| Succession | neighbour | team heal and energy |
+| Coup       | two apart | every enemy staggered |
+| Revolt     | opposite  | chain attack by all three characters |
+
+To reach the opposite the marker has to cross the centre, where nobody rules. A fallen ruler is therefore remembered for a while (the *interregnum*), and the distance is measured from it.
+
+## Roster
+
+One character per emblem, team of three.
+
+| Emblem | Character | Weapon | How it marks |
+|---|---|---|---|
+| Crown  | Verity, the Magistrate | greatsword | skill: a banner that keeps marking (stays after swapping) |
+| Cradle | Oma, the Warden | shield | skill: a dome that heals and marks |
+| Fang   | Rusk, the Hunter | claws | every hit |
+| Torch  | Ember, the Agitator | hammer | heavy trigger: charged attack and skill |
+| Road   | Wren, the Courier | spear | charged attack; skill leaves a trail |
+| Veil   | Isolde, the Archivist | tome | skill: orbiting pages follow whoever is on the field |
+
+Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and **parry swap** (swap as an attack flashes gold).
+
+Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them can hold any emblem.
+
+## Decided for later
+
+- **Breakable beliefs** for bosses and tougher enemies: the emblem works as a shield, its opposite cracks it fastest, its neighbours barely work, and breaking it staggers.
+- Waves or runs, after the sandbox.
