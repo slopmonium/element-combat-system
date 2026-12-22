@@ -8,7 +8,7 @@ Godot 4.8, typed GDScript. Desktop builds use the Forward+ renderer, the single-
 godot --headless --path . --import      # after adding or renaming files, or class_name errors appear
 godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd -- [filter]   # "unit/", "test_compass", one test's name
 godot --headless --path . --export-release Web    # writes export/web. Also Windows and Linux
-cp web/manifest.webmanifest web/icon.svg export/web/    # makes the web export installable
+cp web/* assets/fonts/{Cinzel,Geist}-Variable.woff2 export/web/    # the page's loading bar, and what makes it installable
 godot --path . --rendering-method gl_compatibility    # see the browser's picture without a browser
 ```
 
@@ -21,6 +21,7 @@ Dependencies point downward only.
 | `src/ideology`, `src/stats` | pure rules, no nodes | nothing else |
 | `src/graphics` | graphics settings: what can be chosen, saving, giving up detail under strain | nothing else |
 | `src/volume`, `src/credits` | volume settings and saving them, whose work is used | nothing else |
+| `src/loading` | loading steps, taken a few per picture | nothing else |
 | `src/combat`, `src/abilities` | hits, reactions, statuses, timed actions | the above |
 | `src/actors`, `src/team` | bodies, enemy AI, the player's team | the above |
 | `src/visuals`, `src/ui`, `src/arena`, `src/camera` | everything seen | listens to the above, never decides outcomes |
@@ -38,6 +39,10 @@ Dependencies point downward only.
 - Everything seen is built in code: `src/visuals/shapes/PartMesh` makes shapes, `src/visuals/figure` the characters, `src/arena/scenery` the world. What floats gets a `Hover` child. A mesh's vertex alpha says what a surface is made of: use `FigurePaint` for figures.
 - A figure's actions are `PoseClip`s in `src/visuals/figure/posing`: places for hands, feet and weapon, which `PoseSolver` turns into joints. A clip's `beats` land on the ability's cues. An ability with several blows needs a clip with as many beats.
 - Loose cloth and hair is a `SwaySheet` that a `SwaySimulator` swings, for figures (`SwayPlan`) and scenery (`Banner`) alike. Layers over each other need different `thickness`, or they poke through.
+- A shape that takes long to build goes through `ReadyMade.take(title, build)`. Exporting builds it once and packs it (`addons/ready_made`), and in the editor it is always built fresh. The title has to change whenever the shape can differ, and building must not depend on what was built before.
+- The game starts in `scenes/loading.tscn`. Work that would stall the game is a `LoadingStep` from `Sandbox.preparations`. Reading files belongs before the first picture: later, every check for a missing file costs a browser much more, and Godot makes thousands. `web/loading.js` and `LoadingScreen` look the same and change together.
+- Whatever is drawn for the first time stalls a browser while its shader compiles. A new effect needs its material in `EffectSamples`, and a test checks the shaders in `assets/shaders/effects`. Godot also drops the shader of a `ParticleProcessMaterial` or `StandardMaterial3D` with its last user, so what comes and goes during a fight keeps one in a static variable, as `ParticleBurst` does.
+- Every material kind costs a browser about five shader programs at the start. Reuse a shader before adding one: `FigureMaterial.for_prop` paints small objects.
 - Everything the air moves asks the same breeze: `Wind` in scripts, `wind.gdshaderinc` in shaders. Keep their formulas equal.
 - What goes on during a freeze (`BattleClock.freeze`), such as camera shake, measures time with a `Stopwatch`. `delta / Engine.time_scale` is wrong on the frame a freeze begins.
 - Emblem colours are never baked into figure meshes. Tinted parts hold a brightness and the shader applies the tint, so a mesh is built once per look.

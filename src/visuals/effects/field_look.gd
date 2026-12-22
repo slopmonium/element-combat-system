@@ -6,10 +6,11 @@ const ZONE := preload("res://assets/shaders/effects/zone.gdshader")
 const DOME := preload("res://assets/shaders/effects/dome.gdshader")
 const CLOTH := preload("res://assets/shaders/world/cloth.gdshader")
 const PAGE_COUNT := 6
-const WOOD := Color("6b4a35")
-const GOLD := Color("d9ae5e")
 const PARCHMENT := Color("f6ecd4")
 const UNFOLDING := 0.45
+
+static var _wood := FigurePaint.cloth(Color("6b4a35"))
+static var _gold := FigurePaint.metal(Color("d9ae5e"))
 
 var _field: LingeringField
 var _emblem: Emblem.Id
@@ -50,6 +51,13 @@ func _process(delta: float) -> void:
 	_spinner.rotate_y(_spin_speed * delta)
 
 
+## The materials of all its styles.
+static func materials() -> Array[Material]:
+	var result := EffectSamples.of_shaders([ZONE, DOME, CLOTH])
+	result.append(FigureMaterial.for_prop())
+	return result
+
+
 func _add_zone() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * 2.0 * _field.definition.hit.reach
@@ -65,13 +73,13 @@ func _add_zone() -> void:
 func _add_banner() -> void:
 	const CLOTH_SIZE := Vector2(1.0, 1.7)
 	var pole := PartMesh.new()
-	pole.cone(0.03, 0.045, 3.1, WOOD, Vector3(0, 1.55, 0))
-	pole.cone(0.028, 0.028, 1.24, WOOD, Vector3(0, 2.84, -0.06), Vector3(0, 0, 90))
+	pole.cone(0.03, 0.045, 3.1, _wood, Vector3(0, 1.55, 0))
+	pole.cone(0.028, 0.028, 1.24, _wood, Vector3(0, 2.84, -0.06), Vector3(0, 0, 90))
 	for side: float in [-1.0, 1.0]:
-		pole.ball(0.055, GOLD, Vector3(0.62 * side, 2.84, -0.06))
-	pole.cone(0.0, 0.075, 0.34, GOLD, Vector3(0, 3.26, 0))
-	pole.cone(0.075, 0.03, 0.12, GOLD, Vector3(0, 3.05, 0))
-	_spinner.add_child(pole.build(ToonMaterial.outlined()))
+		pole.ball(0.055, _gold, Vector3(0.62 * side, 2.84, -0.06))
+	pole.cone(0.0, 0.075, 0.34, _gold, Vector3(0, 3.26, 0))
+	pole.cone(0.075, 0.03, 0.12, _gold, Vector3(0, 3.05, 0))
+	_spinner.add_child(pole.build(FigureMaterial.for_prop()))
 	var banner := _part(_sheet(CLOTH_SIZE), _woven(CLOTH_SIZE, _color.darkened(0.12), PARCHMENT, 0.45))
 	banner.position = Vector3(0, 2.82 - CLOTH_SIZE.y / 2.0, -0.10)
 	banner.rotation.y = PI

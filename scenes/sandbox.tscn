@@ -34,7 +34,7 @@
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
-[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud")]
+[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "sound", "sparks")]
 script = ExtResource("sandbox")
 battle = NodePath("Battle")
 arena = NodePath("Arena")
@@ -45,6 +45,8 @@ rewards = NodePath("RegimeRewards")
 spawner = NodePath("Enemies")
 camera = NodePath("Camera")
 hud = NodePath("Hud")
+sound = NodePath("Sound")
+sparks = NodePath("Effects/SparkVfx")
 
 [node name="Input" type="Node" parent="."]
 process_mode = 3
@@ -152,7 +154,6 @@ battle = NodePath("../../Battle")
 script = ExtResource("graphics")
 
 [node name="Governor" type="Node" parent="Graphics"]
-process_mode = 3
 script = ExtResource("governor")
 
 [node name="Director" type="Node" parent="Graphics" node_paths=PackedStringArray("settings", "governor", "arena", "sparks")]

@@ -43,8 +43,9 @@ jobs:
         run: |
           mkdir -p export/web
           godot --headless --path . --export-release Web
-          cp web/manifest.webmanifest web/icon.svg export/web/
-          for file in index.html index.js index.wasm index.pck manifest.webmanifest; do test -s "export/web/$file"; done
+          cp web/* assets/fonts/Cinzel-Variable.woff2 assets/fonts/Geist-Variable.woff2 export/web/
+          for file in index.html index.js index.wasm index.pck manifest.webmanifest loading.css loading.js; do test -s "export/web/$file"; done
+          grep -aq "ready_made/ruins.res" export/web/index.pck # the shapes were built and packed
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: export/web

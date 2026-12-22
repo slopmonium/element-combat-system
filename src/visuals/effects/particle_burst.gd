@@ -6,6 +6,11 @@ const SPARK := preload("res://assets/shaders/effects/spark.gdshader")
 const DUST := preload("res://assets/shaders/effects/dust.gdshader")
 
 static var _meshes: Dictionary[StringName, QuadMesh] = {}
+## The engine drops a flight's shader together with the last burst that uses it, and has to
+## prepare it again for the next. One flight of each kind stays, so that this never happens.
+static var _kept: Dictionary[StringName, ParticleProcessMaterial] = {}
+static var _fading: GradientTexture1D
+static var _growing: CurveTexture
 
 
 ## Hot slivers that arc, bounce and die. [param along] is the way most of them fly.
@@ -21,7 +26,7 @@ static func sparks(color: Color, count: int, speed: float, along := Vector3.UP) 
 	flight.collision_mode = ParticleProcessMaterial.COLLISION_RIGID
 	flight.collision_bounce = 0.45
 	flight.collision_friction = 0.2
-	var burst := ParticleBurst.new(flight, _mesh(&"spark", Vector2(0.065, 0.6), SPARK), count, 0.75)
+	var burst := ParticleBurst.new(_keep(&"spark", flight), _mesh(&"spark", Vector2(0.065, 0.6), SPARK), count, 0.75)
 	burst.transform_align = GPUParticles3D.TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY
 	return burst
 
@@ -43,7 +48,7 @@ static func embers(color: Color, count: int, radius: float, seconds := 1.5) -> P
 	flight.turbulence_noise_scale = 3.0
 	flight.turbulence_influence_min = 0.08
 	flight.turbulence_influence_max = 0.22
-	var burst := ParticleBurst.new(flight, _mesh(&"ember", Vector2(0.24, 0.24), SPARK), count, seconds)
+	var burst := ParticleBurst.new(_keep(&"ember", flight), _mesh(&"ember", Vector2(0.24, 0.24), SPARK), count, seconds)
 	burst.explosiveness = 0.7
 	burst.transform_align = GPUParticles3D.TRANSFORM_ALIGN_Z_BILLBOARD
 	return burst
@@ -62,8 +67,8 @@ static func dust(count: int, speed: float) -> ParticleBurst:
 	flight.gravity = Vector3.UP * 0.35
 	flight.damping_min = speed * 1.2
 	flight.damping_max = speed * 1.8
-	flight.scale_curve = _growing()
-	return ParticleBurst.new(flight, _mesh(&"dust", Vector2(1.7, 1.7), DUST), count, 0.8)
+	flight.scale_curve = _growth()
+	return ParticleBurst.new(_keep(&"dust", flight), _mesh(&"dust", Vector2(1.7, 1.7), DUST), count, 0.8)
 
 
 func _init(flight: ParticleProcessMaterial = null, mesh: Mesh = null, count := 8, seconds := 1.0) -> void:
@@ -86,23 +91,35 @@ static func _flight(color: Color, smallest: float) -> ParticleProcessMaterial:
 	flight.color = Color(color, 1.0)
 	flight.scale_min = smallest * 0.5
 	flight.scale_max = smallest * 1.2
-	var fade := Gradient.new()
-	fade.colors = [Color.WHITE, Color.WHITE, Color(1, 1, 1, 0)]
-	fade.offsets = [0.0, 0.45, 1.0]
-	var ramp := GradientTexture1D.new()
-	ramp.gradient = fade
-	ramp.width = 32
-	flight.color_ramp = ramp
+	flight.color_ramp = _fade()
 	return flight
 
 
-static func _growing() -> CurveTexture:
-	var curve := Curve.new()
-	curve.add_point(Vector2(0, 0.35))
-	curve.add_point(Vector2(1, 1.0))
-	var texture := CurveTexture.new()
-	texture.curve = curve
-	return texture
+static func _keep(kind: StringName, flight: ParticleProcessMaterial) -> ParticleProcessMaterial:
+	if not _kept.has(kind):
+		_kept[kind] = flight
+	return flight
+
+
+static func _fade() -> GradientTexture1D:
+	if _fading == null:
+		var fade := Gradient.new()
+		fade.colors = [Color.WHITE, Color.WHITE, Color(1, 1, 1, 0)]
+		fade.offsets = [0.0, 0.45, 1.0]
+		_fading = GradientTexture1D.new()
+		_fading.gradient = fade
+		_fading.width = 32
+	return _fading
+
+
+static func _growth() -> CurveTexture:
+	if _growing == null:
+		var curve := Curve.new()
+		curve.add_point(Vector2(0, 0.35))
+		curve.add_point(Vector2(1, 1.0))
+		_growing = CurveTexture.new()
+		_growing.curve = curve
+	return _growing
 
 
 static func _mesh(kind: StringName, size: Vector2, shader: Shader) -> QuadMesh:

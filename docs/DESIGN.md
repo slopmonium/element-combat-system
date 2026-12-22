@@ -115,6 +115,13 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 - **Every emblem has its own sound,** and so does each kind of reaction.
 - **Free licences only,** and every author is named on the menu's Credits page and in the README, including those who do not ask for it.
 
+## Loading
+
+- **Shapes are packed ready-made.** Figures, ruins, islands, trees, banners and the meadow are built by code. An export does that once and packs the results, about two megabytes. In the editor they are built on the spot, so they are never out of date. Animations stay code: a pose costs almost nothing to work out.
+- **Two bars that look like one.** The web page's bar covers the download, up to 40 %, and creeps on while the engine starts. The game takes over from there with the same picture, and moves on as shaders and sounds become ready.
+- **Shaders are prepared behind the loading screen.** The world is shown one kind of surface at a time, and every effect a fight can show is drawn once, too small to see. Without this the first slash, projectile and field each stopped a browser for a moment.
+- **The official engine stays.** Godot's browser renderer compiles four or five versions of every shader and uses one or two, which is most of what is left of the wait. Only an engine built for this game could skip them, and that was not worth maintaining.
+
 ## Decided for later
 
 - **Voices** for the characters.

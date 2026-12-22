@@ -1,0 +1,30 @@
+class_name Rehearsal
+## Draws things ahead of time, one per picture. Whatever is drawn for the first time makes
+## the graphics driver prepare its shader, which would otherwise happen in the middle of a
+## fight.
+
+const CAPTION := "Rehearsing the blows"
+const COST := 110.0
+const AHEAD := Vector3(0, 0, -3)
+const TINY := 0.01
+
+
+## [param stage] is what they are put in front of. They are gone afterwards.
+static func steps(stage: Node3D, samples: Array[GeometryInstance3D]) -> Array[LoadingStep]:
+	var result: Array[LoadingStep] = []
+	for sample in samples:
+		result.append(LoadingStep.new(CAPTION, _show.bind(stage, sample), COST, true))
+	# Particles take flight one picture after they are shown.
+	result.append(LoadingStep.new(CAPTION, func() -> void: pass, 1.0, true))
+	result.append(LoadingStep.new(CAPTION, func() -> void:
+		for sample in samples:
+			if is_instance_valid(sample): # bursts remove themselves
+				sample.queue_free()))
+	return result
+
+
+static func _show(stage: Node3D, sample: GeometryInstance3D) -> void:
+	sample.position = AHEAD
+	sample.scale = Vector3.ONE * TINY
+	stage.add_child(sample)
+	RenderingServer.instance_set_ignore_culling(sample.get_instance(), true)

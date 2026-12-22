@@ -24,10 +24,6 @@ func _init() -> void:
 	_plane.size = Vector2.ONE * 2.0
 
 
-func _ready() -> void:
-	rehearse(Vector3(0, 1, -2))
-
-
 func slash(at: Vector3, forward: Vector3, reach: float, arc_degrees: float, color: Color, tilt: float, reverse: bool) -> void:
 	var effect := OneShotEffect.new(_arc_mesh(minf(arc_degrees, 350.0)), SLASH, 0.32).with(&"color", color).with(&"noise", NOISE)
 	add_child(effect)
@@ -78,16 +74,9 @@ func sigil(at: Vector3, emblem: Emblem.Id, size: float, seconds := 0.7, aside :=
 	effect.scale = Vector3.ONE * size
 
 
-## Shows every effect once, too small to notice, so that a browser prepares the shaders
-## before the first blow instead of during it.
-func rehearse(at: Vector3) -> void:
-	const TINY := 0.002
-	slash(at, Vector3.FORWARD, TINY, 120.0, Color.WHITE, 0.0, false)
-	star(at, TINY, Color.WHITE)
-	shards(at, TINY, Color.WHITE)
-	sigil(at, Emblem.Id.CROWN, TINY)
-	ring(at, TINY, Color.WHITE)
-	pillar(at, TINY, Color.WHITE, Color.WHITE)
+## The materials of everything this makes.
+static func materials() -> Array[Material]:
+	return EffectSamples.of_shaders([SLASH, RING, STAR, PILLAR, SHARDS, SIGIL])
 
 
 ## Quads that hold their direction in the vertex colour.

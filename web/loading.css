@@ -1,0 +1,68 @@
+/* The looks of loading.js. One --unit is one pixel of the game's 1280 x 720 layout, but large
+   enough to read. */
+#status {
+	--unit: max(min(100vw / 1280, 100vh / 720), 0.8px);
+	background-color: #0e0d12;
+	background-image:
+		radial-gradient(circle, rgb(236 230 218 / 22%) 0.6px, transparent 1.5px),
+		radial-gradient(circle, rgb(214 174 92 / 30%) 0.6px, transparent 1.5px);
+	background-size: 48px 48px, 97px 97px;
+	background-position: 0 0, 23px 41px;
+}
+
+#status-splash, #status #status-progress {
+	display: none !important;
+}
+
+@font-face {
+	font-family: "Cinzel";
+	src: url("Cinzel-Variable.woff2") format("woff2");
+	font-weight: 400 900;
+}
+
+@font-face {
+	font-family: "Geist";
+	src: url("Geist-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+}
+
+#loading {
+	position: absolute;
+	inset: 0;
+	text-align: center;
+}
+
+#loading > * {
+	position: absolute;
+	left: 0;
+	right: 0;
+	margin: 0 auto;
+}
+
+#loading h1 {
+	top: calc(50% - 64 * var(--unit));
+	color: #ece6da;
+	font: 650 calc(30 * var(--unit)) / calc(44 * var(--unit)) "Cinzel", serif;
+}
+
+#loading .bar {
+	top: calc(50% + 8 * var(--unit));
+	width: calc(360 * var(--unit));
+	height: calc(4 * var(--unit));
+	border-radius: calc(2 * var(--unit));
+	background: #2a2633;
+	overflow: hidden;
+}
+
+#loading .gold {
+	height: 100%;
+	border-radius: inherit;
+	background: #d6ae5c;
+	will-change: transform;
+}
+
+#loading p {
+	top: calc(50% + 24 * var(--unit));
+	color: #9c95a8;
+	font: 420 calc(15 * var(--unit)) / calc(24 * var(--unit)) "Geist", sans-serif;
+}

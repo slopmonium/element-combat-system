@@ -13,6 +13,8 @@ const REVIVE_DELAY := 1.5
 @export var spawner: EnemySpawner
 @export var camera: OrbitCamera
 @export var hud: Hud
+@export var sound: SoundStage
+@export var sparks: SparkVfx
 
 
 func _ready() -> void:
@@ -36,14 +38,16 @@ func _ready() -> void:
 	_spawn_opening_group()
 
 
+## What is worth doing behind a loading screen. Call it before the scene is first drawn, which
+## would otherwise prepare every shader at once.
+func preparations() -> Array[LoadingStep]:
+	return Unveiling.steps(self) + Rehearsal.steps(camera, EffectSamples.all(sparks.detail)) + SamplePreparer.steps(sound.all_streams())
+
+
 ## Builds every figure while loading, so that nobody's arrival costs a frame.
 func _prepare_figures() -> void:
-	var everyone: Array[ActorDefinition] = []
-	everyone.append_array(Roster.all())
-	everyone.append_array(EnemySpawner.archetypes())
-	for definition in everyone:
-		if definition.figure:
-			FigureBuilder.prepare(definition.figure)
+	for look in Cast.figures():
+		FigureBuilder.prepare(look)
 
 
 func _field_team(definitions: Array[CharacterDefinition]) -> void:

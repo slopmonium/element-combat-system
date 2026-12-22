@@ -17,10 +17,16 @@ func _init(look: FigureDefinition, tint: Color) -> void:
 	set_shader_parameter(&"faces", FACES)
 	set_shader_parameter(&"gaze", float(look.gaze))
 	set_shader_parameter(&"eyes", look.eyes)
-	var outline := ShaderMaterial.new()
-	outline.shader = OUTLINE
-	outline.set_shader_parameter(&"tint", tint)
-	next_pass = outline
+	next_pass = _outline(tint)
+
+
+## The same paint and ink for things that are nobody's body.
+static func for_prop(tinted := Color.WHITE) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = BODY
+	material.set_shader_parameter(&"tint", tinted)
+	material.next_pass = _outline(tinted)
+	return material
 
 
 func flash(color: Color, seconds: float) -> void:
@@ -38,3 +44,10 @@ func advance(delta: float, asleep: bool) -> void:
 		_flash_left -= delta
 		if _flash_left <= 0.0:
 			set_shader_parameter(&"flash", Color.TRANSPARENT)
+
+
+static func _outline(tinted: Color) -> ShaderMaterial:
+	var outline := ShaderMaterial.new()
+	outline.shader = OUTLINE
+	outline.set_shader_parameter(&"tint", tinted)
+	return outline

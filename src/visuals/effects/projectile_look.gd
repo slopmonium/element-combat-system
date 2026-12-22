@@ -30,6 +30,10 @@ func _process(_delta: float) -> void:
 	_last_place = global_position
 
 
+static func materials() -> Array[Material]:
+	return EffectSamples.of_shaders([COMET])
+
+
 ## A strip along the path, from just ahead of the shot to its tail.
 static func _ribbon(half_width: float, length: float) -> ArrayMesh:
 	const STEPS := 6

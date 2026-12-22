@@ -33,7 +33,6 @@ func _enter_tree() -> void:
 	team_sounds.team = team
 	team_sounds.chain_attack = chain_attack
 	menu_sounds.menu = hud.menu
-	SamplePreparer.prepare(all_streams())
 
 
 func _ready() -> void:

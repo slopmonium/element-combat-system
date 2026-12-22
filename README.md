@@ -64,7 +64,12 @@ godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd -- un
 godot --headless --path . --export-release Web      # or Windows, or Linux. Needs the export templates
 ```
 
-A web build has to be opened through a web server, for example `python3 -m http.server -d export/web`.
+A web build has to be opened through a web server. Its page also needs a few files next to it:
+
+```sh
+cp web/* assets/fonts/{Cinzel,Geist}-Variable.woff2 export/web/
+python3 -m http.server -d export/web
+```
 
 On a phone, add the page to the home screen to play it as an app. It then covers the whole screen, and the interface stays clear of the notch and the home bar.
 

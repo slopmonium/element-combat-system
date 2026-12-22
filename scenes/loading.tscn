@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/sandbox/game_loader.gd" id="loader"]
+[ext_resource type="Script" path="res://src/ui/loading_screen.gd" id="screen"]
+[ext_resource type="Script" path="res://src/ui/arcane/progress_line.gd" id="line"]
+[ext_resource type="Shader" path="res://assets/shaders/ui/starfield.gdshader" id="stars"]
+
+[sub_resource type="ShaderMaterial" id="starfield"]
+shader = ExtResource("stars")
+
+[node name="Loading" type="Node" node_paths=PackedStringArray("screen")]
+script = ExtResource("loader")
+game_path = "res://scenes/sandbox.tscn"
+screen = NodePath("Cover/Screen")
+
+[node name="Cover" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="Screen" type="Control" parent="Cover" node_paths=PackedStringArray("bar", "caption")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("screen")
+bar = NodePath("Middle/Bar")
+caption = NodePath("Middle/Caption")
+
+[node name="Night" type="ColorRect" parent="Cover/Screen"]
+material = SubResource("starfield")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.0549, 0.051, 0.0706, 1)
+
+[node name="Middle" type="Control" parent="Cover/Screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Cover/Screen/Middle"]
+layout_mode = 0
+offset_left = -400.0
+offset_top = -64.0
+offset_right = 400.0
+offset_bottom = -20.0
+theme_type_variation = &"Title"
+text = "Element Combat System"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar" type="Control" parent="Cover/Screen/Middle"]
+layout_mode = 0
+offset_left = -180.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 12.0
+mouse_filter = 2
+script = ExtResource("line")
+
+[node name="Caption" type="Label" parent="Cover/Screen/Middle"]
+layout_mode = 0
+offset_left = -300.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 48.0
+theme_type_variation = &"Muted"
+horizontal_alignment = 1
+vertical_alignment = 1
