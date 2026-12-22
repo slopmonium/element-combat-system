@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-godot
         with:
-          web-template: "true"
+          templates: web
       - name: Export for the web
         run: |
           mkdir -p export/web
