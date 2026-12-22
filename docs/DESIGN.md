@@ -86,6 +86,12 @@ Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and
 
 Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them can hold any emblem.
 
+## Look
+
+- **Setting:** a ruined council court on a floating island at golden hour, above a sea of clouds. The arena is bright so that the dark interface stands out. Whoever rules tints the sky, clouds and floor.
+- **Characters:** anime proportions, about six and a half heads tall, with painted faces, cel shading and ink outlines. Enemies wear masks, so allies are the only faces on the field.
+- **Interface:** [Arcane UI](https://github.com/slopmonium/arcane-ui). Gold marks one thing per view.
+
 ## Decided for later
 
 - **Breakable beliefs** for bosses and tougher enemies: the emblem works as a shield, its opposite cracks it fastest, its neighbours barely work, and breaking it staggers.

@@ -14,8 +14,8 @@ func _on_reacted(report: ReactionReport) -> void:
 	var first := EmblemCatalog.color_of(report.earlier)
 	var second := EmblemCatalog.color_of(report.trigger)
 	var chest := report.position + Vector3.UP * 1.1
-	effects.sigil(chest + Vector3.UP * 0.5, report.earlier, 0.95, 0.8, -1.9)
-	effects.sigil(chest + Vector3.UP * 0.5, report.trigger, 0.95, 0.8, 1.9)
+	effects.sigil(chest + Vector3.UP * 0.5, report.earlier, 0.75, 0.8, -1.9)
+	effects.sigil(chest + Vector3.UP * 0.5, report.trigger, 0.75, 0.8, 1.9)
 	match report.definition.family():
 		ReactionDefinition.Family.ACCORD:
 			effects.ring(report.position, 3.6, first, 0.6)

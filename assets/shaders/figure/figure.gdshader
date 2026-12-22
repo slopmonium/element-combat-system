@@ -48,8 +48,9 @@ void fragment() {
 		color *= 0.50 + 0.62 * smoothstep(0.02, 0.16, bounce) + 0.25 * smoothstep(-0.25, -0.7, bounce);
 		color += vec3(0.55, 0.52, 0.46) * smoothstep(0.62, 0.70, bounce) * smoothstep(0.94, 0.86, bounce);
 	}
-	ALBEDO = mix(color, vec3(0.0), flash.a);
-	EMISSION = (kind < 0.5 ? color * 1.5 : vec3(0.0)) + flash.rgb * flash.a;
+	ALBEDO = color;
+	// A flash lights the figure up without hiding its drawing.
+	EMISSION = (kind < 0.5 ? color * 1.5 : vec3(0.0)) + (color * 0.8 + 0.25) * flash.rgb * flash.a;
 }
 
 void light() {

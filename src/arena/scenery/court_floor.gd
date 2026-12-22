@@ -3,7 +3,7 @@ extends Node3D
 ## The paved wheel, with each emblem inlaid in its own sector.
 
 const EMBLEM_DISTANCE := 11.0
-const DIM := 0.0
+const DIM := 0.4
 const BRIGHT := 1.6
 
 var _paving := WorldMaterial.of(WorldMaterial.FLOOR)
@@ -58,7 +58,7 @@ func _add_inlay(emblem: Emblem.Id) -> void:
 	glyph.mesh = EmblemGlyph.mesh(emblem)
 	glyph.material_override = metal
 	glyph.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	glyph.position = Court.direction_of(emblem) * EMBLEM_DISTANCE + Vector3.UP * 0.015
+	glyph.position = Court.direction_of(emblem) * EMBLEM_DISTANCE + Vector3.UP * 0.03
 	glyph.rotation = Vector3(-PI / 2.0, Court.yaw_of(emblem) + PI, 0.0)
 	glyph.scale = Vector3.ONE * 1.5
 	add_child(glyph)

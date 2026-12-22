@@ -79,7 +79,7 @@ void fragment() {
 	inlays = max(inlays, max(line(ring_distance - 2.4, 0.055), line(ring_distance - 2.15, 0.02)));
 	inlays = max(inlays, line(ring_distance - apothem * 0.86, 0.04));
 	float spoke = length(p) * sin(TAU / 12.0 - abs(local));
-	inlays = max(inlays, line(spoke, 0.045) * step(2.4, ring_distance) * step(ring_distance, rim));
+	inlays = max(inlays, line(spoke, ring_distance < rim ? 0.045 : 0.03) * step(2.4, ring_distance));
 	inlays *= 0.55 + 0.45 * smoothstep(0.32, 0.5, fine.a);
 	vec3 metal = mix(inlay.rgb * (0.85 + 0.35 * fine.b), regime_color.rgb * 0.7, regime_strength * 0.85);
 	surface = mix(surface, metal, inlays);

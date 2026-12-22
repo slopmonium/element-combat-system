@@ -85,8 +85,8 @@ func _on_field_placed(field: LingeringField) -> void:
 
 func _on_parried(by: Combatant, attacker: Combatant) -> void:
 	var middle := (by.position + attacker.position) / 2.0 + Vector3.UP * 1.1
-	effects.star(middle, 2.8, GOLD, 0.4, PI / 4.0)
-	effects.star(middle, 1.4, Color.WHITE, 0.3)
+	effects.star(middle, 2.1, GOLD, 0.4, PI / 4.0)
+	effects.star(middle, 1.1, Color.WHITE, 0.3)
 	effects.shards(middle, 3.4, GOLD, 0.6)
 	effects.ring(middle, 4.0, GOLD, 0.5)
 

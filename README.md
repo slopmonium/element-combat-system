@@ -2,7 +2,7 @@
 
 A third-person action RPG combat sandbox for the web, made with Godot 4.8. Teams of three, swapping, parries and elemental reactions, except that the elements are ideologies.
 
-![Rusk brings Fang to power, which sets off a shockwave](docs/screenshot.png)
+![Verity's banner marks the enemies around it with Crown](docs/screenshot.jpg)
 
 **Play:** <https://slopmonium.github.io/element-combat-system/> (once deployed, see [Deploying](#deploying))
 
@@ -58,12 +58,16 @@ Content is data. Files placed in these folders are picked up without code change
 
 ### Using a real model
 
-The built-in figures are assembled from shapes in code. Combat only knows the `ActorVisual` interface, so any character can use an imported model instead:
+The built-in figures are built in code from a `FigureDefinition`: hair, outfit, weapon, gaze and colours. Combat only knows the `ActorVisual` interface, so any character can use an imported model instead:
 
 1. Make a scene with `ModelVisual` (`src/visuals/model_visual.gd`) on its root, and your model below it, facing -Z.
 2. Assign the model's `AnimationPlayer`, and name its idle, run, fall, stagger and defeat clips.
 3. Fill in `action_clips`, which maps each ability's `animation` name to one of your clips. Clips are sped up or slowed down to fit the ability's duration.
 4. Set the scene as `visual` in the character's or enemy's data file.
+
+### Repainting the world
+
+The textures in `assets/textures` are painted by the Python scripts in `tools/textures` (they need numpy and Pillow). Run one to redraw its texture.
 
 ## Deploying
 
