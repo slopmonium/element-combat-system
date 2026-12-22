@@ -74,13 +74,19 @@ Content is data. Files placed in these folders are picked up without code change
 - **A reaction:** each file in `data/reactions/` is a list of effects. Reorder them, retune them, or extend `ReactionEffect`.
 - **Balance of the arena:** `data/tuning/compass.tres`.
 
+### Animating the built-in figures
+
+Actions are poses over time in `src/visuals/figure/posing/`: `blade_clips.gd` for held weapons, `claw_clips.gd` for claws, `gesture_clips.gd` for the rest. A pose says where the hands, feet and weapon should be, and the joints are worked out from that. A clip marks its `beats`, the moments its blows land. They always fall on the ability's cues, so retiming an ability never breaks its animation. The clip names are what an ability's `animation` can be.
+
+What hangs loose is listed in `sway_plan.gd`, with its stiffness, weight and drag. Hair, capes, coats and banners are simulated joints that share one wind with the grass and trees.
+
 ### Using a real model
 
 The built-in figures are built in code from a `FigureDefinition`: hair, outfit, weapon, gaze and colours. Combat only knows the `ActorVisual` interface, so any character can use an imported model instead:
 
 1. Make a scene with `ModelVisual` (`src/visuals/model_visual.gd`) on its root, and your model below it, facing -Z.
 2. Assign the model's `AnimationPlayer`, and name its idle, run, fall, stagger and defeat clips.
-3. Fill in `action_clips`, which maps each ability's `animation` name to one of your clips. Clips are sped up or slowed down to fit the ability's duration.
+3. Fill in `action_clips`, which maps each ability's `animation` name to one of your clips. Clips are sped up or slowed down to fit the ability's duration. `play_action` also receives the times of its blows, if you want to line them up.
 4. Set the scene as `visual` in the character's or enemy's data file.
 
 ### Repainting the world

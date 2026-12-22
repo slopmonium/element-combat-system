@@ -1,5 +1,5 @@
 class_name WeaponBuilder
-## What a figure holds. A weapon points along -Z from the grip.
+## What a figure holds. A weapon points along -Z from the grip, and its flat faces +Y.
 
 const WOOD := Color("5d3f33")
 ## Turns a shape built upward so that it points along -Z.
@@ -74,11 +74,10 @@ static func _mace(part: PartMesh, look: FigureDefinition) -> void:
 		part.merge(fin, turn)
 
 
-## A tall hearth-shield, worn on the outside of the forearm.
+## A tall hearth-shield. It faces -Z with its top toward +Y.
 static func _shield(part: PartMesh, look: FigureDefinition) -> void:
 	var plate := PartMesh.new()
 	var gold := FigurePaint.metal(look.trim)
-	# Built facing -Z, y up, then turned to face outward.
 	plate.merge(_kite(0.27, 0.40, 0.030, FigurePaint.cloth(look.cloth.darkened(0.1))), Transform3D.IDENTITY)
 	plate.merge(_kite(0.295, 0.43, 0.018, gold), Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.014)))
 	plate.merge(_kite(0.19, 0.29, 0.040, FigurePaint.tint(0.85)), Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.004)))
@@ -88,7 +87,7 @@ static func _shield(part: PartMesh, look: FigureDefinition) -> void:
 		var angle := TAU * ray / 4.0 + PI / 4.0
 		var out := Vector3(cos(angle), sin(angle), 0)
 		plate.strand(out * 0.05 + Vector3(0, 0.03, -0.04), out * 0.12 + Vector3(0, 0.03, -0.055), out * 0.185 + Vector3(0, 0.03, -0.035), 0.014, gold, Vector3(0, 0, -1), 0.5)
-	part.merge(plate, Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(-0.075, 0.08, 0.0)))
+	part.merge(plate, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.05, -0.07)))
 
 
 static func _kite(wide: float, tall: float, thick: float, color: Color) -> PartMesh:
@@ -183,7 +182,7 @@ static func _club(part: PartMesh, look: FigureDefinition) -> void:
 
 static func _staff(part: PartMesh, look: FigureDefinition) -> void:
 	var gold := FigurePaint.metal(look.trim)
-	_along(part, [[-0.70, 0.013, 0.013], [0.80, 0.015, 0.015]], FigurePaint.cloth(WOOD))
+	_along(part, [[-1.00, 0.013, 0.013], [0.80, 0.015, 0.015]], FigurePaint.cloth(WOOD))
 	_grip(part, look, -0.12, 0.12, 0.019)
 	for prong in 4:
 		var angle := TAU * prong / 4.0

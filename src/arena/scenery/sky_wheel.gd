@@ -19,10 +19,8 @@ func _ready() -> void:
 		add_child(segment)
 		segment.add_child(_beam(emblem).build(stone))
 		segment.add_child(_crest(emblem))
-
-
-func _process(_delta: float) -> void:
-	position.y = 21.0 + sin(Time.get_ticks_msec() * 0.0003) * 0.8
+		segment.add_child(Hover.new(0.7, 17.0, 0.35, emblem * 1.1))
+		_add_shards(segment.basis, emblem, stone)
 
 
 func show_ruler(ruler: Emblem.Id) -> void:
@@ -44,10 +42,22 @@ func _beam(emblem: Emblem.Id) -> PartMesh:
 	part.box(Vector3(right - left - 2.4, 0.3, 2.1), WorldMaterial.GOLD, Vector3((left + right) / 2.0, RADIUS - 1.3, 0))
 	for end: float in [left, right]:
 		part.box(Vector3(1.8, 1.9, 1.5), WorldMaterial.WORN, Vector3(end, RADIUS + chance.randf_range(-0.5, 0.5), 0), Vector3(0, 0, chance.randf_range(-24, 24)))
-	for shard in 3:
-		var at := Vector3(chance.randf_range(-side / 2.0, side / 2.0), RADIUS + chance.randf_range(-4.5, 4.5), chance.randf_range(-2.0, 2.0))
-		part.box(Vector3.ONE * chance.randf_range(0.4, 1.1), WorldMaterial.WORN, at, Vector3(chance.randf() * 90, chance.randf() * 90, 0))
 	return part.faceted()
+
+
+## Pieces that broke off and float beside their segment, each at its own pace.
+func _add_shards(turned: Basis, emblem: Emblem.Id, stone: Material) -> void:
+	var side := RADIUS / cos(PI / 6.0)
+	var chance := RandomNumberGenerator.new()
+	chance.seed = emblem + 40
+	for index in 5:
+		var at := Vector3(chance.randf_range(-side / 2.0, side / 2.0), RADIUS + chance.randf_range(-4.5, 4.5), chance.randf_range(-2.0, 2.0))
+		var part := PartMesh.new()
+		part.box(Vector3(1.0, chance.randf_range(0.6, 1.0), chance.randf_range(0.6, 1.0)) * chance.randf_range(0.5, 1.7), WorldMaterial.WORN, Vector3.ZERO, Vector3(chance.randf() * 90, chance.randf() * 90, 0))
+		var shard := part.faceted().build(stone)
+		shard.position = turned * at
+		add_child(shard)
+		shard.add_child(Hover.new(chance.randf_range(1.0, 2.2), chance.randf_range(6.0, 11.0), 9.0, chance.randf() * TAU))
 
 
 func _crest(emblem: Emblem.Id) -> MeshInstance3D:

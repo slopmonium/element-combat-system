@@ -1,70 +1,65 @@
 class_name FigureSway
-extends RefCounted
-## Lets hair and cloth trail behind the body, joint after joint, on damped springs.
+extends SwaySimulator
+## Swings a figure's hair and clothes in the wind and its own movement, and keeps them out
+## of its body.
 
-const WIND := 0.07
+const WIND_CAUGHT := 0.16
+## How much cloth flaps for each metre a second.
+const FLUTTER := 0.045
+const FASTEST := 9.0
+## A jump this far in one frame is a new place, not movement.
+const TELEPORT := 1.5
+## Joint, half-length of the capsule around it, radius, and its middle seen from the joint.
+## The skirt stands for whatever hangs from the hips, so that a cape stays outside it.
+const BODY: Dictionary[StringName, Array] = {
+	FigureRig.TORSO: [0.24, 0.105, Vector3(0, 0.24, 0)],
+	FigureRig.HIPS: [0.13, 0.115, Vector3(0, 0.0, 0)],
+	FigureRig.LEG_L: [0.25, 0.094, Vector3(0, -0.22, 0)],
+	FigureRig.LEG_R: [0.25, 0.094, Vector3(0, -0.22, 0)],
+	FigureRig.SHIN_L: [0.23, 0.065, Vector3(0, -0.18, 0)],
+	FigureRig.SHIN_R: [0.23, 0.065, Vector3(0, -0.18, 0)],
+	SwayPlan.SKIRT: [0.36, 0.165, Vector3(0, -0.28, 0.02)],
+}
 
-
-## One swinging joint. The angles are pitch and roll, in radians.
-class Link:
-	var joint: StringName
-	var stiffness: float
-	var damping: float
-	var reach: float
-	var angle := Vector2.ZERO
-	var speed := Vector2.ZERO
-
-	func _init(for_joint: StringName, spring: float, drag: float, share: float) -> void:
-		joint = for_joint
-		stiffness = spring
-		damping = drag
-		reach = share
-
-	func follow(push: Vector2, delta: float) -> void:
-		speed += ((push * reach - angle) * stiffness - speed * damping) * delta
-		angle += speed * delta
-
-
-var _links: Array[Link] = [
-	Link.new(FigureRig.HAIR, 90.0, 9.0, 0.5),
-	Link.new(FigureRig.HAIR_TIP, 60.0, 7.0, 0.5),
-	Link.new(FigureRig.CAPE, 70.0, 9.0, 0.75),
-	Link.new(FigureRig.CAPE_MID, 50.0, 6.5, 0.3),
-	Link.new(FigureRig.CAPE_HEM, 38.0, 5.5, 0.35),
-	Link.new(FigureRig.TAILS, 70.0, 8.0, 0.8),
-]
-var _last_place := Transform3D.IDENTITY
-var _is_placed := false
-var _time := randf() * 20.0
+var _last_place := Vector3.INF
+var _flapping := randf() * 10.0
 
 
-## [param place] is where the figure stands this frame.
-func apply(rig: FigureRig, place: Transform3D, delta: float) -> void:
-	if delta <= 0.0:
-		return
-	var step := minf(delta, 1.0 / 30.0)
-	_time += delta
-	var push := _push(place, delta)
-	for link in _links:
-		link.follow(push + _breeze(link), step)
-		rig.turn(link.joint, Quaternion.from_euler(Vector3(-link.angle.x, 0.0, link.angle.y)), 1.0)
+func _init(look: FigureDefinition) -> void:
+	var blocks: Dictionary[StringName, SpringBoneCollision3D] = {}
+	for joint in BODY:
+		blocks[joint] = _block(joint, look)
+	for sheet in SwayPlan.sheets(look):
+		var blocked_by: Array[SpringBoneCollision3D] = []
+		for joint in sheet.blocked_by:
+			blocked_by.append(blocks[joint])
+		for column in sheet.column_count():
+			hang(sheet, column, look.size, blocked_by)
 
 
-## How movement throws cloth back and sideways.
-func _push(place: Transform3D, delta: float) -> Vector2:
-	var moved := Vector3.ZERO
-	var turned := 0.0
-	if _is_placed:
-		moved = place.basis.inverse() * (place.origin - _last_place.origin) / delta
-		turned = _last_place.basis.z.signed_angle_to(place.basis.z, Vector3.UP) / delta
-		if moved.length() > 40.0: # placed somewhere else, not moved
-			moved = Vector3.ZERO
+## Call every frame, before the figure is drawn.
+func advance(delta: float) -> void:
+	var place := global_position
+	var moved := place.distance_to(_last_place)
+	if moved > TELEPORT:
+		reset()
+		moved = 0.0
 	_last_place = place
-	_is_placed = true
-	var back := clampf(-moved.z * 0.13, -0.05, 1.05) + clampf(-moved.y * 0.09, -0.1, 0.9)
-	return Vector2(minf(back, 1.3), clampf(-moved.x * 0.06 + turned * 0.035, -0.6, 0.6))
+	_flapping += delta
+	blow(Wind.at(place) * WIND_CAUGHT + _flutter(moved / maxf(delta, 0.0001)), delta)
 
 
-func _breeze(link: Link) -> Vector2:
-	var phase := link.stiffness * 0.05
-	return Vector2(0.06 + sin(_time * 1.7 + phase) * WIND, sin(_time * 1.2 + phase * 2.0) * WIND * 0.6)
+func _flutter(speed: float) -> Vector3:
+	return Vector3(sin(_flapping * 13.0), 0.7 * sin(_flapping * 17.0 + 1.0), sin(_flapping * 11.0 + 2.0)) * minf(speed, FASTEST) * FLUTTER
+
+
+func _block(joint: StringName, look: FigureDefinition) -> SpringBoneCollisionCapsule3D:
+	var shape: Array = BODY[joint]
+	var block := SpringBoneCollisionCapsule3D.new()
+	block.name = "Block_" + joint
+	block.height = shape[0] * 2.0 * look.size
+	block.radius = shape[1] * look.bulk * look.size
+	block.bone_name = FigureRig.HIPS if joint == SwayPlan.SKIRT else joint
+	block.position_offset = shape[2] * look.size
+	add_child(block)
+	return block

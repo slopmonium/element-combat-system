@@ -6,7 +6,7 @@ static func add(body: SkinnedBody, look: FigureDefinition) -> void:
 	_add_trunk(body, look)
 	for side: float in [-1.0, 1.0]:
 		var left := side < 0.0
-		_add_leg(body, look, FigureRig.LEG_L if left else FigureRig.LEG_R, FigureRig.SHIN_L if left else FigureRig.SHIN_R)
+		_add_leg(body, look, FigureRig.LEG_L if left else FigureRig.LEG_R, FigureRig.SHIN_L if left else FigureRig.SHIN_R, FigureRig.FOOT_L if left else FigureRig.FOOT_R)
 		_add_arm(body, look, side, FigureRig.ARM_L if left else FigureRig.ARM_R, FigureRig.FORE_L if left else FigureRig.FORE_R)
 
 
@@ -20,11 +20,12 @@ static func _add_trunk(body: SkinnedBody, look: FigureDefinition) -> void:
 	body.rigid(FigureRig.TORSO, PartMesh.new().loft([[0.42, 0.045, 0.046], [0.46, 0.037, 0.04], [0.55, 0.036, 0.042, -0.006]], FigurePaint.skin(look.skin), 12))
 
 
-static func _add_leg(body: SkinnedBody, look: FigureDefinition, leg: StringName, shin: StringName) -> void:
+static func _add_leg(body: SkinnedBody, look: FigureDefinition, leg: StringName, shin: StringName, foot: StringName) -> void:
 	var b := look.bulk
 	var leather := FigurePaint.cloth(look.under.lerp(Color("7a5240"), 0.45))
+	# Slim at the top, where it is under the outfit and would poke through.
 	body.bending(leg, shin, PartMesh.new().loft([
-		[0.05, 0.07 * b, 0.08 * b], [-0.06, 0.082 * b, 0.09 * b], [-0.20, 0.070 * b, 0.077 * b], [-0.34, 0.056 * b, 0.061 * b],
+		[0.04, 0.052 * b, 0.056 * b], [-0.06, 0.066 * b, 0.070 * b], [-0.20, 0.067 * b, 0.072 * b], [-0.34, 0.056 * b, 0.061 * b],
 		[-0.45, 0.047 * b, 0.053 * b, -0.004], [-0.53, 0.047 * b, 0.056 * b, 0.008], [-0.61, 0.05 * b, 0.06 * b, 0.012],
 		[-0.74, 0.038 * b, 0.044 * b, 0.008], [-0.84, 0.031 * b, 0.036 * b],
 	], FigurePaint.cloth(look.under.lightened(0.06)), 14))
@@ -34,7 +35,7 @@ static func _add_leg(body: SkinnedBody, look: FigureDefinition, leg: StringName,
 	boot.loft([[-0.452, 0.045 * b, 0.101, -0.042], [-0.47, 0.045 * b, 0.101, -0.042], [-0.47, 0.002, 0.002, -0.05]], FigurePaint.cloth(look.under.darkened(0.55)), 14)
 	boot.loft([[-0.055, 0.060 * b, 0.069 * b, 0.007], [-0.07, 0.068 * b, 0.078 * b, 0.008], [-0.11, 0.065 * b, 0.075 * b, 0.009], [-0.115, 0.055 * b, 0.065 * b, 0.009]], FigurePaint.cloth(look.cloth.darkened(0.15)), 14)
 	boot.loft([[-0.10, 0.067 * b, 0.077 * b, 0.009], [-0.118, 0.067 * b, 0.077 * b, 0.009]], FigurePaint.metal(look.trim), 14)
-	body.rigid(shin, boot)
+	body.bending(shin, foot, boot, 0.03)
 
 
 static func _add_arm(body: SkinnedBody, look: FigureDefinition, side: float, arm: StringName, fore: StringName) -> void:

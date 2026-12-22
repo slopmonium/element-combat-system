@@ -6,9 +6,8 @@ static var _meshes: Dictionary[FigureDefinition, ArrayMesh] = {}
 
 static func build(look: FigureDefinition, material: Material) -> FigureRig:
 	prepare(look)
-	var rig := FigureRig.new(look.bulk)
+	var rig := FigureRig.new(look)
 	rig.wear(_meshes[look], material)
-	rig.scale = Vector3.ONE * look.size
 	return rig
 
 
@@ -16,7 +15,7 @@ static func build(look: FigureDefinition, material: Material) -> FigureRig:
 static func prepare(look: FigureDefinition) -> void:
 	if _meshes.has(look):
 		return
-	var rig := FigureRig.new(look.bulk)
+	var rig := FigureRig.new(look)
 	_meshes[look] = _mesh(rig, look)
 	rig.free()
 
@@ -28,4 +27,4 @@ static func _mesh(rig: FigureRig, look: FigureDefinition) -> ArrayMesh:
 	HeadBuilder.add(body, look)
 	HairBuilder.add(body, look)
 	WeaponBuilder.add(body, look)
-	return body.mesh()
+	return body.mesh(look.size)

@@ -20,6 +20,10 @@ func _ready() -> void:
 		_add_solid(Vector3(Court.corner_radius() + 2.0, 8.0, 1.0), outward * (Court.APOTHEM + 0.5) + Vector3.UP * 4.0, Court.yaw_of(emblem))
 
 
+func _process(delta: float) -> void:
+	Wind.advance(delta)
+
+
 func watch(compass: Compass) -> void:
 	compass.regime_changed.connect(func(change: RegimeChange) -> void: _show_ruler(change.current))
 	compass.regime_fell.connect(func(_previous: Emblem.Id) -> void: _show_ruler(Emblem.Id.NONE))

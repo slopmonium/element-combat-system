@@ -10,28 +10,28 @@ static func add(body: SkinnedBody, look: FigureDefinition) -> void:
 			body.rigid(FigureRig.HEAD, _placed(_short(look)))
 		FigureDefinition.Hair.LONG:
 			body.rigid(FigureRig.HEAD, _placed(_fringe(look, 9, 0.105, 0.35)))
-			_hang(body, _curtain(look))
+			_hang(body, look, _curtain(look))
 		FigureDefinition.Hair.BUN:
 			body.rigid(FigureRig.HEAD, _placed(_bun(look)))
-			_hang(body, _ribbons())
+			_hang(body, look, _ribbons())
 		FigureDefinition.Hair.WILD:
 			body.rigid(FigureRig.HEAD, _placed(_wild(look)))
-			_hang(body, _mane(look))
+			_hang(body, look, _mane(look))
 		FigureDefinition.Hair.HOOD:
 			if not look.masked:
 				body.rigid(FigureRig.HEAD, _placed(_fringe(look, 8, 0.11, -0.5)))
 			body.rigid(FigureRig.HEAD, _placed(_hood(look)))
 		FigureDefinition.Hair.HELM:
 			body.rigid(FigureRig.HEAD, _placed(_helm(look)))
-			_hang(body, _plume())
+			_hang(body, look, _plume())
 
 
 static func _placed(part: PartMesh) -> PartMesh:
 	return PartMesh.new().merge(part, HeadBuilder.CHIN)
 
 
-static func _hang(body: SkinnedBody, part: PartMesh) -> void:
-	body.hanging(FigureRig.HEAD, [FigureRig.HEAD, FigureRig.HAIR, FigureRig.HAIR_TIP], _placed(part), 0.10)
+static func _hang(body: SkinnedBody, look: FigureDefinition, part: PartMesh) -> void:
+	body.swinging(SwayPlan.find(look, SwayPlan.HAIR), _placed(part))
 
 
 ## A lock's own shade: neighbours differ a little, so the hair has depth.

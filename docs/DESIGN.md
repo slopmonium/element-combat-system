@@ -92,6 +92,14 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 - **Characters:** anime proportions, about six and a half heads tall, with painted faces, cel shading and ink outlines. Enemies wear masks, so allies are the only faces on the field.
 - **Interface:** [Arcane UI](https://github.com/slopmonium/arcane-ui). Gold marks one thing per view.
 
+## Movement and impact
+
+- Every blow has a wind-up, a fast strike and a held follow-through, each with its own silhouette. Weapons are held in two hands where they are heavy enough to need it.
+- A blow that the player deals or takes freezes the world for a few frames: 0.045 s for a light one, 0.09 s for a heavy one, 0.13 s for the last. Light blows in quick succession freeze it only once, so a flurry keeps its pace.
+- The camera is shoved the way a blow goes and then rumbles, more for heavy blows and most when the player is hit. It keeps moving during the freeze.
+- Hair, capes, coats and banners are simulated and share one breeze with the grass and the trees. Heavy blows and reactions push the air.
+- An ultimate's emblem appears over the head, so that it never hides the attack.
+
 ## Graphics
 
 - **Two renderers.** The browser can only run Compatibility, so SDFGI and the like exist only in the Windows and Linux builds, which use Forward+. Browser players see Ultra greyed out, with a link to the download.

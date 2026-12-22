@@ -180,3 +180,17 @@ func test_a_fight_runs_on_its_own() -> void:
 			hurt[0] = true)
 	await _pass_time(20.0)
 	check(hurt[0], "enemies attack the player")
+
+
+func test_a_hit_freezes_the_world_for_a_moment() -> void:
+	await _begin()
+	var enemy := _spawn("grunt", E.FANG, Vector3(0, 0, -1.6))
+	var player := _sandbox.team.active.combatant
+	_sandbox.battle.dealer.deal(player, enemy.combatant, 5.0, HitReport.Kind.HIT)
+	check(Engine.time_scale < 0.1, "frozen")
+	OS.delay_msec(ceili(ImpactFeel.FREEZE_LIGHT * 1000.0) + 10)
+	await tree.process_frame
+	await tree.process_frame
+	check_equal(Engine.time_scale, 1.0, "and over at once")
+	_sandbox.battle.dealer.deal(player, enemy.combatant, 5.0, HitReport.Kind.HIT)
+	check_equal(Engine.time_scale, 1.0, "a flurry freezes it only once")

@@ -11,8 +11,8 @@ func configure(_definition: ActorDefinition, _tint: Color) -> void:
 	pass
 
 
-## Plays a named action over [param seconds]. [param contact] is when it should connect.
-func play_action(_animation: StringName, _seconds: float, _contact: float) -> void:
+## Plays a named action over [param seconds]. [param cues] are the moments its blows land.
+func play_action(_animation: StringName, _seconds: float, _cues: PackedFloat32Array) -> void:
 	pass
 
 
@@ -36,6 +36,12 @@ func set_helpless(_helpless: bool) -> void:
 
 
 func play_defeat() -> void:
+	pass
+
+
+## Shows the body giving way to a blow. [param push] is its direction in the world, about 1
+## long for an ordinary hit.
+func recoil(_push: Vector3) -> void:
 	pass
 
 

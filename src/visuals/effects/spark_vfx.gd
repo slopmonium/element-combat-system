@@ -48,7 +48,7 @@ func _on_dealt(report: HitReport) -> void:
 
 func _on_attack_swung(_attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3) -> void:
 	if hit.arc >= 360.0:
-		_kick_up_dust(origin + forward * hit.forward_offset, 18, hit.reach * 1.8)
+		_kick_up_dust(origin + forward * hit.forward_offset, 12, hit.reach * 2.4)
 
 
 func _on_parried(by: Combatant, attacker: Combatant) -> void:

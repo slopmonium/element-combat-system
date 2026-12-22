@@ -1,10 +1,22 @@
 class_name ImpactFeel
 extends Node
-## Gives blows weight: brief freezes and camera shake.
+## Gives blows weight: the world freezes for a few frames and the camera takes the hit too.
+## Only blows that the player deals or takes count.
+
+## Real seconds the world stands still.
+const FREEZE_LIGHT := 0.045
+const FREEZE_HEAVY := 0.090
+const FREEZE_LAST := 0.130
+const FREEZE_SCHISM := 0.110
+const FREEZE_PARRY := 0.120
+## Light blows closer together than this freeze it only once, so that a flurry keeps its pace.
+const BREATH := 0.14
 
 @export var battle: Battle
 @export var clock: BattleClock
 @export var camera: OrbitCamera
+
+var _last_freeze := -1.0
 
 
 func _ready() -> void:
@@ -28,23 +40,53 @@ func _on_dealt(report: HitReport) -> void:
 	if report.kind != HitReport.Kind.HIT:
 		return
 	if report.victim.faction == Faction.Id.PLAYER:
-		camera.shake(0.9 if report.heavy else 0.45)
+		_take(report)
+	elif report.attacker and report.attacker.faction == Faction.Id.PLAYER:
+		_deal(report)
+
+
+func _deal(report: HitReport) -> void:
+	if report.defeated:
+		_freeze(FREEZE_LAST)
+		_shake(report, 0.75, 1.0)
+		camera.punch(0.05)
 	elif report.heavy:
-		clock.hit_stop(0.075)
-		camera.shake(0.6)
+		_freeze(FREEZE_HEAVY)
+		_shake(report, 0.6, 0.8)
 	else:
-		clock.hit_stop(0.022)
+		_freeze(FREEZE_LIGHT)
+		_shake(report, 0.16, 0.35)
+
+
+func _take(report: HitReport) -> void:
+	_freeze(FREEZE_HEAVY if report.heavy else FREEZE_LIGHT)
+	_shake(report, 1.0 if report.heavy else 0.5, 1.3 if report.heavy else 0.7)
 
 
 func _on_reacted(report: ReactionReport) -> void:
 	if report.definition.family() == ReactionDefinition.Family.SCHISM:
-		clock.hit_stop(0.09)
+		_freeze(FREEZE_SCHISM)
 		camera.shake(1.2)
 		camera.punch(0.08)
 
 
-func _on_parried(_by: Combatant, _attacker: Combatant) -> void:
-	clock.hit_stop(0.1)
+func _on_parried(by: Combatant, attacker: Combatant) -> void:
+	_freeze(FREEZE_PARRY)
 	clock.slow(0.35, 0.55)
 	camera.punch(0.12)
 	camera.shake(0.8)
+	camera.shove(attacker.position - by.position, 1.0)
+
+
+func _shake(report: HitReport, rumble: float, shove: float) -> void:
+	camera.shake(rumble)
+	if report.attacker and report.attacker != report.victim:
+		camera.shove(report.victim.position - report.attacker.position, shove)
+
+
+func _freeze(real_seconds: float) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if real_seconds <= FREEZE_LIGHT and now - _last_freeze < BREATH:
+		return
+	_last_freeze = now
+	clock.freeze(real_seconds)

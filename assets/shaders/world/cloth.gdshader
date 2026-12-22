@@ -3,6 +3,7 @@ render_mode cull_disabled, specular_disabled;
 // A hanging banner in the wind, woven with an emblem.
 
 #include "res://assets/shaders/toon.gdshaderinc"
+#include "res://assets/shaders/wind.gdshaderinc"
 
 uniform vec4 color : source_color = vec4(0.6, 0.5, 0.3, 1.0);
 uniform vec4 thread : source_color = vec4(0.93, 0.87, 0.74, 1.0);
@@ -10,17 +11,18 @@ uniform sampler2D emblem : filter_linear_mipmap, repeat_disable;
 uniform float aspect = 2.0; // height over width
 uniform float glow = 0.0;
 uniform float phase = 0.0;
-uniform float wave = 1.0;
+uniform float wave = 1.0; // less for cloth whose mesh already moves
 
 varying float fold;
 
 void vertex() {
 	float down = UV.y;
 	float swing = sin(TIME * 1.7 + down * 5.0 + UV.x * 1.6 + phase) + 0.5 * sin(TIME * 2.9 + down * 9.0 - UV.x * 3.0 + phase);
+	float strength = wave * wind_gust(MODEL_MATRIX[3].xyz, TIME) * 1.5;
 	fold = swing * down;
-	VERTEX.z += swing * down * 0.085 * wave;
-	VERTEX.x += sin(TIME * 1.1 + phase) * down * down * 0.06 * wave;
-	NORMAL = normalize(vec3(-cos(TIME * 1.7 + down * 5.0 + UV.x * 1.6 + phase) * 0.35 * down, 0.12, 1.0));
+	VERTEX.z += swing * down * 0.085 * strength;
+	VERTEX.x += sin(TIME * 1.1 + phase) * down * down * 0.06 * strength;
+	NORMAL = normalize(NORMAL + vec3(-cos(TIME * 1.7 + down * 5.0 + UV.x * 1.6 + phase) * 0.35 * down, 0.12, 0.0));
 }
 
 void fragment() {

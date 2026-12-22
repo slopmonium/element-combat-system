@@ -39,7 +39,8 @@ func _on_joined(combatant: Combatant) -> void:
 ## Announces an ultimate.
 func _flourish(combatant: Combatant) -> void:
 	var color := EmblemCatalog.color_of(combatant.emblem)
-	effects.sigil(combatant.position + Vector3.UP * 1.5, combatant.emblem, 2.6, 0.9)
+	# Over the head, so that it does not hide what the character does.
+	effects.sigil(combatant.position + Vector3.UP * 2.75, combatant.emblem, 1.1, 0.7)
 	effects.ring(combatant.position, 4.5, color, 0.7)
 	effects.pillar(combatant.position, 0.9, color, Color.WHITE, 0.8)
 

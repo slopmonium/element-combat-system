@@ -36,6 +36,10 @@ static func _upper(body: SkinnedBody, part: PartMesh) -> void:
 	body.bending(FigureRig.HIPS, FigureRig.TORSO, part, 0.09)
 
 
+static func _skirted(body: SkinnedBody, look: FigureDefinition, part: PartMesh) -> void:
+	body.swinging(SwayPlan.find(look, SwayPlan.SKIRT), part)
+
+
 static func _belt(body: SkinnedBody, look: FigureDefinition, height: float, color: Color) -> void:
 	var b := look.bulk
 	var part := PartMesh.new()
@@ -93,8 +97,8 @@ static func _tunic(body: SkinnedBody, look: FigureDefinition) -> void:
 		body.rigid(fore, bracer))
 	# A split skirt with a longer sash.
 	var skirt := [[0.075, 0.107 * b + 0.012, 0.087 * b + 0.012], [0.0, 0.126 * b + 0.018, 0.104 * b + 0.018], [-0.09, 0.158 * b, 0.140 * b], [-0.19, 0.190 * b, 0.172 * b]]
-	body.draped(PartMesh.new().shell(skirt, 16.0, 328.0, cloth, dark, 30, 9, 0.10, 0.028, FigurePaint.tint(0.8)), 0.30)
-	body.draped(PartMesh.new().shell([[0.06, 0.128 * b, 0.112 * b], [-0.10, 0.165 * b, 0.155 * b], [-0.26, 0.19 * b, 0.19 * b], [-0.42, 0.20 * b, 0.215 * b]], 150.0, 46.0, FigurePaint.tint(0.7), FigurePaint.tint(0.4), 8, 5, 0.08), 0.5)
+	_skirted(body, look, PartMesh.new().shell(skirt, 16.0, 328.0, cloth, dark, 30, 9, 0.10, 0.028, FigurePaint.tint(0.8)))
+	_skirted(body, look, PartMesh.new().shell([[0.06, 0.128 * b, 0.112 * b], [-0.10, 0.165 * b, 0.155 * b], [-0.26, 0.19 * b, 0.19 * b], [-0.42, 0.20 * b, 0.215 * b]], 150.0, 46.0, FigurePaint.tint(0.7), FigurePaint.tint(0.4), 8, 5, 0.08))
 	_belt(body, look, 0.08, FigurePaint.cloth(Color("4a3128")))
 
 
@@ -113,8 +117,8 @@ static func _coat(body: SkinnedBody, look: FigureDefinition) -> void:
 	_upper(body, front)
 	_sleeves(body, look, cloth, 0.043 * b)
 	_cuffs(body, look, 0.047 * b)
-	var tails := [[0.09, 0.106 * b + 0.022, 0.086 * b + 0.022], [0.0, 0.128 * b + 0.024, 0.106 * b + 0.024], [-0.14, 0.166 * b, 0.152 * b], [-0.32, 0.205 * b, 0.196 * b, 0.01], [-0.52, 0.232 * b, 0.226 * b, 0.02]]
-	body.draped(PartMesh.new().shell(tails, 26.0, 308.0, cloth, lining, 34, 8, 0.10, 0.028, FigurePaint.metal(look.trim)), 0.62, 0.85)
+	var tails := [[0.09, 0.106 * b + 0.022, 0.086 * b + 0.022], [0.0, 0.128 * b + 0.024, 0.106 * b + 0.024], [-0.10, 0.168 * b, 0.150 * b], [-0.32, 0.212 * b, 0.202 * b, 0.01], [-0.52, 0.238 * b, 0.226 * b, 0.02]]
+	_skirted(body, look, PartMesh.new().shell(tails, 26.0, 308.0, cloth, lining, 34, 8, 0.10, 0.028, FigurePaint.metal(look.trim)))
 	_belt(body, look, 0.085, FigurePaint.cloth(look.under.darkened(0.2)))
 
 
@@ -140,9 +144,9 @@ static func _robe(body: SkinnedBody, look: FigureDefinition) -> void:
 		body.rigid(fore, PartMesh.new().shell(bell, 0.0, 359.0, cloth, FigurePaint.tint(0.6), 18, 0, 0.0, 0.018, FigurePaint.metal(look.trim))))
 	# An open overskirt on a pleated one.
 	var skirt := [[0.10, 0.100 * b, 0.084 * b], [0.02, 0.128 * b, 0.108 * b], [-0.16, 0.165 * b, 0.155 * b], [-0.42, 0.205 * b, 0.200 * b], [-0.74, 0.245 * b, 0.245 * b]]
-	body.draped(PartMesh.new().pleated(skirt, pale, 14, 0.09, 42), 0.85, 0.72)
+	_skirted(body, look, PartMesh.new().pleated(skirt, pale, 14, 0.09, 42))
 	var over := [[0.10, 0.100 * b + 0.012, 0.084 * b + 0.012], [0.02, 0.134 * b, 0.114 * b], [-0.16, 0.188 * b, 0.178 * b], [-0.40, 0.236 * b, 0.232 * b, 0.01], [-0.68, 0.275 * b, 0.28 * b, 0.02]]
-	body.draped(PartMesh.new().shell(over, 30.0, 300.0, cloth, FigurePaint.tint(0.5), 36, 10, 0.08, 0.04, FigurePaint.tint(0.8)), 0.85, 0.72)
+	_skirted(body, look, PartMesh.new().shell(over, 30.0, 300.0, cloth, FigurePaint.tint(0.5), 36, 10, 0.08, 0.04, FigurePaint.tint(0.8)))
 	_belt(body, look, 0.10, FigurePaint.tint(0.7))
 
 
@@ -183,12 +187,12 @@ static func _plate(body: SkinnedBody, look: FigureDefinition) -> void:
 		body.rigid(shin, greave)
 	# Hip plates over a cloth skirt, open in front and long behind.
 	var skirt := [[0.09, 0.106 * b + 0.012, 0.086 * b + 0.012], [0.0, 0.132 * b, 0.110 * b], [-0.14, 0.162 * b, 0.146 * b], [-0.34, 0.200 * b, 0.190 * b, 0.01], [-0.56, 0.225 * b, 0.225 * b, 0.02]]
-	body.draped(PartMesh.new().shell(skirt, 58.0, 244.0, cloth, FigurePaint.tint(0.5), 30, 8, 0.09, 0.028, FigurePaint.metal(look.trim)), 0.65, 0.8)
+	_skirted(body, look, PartMesh.new().shell(skirt, 58.0, 244.0, cloth, FigurePaint.tint(0.5), 30, 8, 0.09, 0.028, FigurePaint.metal(look.trim)))
 	for side: float in [-1.0, 1.0]:
 		var plate := [[0.055, 0.124 * b + 0.014, 0.100 * b + 0.018], [-0.02, 0.150 * b + 0.008, 0.128 * b + 0.008], [-0.14, 0.176 * b, 0.156 * b], [-0.19, 0.180 * b, 0.160 * b]]
-		body.draped(PartMesh.new().shell(plate, 90.0 * side - 36.0, 72.0, steel, cloth, 8, 0, 0.0, 0.018, gold), 0.5, 0.7)
+		_skirted(body, look, PartMesh.new().shell(plate, 90.0 * side - 36.0, 72.0, steel, cloth, 8, 0, 0.0, 0.018, gold))
 	var tabard := [[0.07, 0.12 * b, 0.092 * b + 0.022], [-0.06, 0.15 * b, 0.128 * b], [-0.24, 0.17 * b, 0.150 * b], [-0.44, 0.18 * b, 0.165 * b]]
-	body.draped(PartMesh.new().shell(tabard, -24.0, 48.0, FigurePaint.tint(0.8), FigurePaint.tint(0.45), 8, 0, 0.0, 0.028, gold), 0.55, 0.8)
+	_skirted(body, look, PartMesh.new().shell(tabard, -24.0, 48.0, FigurePaint.tint(0.8), FigurePaint.tint(0.45), 8, 0, 0.0, 0.028, gold))
 	_belt(body, look, 0.085, FigurePaint.cloth(look.under.darkened(0.2)))
 
 
@@ -200,7 +204,7 @@ static func _scarf(body: SkinnedBody, look: FigureDefinition) -> void:
 	var ends := PartMesh.new()
 	for side: float in [-1.0, 1.0]:
 		ends.strand(Vector3(0.03 * side, 0.46, 0.085), Vector3(0.075 * side, 0.22, 0.165), Vector3(0.055 * side, -0.10 - 0.06 * side, 0.15), 0.034, FigurePaint.tint(0.9 if side > 0.0 else 0.78), Vector3(0, 0, 1), 0.16, 0.75)
-	body.hanging(FigureRig.TORSO, [FigureRig.TORSO, FigureRig.CAPE, FigureRig.CAPE_MID], ends, 0.10)
+	body.swinging(SwayPlan.find(look, SwayPlan.SCARF), ends)
 
 
 ## Tufts of fur around the shoulders.
@@ -220,9 +224,8 @@ static func _fur(body: SkinnedBody, look: FigureDefinition) -> void:
 
 static func _cape(body: SkinnedBody, look: FigureDefinition) -> void:
 	var b := look.bulk
-	var rows := [[0.455, 0.085 * b, 0.070 * b, 0.010], [0.42, 0.150 * b, 0.102 * b, 0.012], [0.32, 0.178 * b, 0.128 * b, 0.014], [0.12, 0.196 * b, 0.146 * b, 0.022], [-0.12, 0.215 * b, 0.165 * b, 0.034], [-0.36, 0.236 * b, 0.184 * b, 0.048], [-0.58, 0.252 * b, 0.200 * b, 0.060]]
-	var chain: Array[StringName] = [FigureRig.TORSO, FigureRig.CAPE, FigureRig.CAPE_MID, FigureRig.CAPE_HEM]
-	body.hanging(FigureRig.TORSO, chain, PartMesh.new().shell(rows, 98.0, 164.0, FigurePaint.tint(0.84), FigurePaint.tint(0.5), 26, 7, 0.10, 0.045, FigurePaint.metal(look.trim)), 0.14)
+	var rows := [[0.455, 0.085 * b, 0.070 * b, 0.010], [0.42, 0.150 * b, 0.102 * b, 0.012], [0.32, 0.178 * b, 0.128 * b, 0.014], [0.12, 0.196 * b, 0.146 * b, 0.022], [-0.12, 0.222 * b, 0.190 * b, 0.034], [-0.36, 0.250 * b, 0.222 * b, 0.048], [-0.58, 0.268 * b, 0.238 * b, 0.060]]
+	body.swinging(SwayPlan.find(look, SwayPlan.CAPE), PartMesh.new().shell(rows, 98.0, 164.0, FigurePaint.tint(0.84), FigurePaint.tint(0.5), 26, 7, 0.10, 0.045, FigurePaint.metal(look.trim)))
 	var clasps := PartMesh.new()
 	for side: float in [-1.0, 1.0]:
 		clasps.ball(0.020, FigurePaint.metal(look.trim), Vector3(0.108 * b * side, 0.425, -0.045), Vector3(1, 1, 0.6))

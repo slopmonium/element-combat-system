@@ -2,43 +2,66 @@ class_name FigureVisual
 extends ActorVisual
 ## The built-in look: a figure assembled and animated in code.
 
-const RESPONSE := 26.0
-const STRIDE := 10.5
+const INTO_ACTION := 0.06
+const OUT_OF_ACTION := 0.20
+const DEFEAT_SECONDS := 1.0
+## A struck figure trembles for this long, even while time stands still.
+const TREMBLE_SECONDS := 0.10
+const TREMBLE_WIDTH := 0.035
 
 var _rig: FigureRig
-var _rest: Dictionary = {}
-var _clip: PoseClip
-var _clip_time := 0.0
-var _clip_length := 1.0
-var _clip_contact := 0.5
-var _action_speed := 1.0
-var _pace := 0.0
-var _airborne := false
-var _helpless := false
-var _defeated := false
-var _phase := 0.0
-var _breath := randf() * TAU
+var _solver: PoseSolver
+var _sway: FigureSway
 var _material: FigureMaterial
-var _sway := FigureSway.new()
+var _bearing: Bearing
+var _inertia := Inertia.new()
+var _weapon: FigureDefinition.Weapon
+var _size := 1.0
+var _defeated := false
+
+var _clip: PoseClip
+var _elapsed := 0.0
+var _cues: PackedFloat32Array = []
+var _length := 1.0
+var _action_speed := 1.0
+
+var _shown: FigurePose
+var _before: FigurePose
+var _change_left := 0.0
+var _change_length := 1.0
+var _tremble := Vector3.ZERO
+var _tremble_left := 0.0
+var _tremble_time := Stopwatch.new()
 
 
 func configure(definition: ActorDefinition, tint: Color) -> void:
 	var look := definition.figure if definition.figure else FigureDefinition.new()
+	var stance := PoseLibrary.stance_for(look.weapon)
+	_weapon = look.weapon
+	_size = look.size
 	_material = FigureMaterial.new(look, tint)
 	_rig = FigureBuilder.build(look, _material)
+	_solver = PoseSolver.new(_rig, stance.fit)
+	_bearing = Bearing.new(stance)
+	_shown = stance.ready
+	_solver.apply(_shown)
 	add_child(_rig)
-	_rest = PoseLibrary.rest_for(look.weapon)
-	_pose(_locomotion(), 1.0)
+	_sway = FigureSway.new(look)
+	_rig.add_child(_sway)
 
 
-func play_action(animation: StringName, seconds: float, contact: float) -> void:
-	_clip = PoseLibrary.find(animation)
-	_clip_time = 0.0
-	_clip_length = seconds
-	_clip_contact = clampf(contact, 0.02, seconds - 0.02)
+func play_action(animation: StringName, seconds: float, cues: PackedFloat32Array) -> void:
+	_begin_change(minf(INTO_ACTION, cues[0] * 0.4 if not cues.is_empty() else INTO_ACTION))
+	_clip = PoseLibrary.find(animation, _weapon)
+	_elapsed = 0.0
+	_length = seconds
+	_cues = cues
 
 
 func stop_action() -> void:
+	if _clip == null or _defeated:
+		return
+	_begin_change(OUT_OF_ACTION)
 	_clip = null
 
 
@@ -47,98 +70,66 @@ func set_action_speed(speed: float) -> void:
 
 
 func set_motion(pace: float, airborne: bool) -> void:
-	_pace = pace
-	_airborne = airborne
+	_bearing.is_walking = pace > 0.06
+	_bearing.airborne = airborne
 
 
 func set_helpless(helpless: bool) -> void:
-	_helpless = helpless
+	_bearing.reeling = helpless
 
 
 func play_defeat() -> void:
+	play_action(&"defeat", DEFEAT_SECONDS, [])
+	_action_speed = 1.0
 	_defeated = true
-	_clip = null
-	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_property(_rig, "rotation:x", PI / 2.0, 0.45)
-	tween.parallel().tween_property(_rig, "position:y", 0.2, 0.45)
 
 
 func flash(color: Color, seconds: float) -> void:
 	_material.flash(color, seconds)
 
 
+func recoil(push: Vector3) -> void:
+	var local := global_basis.orthonormalized().inverse() * push
+	_inertia.take_blow(local)
+	_tremble = local.normalized() * TREMBLE_WIDTH * minf(push.length(), 1.5)
+	_tremble_left = TREMBLE_SECONDS
+
+
 func _process(delta: float) -> void:
-	if _rig == null:
+	if _rig == null or not is_visible_in_tree():
 		return
 	_material.advance(delta, _defeated)
-	_breath += delta * 2.2
-	_phase = fmod(_phase + delta * STRIDE * maxf(_pace, 0.4), TAU)
-	_pose(_current_pose(delta), 1.0 - exp(-RESPONSE * delta))
-	_sway.apply(_rig, global_transform, delta)
+	_inertia.observe(global_transform, delta)
+	_shown = _changing(_wanted(delta), delta)
+	_solver.apply(_inertia.applied(_shown))
+	_rig.position = _trembling(_tremble_time.lap())
+	_sway.advance(delta)
 
 
-func _current_pose(delta: float) -> Dictionary:
-	if _defeated:
-		return { &"arm_r": Vector3(0, 0, 60), &"arm_l": Vector3(0, 0, -60) }
-	if _helpless:
-		return _dazed()
-	if _clip:
-		_clip_time += delta * _action_speed
-		return _clip.sample(_clip_progress(), _rest)
-	return _airborne_pose() if _airborne else _locomotion()
+func _wanted(delta: float) -> FigurePose:
+	var idle := _bearing.pose(_inertia.velocity / _size, delta)
+	if _clip == null or (_bearing.reeling and not _defeated):
+		return idle
+	_elapsed += delta * _action_speed
+	return _clip.sample(_clip.progress(_elapsed, _cues, _length))
 
 
-## Stretches the clip so its contact key falls on the ability's first cue.
-func _clip_progress() -> float:
-	if _clip_time <= _clip_contact:
-		return _clip_time / _clip_contact * PoseClip.CONTACT
-	var after := (_clip_time - _clip_contact) / (_clip_length - _clip_contact)
-	return minf(PoseClip.CONTACT + after * (1.0 - PoseClip.CONTACT), 1.0)
+func _begin_change(seconds: float) -> void:
+	_before = _shown.unwound()
+	_change_length = maxf(seconds, 0.01)
+	_change_left = _change_length
 
 
-func _locomotion() -> Dictionary:
-	var pose := _rest.duplicate()
-	var lean: Vector3 = pose.get(&"torso", Vector3.ZERO)
-	if _pace < 0.08:
-		pose[&"torso"] = lean + Vector3(sin(_breath) * 1.6, 0, 0)
-		pose[&"leg_l"] = Vector3(8, 0, -4)
-		pose[&"shin_l"] = Vector3(-10, 0, 0)
-		pose[&"leg_r"] = Vector3(-8, 0, 4)
-		pose[&"shin_r"] = Vector3(-6, 0, 0)
-		return pose
-	var stride := minf(_pace, 1.3)
-	var swing := sin(_phase)
-	pose[&"torso"] = lean + Vector3(-11 * stride, swing * 9 * stride, 0)
-	pose[&"leg_l"] = Vector3(swing * 46 * stride, 0, 0)
-	pose[&"leg_r"] = Vector3(-swing * 46 * stride, 0, 0)
-	pose[&"shin_l"] = Vector3(-14 - maxf(-cos(_phase), 0.0) * 72 * stride, 0, 0)
-	pose[&"shin_r"] = Vector3(-14 - maxf(cos(_phase), 0.0) * 72 * stride, 0, 0)
-	pose[&"arm_l"] = (pose[&"arm_l"] as Vector3) + Vector3(-swing * 32 * stride, 0, 0)
-	pose[&"arm_r"] = (pose[&"arm_r"] as Vector3) + Vector3(swing * 22 * stride, 0, 0)
-	pose[&"lift"] = Vector3(0, absf(cos(_phase)) * 0.06 * stride - 0.03, 0)
-	return pose
+## Carries over from what was shown before.
+func _changing(wanted: FigurePose, delta: float) -> FigurePose:
+	if _change_left <= 0.0:
+		return wanted
+	_change_left -= delta
+	return _before.blended(wanted, smoothstep(0.0, 1.0, 1.0 - maxf(_change_left, 0.0) / _change_length))
 
 
-func _airborne_pose() -> Dictionary:
-	return _rest.merged({
-		&"leg_l": Vector3(48, 0, 0), &"shin_l": Vector3(-70, 0, 0),
-		&"leg_r": Vector3(-8, 0, 0), &"shin_r": Vector3(-50, 0, 0),
-		&"arm_l": Vector3(30, 0, -70), &"arm_r": Vector3(30, 0, 60),
-	}, true)
-
-
-func _dazed() -> Dictionary:
-	return {
-		&"lift": Vector3(0, -0.12, 0), &"torso": Vector3(-24, 0, sin(_breath * 2.0) * 7.0),
-		&"head": Vector3(-28, 0, sin(_breath * 2.0 + 0.8) * 10.0),
-		&"arm_l": Vector3(26, 0, -6), &"arm_r": Vector3(26, 0, 6),
-		&"leg_l": Vector3(26, 0, -6), &"shin_l": Vector3(-44, 0, 0),
-		&"leg_r": Vector3(14, 0, 6), &"shin_r": Vector3(-36, 0, 0),
-	}
-
-
-func _pose(pose: Dictionary, weight: float) -> void:
-	for joint in FigureRig.POSED:
-		var degrees: Vector3 = pose.get(joint, Vector3.ZERO)
-		_rig.turn(joint, Quaternion.from_euler(degrees * PI / 180.0), weight)
-	_rig.lift_hips(pose.get(PoseClip.LIFT, Vector3.ZERO), weight)
+func _trembling(delta: float) -> Vector3:
+	if _tremble_left <= 0.0:
+		return Vector3.ZERO
+	_tremble_left -= delta
+	return _tremble * sin(_tremble_left * 190.0) * maxf(_tremble_left, 0.0) / TREMBLE_SECONDS

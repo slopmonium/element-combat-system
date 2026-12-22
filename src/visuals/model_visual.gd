@@ -30,7 +30,7 @@ func configure(_definition: ActorDefinition, _tint: Color) -> void:
 	_flash_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
 
-func play_action(animation: StringName, seconds: float, _contact: float) -> void:
+func play_action(animation: StringName, seconds: float, _cues: PackedFloat32Array) -> void:
 	var clip: StringName = action_clips.get(animation, animation)
 	if not animation_player.has_animation(clip):
 		return

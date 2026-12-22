@@ -4,6 +4,7 @@ render_mode cull_disabled, specular_disabled;
 // INSTANCE_CUSTOM.r is a random number and .g makes it a flower.
 
 #include "res://assets/shaders/toon.gdshaderinc"
+#include "res://assets/shaders/wind.gdshaderinc"
 
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform vec4 root : source_color = vec4(0.33, 0.40, 0.19, 1.0);
@@ -19,10 +20,10 @@ void vertex() {
 	along = COLOR.r;
 	kind = INSTANCE_CUSTOM.rg;
 	patches = textureLod(noise, origin.xz * 0.05, 0.0).r;
-	float gust = textureLod(noise, origin.xz * 0.022 + vec2(TIME * 0.045, TIME * 0.02), 0.0).r;
-	float bend = (gust * 1.1 - 0.35 + sin(TIME * 2.6 + kind.x * 6.28) * 0.07) * along * along;
-	vec3 push = (inverse(MODEL_MATRIX) * vec4(bend * 0.5, -abs(bend) * 0.14, bend * 0.28, 0.0)).xyz;
-	VERTEX += push;
+	float give = (0.24 + 0.08 * kind.x) * along * along;
+	vec3 lean = wind_lean(origin + kind.x, TIME) * give;
+	lean.y = -length(lean) * 0.25;
+	VERTEX += (inverse(MODEL_MATRIX) * vec4(lean, 0.0)).xyz;
 	NORMAL = normalize((inverse(MODEL_MATRIX) * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
 }
 

@@ -1,19 +1,25 @@
 shader_type spatial;
 render_mode specular_disabled;
-// Cut stone and rock: painted grain, worn light edges, moss where it faces up.
+// Cut stone, rock and bark: painted grain, worn light edges, moss where it faces up.
 
 #include "res://assets/shaders/toon.gdshaderinc"
+#include "res://assets/shaders/wind.gdshaderinc"
 
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform vec4 moss : source_color = vec4(0.52, 0.56, 0.27, 1.0);
 uniform float mossiness = 0.55;
 uniform float grain = 0.22;
+uniform float give = 0.0; // how far it leans in the wind, for each metre of height squared
 
 varying vec3 world;
 varying vec3 facing;
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (give > 0.0) {
+		vec3 lean = wind_lean(world, TIME) * give * VERTEX.y * VERTEX.y;
+		VERTEX += transpose(mat3(MODEL_MATRIX)) * lean / length(MODEL_MATRIX[1].xyz);
+	}
 	NORMAL = normalize(NORMAL);
 	facing = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }

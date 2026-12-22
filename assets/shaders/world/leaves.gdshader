@@ -2,8 +2,10 @@ shader_type spatial;
 render_mode cull_disabled, specular_disabled;
 // Clumps of leaves that face the camera but are lit as one round canopy, so that a tree
 // reads as soft painted masses. INSTANCE_CUSTOM.rgb is the direction out of the canopy.
+// COLOR.r is how far its branch gives way to the wind, for a clump of size 1.
 
 #include "res://assets/shaders/toon.gdshaderinc"
+#include "res://assets/shaders/wind.gdshaderinc"
 
 uniform sampler2D leaves : filter_linear_mipmap, repeat_disable;
 uniform vec4 shade : source_color = vec4(0.72, 0.30, 0.38, 1.0);
@@ -17,11 +19,12 @@ void vertex() {
 	float size = length(MODEL_MATRIX[0].xyz);
 	outward = normalize(INSTANCE_CUSTOM.rgb * 2.0 - 1.0);
 	depth = INSTANCE_CUSTOM.a;
-	float sway = sin(TIME * 1.1 + origin.x * 0.7 + origin.z) * 0.10;
-	float turn = INSTANCE_CUSTOM.a * 40.0 + sway * 0.6;
+	vec3 lean = wind_lean(origin, TIME);
+	float rustle = sin(TIME * 3.1 + dot(origin, vec3(1.7, 2.3, 1.1))) * dot(lean, WIND_TOWARD);
+	float turn = INSTANCE_CUSTOM.a * 40.0 + rustle * 0.07;
 	mat2 spin = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn)));
 	vec2 corner = spin * VERTEX.xy * size;
-	vec3 at = origin + INV_VIEW_MATRIX[0].xyz * corner.x + INV_VIEW_MATRIX[1].xyz * corner.y + vec3(sway * 0.5, 0.0, sway * 0.3);
+	vec3 at = origin + INV_VIEW_MATRIX[0].xyz * corner.x + INV_VIEW_MATRIX[1].xyz * corner.y + lean * COLOR.r * size + vec3(0.0, rustle * 0.02 * size, 0.0);
 	MODELVIEW_MATRIX = VIEW_MATRIX;
 	VERTEX = at;
 	NORMAL = outward;

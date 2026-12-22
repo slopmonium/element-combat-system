@@ -33,7 +33,11 @@ Dependencies point downward only.
 - Never use `[editable path=...]` in a scene. Exporting writes layout resets onto the inner nodes, so the build breaks while the editor looks fine. Give the inner scene's root exports instead, as `Hud` does.
 - Enemies and players share the same combat code. Differences go in data, such as `AfflictEffect.player_status`.
 - The interface follows Arcane UI. Colours and fonts come from the tokens in `src/ui/arcane/arcane.gd`, never from hex values in a widget. After changing a token or `arcane_theme.gd`, run `godot --headless --path . --script res://tools/sync_theme.gd`. Gold is for the one main action of a view, highlights are tinted rather than solid, and numbers use the mono font.
-- Everything seen is built in code: `src/visuals/shapes/PartMesh` makes shapes, `src/visuals/figure` the characters, `src/arena/scenery` the world. A mesh's vertex alpha says what a surface is made of: use `FigurePaint` for figures.
+- Everything seen is built in code: `src/visuals/shapes/PartMesh` makes shapes, `src/visuals/figure` the characters, `src/arena/scenery` the world. What floats gets a `Hover` child. A mesh's vertex alpha says what a surface is made of: use `FigurePaint` for figures.
+- A figure's actions are `PoseClip`s in `src/visuals/figure/posing`: places for hands, feet and weapon, which `PoseSolver` turns into joints. A clip's `beats` land on the ability's cues. An ability with several blows needs a clip with as many beats.
+- Loose cloth and hair is a `SwaySheet` that a `SwaySimulator` swings, for figures (`SwayPlan`) and scenery (`Banner`) alike. Layers over each other need different `thickness`, or they poke through.
+- Everything the air moves asks the same breeze: `Wind` in scripts, `wind.gdshaderinc` in shaders. Keep their formulas equal.
+- What goes on during a freeze (`BattleClock.freeze`), such as camera shake, measures time with a `Stopwatch`. `delta / Engine.time_scale` is wrong on the frame a freeze begins.
 - Emblem colours are never baked into figure meshes. Tinted parts hold a brightness and the shader applies the tint, so a mesh is built once per look.
 - Shaders that should react to the ruler read the globals `regime_color` and `regime_strength`, set by `RegimeMood`.
 - Light and shade come from `toon()` in `assets/shaders/toon.gdshaderinc`. The arena is bright, so effects need saturated colour and a dark edge, not white glow.

@@ -2,6 +2,8 @@ class_name BattleClock
 extends Node
 ## Owns Engine.time_scale. Overlapping requests resolve to the slowest one.
 
+const FROZEN := 0.02
+
 var _requests: Array[Vector2] = [] # x: scale, y: real time it ends, in seconds
 
 
@@ -18,9 +20,9 @@ func slow(scale: float, real_seconds: float) -> void:
 	_apply()
 
 
-## A near-freeze that gives a hit weight.
-func hit_stop(real_seconds: float) -> void:
-	slow(0.04, real_seconds)
+## Holds the world almost still, which gives a hit weight.
+func freeze(real_seconds: float) -> void:
+	slow(FROZEN, real_seconds)
 
 
 func _process(_delta: float) -> void:

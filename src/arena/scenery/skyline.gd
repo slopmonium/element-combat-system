@@ -70,6 +70,8 @@ func _add_island(place: Vector4, index: int) -> void:
 	var island := Node3D.new()
 	island.position = Vector3(sin(angle) * place.y, place.z, -cos(angle) * place.y)
 	add_child(island)
+	# The larger, the slower. Rising and falling further makes up for the distance.
+	island.add_child(Hover.new(place.w * 0.11, 7.0 + place.w * 0.28, 0.9, index * 2.4))
 	var shape := IslandShape.new(place.w, place.w * 1.25, 40 + index)
 	_place(shape.turf(), WorldMaterial.of(WorldMaterial.GROUND), Vector3.ZERO, island)
 	_place(shape.rock(), WorldMaterial.stone(0.4), Vector3.ZERO, island)

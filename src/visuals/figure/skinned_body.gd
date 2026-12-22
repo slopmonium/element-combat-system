@@ -30,32 +30,9 @@ func bending(joint: StringName, child: StringName, part: PartMesh, reach := 0.05
 		return { joint: 1.0 - share, child: share })
 
 
-## Hangs down a chain of joints, passing from one to the next.
-func hanging(joint: StringName, chain: Array[StringName], part: PartMesh, reach := 0.12) -> void:
-	var from := _rig.origin_of(joint).y
-	_append(joint, part, func(at: Vector3) -> Dictionary:
-		var result := {}
-		var left := 1.0
-		for index in range(chain.size() - 1, 0, -1):
-			var share := left * smoothstep(-reach, reach, _rig.origin_of(chain[index]).y - from - at.y)
-			result[chain[index]] = share
-			left -= share
-		result[chain[0]] = left
-		return result)
-
-
-## Hangs from the hips over both legs, which push it as they move. What is behind swings.
-func draped(part: PartMesh, length: float, push := 0.8) -> void:
-	_append(FigureRig.HIPS, part, func(at: Vector3) -> Dictionary:
-		var down := smoothstep(0.02, 1.0, (0.05 - at.y) / length) * push
-		var behind := smoothstep(0.02, 0.12, at.z) * 0.75
-		var right := smoothstep(-0.09, 0.09, at.x)
-		return {
-			FigureRig.HIPS: 1.0 - down,
-			FigureRig.TAILS: down * behind,
-			FigureRig.LEG_R: down * (1.0 - behind) * right,
-			FigureRig.LEG_L: down * (1.0 - behind) * (1.0 - right),
-		})
+## Swings with a sheet of hair or cloth.
+func swinging(sheet: SwaySheet, part: PartMesh) -> void:
+	_append(sheet.root, part, sheet.weigh)
 
 
 ## Like [method rigid], and lays the face texture over it with [param unwrap].
@@ -66,10 +43,14 @@ func painted(joint: StringName, part: PartMesh, unwrap: Callable) -> void:
 		_uvs[first + index] = unwrap.call(part.vertices[index])
 
 
-func mesh() -> ArrayMesh:
+## [param size] scales the whole figure.
+func mesh(size: float) -> ArrayMesh:
+	var vertices := _all.vertices.duplicate()
+	for index in vertices.size():
+		vertices[index] *= size
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = _all.vertices
+	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = _all.normals
 	arrays[Mesh.ARRAY_COLOR] = _all.colors
 	arrays[Mesh.ARRAY_TEX_UV] = _uvs

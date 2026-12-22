@@ -58,23 +58,17 @@ static func _slab(bottom_width: float, top_width: float, bottom_depth: float, to
 	return part
 
 
-func _banner(emblem: Emblem.Id) -> MeshInstance3D:
-	var cloth := QuadMesh.new()
-	cloth.size = BANNER
-	cloth.subdivide_width = 5
-	cloth.subdivide_depth = 12
+func _banner(emblem: Emblem.Id) -> Banner:
 	var material := WorldMaterial.of(CLOTH)
 	material.set_shader_parameter(&"color", EmblemCatalog.color_of(emblem).darkened(0.22))
 	material.set_shader_parameter(&"emblem", EmblemGlyph.texture(emblem))
 	material.set_shader_parameter(&"aspect", BANNER.y / BANNER.x)
 	material.set_shader_parameter(&"phase", emblem * 1.7)
 	material.set_shader_parameter(&"glow", 0.0)
+	material.set_shader_parameter(&"wave", 0.25)
 	_banners[emblem] = material
-	var banner := MeshInstance3D.new()
-	banner.mesh = cloth
-	banner.material_override = material
-	banner.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-	banner.position = Vector3(0, 6.35 - BANNER.y / 2.0, -0.78)
+	var banner := Banner.new(BANNER, material, 0.20)
+	banner.position = Vector3(0, 6.35, -0.78)
 	banner.rotation.y = PI
 	return banner
 

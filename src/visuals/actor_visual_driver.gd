@@ -1,8 +1,13 @@
 class_name ActorVisualDriver
 extends Node
 ## Watches an actor and tells its visual what to show. Neither knows the other.
+##
+## The visual follows the actor from outside the physics step, so that hair and cloth see
+## smooth movement at any frame rate.
 
 const HIT_FLASH := Color(1.0, 1.0, 1.0, 0.75)
+const LIGHT_BLOW := 0.7
+const HEAVY_BLOW := 1.5
 
 @export var actor: Actor
 @export var fallback_visual: PackedScene
@@ -17,17 +22,23 @@ func _ready() -> void:
 func _on_prepared() -> void:
 	var scene := actor.definition.visual if actor.definition.visual else fallback_visual
 	visual = scene.instantiate()
+	visual.top_level = true
+	visual.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	actor.add_child(visual)
+	visual.global_transform = actor.global_transform
 	visual.configure(actor.definition, EmblemCatalog.color_of(actor.combatant.emblem))
 	actor.abilities.started.connect(_on_ability_started)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())
-	actor.combatant.hit_taken.connect(func(_report: HitReport) -> void: visual.flash(HIT_FLASH, 0.09))
+	actor.combatant.hit_taken.connect(_on_hit_taken)
 	actor.fell.connect(func() -> void: visual.play_defeat())
 
 
 func _process(_delta: float) -> void:
-	if visual == null or not actor.combatant.on_field:
+	if visual == null:
+		return
+	visual.global_transform = actor.get_global_transform_interpolated()
+	if not actor.combatant.on_field:
 		return
 	visual.set_action_speed(actor.combatant.stats.value(Stat.Id.ATTACK_SPEED))
 	visual.set_motion(
@@ -38,9 +49,21 @@ func _process(_delta: float) -> void:
 
 func _on_ability_started(use: AbilityUse) -> void:
 	var ability := use.ability
-	var contact := ability.duration * 0.5
-	if not ability.cues.is_empty():
-		contact = INF
-		for cue in ability.cues:
-			contact = minf(contact, cue.time)
-	visual.play_action(ability.animation, ability.duration, contact)
+	var cues: PackedFloat32Array = []
+	for cue in ability.cues:
+		if not cues.has(cue.time):
+			cues.append(cue.time)
+	cues.sort()
+	visual.play_action(ability.animation, ability.duration, cues)
+
+
+func _on_hit_taken(report: HitReport) -> void:
+	visual.flash(HIT_FLASH, 0.09)
+	if report.kind == HitReport.Kind.BURN:
+		return
+	var away := Vector3.ZERO
+	if report.attacker and report.attacker != report.victim:
+		away = (report.victim.position - report.attacker.position) * Vector3(1, 0, 1)
+	if away.is_zero_approx():
+		away = actor.global_basis.z
+	visual.recoil(away.normalized() * (HEAVY_BLOW if report.heavy else LIGHT_BLOW))

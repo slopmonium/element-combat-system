@@ -5,6 +5,8 @@ extends Node3D
 const LEAVES := preload("res://assets/shaders/world/leaves.gdshader")
 const CLUMP: Texture2D = preload("res://assets/textures/leaves.png")
 const BARK := Color("6d5260", 0.0)
+## How far it leans in the wind, for each metre of height squared.
+const GIVE := 0.0065
 
 var _chance := RandomNumberGenerator.new()
 
@@ -13,7 +15,9 @@ func _init(seed: int, clumps := 110) -> void:
 	_chance.seed = seed
 	var wood := PartMesh.new()
 	var masses := _grow(wood)
-	add_child(wood.build(WorldMaterial.stone(0.0)))
+	var bark := WorldMaterial.stone(0.0)
+	bark.set_shader_parameter(&"give", GIVE)
+	add_child(wood.build(bark))
 	add_child(_canopy(masses, clumps))
 
 
@@ -39,6 +43,7 @@ func _canopy(masses: Array[Vector4], clumps: int) -> MultiMeshInstance3D:
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.use_custom_data = true
+	many.use_colors = true
 	var card := QuadMesh.new()
 	card.size = Vector2.ONE * 1.0
 	many.mesh = card
@@ -48,7 +53,9 @@ func _canopy(masses: Array[Vector4], clumps: int) -> MultiMeshInstance3D:
 		var out := Vector3(_chance.randfn(), _chance.randfn() * 0.8 + 0.15, _chance.randfn()).normalized()
 		var at := Vector3(mass.x, mass.y, mass.z) + out * mass.w * _chance.randf_range(0.55, 0.95) * Vector3(1, 0.72, 1)
 		var outward := (out + (at - middle).normalized()).normalized()
-		many.set_instance_transform(index, Transform3D(Basis.from_scale(Vector3.ONE * _chance.randf_range(1.3, 2.0)), at))
+		var size := _chance.randf_range(1.3, 2.0)
+		many.set_instance_transform(index, Transform3D(Basis.from_scale(Vector3.ONE * size), at))
+		many.set_instance_color(index, Color(GIVE * at.y * at.y / size, 0, 0))
 		many.set_instance_custom_data(index, Color(outward.x * 0.5 + 0.5, outward.y * 0.5 + 0.5, outward.z * 0.5 + 0.5, clampf((at.y - middle.y) * 0.3 + 0.5, 0.0, 1.0)))
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = many
