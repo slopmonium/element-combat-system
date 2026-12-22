@@ -2,6 +2,9 @@ class_name CombatantRegistry
 extends RefCounted
 ## Knows who is in the fight and answers questions about who stands where.
 
+## Whoever is this much higher or lower is on another storey, and not within reach of anything.
+const STOREY := 7.0
+
 var _members: Array[Combatant] = []
 
 
@@ -49,7 +52,9 @@ static func _is_present(combatant: Combatant) -> bool:
 
 
 static func _within(combatant: Combatant, point: Vector3, reach: float) -> bool:
-	return reach == INF or flat_distance(combatant.position, point) - combatant.radius <= reach
+	if reach == INF:
+		return true
+	return flat_distance(combatant.position, point) - combatant.radius <= reach and absf(combatant.position.y - point.y) <= STOREY
 
 
 static func flat_distance(a: Vector3, b: Vector3) -> float:

@@ -17,7 +17,7 @@ func _draw() -> void:
 	if camera == null:
 		return
 	for combatant in battle.registry.all():
-		if combatant.faction == Faction.Id.ENEMY and combatant.is_alive():
+		if combatant.faction == Faction.Id.ENEMY and combatant.is_alive() and not combatant.calm:
 			_draw_plate(camera, combatant)
 
 
@@ -33,7 +33,8 @@ func _draw_plate(camera: Camera3D, combatant: Combatant) -> void:
 	ArcanePaint.bar(self, bar, combatant.health.ratio(), Arcane.SUCCESS if tamed else Arcane.HEALTH)
 	if combatant.health.shield > 0.0:
 		ArcanePaint.bar(self, bar, minf(combatant.health.shield / combatant.health.maximum, 1.0), Color(Arcane.RARE, 0.85), Color.TRANSPARENT)
-	ArcanePaint.emblem_tile(self, combatant.emblem, bar.position + Vector2(-15, 3), 22.0)
+	if combatant.emblem != Emblem.Id.NONE:
+		ArcanePaint.emblem_tile(self, combatant.emblem, bar.position + Vector2(-15, 3), 22.0)
 	_draw_mark(combatant, at + Vector2(0, -26))
 	_draw_announcement(actor, at + Vector2(0, -56))
 	_draw_conditions(combatant, at + Vector2(0, 20))

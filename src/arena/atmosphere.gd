@@ -5,7 +5,7 @@ extends Node
 ## Compatibility adds the sun after gamma correction, which brightens it. In Forward+ these
 ## arrive at the same picture.
 const ADVANCED_SUN := 1.34
-const ADVANCED_AMBIENT := 0.84
+const ADVANCED_AMBIENT := 2.33
 ## With SDFGI, light that bounces takes the place of much of the painted shade.
 const BOUNCED_SUN := 1.5
 const BOUNCED_SHADE := 0.46
@@ -18,12 +18,27 @@ const REACH: PackedFloat32Array = [28.0, 36.0, 48.0, 90.0]
 
 @export var world: WorldEnvironment
 @export var sun: DirectionalLight3D
+## How bright the painted shade is. Less makes a harder light, as at night.
+@export var shade := 1.0
+@export var haze := Color(1.0, 0.9, 0.8)
+
+## The share of the sun's light that is left.
+var dimming := 1.0:
+	set(value):
+		dimming = value
+		_shine()
+
+## What the renderer and the quality make of the sun's light.
+var _strength := 1.0
 
 @onready var _air: Environment = world.environment
+@onready var _sun_energy := sun.light_energy
+@onready var _ambient_energy := _air.ambient_light_energy
 
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:
 	_air.glow_enabled = quality.glow
+	RenderingServer.global_shader_parameter_set(&"shade_fill", shade)
 	sun.directional_shadow_mode = SPLITS[quality.shadows]
 	sun.directional_shadow_max_distance = REACH[quality.shadows]
 	_show_occlusion(quality.occlusion, advanced)
@@ -67,19 +82,24 @@ func _show_global_light(global_light: GraphicsQuality.GlobalLight) -> void:
 	_air.sdfgi_min_cell_size = 0.2
 	_air.sdfgi_energy = 1.05
 	_air.sdfgi_bounce_feedback = 0.6
-	sun.light_energy = BOUNCED_SUN if _air.sdfgi_enabled else ADVANCED_SUN
-	RenderingServer.global_shader_parameter_set(&"shade_fill", BOUNCED_SHADE if _air.sdfgi_enabled else 1.0)
-	_air.ambient_light_energy = ADVANCED_AMBIENT
+	_strength = BOUNCED_SUN if _air.sdfgi_enabled else ADVANCED_SUN
+	_shine()
+	RenderingServer.global_shader_parameter_set(&"shade_fill", shade * (BOUNCED_SHADE if _air.sdfgi_enabled else 1.0))
+	_air.ambient_light_energy = _ambient_energy * ADVANCED_AMBIENT
 	var fine := global_light == Kind.SDFGI_FINE
 	RenderingServer.gi_set_use_half_resolution(not fine)
 	RenderingServer.environment_set_sdfgi_ray_count(RenderingServer.ENV_SDFGI_RAY_COUNT_64 if fine else RenderingServer.ENV_SDFGI_RAY_COUNT_16)
 
 
-## A thin golden haze, thick enough for trees and stones to cast beams through it.
+func _shine() -> void:
+	sun.light_energy = _sun_energy * _strength * dimming
+
+
+## A thin haze, thick enough for trees and stones to cast beams through it.
 func _show_shafts(shown: bool) -> void:
 	_air.volumetric_fog_enabled = shown
 	_air.volumetric_fog_density = 0.0015
-	_air.volumetric_fog_albedo = Color(1.0, 0.9, 0.8)
+	_air.volumetric_fog_albedo = haze
 	_air.volumetric_fog_anisotropy = 0.75
 	_air.volumetric_fog_length = 90.0
 	_air.volumetric_fog_ambient_inject = 0.0

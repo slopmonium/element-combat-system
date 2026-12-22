@@ -6,6 +6,16 @@ const vec3 SHADE = vec3(0.52, 0.47, 0.68);
 // How much of the shade is painted on. Real bounced light needs room to show.
 global uniform float shade_fill;
 
+// Where the sun hangs when it is so near that its light fans out, and w is 1 then.
+global uniform vec4 near_sun;
+
+// The way to the sun from a point, both as the camera sees them. Shadows still fall the way
+// of the light itself, which follows the camera.
+vec3 sunward(vec3 light, vec3 seen_at, mat4 view) {
+	vec3 way = (view * vec4(near_sun.xyz, 1.0)).xyz - seen_at;
+	return near_sun.w > 0.5 ? normalize(way) : light;
+}
+
 vec3 toon(float facing, float shadow, float edge, float softness, vec3 light_color) {
 	float lit = smoothstep(edge - softness, edge + softness, facing) * smoothstep(0.15, 0.65, shadow);
 	return light_color / PI * mix(SHADE * shade_fill, vec3(1.0), lit);

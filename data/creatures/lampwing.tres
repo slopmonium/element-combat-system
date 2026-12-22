@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="definition"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/lampwing.tscn" id="visual"]
+
+[sub_resource type="Resource" id="dive_hit"]
+script = ExtResource("hit")
+poise_damage = 12.0
+reach = 1.9
+arc = 130.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="dive_strike"]
+script = ExtResource("strike")
+hit = SubResource("dive_hit")
+time = 0.85
+
+[sub_resource type="Resource" id="dive_ability"]
+script = ExtResource("ability")
+id = &"lampwing_dive"
+display_name = "Dive"
+animation = &"dive"
+cues = Array[ExtResource("cue")]([SubResource("dive_strike")])
+duration = 1.5
+cancel_time = 1.35
+lunge_distance = 3.4
+lunge_start = 0.68
+lunge_end = 0.88
+track_until = 0.66
+parry_from = 0.45
+parry_until = 0.85
+
+[sub_resource type="Resource" id="dive"]
+script = ExtResource("attack")
+ability = SubResource("dive_ability")
+maximum_distance = 4.4
+weight = 1.4
+
+[sub_resource type="Resource" id="gust_hit"]
+script = ExtResource("hit")
+damage = 0.6
+poise_damage = 26.0
+reach = 3.1
+arc = 360.0
+knockback = 9.0
+
+[sub_resource type="Resource" id="gust_strike"]
+script = ExtResource("strike")
+hit = SubResource("gust_hit")
+time = 1.0
+
+[sub_resource type="Resource" id="gust_ability"]
+script = ExtResource("ability")
+id = &"lampwing_gust"
+display_name = "Dust"
+animation = &"gust"
+cues = Array[ExtResource("cue")]([SubResource("gust_strike")])
+duration = 1.7
+cancel_time = 1.55
+track_until = 0.8
+parry_from = 0.6
+parry_until = 1.0
+
+[sub_resource type="Resource" id="gust"]
+script = ExtResource("attack")
+ability = SubResource("gust_ability")
+maximum_distance = 2.8
+
+[resource]
+script = ExtResource("definition")
+attacks = Array[ExtResource("attack")]([SubResource("dive"), SubResource("gust")])
+preferred_distance = 4.6
+rest_minimum = 1.2
+rest_maximum = 2.8
+rally_chance = 0.0
+notice_range = 6.0
+leash = 15.0
+roam_radius = 4.0
+display_name = "Lampwing"
+max_health = 760.0
+max_poise = 22.0
+power = 46.0
+move_speed = 5.0
+radius = 0.45
+height = 1.9
+stagger_duration = 1.4
+id = &"lampwing"
+visual = ExtResource("visual")

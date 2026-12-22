@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlaceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/places/place_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"not_yet"
+title = "Not Yet"
+summary = "The town of Tarry, one night long. Something is about to land on it, and has been for quite a while. A place to walk, climb and wonder."
+caption = "Taking the road to Tarry"
+scene = "res://scenes/tarry.tscn"
+political = false
+order = 1

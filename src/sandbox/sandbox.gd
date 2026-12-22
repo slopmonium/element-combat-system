@@ -34,6 +34,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	place.watch(battle.compass)
+	place.welcome(team)
 	_prepare_figures()
 	team.setup(battle)
 	controller.setup(battle)
@@ -52,6 +53,7 @@ func _ready() -> void:
 	_field_team(Roster.starting_team())
 	camera.snap_to(team.active.global_position, deg_to_rad(place.arrival_yaw))
 	spawner.settle(place.inhabitants())
+	place.settled()
 
 
 ## What is worth doing behind a loading screen. Call it before the scene is first drawn, which

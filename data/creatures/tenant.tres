@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="definition"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/tenant.tscn" id="visual"]
+
+[sub_resource type="Resource" id="snap_hit"]
+script = ExtResource("hit")
+poise_damage = 20.0
+reach = 2.5
+arc = 110.0
+knockback = 4.0
+
+[sub_resource type="Resource" id="snap_strike"]
+script = ExtResource("strike")
+hit = SubResource("snap_hit")
+time = 0.95
+
+[sub_resource type="Resource" id="snap_ability"]
+script = ExtResource("ability")
+id = &"tenant_snap"
+display_name = "Snap"
+animation = &"snap"
+cues = Array[ExtResource("cue")]([SubResource("snap_strike")])
+duration = 1.75
+cancel_time = 1.6
+lunge_distance = 1.8
+lunge_start = 0.8
+lunge_end = 0.95
+track_until = 0.75
+parry_from = 0.55
+parry_until = 0.95
+
+[sub_resource type="Resource" id="snap"]
+script = ExtResource("attack")
+ability = SubResource("snap_ability")
+maximum_distance = 3.2
+weight = 1.5
+
+[sub_resource type="Resource" id="shove_hit"]
+script = ExtResource("hit")
+damage = 1.6
+poise_damage = 45.0
+heavy = true
+reach = 2.3
+arc = 150.0
+knockback = 10.0
+
+[sub_resource type="Resource" id="shove_strike"]
+script = ExtResource("strike")
+hit = SubResource("shove_hit")
+time = 1.25
+
+[sub_resource type="Resource" id="shove_ability"]
+script = ExtResource("ability")
+id = &"tenant_shove"
+display_name = "House Call"
+animation = &"shove"
+cues = Array[ExtResource("cue")]([SubResource("shove_strike")])
+duration = 2.2
+cancel_time = 2.0
+lunge_distance = 6.0
+lunge_start = 1.0
+lunge_end = 1.35
+track_until = 0.95
+steadfast = true
+
+[sub_resource type="Resource" id="shove"]
+script = ExtResource("attack")
+ability = SubResource("shove_ability")
+minimum_distance = 1.5
+maximum_distance = 6.5
+weight = 0.8
+
+[resource]
+script = ExtResource("definition")
+attacks = Array[ExtResource("attack")]([SubResource("snap"), SubResource("shove")])
+preferred_distance = 3.6
+rest_minimum = 1.4
+rest_maximum = 3.0
+rally_chance = 0.0
+notice_range = 4.5
+leash = 13.0
+roam_radius = 3.0
+display_name = "Tenant"
+max_health = 2200.0
+max_poise = 70.0
+power = 72.0
+move_speed = 2.8
+radius = 0.62
+height = 1.7
+stagger_duration = 1.8
+id = &"tenant"
+visual = ExtResource("visual")

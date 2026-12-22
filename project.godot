@@ -476,6 +476,8 @@ menu={
 
 [physics]
 
+3d/physics_engine="Jolt Physics"
+
 3d/default_gravity=28.0
 common/physics_interpolation=true
 
@@ -509,4 +511,16 @@ surface_detail={
 surface_wetness={
 "type": "float",
 "value": 0.0
+}
+near_sun={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+lamp_circle={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+walker={
+"type": "vec4",
+"value": Vector4(0, -1000, 0, 0)
 }

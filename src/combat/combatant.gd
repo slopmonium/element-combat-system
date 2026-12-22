@@ -19,6 +19,8 @@ var radius := 0.45
 ## False while waiting on the bench.
 var on_field := true
 var invulnerable := false
+## Not looking for a fight, though one can be picked with it.
+var calm := false
 ## Keeps poise damage from interrupting it.
 var steadfast := false
 ## Set by a dodge or swap, spent by the next hit.

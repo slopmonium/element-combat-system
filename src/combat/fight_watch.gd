@@ -42,5 +42,5 @@ func _begin() -> void:
 func _has_enemy_within(reach: float) -> bool:
 	for fighter in battle.registry.all():
 		if fighter.faction == Faction.Id.PLAYER and fighter.on_field and fighter.is_alive():
-			return not battle.registry.hostile_to(fighter, fighter.position, reach).is_empty()
+			return battle.registry.hostile_to(fighter, fighter.position, reach).any(func(foe: Combatant) -> bool: return not foe.calm)
 	return false

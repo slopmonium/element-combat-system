@@ -1,0 +1,84 @@
+class_name Territory
+extends RefCounted
+## The place an enemy keeps to: how near anyone may come, how far it follows them, and what
+## it does there while nobody comes.
+
+## Whoever is this much higher or lower is somewhere else.
+const STOREY := 4.5
+const ARRIVED := 0.7
+const ORBIT := 2.4
+const LURED_REACH := 16.0
+## Seconds after which it gives up on getting somewhere.
+const PATIENCE := 5.0
+
+var home: Vector3
+## Something it would rather be near than fight. INF for nothing.
+var lure := Vector3.INF
+
+var _notice: float
+var _leash: float
+var _roam: float
+var _goal: Vector3
+var _pause := 0.0
+var _under_way := 0.0
+
+
+func _init(definition: EnemyDefinition, at: Vector3) -> void:
+	home = at
+	_goal = at
+	_notice = definition.notice_range
+	_leash = definition.leash
+	_roam = definition.roam_radius
+
+
+## Whether it is bound to a place at all.
+func is_bound() -> bool:
+	return _notice != INF
+
+
+func is_disturbed_by(foe: Vector3, at: Vector3) -> bool:
+	return not is_bound() or (_flat(foe, at) <= _notice and absf(foe.y - at.y) <= STOREY)
+
+
+## Whether [param foe] got far enough away to be forgotten.
+func is_left_by(foe: Vector3) -> bool:
+	return is_bound() and (_flat(foe, home) > _leash or absf(foe.y - home.y) > STOREY * 2.0)
+
+
+func is_lured(at: Vector3) -> bool:
+	return lure != Vector3.INF and at.distance_to(lure) < LURED_REACH
+
+
+## Which way to walk while nothing is the matter. ZERO to stand still.
+func way_to_go(at: Vector3, delta: float) -> Vector3:
+	if not is_bound():
+		return Vector3.ZERO
+	if is_lured(at):
+		return _around(lure, at)
+	_under_way += delta
+	if _flat(_goal, at) > ARRIVED and _under_way < PATIENCE:
+		return ((_goal - at) * Vector3(1, 0, 1)).normalized()
+	_pause -= delta
+	if _pause <= 0.0:
+		_pause = randf_range(1.5, 5.0)
+		_under_way = 0.0
+		_goal = home + Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf() * _roam
+	return Vector3.ZERO
+
+
+## Gives up a goal that cannot be reached.
+func turn_back() -> void:
+	_goal = home
+
+
+static func _around(middle: Vector3, at: Vector3) -> Vector3:
+	var toward := (middle - at) * Vector3(1, 0, 1)
+	var away := toward.length()
+	if away < 0.1:
+		return Vector3.FORWARD
+	toward /= away
+	return (toward.cross(Vector3.UP) + toward * clampf(away - ORBIT, -1.0, 1.0) * 1.6).normalized()
+
+
+static func _flat(a: Vector3, b: Vector3) -> float:
+	return CombatantRegistry.flat_distance(a, b)

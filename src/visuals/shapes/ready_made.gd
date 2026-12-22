@@ -11,12 +11,13 @@ static var _collecting := false
 
 ## [param title] names one thing for good: the same title always means the same shape.
 static func take(title: String, build: Callable) -> Resource:
+	if _collection.has(title):
+		return _collection[title]
 	var path := FOLDER.path_join(title + ".res")
 	if ResourceLoader.exists(path):
 		return load(path)
 	var made: Resource = build.call()
 	if _collecting:
-		assert(not _collection.has(title), "Two things are called %s" % title)
 		_collection[title] = made
 	return made
 

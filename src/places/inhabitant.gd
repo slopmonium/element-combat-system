@@ -5,6 +5,8 @@ extends RefCounted
 var definition: EnemyDefinition
 var emblem: Emblem.Id
 var at: Vector3
+## Set once it has settled there.
+var brain: EnemyBrain
 
 
 func _init(who: EnemyDefinition, believes: Emblem.Id, where: Vector3) -> void:

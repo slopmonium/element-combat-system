@@ -10,16 +10,19 @@ render_mode specular_disabled;
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform vec4 moss : source_color = vec4(0.52, 0.56, 0.27, 1.0);
 uniform float mossiness = 0.55;
-uniform float grain = 0.22;
+uniform float grain = 0.14;
 uniform sampler2D scan : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float span = 3.0; // metres until the scan repeats
 uniform float depth = 1.0;
+uniform float wear = 1.0; // how much of the scan's own light and dark shows
 uniform float give = 0.0; // how far it leans in the wind, for each metre of height squared
 
 varying vec3 place;
 varying vec3 side;
 varying float upward;
 varying float metal;
+
+varying vec3 seen_at;
 
 void vertex() {
 	vec3 size = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
@@ -32,6 +35,7 @@ void vertex() {
 	side = NORMAL;
 	upward = normalize(MODEL_NORMAL_MATRIX * NORMAL).y;
 	metal = 1.0 - COLOR.a;
+	seen_at = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
@@ -44,7 +48,7 @@ void fragment() {
 	if (surface_detail > 0.0) {
 		Relief relief = relief_around(scan, place / span, side);
 		float shown = surface_detail * (1.0 - growth * 0.6) * (1.0 - metal);
-		color = weathered(color, relief, shown);
+		color = weathered(color, relief, shown * wear);
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * relief.lean, 0.0)).xyz * depth * shown);
 		METALLIC = metal * surface_detail * 0.3;
 		ROUGHNESS = mix(0.9, 0.4, metal * surface_detail);
@@ -54,7 +58,8 @@ void fragment() {
 }
 
 void light() {
-	float facing = dot(NORMAL, LIGHT) * 0.5 + 0.5;
+	vec3 way = LIGHT_IS_DIRECTIONAL ? sunward(LIGHT, seen_at, VIEW_MATRIX) : LIGHT;
+	float facing = dot(NORMAL, way) * 0.5 + 0.5;
 	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(facing, ATTENUATION, 0.52, 0.09, LIGHT_COLOR) * modelled(facing, surface_detail) : lamp(facing, ATTENUATION, LIGHT_COLOR);
-	SPECULAR_LIGHT += gleam(NORMAL, LIGHT, VIEW, 0.75) * metal * surface_detail * 0.5 * ATTENUATION * LIGHT_COLOR / PI;
+	SPECULAR_LIGHT += gleam(NORMAL, way, VIEW, 0.75) * metal * surface_detail * 0.5 * ATTENUATION * LIGHT_COLOR / PI;
 }

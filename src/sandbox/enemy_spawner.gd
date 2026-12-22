@@ -44,7 +44,7 @@ func spawn(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -> Act
 ## Puts everyone where they live.
 func settle(inhabitants: Array[Inhabitant]) -> void:
 	for inhabitant in inhabitants:
-		_place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem)
+		inhabitant.brain = _brain_of(_place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem))
 
 
 func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> Actor:
@@ -53,11 +53,14 @@ func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> A
 	enemy.global_position = at
 	enemy.setup(_battle, definition, Faction.Id.ENEMY, emblem)
 	enemy.reset_physics_interpolation()
-	var brain: EnemyBrain = enemy.get_node(^"Brain")
-	brain.setup(definition, _battle, _tokens)
+	_brain_of(enemy).setup(definition, _battle, _tokens)
 	enemy.fell.connect(_on_enemy_fell.bind(enemy))
 	count_changed.emit(living_count())
 	return enemy
+
+
+static func _brain_of(enemy: Actor) -> EnemyBrain:
+	return enemy.get_node(^"Brain")
 
 
 func clear() -> void:

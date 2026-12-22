@@ -19,6 +19,11 @@ func watch(_compass: Compass) -> void:
 	pass
 
 
+## Lets the place follow whoever is on the field.
+func welcome(_team: Team) -> void:
+	pass
+
+
 func show_quality(_quality: GraphicsQuality, _advanced: bool) -> void:
 	pass
 
@@ -31,3 +36,8 @@ func has_room_at(_spot: Vector3) -> bool:
 ## Whoever is there before the team arrives.
 func inhabitants() -> Array[Inhabitant]:
 	return []
+
+
+## They have all been put where they live.
+func settled() -> void:
+	pass

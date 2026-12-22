@@ -4,8 +4,14 @@ extends Node
 
 const PATIENCE := 4.0
 const WAITING_PACE := 0.45
+const STROLLING_PACE := 0.4
+## How far ahead there has to be ground for whoever keeps to a place.
+const CARE := 0.9
+const LOST := 14.0
 
 @export var actor: Actor
+
+var territory: Territory
 
 var _definition: EnemyDefinition
 var _battle: Battle
@@ -14,6 +20,7 @@ var _rest := 1.0
 var _plan: EnemyAttack
 var _plan_left := 0.0
 var _circle_direction := 1.0
+var _is_roused := false
 
 
 func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) -> void:
@@ -21,10 +28,13 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	_battle = battle
 	_tokens = tokens
 	_circle_direction = 1.0 if randf() < 0.5 else -1.0
+	territory = Territory.new(definition, actor.global_position)
+	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
+	actor.combatant.hit_taken.connect(func(_report: HitReport) -> void: _rouse(true))
 	actor.combatant.defeated.connect(func() -> void: _tokens.release(self))
 
 
@@ -39,8 +49,9 @@ func _physics_process(delta: float) -> void:
 	if actor.is_helpless() or actor.abilities.is_busy():
 		return
 	var target := _nearest_foe()
-	if target == null:
-		actor.walk(Vector3.ZERO)
+	_mind(target)
+	if target == null or not _is_roused:
+		_go_about(delta)
 		return
 	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE)
 	if _plan:
@@ -49,6 +60,37 @@ func _physics_process(delta: float) -> void:
 		_wait_around(target)
 		if _rest <= 0.0:
 			_choose_next(target)
+
+
+## Decides whether [param target] is any of its business.
+func _mind(target: Combatant) -> void:
+	if target == null or territory.is_left_by(target.position):
+		_rouse(not territory.is_bound())
+	elif not _is_roused and not territory.is_lured(actor.global_position) and territory.is_disturbed_by(target.position, actor.global_position):
+		_rouse(true)
+
+
+func _rouse(roused: bool) -> void:
+	if _is_roused and not roused:
+		_take_rest()
+	_is_roused = roused
+	actor.combatant.calm = not roused
+
+
+func _go_about(delta: float) -> void:
+	if territory.home.y - actor.global_position.y > LOST:
+		actor.global_position = territory.home
+		actor.motor.stop()
+		actor.reset_physics_interpolation()
+	_walk(territory.way_to_go(actor.global_position, delta), STROLLING_PACE)
+
+
+## Whoever keeps to a place does not walk over its edge.
+func _walk(direction: Vector3, pace := 1.0) -> void:
+	if territory.is_bound() and direction and not Ground.is_under(actor, actor.global_position + direction * (actor.definition.radius + CARE), 1.0, 1.6):
+		territory.turn_back()
+		direction = Vector3.ZERO
+	actor.walk(direction, pace)
 
 
 func _nearest_foe() -> Combatant:
@@ -79,9 +121,9 @@ func _pursue(target: Combatant, delta: float) -> void:
 		return
 	var distance := _distance_to(target)
 	if distance > _plan.maximum_distance:
-		actor.walk(_toward(target))
+		_walk(_toward(target))
 	elif distance < _plan.minimum_distance:
-		actor.walk(-_toward(target))
+		_walk(-_toward(target))
 	elif actor.can_use(_plan.ability):
 		var ability := _plan.ability
 		_plan = null
@@ -93,7 +135,7 @@ func _wait_around(target: Combatant) -> void:
 	var error := _distance_to(target) - _definition.preferred_distance
 	var direction := toward.cross(Vector3.UP) * _circle_direction
 	direction += toward * clampf(error, -1.0, 1.0) * 1.5
-	actor.walk(direction.normalized(), 1.0 if error > 3.0 else WAITING_PACE)
+	_walk(direction.normalized(), 1.0 if error > 3.0 else WAITING_PACE)
 	actor.motor.face(toward)
 
 

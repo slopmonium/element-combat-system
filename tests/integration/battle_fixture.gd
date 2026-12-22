@@ -3,6 +3,7 @@ extends Node3D
 ## A bare battle with a floor, for tests that need living actors.
 
 const ACTOR: PackedScene = preload("res://scenes/actor.tscn")
+const ENEMY: PackedScene = preload("res://scenes/enemy.tscn")
 
 var battle := Battle.new()
 
@@ -34,6 +35,13 @@ func add_enemy(id: String, emblem: Emblem.Id, at: Vector3) -> Actor:
 	return _add(load("res://data/enemies/%s.tres" % id), Faction.Id.ENEMY, emblem, at)
 
 
+## A creature with a mind of its own.
+func add_creature(id: String, at: Vector3) -> Actor:
+	var creature := _add(load("res://data/creatures/%s.tres" % id), Faction.Id.ENEMY, Emblem.Id.NONE, at, ENEMY)
+	(creature.get_node(^"Brain") as EnemyBrain).setup(creature.definition as EnemyDefinition, battle, AttackTokens.new())
+	return creature
+
+
 func pass_time(seconds: float) -> void:
 	for frame in ceili(seconds * Engine.physics_ticks_per_second):
 		await get_tree().physics_frame
@@ -49,8 +57,8 @@ static func touch() -> HitDefinition:
 	return hit
 
 
-func _add(definition: ActorDefinition, faction: Faction.Id, emblem: Emblem.Id, at: Vector3) -> Actor:
-	var actor: Actor = ACTOR.instantiate()
+func _add(definition: ActorDefinition, faction: Faction.Id, emblem: Emblem.Id, at: Vector3, scene := ACTOR) -> Actor:
+	var actor: Actor = scene.instantiate()
 	add_child(actor)
 	actor.global_position = at
 	actor.setup(battle, definition, faction, emblem)
