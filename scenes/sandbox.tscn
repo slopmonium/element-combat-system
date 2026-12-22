@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" path="res://src/sandbox/sandbox.gd" id="sandbox"]
 [ext_resource type="Script" path="res://src/combat/battle.gd" id="battle"]
-[ext_resource type="Script" path="res://src/performance/quality_governor.gd" id="governor"]
+[ext_resource type="Script" path="res://src/graphics/quality_governor.gd" id="governor"]
+[ext_resource type="Script" path="res://src/graphics/graphics_settings.gd" id="graphics"]
+[ext_resource type="Script" path="res://src/sandbox/graphics_director.gd" id="director"]
+[ext_resource type="Script" path="res://src/visuals/effects/spark_vfx.gd" id="sparks"]
 [ext_resource type="PackedScene" path="res://scenes/arena.tscn" id="arena"]
 [ext_resource type="Script" path="res://src/team/team.gd" id="team"]
 [ext_resource type="PackedScene" path="res://scenes/actor.tscn" id="actor"]
@@ -28,7 +31,7 @@
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
-[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "governor")]
+[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud")]
 script = ExtResource("sandbox")
 battle = NodePath("Battle")
 arena = NodePath("Arena")
@@ -39,7 +42,6 @@ rewards = NodePath("RegimeRewards")
 spawner = NodePath("Enemies")
 camera = NodePath("Camera")
 hud = NodePath("Hud")
-governor = NodePath("Governor")
 
 [node name="Input" type="Node" parent="."]
 process_mode = 3
@@ -116,9 +118,6 @@ script = ExtResource("near")
 battle = NodePath("../../Battle")
 lens = NodePath("../Lens")
 
-[node name="Governor" type="Node" parent="."]
-script = ExtResource("governor")
-
 [node name="Effects" type="Node3D" parent="."]
 script = ExtResource("effects")
 
@@ -132,13 +131,32 @@ script = ExtResource("reaction_vfx")
 battle = NodePath("../../Battle")
 effects = NodePath("..")
 
+[node name="SparkVfx" type="Node3D" parent="Effects" node_paths=PackedStringArray("battle")]
+script = ExtResource("sparks")
+battle = NodePath("../../Battle")
+
 [node name="ImpactFeel" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "clock", "camera")]
 script = ExtResource("feel")
 battle = NodePath("../../Battle")
 clock = NodePath("../../Clock")
 camera = NodePath("../../Camera")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
+[node name="Graphics" type="Node" parent="."]
+script = ExtResource("graphics")
+
+[node name="Governor" type="Node" parent="Graphics"]
+process_mode = 3
+script = ExtResource("governor")
+
+[node name="Director" type="Node" parent="Graphics" node_paths=PackedStringArray("settings", "governor", "arena", "sparks")]
+script = ExtResource("director")
+settings = NodePath("..")
+governor = NodePath("../Governor")
+arena = NodePath("../../Arena")
+sparks = NodePath("../../Effects/SparkVfx")
+
+[node name="Hud" parent="." node_paths=PackedStringArray("graphics", "battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
+graphics = NodePath("../Graphics")
 battle = NodePath("../Battle")
 team = NodePath("../Team")
 reaction_log = NodePath("../ReactionLog")

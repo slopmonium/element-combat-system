@@ -13,12 +13,10 @@ const REVIVE_DELAY := 1.5
 @export var spawner: EnemySpawner
 @export var camera: OrbitCamera
 @export var hud: Hud
-@export var governor: QualityGovernor
 
 
 func _ready() -> void:
 	arena.watch(battle.compass)
-	governor.reduced.connect(arena.simplify)
 	_prepare_figures()
 	team.setup(battle)
 	controller.setup(battle)

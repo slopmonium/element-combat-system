@@ -18,8 +18,9 @@ void fragment() {
 	float patches = texture(noise, world.xz * 0.05).r;
 	float detail = texture(noise, world.xz * 0.4).a;
 	ALBEDO = mix(dark.rgb, bright.rgb, smoothstep(0.3, 0.7, patches * 0.7 + detail * 0.3)) * 0.9;
+	SPECULAR = 0.0;
 }
 
 void light() {
-	DIFFUSE_LIGHT += toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, 0.5, 0.2, LIGHT_COLOR);
+	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, 0.5, 0.2, LIGHT_COLOR) : lamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, LIGHT_COLOR);
 }

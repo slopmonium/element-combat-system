@@ -7,6 +7,8 @@ render_mode specular_disabled;
 
 global uniform vec4 regime_color : source_color;
 global uniform float regime_strength;
+global uniform float surface_detail;
+global uniform float surface_wetness;
 
 uniform vec4 stone : source_color = vec4(0.55, 0.505, 0.45, 1.0);
 uniform vec4 joint : source_color = vec4(0.36, 0.31, 0.36, 1.0);
@@ -84,12 +86,25 @@ void fragment() {
 	vec3 metal = mix(inlay.rgb * (0.85 + 0.35 * fine.b), regime_color.rgb * 0.7, regime_strength * 0.85);
 	surface = mix(surface, metal, inlays);
 
+	// Rain left in the hollows, where something can be reflected.
+	float hollow = texture(noise, p * 0.028 + 0.37).r * 0.7 + fine.r * 0.3 - joints * 0.03;
+	float puddle = smoothstep(0.635, 0.66, hollow) * surface_wetness;
+	float damp = smoothstep(0.59, 0.65, hollow) * surface_wetness;
+	surface *= 1.0 - damp * 0.16 - puddle * 0.32;
+
+	float polish = inlays * surface_detail * 0.25;
+	vec2 ripple = (texture(noise, p * 0.9 + TIME * 0.03).rg - 0.5) * 0.02 * puddle;
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(ripple.x, 0.0, ripple.y, 0.0)).xyz);
+
 	// Low sun glances off the gold as you move.
 	float glance = pow(clamp(1.0 - dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	ALBEDO = surface;
+	METALLIC = polish * (1.0 - puddle);
+	ROUGHNESS = mix(mix(0.9, 0.35, polish), 0.04, puddle);
+	SPECULAR = puddle * 0.75;
 	EMISSION = regime_color.rgb * regime_strength * (inlays * 0.5 + is_ruler * 0.04) + metal * inlays * glance * 0.35;
 }
 
 void light() {
-	DIFFUSE_LIGHT += toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, 0.5, 0.2, LIGHT_COLOR);
+	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, 0.5, 0.2, LIGHT_COLOR) : lamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, LIGHT_COLOR);
 }

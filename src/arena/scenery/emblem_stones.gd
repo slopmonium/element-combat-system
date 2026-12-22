@@ -73,6 +73,7 @@ func _banner(emblem: Emblem.Id) -> MeshInstance3D:
 	var banner := MeshInstance3D.new()
 	banner.mesh = cloth
 	banner.material_override = material
+	banner.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	banner.position = Vector3(0, 6.35 - BANNER.y / 2.0, -0.78)
 	banner.rotation.y = PI
 	return banner

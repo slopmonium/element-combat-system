@@ -32,8 +32,9 @@ void fragment() {
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
+	SPECULAR = 0.0;
 }
 
 void light() {
-	DIFFUSE_LIGHT += toon(0.8, ATTENUATION, 0.5, 0.2, LIGHT_COLOR);
+	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(0.8, ATTENUATION, 0.5, 0.2, LIGHT_COLOR) : lamp(0.8, ATTENUATION, LIGHT_COLOR);
 }

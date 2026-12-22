@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GraphicsQuality" format=3]
+
+[ext_resource type="Script" path="res://src/graphics/graphics_quality.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ultra"
+display_name = "Ultra"
+render_scale = 1.0
+upscaling = 0
+antialiasing = 2
+shadows = 3
+global_light = 1
+occlusion = 2
+reflections = 2
+light_shafts = true
+glow = true
+surface_detail = true
+effects = 2
+foliage = 3

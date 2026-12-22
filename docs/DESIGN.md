@@ -92,6 +92,12 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 - **Characters:** anime proportions, about six and a half heads tall, with painted faces, cel shading and ink outlines. Enemies wear masks, so allies are the only faces on the field.
 - **Interface:** [Arcane UI](https://github.com/slopmonium/arcane-ui). Gold marks one thing per view.
 
+## Graphics
+
+- **Two renderers.** The browser can only run Compatibility, so SDFGI and the like exist only in the Windows and Linux builds, which use Forward+. Browser players see Ultra greyed out, with a link to the download.
+- **Subtle surfaces.** Relief and shine support the painted look and never replace it. Characters stay cel-shaded.
+- **Releases** are made from version tags only.
+
 ## Decided for later
 
 - **Breakable beliefs** for bosses and tougher enemies: the emblem works as a shield, its opposite cracks it fastest, its neighbours barely work, and breaking it staggers.

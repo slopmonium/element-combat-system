@@ -13,6 +13,12 @@ const DEEP := Color("7d6c78")
 const GOLD := Color("d9ae5e", 0.0) # clear alpha: moss does not grow on it
 
 
+## Whether surfaces show relief and shine, and whether there is anything to reflect.
+static func show_detail(detailed: bool, reflecting: bool) -> void:
+	RenderingServer.global_shader_parameter_set(&"surface_detail", 1.0 if detailed else 0.0)
+	RenderingServer.global_shader_parameter_set(&"surface_wetness", 1.0 if detailed and reflecting else 0.0)
+
+
 static func of(shader: Shader) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = shader

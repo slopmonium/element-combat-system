@@ -92,5 +92,6 @@ func _place(mesh: Mesh, material: Material, at: Vector3, parent: Node3D) -> Mesh
 	instance.material_override = material
 	instance.position = at
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	parent.add_child(instance)
 	return instance

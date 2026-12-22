@@ -49,16 +49,21 @@ void fragment() {
 		color += vec3(0.55, 0.52, 0.46) * smoothstep(0.62, 0.70, bounce) * smoothstep(0.94, 0.86, bounce);
 	}
 	ALBEDO = color;
+	SPECULAR = 0.0;
 	// A flash lights the figure up without hiding its drawing.
 	EMISSION = (kind < 0.5 ? color * 1.5 : vec3(0.0)) + (color * 0.8 + 0.25) * flash.rgb * flash.a;
 }
 
 void light() {
 	float facing = dot(NORMAL, LIGHT) * 0.5 + 0.5;
-	bool is_skin = kind > 3.5 && kind < 4.5;
-	float lit = smoothstep(0.46, 0.54, facing) * smoothstep(0.15, 0.65, ATTENUATION);
-	DIFFUSE_LIGHT += LIGHT_COLOR / PI * mix(is_skin ? SKIN_SHADE : SHADE, vec3(1.0), lit) * 1.08;
-	// A rim of sunlight along the edge.
-	float rim = smoothstep(0.60, 0.72, 1.0 - max(dot(NORMAL, VIEW), 0.0)) * smoothstep(0.40, 0.75, facing);
-	DIFFUSE_LIGHT += LIGHT_COLOR / PI * rim * (is_skin ? 0.45 : 0.85);
+	if (LIGHT_IS_DIRECTIONAL) {
+		bool is_skin = kind > 3.5 && kind < 4.5;
+		float lit = smoothstep(0.46, 0.54, facing) * smoothstep(0.15, 0.65, ATTENUATION);
+		DIFFUSE_LIGHT += LIGHT_COLOR / PI * mix((is_skin ? SKIN_SHADE : SHADE) * mix(shade_fill, 1.0, 0.5), vec3(1.0), lit) * 1.08;
+		// A rim of sunlight along the edge.
+		float rim = smoothstep(0.60, 0.72, 1.0 - max(dot(NORMAL, VIEW), 0.0)) * smoothstep(0.40, 0.75, facing);
+		DIFFUSE_LIGHT += LIGHT_COLOR / PI * rim * (is_skin ? 0.45 : 0.85);
+	} else {
+		DIFFUSE_LIGHT += lamp(facing, ATTENUATION, LIGHT_COLOR);
+	}
 }

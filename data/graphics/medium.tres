@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GraphicsQuality" format=3]
+
+[ext_resource type="Script" path="res://src/graphics/graphics_quality.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"medium"
+display_name = "Medium"
+render_scale = 1.0
+upscaling = 0
+antialiasing = 1
+shadows = 1
+global_light = 0
+occlusion = 0
+reflections = 0
+light_shafts = false
+glow = true
+surface_detail = true
+effects = 0
+foliage = 1

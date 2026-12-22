@@ -16,6 +16,12 @@ func test_a_single_pause_does_not_count() -> void:
 		check(not budget.is_exceeded_by(5000.0 if frame == 40 else 16.7), "frame %d" % frame)
 
 
+func test_a_chosen_frame_limit_is_not_a_sign_of_trouble() -> void:
+	var budget := FrameBudget.new(30)
+	for frame in FrameBudget.WINDOW * 2:
+		check(not budget.is_exceeded_by(33.4), "frame %d" % frame)
+
+
 func _any_exceeded(frame_ms: float, count: int) -> bool:
 	var budget := FrameBudget.new()
 	for frame in count:

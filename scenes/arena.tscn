@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://src/arena/scenery/ruins.gd" id="ruins"]
 [ext_resource type="Script" path="res://src/arena/scenery/home_island.gd" id="island"]
 [ext_resource type="Script" path="res://src/arena/scenery/meadow.gd" id="meadow"]
+[ext_resource type="Script" path="res://src/arena/atmosphere.gd" id="atmosphere"]
+[ext_resource type="Script" path="res://src/arena/scenery/motes.gd" id="motes"]
 [ext_resource type="Script" path="res://src/arena/scenery/petals.gd" id="petals"]
 [ext_resource type="Script" path="res://src/arena/scenery/skyline.gd" id="skyline"]
 [ext_resource type="Script" path="res://src/arena/scenery/sky_wheel.gd" id="wheel"]
@@ -40,14 +42,16 @@ fog_light_color = Color(1, 0.83, 0.72, 1)
 fog_density = 0.0021
 fog_sky_affect = 0.0
 
-[node name="Arena" type="Node3D" node_paths=PackedStringArray("mood", "floor_slab", "stones", "wheel", "meadow", "world")]
+[node name="Arena" type="Node3D" node_paths=PackedStringArray("mood", "floor_slab", "stones", "wheel", "meadow", "petals", "motes", "atmosphere")]
 script = ExtResource("arena")
 mood = NodePath("Mood")
 floor_slab = NodePath("Floor")
 stones = NodePath("Stones")
 wheel = NodePath("Wheel")
 meadow = NodePath("Island/Meadow")
-world = NodePath("WorldEnvironment")
+petals = NodePath("Petals")
+motes = NodePath("Motes")
+atmosphere = NodePath("Atmosphere")
 
 [node name="Mood" type="Node" parent="."]
 script = ExtResource("mood")
@@ -84,6 +88,14 @@ script = ExtResource("meadow")
 
 [node name="Petals" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("petals")
+
+[node name="Motes" type="GPUParticles3D" parent="."]
+script = ExtResource("motes")
+
+[node name="Atmosphere" type="Node" parent="." node_paths=PackedStringArray("world", "sun")]
+script = ExtResource("atmosphere")
+world = NodePath("../WorldEnvironment")
+sun = NodePath("../Sun")
 
 [node name="Skyline" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
 script = ExtResource("skyline")

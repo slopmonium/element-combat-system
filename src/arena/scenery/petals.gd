@@ -3,7 +3,8 @@ extends MultiMeshInstance3D
 ## Blossom adrift on the wind. The shader does all the moving.
 
 const SHADER := preload("res://assets/shaders/world/petals.gdshader")
-const COUNT := 70
+## For each GraphicsQuality.Foliage.
+const COUNTS: PackedInt32Array = [24, 70, 110, 340]
 
 
 func _ready() -> void:
@@ -13,8 +14,8 @@ func _ready() -> void:
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.use_custom_data = true
 	many.mesh = petal
-	many.instance_count = COUNT
-	for index in COUNT:
+	many.instance_count = COUNTS[-1]
+	for index in COUNTS[-1]:
 		many.set_instance_transform(index, Transform3D.IDENTITY)
 		many.set_instance_custom_data(index, Color(randf(), randf(), randf()))
 	multimesh = many
@@ -22,4 +23,9 @@ func _ready() -> void:
 	material.shader = SHADER
 	material_override = material
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	custom_aabb = AABB(Vector3.ONE * -40.0, Vector3.ONE * 80.0)
+
+
+func show_foliage(foliage: GraphicsQuality.Foliage) -> void:
+	multimesh.visible_instance_count = COUNTS[foliage]

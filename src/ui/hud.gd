@@ -10,6 +10,7 @@ extends CanvasLayer
 @export var look: LookInput
 @export var mouse: MouseInput
 @export var player_input: PlayerInput
+@export var graphics: GraphicsSettings
 
 @export_group("Widgets")
 @export var menu: SandboxMenu
@@ -24,6 +25,8 @@ extends CanvasLayer
 @export var log_page: LogPage
 @export var action_bar: ActionBar
 @export var look_area: LookArea
+@export var graphics_page: GraphicsPage
+@export var frame_rate: FrameRate
 
 
 ## Entering the tree comes before the widgets' own _ready, where they start listening.
@@ -39,6 +42,8 @@ func _enter_tree() -> void:
 	feed.log = reaction_log
 	log_page.log = reaction_log
 	look_area.look = look
+	graphics_page.settings = graphics
+	frame_rate.settings = graphics
 	visibility.devices = devices
 	visibility.mouse = mouse
 	visibility.player_input = player_input

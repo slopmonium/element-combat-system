@@ -1,13 +1,14 @@
 # Element Combat System
 
-Godot 4.8, typed GDScript, GL Compatibility renderer, single-threaded web export. Read `docs/DESIGN.md` before changing how combat works: it records decisions the owner made, and what was left for later.
+Godot 4.8, typed GDScript. Desktop builds use the Forward+ renderer, the single-threaded web export uses GL Compatibility, and both must look right. Read `docs/DESIGN.md` before changing how combat works: it records decisions the owner made, and what was left for later.
 
 ## Commands
 
 ```sh
 godot --headless --path . --import      # after adding or renaming files, or class_name errors appear
 godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd -- [filter]   # "unit/", "test_compass", one test's name
-godot --headless --path . --export-release Web    # writes export/web
+godot --headless --path . --export-release Web    # writes export/web. Also Windows and Linux
+godot --path . --rendering-method gl_compatibility    # see the browser's picture without a browser
 ```
 
 ## Structure
@@ -17,6 +18,7 @@ Dependencies point downward only.
 | Folder | Holds | May use |
 |---|---|---|
 | `src/ideology`, `src/stats` | pure rules, no nodes | nothing else |
+| `src/graphics` | graphics settings: what can be chosen, saving, giving up detail under strain | nothing else |
 | `src/combat`, `src/abilities` | hits, reactions, statuses, timed actions | the above |
 | `src/actors`, `src/team` | bodies, enemy AI, the player's team | the above |
 | `src/visuals`, `src/ui`, `src/arena`, `src/camera` | everything seen | listens to the above, never decides outcomes |
@@ -34,5 +36,9 @@ Dependencies point downward only.
 - Emblem colours are never baked into figure meshes. Tinted parts hold a brightness and the shader applies the tint, so a mesh is built once per look.
 - Shaders that should react to the ruler read the globals `regime_color` and `regime_strength`, set by `RegimeMood`.
 - Light and shade come from `toon()` in `assets/shaders/toon.gdshaderinc`. The arena is bright, so effects need saturated colour and a dark edge, not white glow.
+- A new graphics setting is a property of `GraphicsQuality`, a line in `GraphicsCatalog`, a value in each `data/graphics/*.tres`, and whoever draws it reading the quality it is handed. `GraphicsDirector` does the handing. Mark a choice that needs Forward+ as `advanced`.
+- The renderers add light differently, so `Atmosphere` holds separate values for each, and shaders can ask `CURRENT_RENDERER`. Look at both after changing light or surfaces.
+- In `light()`, `return` is not allowed. A uniform must not share a name with a local of `toon.gdshaderinc`, or Forward+ fails to compile it.
+- The web engine lacks some classes, such as `RenderingDevice`. Naming one in a script breaks the web build while every test passes.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
 - After changing the interface or input, check an exported build in a browser, not just the tests.

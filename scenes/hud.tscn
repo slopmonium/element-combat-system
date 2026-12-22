@@ -19,7 +19,8 @@
 [ext_resource type="Script" path="res://src/ui/sandbox/log_page.gd" id="log"]
 [ext_resource type="Script" path="res://src/ui/sandbox/codex_page.gd" id="codex"]
 [ext_resource type="Script" path="res://src/ui/sandbox/controls_page.gd" id="controls"]
-
+[ext_resource type="Script" path="res://src/ui/sandbox/graphics_page.gd" id="graphics"]
+[ext_resource type="Script" path="res://src/ui/frame_rate.gd" id="frame_rate"]
 [ext_resource type="Script" path="res://src/ui/arcane/corner_frame.gd" id="corners"]
 [ext_resource type="Script" path="res://src/ui/arcane/ornament.gd" id="ornament"]
 [ext_resource type="Script" path="res://src/ui/arcane/key_cap.gd" id="key"]
@@ -30,7 +31,7 @@
 [sub_resource type="ShaderMaterial" id="starfield"]
 shader = ExtResource("stars")
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "frame_rate")]
 process_mode = 3
 script = ExtResource("hud")
 menu = NodePath("Menu")
@@ -45,6 +46,8 @@ feed = NodePath("Game/Feed")
 log_page = NodePath("Menu/Panel/Layout/Tabs/Reaction log")
 action_bar = NodePath("Game/ActionBar")
 look_area = NodePath("Game/Touch/Look")
+graphics_page = NodePath("Menu/Panel/Layout/Tabs/Graphics")
+frame_rate = NodePath("Game/FrameRate")
 
 [node name="Game" type="Control" parent="."]
 process_mode = 1
@@ -228,6 +231,16 @@ offset_left = -56.0
 offset_right = -8.0
 script = ExtResource("key")
 
+[node name="FrameRate" type="Label" parent="Game"]
+offset_left = 170.0
+offset_top = 24.0
+offset_right = 330.0
+offset_bottom = 46.0
+theme_type_variation = &"Number"
+theme_override_colors/font_outline_color = Color(0.055, 0.051, 0.071, 0.9)
+theme_override_constants/outline_size = 5
+script = ExtResource("frame_rate")
+
 [node name="ClickPrompt" type="Label" parent="Game"]
 anchor_left = 0.5
 anchor_top = 0.78
@@ -317,6 +330,9 @@ script = ExtResource("codex")
 
 [node name="Controls" type="RichTextLabel" parent="Menu/Panel/Layout/Tabs"]
 script = ExtResource("controls")
+
+[node name="Graphics" type="VBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+script = ExtResource("graphics")
 
 [node name="Corners" type="Control" parent="Menu"]
 anchor_left = 0.5

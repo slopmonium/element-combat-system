@@ -39,6 +39,7 @@ static func _add_text(theme: Theme) -> void:
 	_add_label(theme, &"Eyebrow", Arcane.EYEBROW, 12, Arcane.PRIMARY)
 	_add_label(theme, &"Muted", Arcane.SANS, 15, Arcane.MUTED_FOREGROUND)
 	_add_label(theme, &"Number", Arcane.MONO, 15, Arcane.FOREGROUND)
+	_add_label(theme, &"ChoiceValue", Arcane.SANS_STRONG, 15, Arcane.FOREGROUND)
 	theme.set_color(&"default_color", &"RichTextLabel", Arcane.FOREGROUND)
 	theme.set_font(&"normal_font", &"RichTextLabel", Arcane.SANS)
 	theme.set_font(&"bold_font", &"RichTextLabel", Arcane.SANS_STRONG)
@@ -81,6 +82,7 @@ static func _add_buttons(theme: Theme) -> void:
 	for state: StringName in [&"icon_pressed_color", &"icon_hover_pressed_color"]:
 		theme.set_color(state, &"Button", Arcane.PRIMARY)
 	_add_primary_button(theme, margin)
+	_add_quiet_button(theme, Vector2(10, 7))
 
 
 ## Gold marks the single most important action, so use it once per view.
@@ -95,6 +97,18 @@ static func _add_primary_button(theme: Theme, margin: Vector2) -> void:
 		theme.set_color(state, NAME, Arcane.PRIMARY_FOREGROUND)
 
 
+## Shows its shape only when pointed at.
+static func _add_quiet_button(theme: Theme, margin: Vector2) -> void:
+	const NAME := &"QuietButton"
+	theme.set_type_variation(NAME, &"Button")
+	for state: StringName in [&"normal", &"disabled"]:
+		theme.set_stylebox(state, NAME, surface(Color.TRANSPARENT, Color.TRANSPARENT, Arcane.RADIUS_MEDIUM, 0, margin))
+	for state: StringName in [&"hover", &"pressed"]:
+		theme.set_stylebox(state, NAME, surface(Color(Arcane.INPUT, 0.6), Color.TRANSPARENT, Arcane.RADIUS_MEDIUM, 0, margin))
+	theme.set_color(&"font_color", NAME, Arcane.MUTED_FOREGROUND)
+	theme.set_color(&"icon_disabled_color", NAME, Color(Arcane.MUTED_FOREGROUND, 0.3))
+
+
 static func _add_panels(theme: Theme) -> void:
 	var card := surface(Arcane.CARD, Arcane.BORDER, Arcane.RADIUS_CARD, 1, Vector2(26, 22))
 	card.shadow_color = Color(0, 0, 0, 0.45)
@@ -102,6 +116,14 @@ static func _add_panels(theme: Theme) -> void:
 	theme.set_stylebox(&"panel", &"PanelContainer", card)
 	theme.set_type_variation(&"Inset", &"PanelContainer")
 	theme.set_stylebox(&"panel", &"Inset", surface(Arcane.MUTED, Arcane.BORDER, Arcane.RADIUS_LARGE, 1, Vector2(16, 12)))
+	var row := surface(Arcane.MUTED, Arcane.BORDER, Arcane.RADIUS_MEDIUM, 1, Vector2(14, 3))
+	row.content_margin_right = 4
+	theme.set_type_variation(&"ChoiceRow", &"PanelContainer")
+	theme.set_stylebox(&"panel", &"ChoiceRow", row)
+	var focused := row.duplicate() as StyleBoxFlat
+	focused.border_color = Color(Arcane.PRIMARY, 0.8)
+	theme.set_type_variation(&"ChoiceRowFocused", &"PanelContainer")
+	theme.set_stylebox(&"panel", &"ChoiceRowFocused", focused)
 
 
 static func _add_tabs(theme: Theme) -> void:

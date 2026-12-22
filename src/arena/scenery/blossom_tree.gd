@@ -56,4 +56,5 @@ func _canopy(masses: Array[Vector4], clumps: int) -> MultiMeshInstance3D:
 	material.shader = LEAVES
 	material.set_shader_parameter(&"leaves", CLUMP)
 	instance.material_override = material
+	instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED # the clumps turn with the camera
 	return instance

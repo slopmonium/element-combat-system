@@ -27,8 +27,9 @@ void fragment() {
 	color *= 0.94 + 0.12 * detail.b;
 	float growth = smoothstep(0.35, 0.85, facing.y + (patches.r - 0.5) * 1.3) * mossiness;
 	ALBEDO = mix(color, moss.rgb * (0.7 + 0.6 * detail.a), growth * COLOR.a);
+	SPECULAR = 0.0;
 }
 
 void light() {
-	DIFFUSE_LIGHT += toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, 0.52, 0.09, LIGHT_COLOR);
+	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, 0.52, 0.09, LIGHT_COLOR) : lamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, LIGHT_COLOR);
 }

@@ -7,7 +7,7 @@ render_mode cull_disabled, specular_disabled;
 
 uniform sampler2D leaves : filter_linear_mipmap, repeat_disable;
 uniform vec4 shade : source_color = vec4(0.72, 0.30, 0.38, 1.0);
-uniform vec4 lit : source_color = vec4(1.0, 0.68, 0.52, 1.0);
+uniform vec4 bright : source_color = vec4(1.0, 0.68, 0.52, 1.0);
 
 varying vec3 outward;
 varying float depth;
@@ -30,13 +30,18 @@ void vertex() {
 
 void fragment() {
 	vec4 clump = texture(leaves, UV);
-	vec3 base = mix(shade.rgb, lit.rgb, clamp(depth * 0.75 + clump.r * 0.45 - 0.1, 0.0, 1.0));
+	vec3 base = mix(shade.rgb, bright.rgb, clamp(depth * 0.75 + clump.r * 0.45 - 0.1, 0.0, 1.0));
 	ALBEDO = base * (0.86 + 0.28 * clump.r);
 	ALPHA = clump.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.45;
 	NORMAL = normalize(mat3(VIEW_MATRIX) * outward);
+	SPECULAR = 0.0;
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	// Sunlight coming through the petals, which the canopy hides from bounced light.
+	EMISSION = base * vec3(0.18, 0.15, 0.44);
+#endif
 }
 
 void light() {
-	DIFFUSE_LIGHT += toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, 1.0, 0.52, 0.16, LIGHT_COLOR);
+	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, 1.0, 0.52, 0.16, LIGHT_COLOR) : lamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, LIGHT_COLOR);
 }

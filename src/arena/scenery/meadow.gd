@@ -4,37 +4,54 @@ extends Node3D
 
 const TUFTS := 5200
 const FLOWERS := 420
+## Planted only when lush foliage is asked for.
+const EXTRA_TUFTS := 13000
+const EXTRA_FLOWERS := 900
 const SEED := 5
 
 var _chance := RandomNumberGenerator.new()
-var _tufts: MultiMesh
+var _island: IslandShape
+var _planted: MultiMeshInstance3D
+var _extra: MultiMeshInstance3D
 
 
 func plant(island: IslandShape) -> void:
 	_chance.seed = SEED
+	_island = island
+	_planted = _sow(TUFTS, FLOWERS, 1.0)
+
+
+func show_foliage(foliage: GraphicsQuality.Foliage) -> void:
+	const SHARES: PackedFloat32Array = [0.2, 0.5, 1.0, 1.0]
+	_planted.multimesh.visible_instance_count = roundi(_planted.multimesh.instance_count * SHARES[foliage])
+	var is_lush := foliage == GraphicsQuality.Foliage.LUSH
+	if is_lush and _extra == null:
+		_extra = _sow(EXTRA_TUFTS, EXTRA_FLOWERS, 0.85)
+	if _extra:
+		_extra.visible = is_lush
+
+
+func _sow(tufts: int, flowers: int, height: float) -> MultiMeshInstance3D:
 	var places: Array[Transform3D] = []
 	var kinds: PackedColorArray = []
-	while places.size() < TUFTS + FLOWERS:
-		var is_flower := places.size() >= TUFTS
+	while places.size() < tufts + flowers:
+		var is_flower := places.size() >= tufts
 		var angle := _chance.randf() * TAU
-		var away := island.edge(angle) * sqrt(_chance.randf_range(0.2, 0.97))
+		var away := _island.edge(angle) * sqrt(_chance.randf_range(0.2, 0.97))
 		var flat := Vector2.from_angle(angle) * away
 		var ring := Court.ring_distance(flat)
 		if ring < Court.APOTHEM + 0.75 and not _grows_in_court(ring, is_flower):
 			continue
 		var in_court := ring < Court.APOTHEM + 0.3
-		var ground := 0.0 if in_court else island.height(flat)
-		var size := _chance.randf_range(0.3, 0.55) if in_court else _chance.randf_range(0.7, 1.35)
+		var ground := 0.0 if in_court else _island.height(flat)
+		var size := (_chance.randf_range(0.3, 0.55) if in_court else _chance.randf_range(0.7, 1.35)) * height
 		var basis := Basis(Vector3.UP, _chance.randf() * TAU).scaled(Vector3(size, size * _chance.randf_range(0.8, 1.25), size))
 		places.append(Transform3D(basis, Vector3(flat.x, ground, flat.y)))
 		kinds.append(Color(_chance.randf(), 1.0 if is_flower else 0.0, 0.0, 0.0))
 	_shuffle_together(places, kinds)
-	add_child(_scattered(places, kinds))
-
-
-## Shows only a share of what was planted.
-func thin_to(share: float) -> void:
-	_tufts.visible_instance_count = roundi(_tufts.instance_count * share)
+	var field := _scattered(places, kinds)
+	add_child(field)
+	return field
 
 
 ## Mixes flowers in among the grass, so that thinning takes some of both.
@@ -63,11 +80,11 @@ func _scattered(places: Array[Transform3D], kinds: PackedColorArray) -> MultiMes
 	for index in places.size():
 		many.set_instance_transform(index, places[index])
 		many.set_instance_custom_data(index, kinds[index])
-	_tufts = many
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = many
 	instance.material_override = WorldMaterial.of(WorldMaterial.GRASS)
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	return instance
 
 

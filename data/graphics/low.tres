@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GraphicsQuality" format=3]
+
+[ext_resource type="Script" path="res://src/graphics/graphics_quality.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"low"
+display_name = "Low"
+render_scale = 0.77
+upscaling = 0
+antialiasing = 0
+shadows = 0
+global_light = 0
+occlusion = 0
+reflections = 0
+light_shafts = false
+glow = false
+surface_detail = false
+effects = 0
+foliage = 0

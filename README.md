@@ -4,7 +4,9 @@ A third-person action RPG combat sandbox for the web, made with Godot 4.8. Teams
 
 ![Verity's banner marks the enemies around it with Crown](docs/screenshot.jpg)
 
-**Play:** <https://slopmonium.github.io/element-combat-system/> (once deployed, see [Deploying](#deploying))
+**Play in the browser:** <https://slopmonium.github.io/element-combat-system/>
+
+**Play on Windows or Linux:** download it from the [releases](https://github.com/slopmonium/element-combat-system/releases). The desktop version can show more than a browser can, see [Graphics](#graphics).
 
 ## How it plays
 
@@ -32,6 +34,20 @@ The menu spawns enemies, changes the team, and holds the reaction log and a code
 
 The full design and the reasons behind it are in [docs/DESIGN.md](docs/DESIGN.md).
 
+## Graphics
+
+The menu's Graphics page has four presets, and every part can be set on its own. Without a choice of yours, the game picks a preset for your machine, and gives up detail if frames run slow.
+
+| | Browser | Desktop |
+|---|---|---|
+| Low, Medium, High | yes | yes |
+| Ultra | | yes |
+| Shadows, ambient occlusion, glow, sky reflections, sparks, effect lights | yes | yes |
+| Global illumination (SDFGI), indirect occlusion, scene reflections, light shafts | | yes |
+| MSAA 8x, TAA, FSR 1 and 2 | | yes |
+
+Godot's browser builds can only use its Compatibility renderer. The desktop builds use Forward+ and need a graphics card with Vulkan or Direct3D 12. Without one they fall back to the browser's renderer.
+
 ## Running it
 
 Open the folder in Godot 4.8 and press play. From a terminal:
@@ -41,7 +57,7 @@ godot --headless --path . --import     # once, and after adding files
 godot --path .                         # play
 godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd              # all tests
 godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd -- unit/     # some tests
-godot --headless --path . --export-release Web      # needs the web export templates
+godot --headless --path . --export-release Web      # or Windows, or Linux. Needs the export templates
 ```
 
 A web build has to be opened through a web server, for example `python3 -m http.server -d export/web`.
@@ -72,6 +88,8 @@ The textures in `assets/textures` are painted by the Python scripts in `tools/te
 ## Deploying
 
 Every push is tested and exported by GitHub Actions. Pushes to the default branch are also published to GitHub Pages. That needs one setting, once: **Settings → Pages → Source: GitHub Actions**.
+
+Pushing a version tag such as `v1.0.0` builds the Windows and Linux versions and publishes them as a release. To try those builds without a release, start the "Desktop builds" workflow by hand and download its artifact.
 
 ## Licence
 
