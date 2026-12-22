@@ -1,0 +1,25 @@
+name: Fetch the assets
+description: Gets the files kept in Git LFS. They are cached, because LFS allows only so much traffic a month.
+
+runs:
+  using: composite
+  steps:
+    - name: List what is needed
+      shell: bash
+      run: git lfs ls-files --long --exclude="*.blend" | cut -d " " -f 1 | sort > "$RUNNER_TEMP/assets.txt"
+
+    - name: Make the list part of the cache key
+      id: list
+      shell: bash
+      run: echo "hash=$(sha256sum "$RUNNER_TEMP/assets.txt" | cut -d " " -f 1)" >> "$GITHUB_OUTPUT"
+
+    - name: Restore the assets
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .git/lfs/objects
+        key: assets-${{ steps.list.outputs.hash }}
+        restore-keys: assets-
+
+    - name: Fetch what is missing
+      shell: bash
+      run: git lfs pull --exclude="*.blend"

@@ -12,6 +12,8 @@ cp web/* assets/fonts/{Cinzel,Geist}-Variable.woff2 export/web/    # the page's 
 godot --path . --rendering-method gl_compatibility    # see the browser's picture without a browser
 ```
 
+Sounds, pictures, fonts and models are in Git LFS. If the import complains about them, or one is a few lines of text, run `git lfs install --local && git lfs pull` first. New kinds of asset files need a line in `.gitattributes`.
+
 ## Structure
 
 Dependencies point downward only.
