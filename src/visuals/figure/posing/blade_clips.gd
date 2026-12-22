@@ -122,8 +122,7 @@ static func _thrust(stance: Stance) -> PoseClip:
 
 ## One turn with the weapon held far out.
 static func _spin(stance: Stance) -> PoseClip:
-	return PoseClip.new(stance.ready, [
-		[0.0, SOFT, {}],
+	return PoseClip.new(stance.ready, _drawn_out(stance, 0.13) + [
 		[0.30, LAND, _both(stance, _coil(), { P.BODY: Vector3(0, -30, 0), P.CHEST: Vector3(0, -62, 6), P.HAND_R: Vector3(0.36, 1.16, 0.10), P.AIM_R: Vector3(0.45, 0.10, 0.88), P.HAND_L: Vector3(-0.10, 1.20, -0.42), P.FLAT_R: LEVEL })],
 		[0.42, EVEN, _both(stance, _coil(), { P.BODY: Vector3(0, -36, 0), P.CHEST: Vector3(0, -66, 6), P.HAND_R: Vector3(0.36, 1.16, 0.12), P.AIM_R: Vector3(0.38, 0.10, 0.92), P.HAND_L: Vector3(-0.10, 1.20, -0.42), P.FLAT_R: LEVEL })],
 		[0.5, RUSH, _whirling(80)],
@@ -131,21 +130,29 @@ static func _spin(stance: Stance) -> PoseClip:
 		[0.74, LAND, _whirling(350)],
 		[0.84, SOFT, _whirling(364).merged({ P.HIPS: Vector3(0, -0.18, 0) }, true)],
 		[1.0, SOFT, { P.BODY: Vector3(0, 360, 0) }],
-	], [0.5, 0.7])
+	], [0.5, 0.62])
 
 
 ## Turn after turn, ending in a wide stop. For flurries of four blows.
 static func _whirl(stance: Stance) -> PoseClip:
-	return PoseClip.new(stance.ready, [
-		[0.0, SOFT, {}],
+	return PoseClip.new(stance.ready, _drawn_out(stance, 0.07) + [
 		[0.16, LAND, _both(stance, _coil(), { P.BODY: Vector3(0, -40, 0), P.CHEST: Vector3(0, -66, 6), P.HAND_R: Vector3(0.36, 1.16, 0.12), P.AIM_R: Vector3(0.40, 0.10, 0.90), P.FLAT_R: LEVEL })],
 		[0.25, RUSH, _whirling(80)],
 		[0.40, EVEN, _whirling(440)],
 		[0.55, EVEN, _whirling(800)],
 		[0.72, EVEN, _whirling(1080)],
-		[0.78, LAND, _both(stance, _lunge(0.50), { P.BODY: Vector3(0, 1080, 0), P.PELVIS: Vector3(0, 30, 0), P.CHEST: Vector3(-14, 60, -8), P.HAND_R: Vector3(-0.36, 1.00, -0.28), P.AIM_R: Vector3(-0.78, -0.10, 0.62), P.HAND_L: Vector3(-0.44, 1.06, 0.18), P.FLAT_R: LEVEL })],
+		[0.78, LAND, _both(stance, _lunge(0.50), { P.BODY: Vector3(0, 1080, 0), P.PELVIS: Vector3(0, 30, 0), P.CHEST: Vector3(-14, 60, -8), P.HAND_R: Vector3(-0.36, 1.00, -0.28), P.AIM_R: Vector3(-0.96, -0.10, -0.15), P.HAND_L: Vector3(-0.44, 1.06, 0.18), P.FLAT_R: LEVEL })],
 		[1.0, SOFT, { P.BODY: Vector3(0, 1080, 0) }],
 	], [0.25, 0.40, 0.55, 0.72])
+
+
+## The start of a spin. A weapon carried point first goes out to the side on its way back,
+## not down through the legs.
+static func _drawn_out(stance: Stance, time: float) -> Array:
+	var start := [[0.0, SOFT, {}]]
+	if stance.ready.parts[P.AIM_R].normalized().z < -0.6:
+		start.append([time, SOFT, { P.HAND_R: Vector3(0.40, 1.12, -0.16), P.AIM_R: Vector3(0.88, 0.02, -0.46), P.HOLD: Vector3.ZERO }])
+	return start
 
 
 static func _whirling(turned: float) -> Dictionary:
@@ -205,6 +212,8 @@ static func _slam(stance: Stance) -> PoseClip:
 ## A slam followed by two more blows from the ground. For three beats.
 static func _pound(stance: Stance) -> PoseClip:
 	var again := _both(stance, _coil(), _raised())
+	# Over the head both ways. Without it the weapon would take the short way, past the knees.
+	var above := _both(stance, _lunge(0.30), _raised().merged({ P.CHEST: Vector3(-8, -4, 0), P.HAND_R: Vector3(0.08, 1.66, -0.38), P.AIM_R: Vector3(0.05, 0.90, -0.42) }, true))
 	return PoseClip.new(stance.ready, [
 		[0.0, SOFT, {}],
 		[0.08, LAND, _both(stance, _crouch(), { P.CHEST: Vector3(-26, -34, 0), P.HAND_R: Vector3(0.34, 0.96, 0.08), P.AIM_R: Vector3(0.36, -0.10, 0.93) })],
@@ -213,11 +222,15 @@ static func _pound(stance: Stance) -> PoseClip:
 		[0.335, RUSH, _both(stance, {}, _aloft(0.6).merged({ P.CHEST: Vector3(-6, -4, 0), P.HAND_R: Vector3(0.08, 1.74, -0.34), P.AIM_R: Vector3(0.04, 0.84, -0.54) }, true))],
 		[0.35, EVEN, _both(stance, {}, _landed())],
 		[0.40, LAND, _both(stance, {}, _landed())],
-		[0.48, SOFT, again],
-		[0.525, RUSH, _both(stance, {}, _landed())],
+		[0.44, RUSH, above],
+		[0.48, LAND, again],
+		[0.51, RUSH, above],
+		[0.525, EVEN, _both(stance, {}, _landed())],
 		[0.57, LAND, _both(stance, {}, _landed())],
-		[0.65, SOFT, again],
-		[0.70, RUSH, _both(stance, {}, _landed().merged({ P.HIPS: Vector3(0, -0.42, -0.08), P.CHEST: Vector3(-52, 5, 0), P.HAND_R: Vector3(0.05, 0.66, -0.58) }, true))],
+		[0.61, RUSH, above],
+		[0.655, LAND, again],
+		[0.685, RUSH, above],
+		[0.70, EVEN, _both(stance, {}, _landed().merged({ P.HIPS: Vector3(0, -0.42, -0.08), P.CHEST: Vector3(-52, 5, 0), P.HAND_R: Vector3(0.05, 0.66, -0.58) }, true))],
 		[0.86, SOFT, _both(stance, {}, _landed())],
 		[1.0, SOFT, {}],
 	], [0.35, 0.525, 0.70])

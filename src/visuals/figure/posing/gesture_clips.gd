@@ -99,7 +99,9 @@ static func _defeat(stance: Stance) -> PoseClip:
 		[0.16, LAND, { P.HIPS: Vector3(0, -0.06, 0.16), P.CHEST: Vector3(30, 10, 0), P.HEAD: Vector3(34, 0, 0), P.HAND_L: Vector3(-0.50, 1.30, -0.10), P.HAND_R: Vector3(0.52, 1.24, -0.06), P.AIM_R: Vector3(0.8, 0.5, 0.2), P.SOLE_L: Vector3(24, 8, 0), P.HOLD: Vector3.ZERO }],
 		[0.46, RUSH, limp.merged(knees).merged({ P.CHEST: Vector3(-16, 0, 0), P.HEAD: Vector3(-40, 0, 0) })],
 		[0.58, SOFT, limp.merged(knees).merged({ P.CHEST: Vector3(-24, 0, 6), P.HEAD: Vector3(-52, 0, 8) })],
-		[0.84, RUSH, _on_the_side(limp, knees, 0.0)], [0.91, LAND, _on_the_side(limp, knees, 0.03)], [1.0, RUSH, _on_the_side(limp, knees, 0.0)],
+		# Tips over the lower knee, which keeps the feet above the ground.
+		[0.765, RUSH, limp.merged(knees).merged({ P.CHEST: Vector3(-20, 0, 6), P.HEAD: Vector3(-40, 0, 0), P.BODY: Vector3(0, 0, -43), P.BODY_AT: Vector3(0.13, -0.15, 0) })],
+		[0.84, EVEN, _on_the_side(limp, knees, 0.0)], [0.91, LAND, _on_the_side(limp, knees, 0.03)], [1.0, RUSH, _on_the_side(limp, knees, 0.0)],
 	], [])
 
 

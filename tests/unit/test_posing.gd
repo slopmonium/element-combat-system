@@ -41,8 +41,8 @@ func test_two_handed_weapons_stay_in_both_hands() -> void:
 		_each_moment(weapon, func(rig: FigureRig, pose: FigurePose, moment: String) -> void:
 			if pose.parts[FigurePose.HOLD].x < 1.0:
 				return
-			var weapon_at := rig.get_bone_global_pose(rig.bone_of(FigureRig.WEAPON))
-			var left := rig.get_bone_global_pose(rig.bone_of(FigureRig.OFFHAND)).origin
+			var weapon_at := RigReader.place_of(rig, FigureRig.WEAPON)
+			var left := RigReader.place_of(rig, FigureRig.OFFHAND).origin
 			var away := (weapon_at.affine_inverse() * left) * Vector3(1, 1, 0) # the haft runs along Z
 			check(away.length() < 0.03, "%s: left hand is %.2f m off the haft" % [moment, away.length()]))
 
@@ -50,7 +50,7 @@ func test_two_handed_weapons_stay_in_both_hands() -> void:
 func test_feet_stay_out_of_the_ground() -> void:
 	_each_moment(FigureDefinition.Weapon.GREATSWORD, func(rig: FigureRig, _pose: FigurePose, moment: String) -> void:
 		for foot: StringName in [FigureRig.FOOT_L, FigureRig.FOOT_R]:
-			var height := rig.get_bone_global_pose(rig.bone_of(foot)).origin.y
+			var height := RigReader.place_of(rig, foot).origin.y
 			check(height > 0.0, "%s: ankle at %.2f m" % [moment, height]))
 
 

@@ -109,11 +109,11 @@ func _carry_claws() -> void:
 func _carry_hammer() -> void:
 	both = Vector3(1, -0.22, 0)
 	ready = _standing().with({
-		P.CHEST: Vector3(0, -16, -3), P.HAND_R: Vector3(0.24, 1.21, -0.25), P.AIM_R: Vector3(0.10, 0.62, 0.78), P.FLAT_R: Vector3(0, 0.7, -0.6), P.ELBOW_R: Vector3(0.6, -0.8, -0.1),
+		P.CHEST: Vector3(0, -16, -3), P.HAND_R: Vector3(0.24, 1.21, -0.25), P.AIM_R: Vector3(0.10, 0.62, 0.78), P.FLAT_R: Vector3(1, 0, 0), P.ELBOW_R: Vector3(0.6, -0.8, -0.1),
 		P.HAND_L: Vector3(-0.21, 1.00, -0.02), P.ELBOW_L: Vector3(-1.0, 0.0, 0.25),
 	})
 	running = _moving().with({
-		P.CHEST: Vector3(-22, -22, 0), P.HAND_R: Vector3(0.36, 0.92, 0.18), P.AIM_R: Vector3(0.24, -0.40, 0.88), P.FLAT_R: Vector3(0, 0.9, 0.4),
+		P.CHEST: Vector3(-22, -22, 0), P.HAND_R: Vector3(0.36, 0.92, 0.18), P.AIM_R: Vector3(0.24, -0.40, 0.88), P.FLAT_R: Vector3(0.95, 0.1, -0.2),
 	})
 
 
@@ -177,9 +177,9 @@ func _carry_maul() -> void:
 	ready = _standing().with({
 		P.HIPS: Vector3(0, -0.06, 0.02), P.CHEST: Vector3(-12, -10, 0), P.HEAD: Vector3(-2, 0, 0), P.HOLD: both,
 		P.FOOT_L: Vector3(-0.20, 0.05, -0.12), P.FOOT_R: Vector3(0.22, 0.05, 0.16),
-		P.HAND_R: Vector3(0.16, 0.98, -0.34), P.AIM_R: Vector3(0.36, -0.86, -0.36), P.FLAT_R: Vector3(0, 0.4, -0.9), P.ELBOW_R: Vector3(0.95, -0.2, 0.2), P.ELBOW_L: Vector3(-0.95, -0.2, 0.2),
+		P.HAND_R: Vector3(0.16, 0.98, -0.34), P.AIM_R: Vector3(0.36, -0.86, -0.36), P.FLAT_R: Vector3(0.9, 0.3, 0.15), P.ELBOW_R: Vector3(0.95, -0.2, 0.2), P.ELBOW_L: Vector3(-0.95, -0.2, 0.2),
 	})
 	running = _moving().with({
-		P.HIPS: Vector3(0, -0.07, 0), P.CHEST: Vector3(-18, -20, 0), P.HAND_R: Vector3(0.40, 0.92, 0.16), P.AIM_R: Vector3(0.20, -0.66, 0.72), P.FLAT_R: Vector3(0, 0.7, 0.7),
+		P.HIPS: Vector3(0, -0.07, 0), P.CHEST: Vector3(-18, -20, 0), P.HAND_R: Vector3(0.40, 0.92, 0.16), P.AIM_R: Vector3(0.20, -0.66, 0.72), P.FLAT_R: Vector3(0.95, 0.15, -0.15),
 		P.HAND_L: Vector3(-0.38, 0.98, -0.16), P.ELBOW_L: Vector3(-0.9, 0.0, 0.4),
 	})

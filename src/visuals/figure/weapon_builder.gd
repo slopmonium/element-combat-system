@@ -1,7 +1,10 @@
 class_name WeaponBuilder
-## What a figure holds. A weapon points along -Z from the grip, and its flat faces +Y.
+## What a figure holds. A weapon points along -Z from the grip, and its flat faces +Y. So it
+## is swung along X, where a blade has its edges and a hammer its faces.
 
 const WOOD := Color("5d3f33")
+## Turns a shape built upward so that it lies across the weapon, the way it is swung.
+const ACROSS := Basis(Vector3(0, -1, 0), Vector3(1, 0, 0), Vector3(0, 0, 1))
 ## Turns a shape built upward so that it points along -Z.
 const FORWARD := Basis(Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(0, 1, 0))
 
@@ -134,7 +137,7 @@ static func _hammer(part: PartMesh, look: FigureDefinition) -> void:
 		head.loft([[0.112 * end - 0.010, 0.106, 0.106], [0.112 * end + 0.010, 0.106, 0.106]], gold, 6)
 		head.loft([[0.180 * end - 0.006, 0.1035, 0.1035], [0.180 * end + 0.006, 0.1035, 0.1035]], FigurePaint.glow(0.8), 6)
 	head.ball(0.050, FigurePaint.glow(0.95), Vector3.ZERO, Vector3(1.6, 0.9, 1.6))
-	part.merge(head, Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.80)))
+	part.merge(head, Transform3D(ACROSS, Vector3(0, 0, -0.80)))
 	_blade(part, [[0.88, 0.034, 0.020], [0.94, 0.026, 0.016], [1.04, 0.002, 0.002]], gold)
 
 
@@ -202,4 +205,4 @@ static func _maul(part: PartMesh, look: FigureDefinition) -> void:
 	head.loft([[-0.035, 0.117, 0.117], [0.035, 0.117, 0.117]], FigurePaint.tint(0.9), 8)
 	for end: float in [-1.0, 1.0]:
 		head.loft([[0.182 * end - 0.012, 0.143, 0.143], [0.182 * end + 0.012, 0.143, 0.143]], FigurePaint.metal(look.trim), 8)
-	part.merge(head, Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.95)))
+	part.merge(head, Transform3D(ACROSS, Vector3(0, 0, -0.95)))
