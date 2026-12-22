@@ -3,6 +3,8 @@ extends Node3D
 ## The town as it was on the evening before, whole and small, with every lamp lit. It is made
 ## from the same shapes as the large one.
 
+signal lamp_put_out
+
 const SCALE := 1.0 / 35.0
 const WHOLE: PackedStringArray = ["Terraces", "Houses", "TownGate", "LamplighterHouse", "MeasurerHouse", "Graveyard", "Fountain", "Ropewalk", "Schoolyard", "Inn", "LampPosts", "LongTable", "HalfChurch", "Trees"]
 ## The rounds of whoever puts out the lamps, street by street, the last one at home.
@@ -23,9 +25,9 @@ func build(town: Node3D) -> void:
 		for shape: MeshInstance3D in original.find_children("*", "MeshInstance3D", true, false):
 			_copy(shape, town.global_transform.affine_inverse() * shape.global_transform)
 	_mend(town)
-	_add(LittleGround.turf(), TarryMaterial.turf(), Transform3D.IDENTITY)
-	_add(LittleGround.rim(), TarryMaterial.earth(), Transform3D.IDENTITY)
-	_add(LittleGround.paving(), TarryMaterial.cobble(), Transform3D(Basis.IDENTITY, Vector3(0, 0, -44)))
+	_add(ReadyMade.take("tarry_little_turf", LittleGround.turf), TarryMaterial.turf(), Transform3D.IDENTITY)
+	_add(ReadyMade.take("tarry_little_rim", LittleGround.rim), TarryMaterial.earth(), Transform3D.IDENTITY)
+	_add(ReadyMade.take("tarry_little_paving", LittleGround.paving), TarryMaterial.cobble(), Transform3D(Basis.IDENTITY, Vector3(0, 0, -44)))
 	for posts in ROUNDS:
 		_rounds.append(_lamps(posts))
 	_rounds.append(_lamp_at([HOME]))
@@ -82,6 +84,7 @@ func put_out_the_lamps() -> void:
 		var is_last := index == _rounds.size() - 1
 		await get_tree().create_timer(ROUND_TIME * (2.4 if is_last else 1.0), false).timeout
 		_rounds[index].hide()
+		lamp_put_out.emit()
 		# People go to bed as the light passes.
 		for window in _windows.size():
 			if window * (_rounds.size() - 1) / maxi(_windows.size(), 1) == index:

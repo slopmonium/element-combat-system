@@ -33,7 +33,8 @@ extends CanvasLayer
 @export var use_prompt: UsePrompt
 @export var words: WordsPanel
 @export var quiet: QuietParts
-@export var fight_watch: FightWatch
+## The wheel of ideologies, which means nothing to wild creatures.
+@export var wheel: QuietParts
 
 
 ## Entering the tree comes before the widgets' own _ready, where they start listening.
@@ -55,10 +56,17 @@ func _enter_tree() -> void:
 	use_prompt.attention = attention
 	use_prompt.devices = devices
 	words.attention = attention
-	fight_watch.battle = battle
+	quiet.watch.battle = battle
+	wheel.watch.battle = battle
 	visibility.devices = devices
 	visibility.mouse = mouse
 	visibility.player_input = player_input
+
+
+## In a place where ideologies matter, everything about them shows all the time.
+func set_political(is_political: bool) -> void:
+	quiet.always = is_political
+	wheel.always = is_political
 
 
 func _ready() -> void:

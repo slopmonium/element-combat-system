@@ -71,12 +71,15 @@ func test_it_stays_lit_while_seen() -> void:
 
 func test_anywhere_else_it_is_too_early() -> void:
 	await _begin()
+	var quiet: Array[bool] = []
+	_tarry.game.place.hushed.connect(quiet.append)
 	await _carry_to("Fountain")
 	_look_away()
 	await _tarry.pass_time(LampWatch.PATIENCE + 0.2)
 	check(not _lamp.is_lit, "went out")
 	await _tarry.pass_time(3.0)
 	check(_lamp.is_lit and _lamp.hook == _hook("Pit"), "everything is as it was")
+	check_equal(quiet, [true, false] as Array[bool], "the music fell silent, and went on")
 	var star: Node3D = _tarry.part(^"Star")
 	check_equal(star.position, TownPlan.STAR, "the star too")
 

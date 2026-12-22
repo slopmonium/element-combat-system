@@ -5,6 +5,8 @@ extends Node
 
 ## The light turns in steps this small, in radians, so that shadows keep still while it does.
 const STEP := 0.004
+## In the shade skin would turn red in a light this golden, so more of the blue is left on it.
+const SKIN_SHADE := Vector4(0.62, 0.60, 1.0, 1.0)
 
 @export var light: DirectionalLight3D
 @export var world: WorldEnvironment
@@ -20,10 +22,12 @@ var _way := Vector3.ZERO
 
 func _enter_tree() -> void:
 	RenderingServer.global_shader_parameter_set(&"near_sun", Vector4(TownPlan.STAR.x, TownPlan.STAR.y, TownPlan.STAR.z, 1.0))
+	RenderingServer.global_shader_parameter_set(&"skin_shade", SKIN_SHADE)
 
 
 func _exit_tree() -> void:
 	RenderingServer.global_shader_parameter_set(&"near_sun", Vector4.ZERO)
+	RenderingServer.global_shader_parameter_set(&"skin_shade", Vector4(0.8, 0.5, 0.5, 1.0))
 
 
 func _process(_delta: float) -> void:

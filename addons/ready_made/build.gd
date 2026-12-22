@@ -11,7 +11,10 @@ func _initialize() -> void:
 func _build() -> void:
 	var folder := OS.get_cmdline_user_args()[0]
 	ReadyMade.start_collecting()
-	root.add_child((load("res://scenes/arena.tscn") as PackedScene).instantiate())
+	for destination in Journey.all():
+		var place: Place = (load(destination.scene) as PackedScene).instantiate()
+		root.add_child(place)
+		place.build_the_rest()
 	for look in Cast.figures():
 		FigureBuilder.prepare(look)
 	quit(_save(ReadyMade.collection(), folder))

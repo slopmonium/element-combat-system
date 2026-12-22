@@ -5,6 +5,9 @@ extends Node3D
 ## Someone left through one of its own ways out.
 @warning_ignore("unused_signal")
 signal left
+## Something here wants the music to be silent, or lets it go on.
+@warning_ignore("unused_signal")
+signal hushed(is_quiet: bool)
 
 ## Where the team arrives.
 @export var arrival := Vector3(0, 0, 6)
@@ -41,3 +44,13 @@ func inhabitants() -> Array[Inhabitant]:
 ## They have all been put where they live.
 func settled() -> void:
 	pass
+
+
+## Builds what only shows up later, so that exporting can pack it too.
+func build_the_rest() -> void:
+	pass
+
+
+## Every sound that belongs to this place alone.
+func streams() -> Array[AudioStream]:
+	return []

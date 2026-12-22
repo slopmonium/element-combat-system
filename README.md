@@ -124,6 +124,7 @@ The game also uses the work below, which keeps its own licence. The menu's Credi
 
 | Work | By | Licence | Changes |
 |---|---|---|---|
+| [At The End Of All Things](https://www.scottbuckley.com.au/library/at-the-end-of-all-things/) | Scott Buckley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | only the first half |
 | [Echoes Of Home](https://www.scottbuckley.com.au/library/echoes-of-home/) | Scott Buckley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | only the first two minutes |
 | [Into The Wilds](https://www.scottbuckley.com.au/library/into-the-wilds/) | Scott Buckley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | shortened to a loop, its last chord is used for takeovers |
 | [8 Heals and Buffs SFX](https://opengameart.org/content/8-heals-and-buffs-sfx) | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed and mixed |

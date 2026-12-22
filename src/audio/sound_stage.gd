@@ -5,17 +5,21 @@ extends Node
 
 const CUE_FOLDERS: PackedStringArray = ["res://data/sounds", "res://data/sounds/combat"]
 const MENU_HUSH := 7.0
+const SILENCE := 70.0
 
 @export var volume: VolumeSettings
 @export var battle: Battle
 @export var team: Team
 @export var chain_attack: ChainAttack
 @export var hud: Hud
+@export var attention: Attention
 
-## What is heard in peace, by the id of the place. The rest have the first track.
-@export var calm_tracks: Dictionary[StringName, MusicTrack] = {}
-
-var place: StringName
+## What is heard while nothing happens.
+var voice: PlaceVoice:
+	set(value):
+		voice = value
+		decks[0].track = voice.calm
+		wind.stream = voice.wind
 
 @export_group("Parts")
 @export var mixer: SoundMixer
@@ -28,12 +32,13 @@ var place: StringName
 @export var team_sounds: TeamSounds
 @export var menu_sounds: MenuSounds
 @export var wind: WindSound
+@export var reading: ReadingSounds
 
 
 ## Entering the tree comes before the parts' own _ready, where they start listening.
 func _enter_tree() -> void:
 	mixer.settings = volume
-	decks[0].track = calm_tracks.get(place, decks[0].track)
+	reading.attention = attention
 	for part: Node in [watch, fanfare, combat, movement]:
 		part.set(&"battle", battle)
 	team_sounds.team = team
@@ -46,9 +51,19 @@ func _ready() -> void:
 	hud.menu.closed.connect(score.release.bind(&"menu"))
 
 
-## Everything that may be heard.
+## Something in the world wants the music to be silent, or to go on.
+func hush(is_quiet: bool) -> void:
+	if is_quiet:
+		score.hush(&"place", SILENCE)
+	else:
+		score.release(&"place")
+
+
+## Everything that may be heard, but for what belongs to one place only.
 func all_streams() -> Array[AudioStream]:
-	var streams: Array[AudioStream] = [fanfare.fanfare.stream, wind.stream]
+	var streams: Array[AudioStream] = [fanfare.fanfare.stream]
+	if voice.wind:
+		streams.append(voice.wind)
 	for deck in decks:
 		streams.append(deck.track.stream)
 	for folder in CUE_FOLDERS:

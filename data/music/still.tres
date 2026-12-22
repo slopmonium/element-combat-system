@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MusicTrack" format=3]
+
+[ext_resource type="Script" path="res://src/audio/music/music_track.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/at_the_end_of_all_things.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+stream = ExtResource("2")
+volume = -3.0
+fade_in = 5.0
+fade_out = 1.6
+remembered = 600.0
+rest = 30.0

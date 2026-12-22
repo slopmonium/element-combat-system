@@ -3,6 +3,8 @@ extends Node3D
 ## A door with a painted bird on it. It stands where somebody put it, and leads nowhere until
 ## it is opened.
 
+signal opened
+
 const WIDE := 1.16
 const HIGH := 2.2
 const OPEN := 88.0
@@ -20,6 +22,7 @@ func _ready() -> void:
 
 ## Swings inward, slowly.
 func open() -> void:
+	opened.emit()
 	create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).tween_property(_leaf, ^"rotation_degrees:y", OPEN, 3.4)
 
 

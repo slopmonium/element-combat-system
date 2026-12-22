@@ -12,6 +12,8 @@ const FAR := 26.0
 const LULL := 3.5
 
 @export var battle: Battle
+## Whether foes without any ideology count, such as wild creatures.
+@export var minds_creatures := true
 
 var is_fighting := false
 
@@ -19,7 +21,9 @@ var _lull := 0.0
 
 
 func _ready() -> void:
-	battle.dealer.dealt.connect(func(_report: HitReport) -> void: _begin())
+	battle.dealer.dealt.connect(func(report: HitReport) -> void:
+		if _matters(report.victim) and (report.attacker == null or _matters(report.attacker)):
+			_begin())
 
 
 func _physics_process(delta: float) -> void:
@@ -42,5 +46,9 @@ func _begin() -> void:
 func _has_enemy_within(reach: float) -> bool:
 	for fighter in battle.registry.all():
 		if fighter.faction == Faction.Id.PLAYER and fighter.on_field and fighter.is_alive():
-			return battle.registry.hostile_to(fighter, fighter.position, reach).any(func(foe: Combatant) -> bool: return not foe.calm)
+			return battle.registry.hostile_to(fighter, fighter.position, reach).any(func(foe: Combatant) -> bool: return not foe.calm and _matters(foe))
 	return false
+
+
+func _matters(fighter: Combatant) -> bool:
+	return minds_creatures or fighter.emblem != Emblem.Id.NONE

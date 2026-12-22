@@ -103,12 +103,31 @@ func test_every_weapon_emblem_and_reaction_has_a_sound() -> void:
 
 
 func test_every_sound_is_unpacked_while_loading() -> void:
-	var stage: SoundStage = (load("res://scenes/sound_stage.tscn") as PackedScene).instantiate()
-	var prepared := stage.all_streams().map(func(stream: AudioStream) -> String: return stream.resource_path)
+	var prepared: Array = []
+	for destination in Journey.all():
+		prepared.append_array(_prepared_for(destination))
 	for folder: String in ["res://assets/audio/music", "res://assets/audio/effects"]:
 		for file in ResourceLoader.list_directory(folder):
 			check(folder.path_join(file) in prepared, "%s is not" % file)
+
+
+func test_no_place_unpacks_the_music_of_another() -> void:
+	for destination in Journey.all():
+		var prepared := _prepared_for(destination)
+		check(PlaceVoice.of(destination.id).calm.stream.resource_path in prepared, "%s has its own" % destination.id)
+		for other in Journey.all():
+			check(other == destination or PlaceVoice.of(other.id).calm.stream.resource_path not in prepared, "%s has that of %s too" % [destination.id, other.id])
+
+
+## The paths of the sounds that are prepared on the way to a place.
+func _prepared_for(destination: PlaceDefinition) -> Array:
+	var stage: SoundStage = (load("res://scenes/sound_stage.tscn") as PackedScene).instantiate()
+	stage.voice = PlaceVoice.of(destination.id)
+	var place: Place = (load(destination.scene) as PackedScene).instantiate()
+	var streams := stage.all_streams() + place.streams()
 	stage.free()
+	place.free()
+	return streams.map(func(stream: AudioStream) -> String: return stream.resource_path)
 
 
 func test_every_credit_says_whose_work_it_is() -> void:

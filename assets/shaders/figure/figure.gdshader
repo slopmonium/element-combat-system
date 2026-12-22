@@ -5,7 +5,8 @@ render_mode specular_disabled;
 
 #include "res://assets/shaders/toon.gdshaderinc"
 
-const vec3 SKIN_SHADE = vec3(0.80, 0.50, 0.50);
+// What is left on skin in the shade. A place with a coloured light has its own.
+global uniform vec4 skin_shade;
 const vec3 INK = vec3(0.022, 0.010, 0.020);
 
 uniform vec4 tint : source_color = vec4(1.0);
@@ -59,7 +60,7 @@ void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
 		bool is_skin = kind > 3.5 && kind < 4.5;
 		float lit = smoothstep(0.46, 0.54, facing) * smoothstep(0.15, 0.65, ATTENUATION);
-		DIFFUSE_LIGHT += LIGHT_COLOR / PI * mix((is_skin ? SKIN_SHADE : SHADE) * mix(shade_fill, 1.0, 0.5), vec3(1.0), lit) * 1.08;
+		DIFFUSE_LIGHT += LIGHT_COLOR / PI * mix((is_skin ? skin_shade.rgb : SHADE) * mix(shade_fill, 1.0, 0.5), vec3(1.0), lit) * 1.08;
 		// A rim of sunlight along the edge.
 		float rim = smoothstep(0.60, 0.72, 1.0 - max(dot(NORMAL, VIEW), 0.0)) * smoothstep(0.40, 0.75, facing);
 		DIFFUSE_LIGHT += LIGHT_COLOR / PI * rim * (is_skin ? 0.45 : 0.85);

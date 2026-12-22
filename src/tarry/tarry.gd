@@ -8,12 +8,15 @@ extends Place
 @export var keeper: LampKeeper
 @export var lure: MothLure
 @export var road_end: RoadEnd
+@export var sounds: TarrySounds
+@export var room: StarRoom
 
 var _inhabitants: Array[Inhabitant] = []
 
 
 func _ready() -> void:
 	road_end.way_out.used.connect(left.emit)
+	sounds.hushed.connect(hushed.emit)
 
 
 func _process(delta: float) -> void:
@@ -33,6 +36,14 @@ func inhabitants() -> Array[Inhabitant]:
 	if _inhabitants.is_empty():
 		_inhabitants = TarryDwellers.all()
 	return _inhabitants
+
+
+func build_the_rest() -> void:
+	room.furnish(self)
+
+
+func streams() -> Array[AudioStream]:
+	return sounds.all_streams()
 
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:

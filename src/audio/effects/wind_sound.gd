@@ -6,7 +6,8 @@ const QUIET := -22.0
 const LOUD := -9.0
 const SECONDS_TO_FOLLOW := 0.5
 
-@export var stream: AudioStream
+## None where the air stands still.
+var stream: AudioStream
 
 var _player := AudioStreamPlayer.new()
 var _strength := 0.4
@@ -18,6 +19,9 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	set_process(stream != null)
+	if stream == null:
+		return
 	_player.stream = stream
 	_player.bus = &"Effects"
 	_player.volume_db = QUIET

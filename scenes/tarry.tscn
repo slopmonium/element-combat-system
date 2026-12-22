@@ -29,6 +29,19 @@
 [ext_resource type="Script" path="res://src/tarry/landmarks/nest.gd" id="nest"]
 [ext_resource type="Script" path="res://src/tarry/creatures/moth_lure.gd" id="lure"]
 [ext_resource type="Script" path="res://src/tarry/landmarks/road_end.gd" id="roadend"]
+[ext_resource type="Script" path="res://src/tarry/sound/tarry_sounds.gd" id="sounds"]
+[ext_resource type="Script" path="res://src/tarry/sound/star_hum.gd" id="hum"]
+[ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world_sounds"]
+[ext_resource type="Script" path="res://src/audio/effects/plain_sounds.gd" id="plain_sounds"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hum.ogg" id="hum_stream"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/lamp_take.tres" id="cue_lamp_take"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/lamp_hang.tres" id="cue_lamp_hang"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/lamp_out.tres" id="cue_lamp_out"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/lurch.tres" id="cue_lurch"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/doze.tres" id="cue_doze"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/door.tres" id="cue_door"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/rope.tres" id="cue_rope"]
+[ext_resource type="Resource" path="res://data/sounds/tarry/little_lamp.tres" id="cue_little_lamp"]
 [ext_resource type="Shader" path="res://assets/shaders/tarry/night_sky.gdshader" id="sky_shader"]
 [ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise"]
 [ext_resource type="Script" path="res://src/tarry/landmarks/town_gate.gd" id="towngate"]
@@ -101,8 +114,10 @@ fog_light_color = Color(0.36, 0.27, 0.48, 1)
 fog_density = 0.0026
 fog_sky_affect = 0.0
 
-[node name="Tarry" type="Node3D" node_paths=PackedStringArray("atmosphere", "drops", "trace", "keeper", "lure", "road_end")]
+[node name="Tarry" type="Node3D" node_paths=PackedStringArray("atmosphere", "drops", "trace", "keeper", "lure", "road_end", "sounds", "room")]
 script = ExtResource("tarry")
+room = NodePath("StarRoom")
+sounds = NodePath("Sounds")
 road_end = NodePath("RoadEnd")
 lure = NodePath("Night/Lure")
 keeper = NodePath("Night/Keeper")
@@ -420,3 +435,34 @@ town = NodePath("../..")
 [node name="Lure" type="Node" parent="Night" node_paths=PackedStringArray("lamp")]
 script = ExtResource("lure")
 lamp = NodePath("../../Lamp")
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("world", "plain", "hum", "lamp", "last_light", "fall", "door", "lift", "room")]
+script = ExtResource("sounds")
+world = NodePath("World")
+plain = NodePath("Plain")
+hum = NodePath("Hum")
+lamp = NodePath("../Lamp")
+last_light = NodePath("../Night/LastLight")
+fall = NodePath("../Night/Fall")
+door = NodePath("../BlueDoor")
+lift = NodePath("../Lift")
+room = NodePath("../StarRoom")
+take = ExtResource("cue_lamp_take")
+hang = ExtResource("cue_lamp_hang")
+go_out = ExtResource("cue_lamp_out")
+lurch = ExtResource("cue_lurch")
+doze = ExtResource("cue_doze")
+open = ExtResource("cue_door")
+rope = ExtResource("cue_rope")
+little_lamp = ExtResource("cue_little_lamp")
+
+[node name="World" type="Node3D" parent="Sounds"]
+script = ExtResource("world_sounds")
+
+[node name="Plain" type="Node" parent="Sounds"]
+script = ExtResource("plain_sounds")
+
+[node name="Hum" type="Node" parent="Sounds" node_paths=PackedStringArray("star")]
+script = ExtResource("hum")
+star = NodePath("../../Star")
+stream = ExtResource("hum_stream")

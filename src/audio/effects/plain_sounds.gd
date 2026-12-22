@@ -1,7 +1,7 @@
 class_name PlainSounds
 extends Node
 ## Plays cues that have no place in the world, such as the interface's. The menu pauses the
-## game, so these do not stop for a pause.
+## game, so these do not stop for a pause. Leaving a place does silence them.
 
 const PLAYERS := 8
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 
 func play(cue: SoundCue) -> void:
 	var player := _idle_player()
-	if cue == null or player == null:
+	if cue == null or player == null or not is_inside_tree():
 		return
 	var stream := _turns.take(cue, Time.get_ticks_usec() / 1_000_000.0)
 	if stream == null:

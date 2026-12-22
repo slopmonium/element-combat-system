@@ -3,6 +3,8 @@ extends Node3D
 ## A basket on a rope, from the star's perch down to the square. Somebody has to let it down
 ## from the top before it can be used. It does not carry the lamp.
 
+signal set_off(at: Vector3)
+
 const DROP := TownPlan.PERCH_HEIGHT - 0.22
 const SPEED := 7.5
 const SECONDS := DROP / SPEED
@@ -61,6 +63,7 @@ func is_slack() -> bool:
 func let_down() -> void:
 	_is_let_down = true
 	_is_moving = true
+	set_off.emit(_basket.global_position + Vector3.UP * 2.0)
 	var to := 0.0 if _is_down else -DROP
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(_basket, ^"position:y", to, SECONDS)

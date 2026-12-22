@@ -12,9 +12,12 @@ signal ended
 @export var star: FallenStar
 @export var curtain: Curtain
 
+var is_falling := false
+
 
 ## Awaitable. [param while_blind] is called while nobody can see anything.
 func play(while_blind: Callable) -> void:
+	is_falling = true
 	began.emit()
 	var home := star.position
 	var fall := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -26,5 +29,6 @@ func play(while_blind: Callable) -> void:
 	star.position = home
 	while_blind.call()
 	await curtain.say("Not yet.", DUSK, 1.5)
+	is_falling = false
 	ended.emit()
 	await curtain.open(1.6)

@@ -15,11 +15,11 @@
 [ext_resource type="Script" path="res://src/audio/effects/team_sounds.gd" id="team"]
 [ext_resource type="Script" path="res://src/audio/effects/menu_sounds.gd" id="menu"]
 [ext_resource type="Script" path="res://src/audio/effects/wind_sound.gd" id="wind"]
-[ext_resource type="Resource" path="res://data/music/peace.tres" id="track_peace"]
 [ext_resource type="Resource" path="res://data/music/fight.tres" id="track_fight"]
 [ext_resource type="Resource" path="res://data/music/takeover.tres" id="track_takeover"]
 [ext_resource type="Resource" path="res://data/sounds/combat/combat_sounds.tres" id="combat_set"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/wind.ogg" id="wind_stream"]
+[ext_resource type="Script" path="res://src/audio/effects/reading_sounds.gd" id="reading"]
+[ext_resource type="Resource" path="res://data/sounds/climb.tres" id="cue_climb"]
 [ext_resource type="Resource" path="res://data/sounds/step.tres" id="cue_step"]
 [ext_resource type="Resource" path="res://data/sounds/enemy_step.tres" id="cue_enemy_step"]
 [ext_resource type="Resource" path="res://data/sounds/jump.tres" id="cue_jump"]
@@ -33,7 +33,7 @@
 [ext_resource type="Resource" path="res://data/sounds/press.tres" id="cue_press"]
 [ext_resource type="Resource" path="res://data/sounds/focus.tres" id="cue_focus"]
 
-[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "movement", "team_sounds", "menu_sounds", "wind")]
+[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "movement", "team_sounds", "menu_sounds", "wind", "reading")]
 script = ExtResource("stage")
 mixer = NodePath("Mixer")
 watch = NodePath("Music/FightWatch")
@@ -45,6 +45,7 @@ movement = NodePath("Effects/Movement")
 team_sounds = NodePath("Effects/Team")
 menu_sounds = NodePath("Effects/Menu")
 wind = NodePath("Effects/Wind")
+reading = NodePath("Effects/Reading")
 
 [node name="Mixer" type="Node" parent="."]
 script = ExtResource("mixer")
@@ -59,7 +60,6 @@ script = ExtResource("watch")
 
 [node name="Peace" type="Node" parent="Music"]
 script = ExtResource("deck")
-track = ExtResource("track_peace")
 
 [node name="Fight" type="Node" parent="Music"]
 script = ExtResource("deck")
@@ -98,6 +98,7 @@ world = NodePath("../World")
 step = ExtResource("cue_step")
 enemy_step = ExtResource("cue_enemy_step")
 jump = ExtResource("cue_jump")
+climb = ExtResource("cue_climb")
 landing = ExtResource("cue_land")
 dodge = ExtResource("cue_dodge")
 
@@ -118,4 +119,8 @@ focus = ExtResource("cue_focus")
 
 [node name="Wind" type="Node" parent="Effects"]
 script = ExtResource("wind")
-stream = ExtResource("wind_stream")
+
+[node name="Reading" type="Node" parent="Effects" node_paths=PackedStringArray("plain")]
+script = ExtResource("reading")
+plain = NodePath("../Plain")
+page = ExtResource("cue_page")

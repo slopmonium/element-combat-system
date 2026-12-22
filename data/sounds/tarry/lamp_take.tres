@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lamp_take_1.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+variations = Array[AudioStream]([ExtResource("2")])
+volume = -8.0
+voices = 1

@@ -71,6 +71,23 @@ func test_beating_one_moves_no_ideology_of_its_own() -> void:
 	check(not creature.combatant.is_alive(), "gave up")
 
 
+func test_a_fight_with_them_is_no_politics() -> void:
+	var creature := _creature("tenant", Vector3.ZERO)
+	_brain(creature).set_physics_process(false)
+	var fights: Array[FightWatch] = []
+	for minds_creatures: bool in [true, false]:
+		var watch := FightWatch.new()
+		watch.battle = _fixture.battle
+		watch.minds_creatures = minds_creatures
+		_fixture.add_child(watch)
+		fights.append(watch)
+	var visitor := _fixture.add_character("rusk", Vector3(0, 0, 9))
+	_fixture.battle.hits.land(visitor.combatant, creature.combatant, BattleFixture.touch(), Vector3.ZERO)
+	await _fixture.pass_time(0.1)
+	check(fights[0].is_fighting, "a fight")
+	check(not fights[1].is_fighting, "but not about who rules")
+
+
 func test_a_light_calms_lampwings() -> void:
 	var creature := _creature("lampwing", Vector3.ZERO)
 	_brain(creature).territory.lure = Vector3(0, 1, 4)

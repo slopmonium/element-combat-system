@@ -3,6 +3,7 @@ extends Node3D
 ## The inside of the star: a dark round room with a small town in the middle.
 
 signal entered
+signal lamp_put_out
 
 const RADIUS := TownPlan.STAR_RADIUS - 0.3
 const FLOOR := -2.0 # below the star's middle
@@ -20,6 +21,7 @@ func furnish(town: Node3D) -> void:
 	add_child(Structure.fixed("tarry_star_room", _raise, _dark()))
 	little_town = LittleTarry.new()
 	little_town.position = Vector3(0, TABLE + 0.32, 0.2)
+	little_town.lamp_put_out.connect(lamp_put_out.emit)
 	add_child(little_town)
 	little_town.build(town)
 	_glow = OmniLight3D.new()

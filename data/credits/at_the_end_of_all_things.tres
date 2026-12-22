@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 0
+title = "At The End Of All Things"
+author = "Scott Buckley"
+link = "https://www.scottbuckley.com.au/library/at-the-end-of-all-things/"
+licence = "CC BY 4.0"
+licence_link = "https://creativecommons.org/licenses/by/4.0/"
+changes = "only the first half"

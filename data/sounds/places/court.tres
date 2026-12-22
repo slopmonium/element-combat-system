@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlaceVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/place_voice.gd" id="1"]
+[ext_resource type="Resource" path="res://data/music/peace.tres" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wind.ogg" id="3"]
+
+[resource]
+script = ExtResource("1")
+calm = ExtResource("2")
+wind = ExtResource("3")

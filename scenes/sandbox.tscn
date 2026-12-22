@@ -186,7 +186,8 @@ look = NodePath("../Input/Look")
 mouse = NodePath("../Input/Mouse")
 player_input = NodePath("../Input/Player")
 
-[node name="Sound" parent="." node_paths=PackedStringArray("volume", "battle", "team", "chain_attack", "hud") instance=ExtResource("sound")]
+[node name="Sound" parent="." node_paths=PackedStringArray("volume", "battle", "team", "chain_attack", "hud", "attention") instance=ExtResource("sound")]
+attention = NodePath("../Attention")
 volume = NodePath("../Volume")
 battle = NodePath("../Battle")
 team = NodePath("../Team")

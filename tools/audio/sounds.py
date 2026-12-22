@@ -25,6 +25,7 @@ BUCKLEY = 'https://www.scottbuckley.com.au/library/wp-content/uploads/'
 SOURCES = {
     'battle': BUCKLEY + '2024/11/IntoTheWilds.mp3',
     'calm': BUCKLEY + '2025/05/EchoesOfHome.mp3',
+    'still': BUCKLEY + '2024/06/AtTheEndOfAllThings.mp3',
     'swords': ART + 'sword_-_starninjas_1.zip',
     'clashes': ART + 'sword_clash_-_starninjas_0.zip',
     'blocks': ART + 'impact_-_starninjas.zip',
@@ -127,6 +128,16 @@ EFFECTS = {
         [layer('swishes', 'swish-7', speed=0.5), layer('things', 'cloth3', -5, 1.3, length=0.35)],
         [layer('swishes', 'swish-8', speed=0.5), layer('things', 'cloth1', -5, 1.3, length=0.35)],
     ],
+    'climb': [[layer('moves', '42_Cling', -3), layer('things', 'cloth1', 0, 0.9, length=0.4)]],
+    # Tarry: what its few living things sound like, and what the rest does if they stop
+    'lamp_take': [[layer('things', 'metalLatch', speed=1.1), layer('things', 'metalClick', -6, 0.9, 0.08), layer('rpg', 'metal-small1', -14, 0.8, 0.1, length=0.5)]],
+    'lamp_hang': [[layer('things', 'metalClick', speed=0.8), layer('rpg', 'metal-small2', -9, 0.75, 0.05, length=0.6)]],
+    'lamp_out': [[layer('swishes', 'swish-13', speed=0.42), layer('spells', 'spell_fire_01', -10, 0.6, length=0.7)]],
+    'lurch': [[layer('breaking', 'bfh1_rock_falling_03', speed=0.5, length=3.0), layer('magic', '30_Earth', -2, 0.45, length=3.0), layer('gongs', 'gong_01', -4, 0.4)]],
+    'doze': [[layer('gongs', 'gong_02', speed=0.4), layer('gongs', 'bell_01', -14, 0.4, 0.6)]],
+    'door': [[layer('things', 'metalLatch', -5, 0.8), layer('things', 'creak1', -3, 0.6, 0.45), layer('things', 'doorOpen_1', 0, 0.75, 0.3), layer('things', 'creak3', -6, 0.55, 1.3)]],
+    'rope': [[layer('things', 'creak2', speed=0.7), layer('things', 'creak3', -4, 0.6, 0.7)], [layer('things', 'creak1', speed=0.65), layer('things', 'creak2', -4, 0.55, 0.8)]],
+    'little_lamp': [[layer('gongs', 'glass_01', speed=0.8, length=1.0), layer('swishes', 'swish-12', -10, 0.6)], [layer('gongs', 'glass_02', speed=0.8, length=1.0), layer('swishes', 'swish-13', -10, 0.6)]],
     # The interface: a book, since the emblems come from one
     'press': [[layer('interface', 'select_002')]],
     'focus': [[layer('interface', 'select_001')]],
@@ -291,6 +302,24 @@ def calm_track():
     write(OUT_DIR / 'music/echoes_of_home.ogg', as_music(faded(track, 0, 6.0), MUSIC_LEVEL - 3), 3)
 
 
+def still_track():
+    """Up to where the piece takes a breath."""
+    track = read(find('still', ''), 2)[:int(142.5 * RATE)]
+    write(OUT_DIR / 'music/at_the_end_of_all_things.ogg', as_music(faded(track, 0, 6.0), MUSIC_LEVEL - 3), 3)
+
+
+def hum():
+    """What a star sounds like that is asleep on its feet: G and D, breathing. Made of waves
+    that fit into the loop a whole number of times, so there is no seam."""
+    seconds = 8
+    time = np.arange(seconds * RATE) / RATE
+    fit = lambda pitch: round(pitch * seconds) / seconds
+    breath = lambda turns, phase: 0.65 + 0.35 * np.sin(2 * np.pi * (turns * time / seconds + phase))
+    waves = [(98.0, 1.0, 1), (98.0 + 2 / seconds, 0.7, 1), (146.83, 0.55, 2), (196.0, 0.5, 1), (196.0 + 3 / seconds, 0.4, 2), (293.66, 0.26, 3), (392.0, 0.16, 2), (587.33, 0.07, 3), (783.99, 0.05, 5), (1174.66, 0.02, 4)]
+    sound = sum(size * breath(turns, 0.37 * index) * np.sin(2 * np.pi * fit(pitch) * time) for index, (pitch, size, turns) in enumerate(waves))
+    write(OUT_DIR / 'effects/hum.ogg', levelled(sound[:, None], -20), 3)
+
+
 def takeover():
     """An ideology takes over the arena: the battle track's last chord over a gong."""
     chord = read(find('battle', ''), 2)[int(223.99 * RATE):int(228.2 * RATE)]
@@ -312,7 +341,7 @@ def wind():
     write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
 
 
-SPECIAL = {'battle': battle_track, 'calm': calm_track, 'takeover': takeover, 'wind': wind}
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'takeover': takeover, 'wind': wind}
 
 
 def effect(name):
