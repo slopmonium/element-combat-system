@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EmblemInfo" format=3]
+
+[ext_resource type="Script" path="res://src/ideology/emblem_info.gd" id="1_11ooi"]
+
+[resource]
+script = ExtResource("1_11ooi")
+emblem = 2
+display_name = "Fang"
+ideals = "Instinct, predation, the wild."
+color = Color(0.37254903, 0.65882355, 0.27058825, 1)

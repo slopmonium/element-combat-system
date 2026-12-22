@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LawDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/ideology/law_definition.gd" id="1_rcdub"]
+
+[resource]
+script = ExtResource("1_rcdub")
+emblem = 0
+display_name = "Rule of Law"
+description = "consecutive hits on one target do more and more damage."
+modifiers = Dictionary[int, float]({
+6: 0.05
+})

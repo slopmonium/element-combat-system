@@ -1,0 +1,268 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_peu5i"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_kr3rs"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_cl5h3"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="4_ju0ow"]
+[ext_resource type="Resource" path="res://data/abilities/dodge.tres" id="5_upl5o"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="6_bqtrp"]
+[ext_resource type="Script" path="res://src/actors/character_definition.gd" id="7_oqxad"]
+
+[sub_resource type="Resource" id="Resource_1sr6s"]
+script = ExtResource("2_kr3rs")
+damage = 3.4
+marks = true
+poise_damage = 60.0
+energy = 10.0
+heavy = true
+reach = 3.6
+arc = 360.0
+forward_offset = 1.0
+knockback = 8.0
+
+[sub_resource type="Resource" id="Resource_ruojj"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_1sr6s")
+time = 0.62
+
+[sub_resource type="Resource" id="Resource_k8kv0"]
+script = ExtResource("4_ju0ow")
+id = &"ember_charged"
+display_name = "Barricade Breaker"
+animation = &"slam"
+duration = 1.3
+cancel_time = 0.95
+cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_ruojj")])
+lunge_distance = 2.6
+lunge_start = 0.15
+lunge_end = 0.56
+track_until = 0.5
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_quqd2"]
+script = ExtResource("2_kr3rs")
+damage = 1.1
+poise_damage = 20.0
+reach = 2.9
+arc = 150.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="Resource_l2c77"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_quqd2")
+time = 0.32
+
+[sub_resource type="Resource" id="Resource_b4q81"]
+script = ExtResource("4_ju0ow")
+id = &"ember_1"
+display_name = "Slogan"
+animation = &"slash_right"
+duration = 0.9
+cancel_time = 0.58
+cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_l2c77")])
+lunge_distance = 1.5
+lunge_end = 0.28
+track_until = 0.28
+
+[sub_resource type="Resource" id="Resource_35bmq"]
+script = ExtResource("2_kr3rs")
+damage = 1.2
+poise_damage = 20.0
+reach = 3.0
+arc = 360.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="Resource_jciaq"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_35bmq")
+time = 0.36
+
+[sub_resource type="Resource" id="Resource_8hp65"]
+script = ExtResource("4_ju0ow")
+id = &"ember_2"
+display_name = "Chorus"
+animation = &"spin"
+duration = 0.95
+cancel_time = 0.62
+cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_jciaq")])
+lunge_distance = 1.3
+lunge_end = 0.3
+track_until = 0.3
+
+[sub_resource type="Resource" id="Resource_ykodh"]
+script = ExtResource("2_kr3rs")
+damage = 2.1
+poise_damage = 38.0
+energy = 7.0
+heavy = true
+reach = 3.1
+arc = 100.0
+knockback = 7.0
+
+[sub_resource type="Resource" id="Resource_n1vcx"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_ykodh")
+time = 0.46
+
+[sub_resource type="Resource" id="Resource_ejdri"]
+script = ExtResource("4_ju0ow")
+id = &"ember_3"
+display_name = "Broken Window"
+animation = &"overhead"
+duration = 1.1
+cancel_time = 0.8
+cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_n1vcx")])
+lunge_distance = 1.6
+lunge_end = 0.4
+track_until = 0.4
+
+[sub_resource type="Resource" id="Resource_4kjcr"]
+script = ExtResource("6_bqtrp")
+outfit = 1
+weapon = 3
+bulk = 1.08
+skin = Color(0.65882355, 0.44705883, 0.3137255, 1)
+hair_color = Color(0.09803922, 0.078431375, 0.09019608, 1)
+cloth = Color(0.29411766, 0.22745098, 0.22745098, 1)
+under = Color(0.16470589, 0.13333334, 0.14901961, 1)
+metal = Color(0.60784316, 0.5764706, 0.54901963, 1)
+
+[sub_resource type="Resource" id="Resource_kxc0r"]
+script = ExtResource("2_kr3rs")
+damage = 2.0
+marks = true
+poise_damage = 60.0
+energy = 14.0
+heavy = true
+reach = 4.0
+arc = 200.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_32q3n"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_kxc0r")
+time = 0.16
+
+[sub_resource type="Resource" id="Resource_eicnt"]
+script = ExtResource("4_ju0ow")
+id = &"parry"
+display_name = "Parry"
+animation = &"overhead"
+duration = 0.75
+cancel_time = 0.5
+cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_32q3n")])
+lunge_distance = 4.5
+lunge_end = 0.14
+track_until = 0.16
+invulnerable_until = 0.7
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_sm70q"]
+script = ExtResource("2_kr3rs")
+damage = 2.9
+marks = true
+poise_damage = 40.0
+energy = 14.0
+heavy = true
+reach = 4.0
+arc = 360.0
+forward_offset = 2.4
+knockback = 7.0
+lift = 3.0
+
+[sub_resource type="Resource" id="Resource_svnda"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_sm70q")
+time = 0.42
+
+[sub_resource type="Resource" id="Resource_2qpn7"]
+script = ExtResource("4_ju0ow")
+id = &"ember_skill"
+display_name = "Incite"
+description = "The ground erupts ahead. Made for finishing arguments."
+animation = &"overhead"
+duration = 0.95
+cancel_time = 0.68
+cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_svnda")])
+cooldown = 9.0
+track_until = 0.4
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_n0mky"]
+script = ExtResource("2_kr3rs")
+damage = 2.2
+marks = true
+poise_damage = 40.0
+energy = 0.0
+heavy = true
+reach = 4.0
+arc = 360.0
+knockback = 1.0
+
+[sub_resource type="Resource" id="Resource_8ym08"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_n0mky")
+time = 0.7
+
+[sub_resource type="Resource" id="Resource_htelh"]
+script = ExtResource("2_kr3rs")
+damage = 2.2
+poise_damage = 40.0
+energy = 0.0
+heavy = true
+reach = 6.0
+arc = 360.0
+knockback = 1.0
+
+[sub_resource type="Resource" id="Resource_t1d6p"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_htelh")
+time = 1.05
+
+[sub_resource type="Resource" id="Resource_ft2lb"]
+script = ExtResource("2_kr3rs")
+damage = 2.8
+marks = true
+poise_damage = 60.0
+energy = 0.0
+heavy = true
+reach = 8.5
+arc = 360.0
+knockback = 9.0
+
+[sub_resource type="Resource" id="Resource_5fc0r"]
+script = ExtResource("3_cl5h3")
+hit = SubResource("Resource_ft2lb")
+time = 1.4
+
+[sub_resource type="Resource" id="Resource_1gs0j"]
+script = ExtResource("4_ju0ow")
+id = &"ember_ultimate"
+display_name = "Uprising"
+description = "Three blasts, each wider than the last."
+animation = &"slam"
+duration = 2.0
+cancel_time = 1.7
+cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_8ym08"), SubResource("Resource_t1d6p"), SubResource("Resource_5fc0r")])
+energy_cost = 100.0
+invulnerable_until = 2.0
+steadfast = true
+
+[resource]
+script = ExtResource("7_oqxad")
+title = "the Agitator"
+summary = "Slow and enormous. Sets off what others have prepared."
+combo = Array[ExtResource("4_ju0ow")]([SubResource("Resource_b4q81"), SubResource("Resource_8hp65"), SubResource("Resource_ejdri")])
+charged = SubResource("Resource_k8kv0")
+skill = SubResource("Resource_2qpn7")
+ultimate = SubResource("Resource_1gs0j")
+dodge = ExtResource("5_upl5o")
+parry = SubResource("Resource_eicnt")
+id = &"ember"
+display_name = "Ember"
+emblem = 3
+max_health = 1150.0
+max_poise = 50.0
+power = 130.0
+move_speed = 5.3
+figure = SubResource("Resource_4kjcr")

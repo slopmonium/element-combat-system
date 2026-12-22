@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LawDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/ideology/law_definition.gd" id="1_fg2v2"]
+
+[resource]
+script = ExtResource("1_fg2v2")
+emblem = 5
+display_name = "Rule of Secrets"
+description = "skills recharge faster, and you gain more energy."
+modifiers = Dictionary[int, float]({
+4: 0.5,
+5: 0.5
+})

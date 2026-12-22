@@ -1,0 +1,240 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_dmvej"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_q6mjv"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_es2p8"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="4_6y10o"]
+[ext_resource type="Resource" path="res://data/abilities/dodge.tres" id="5_bween"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="6_vt2sh"]
+[ext_resource type="Script" path="res://src/actors/character_definition.gd" id="7_x30bh"]
+[ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="8_dkm8q"]
+[ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="9_a7gu8"]
+
+[sub_resource type="Resource" id="Resource_eoox3"]
+script = ExtResource("2_q6mjv")
+damage = 3.0
+poise_damage = 45.0
+energy = 9.0
+heavy = true
+reach = 3.8
+arc = 140.0
+knockback = 7.0
+
+[sub_resource type="Resource" id="Resource_rpf2p"]
+script = ExtResource("3_es2p8")
+hit = SubResource("Resource_eoox3")
+time = 0.55
+
+[sub_resource type="Resource" id="Resource_tm256"]
+script = ExtResource("4_6y10o")
+id = &"verity_charged"
+display_name = "Sentence"
+animation = &"slam"
+duration = 1.2
+cancel_time = 0.85
+cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_rpf2p")])
+lunge_distance = 3.0
+lunge_start = 0.12
+lunge_end = 0.5
+track_until = 0.5
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_tyyay"]
+script = ExtResource("2_q6mjv")
+damage = 0.9
+poise_damage = 15.0
+reach = 3.1
+arc = 150.0
+
+[sub_resource type="Resource" id="Resource_ghyqm"]
+script = ExtResource("3_es2p8")
+hit = SubResource("Resource_tyyay")
+time = 0.26
+
+[sub_resource type="Resource" id="Resource_w6dp8"]
+script = ExtResource("4_6y10o")
+id = &"verity_1"
+display_name = "Hearing"
+animation = &"slash_right"
+duration = 0.78
+cancel_time = 0.48
+cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_ghyqm")])
+lunge_distance = 1.6
+lunge_end = 0.24
+track_until = 0.24
+
+[sub_resource type="Resource" id="Resource_xxx6n"]
+script = ExtResource("2_q6mjv")
+damage = 0.95
+poise_damage = 15.0
+reach = 3.1
+arc = 150.0
+
+[sub_resource type="Resource" id="Resource_35e56"]
+script = ExtResource("3_es2p8")
+hit = SubResource("Resource_xxx6n")
+time = 0.26
+
+[sub_resource type="Resource" id="Resource_n181c"]
+script = ExtResource("4_6y10o")
+id = &"verity_2"
+display_name = "Rebuttal"
+animation = &"slash_left"
+duration = 0.78
+cancel_time = 0.48
+cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_35e56")])
+lunge_distance = 1.4
+lunge_end = 0.24
+track_until = 0.24
+
+[sub_resource type="Resource" id="Resource_xbgap"]
+script = ExtResource("2_q6mjv")
+damage = 1.7
+poise_damage = 30.0
+energy = 6.0
+heavy = true
+reach = 3.3
+arc = 90.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_70qxe"]
+script = ExtResource("3_es2p8")
+hit = SubResource("Resource_xbgap")
+time = 0.4
+
+[sub_resource type="Resource" id="Resource_0lun3"]
+script = ExtResource("4_6y10o")
+id = &"verity_3"
+display_name = "Ruling"
+animation = &"overhead"
+duration = 1.0
+cancel_time = 0.72
+cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_70qxe")])
+lunge_distance = 1.8
+lunge_end = 0.36
+track_until = 0.36
+
+[sub_resource type="Resource" id="Resource_qdvr7"]
+script = ExtResource("6_vt2sh")
+hair = 3
+outfit = 3
+weapon = 0
+cape = true
+bulk = 1.05
+skin = Color(0.7882353, 0.56078434, 0.41960785, 1)
+hair_color = Color(0.18431373, 0.14509805, 0.1882353, 1)
+cloth = Color(0.34117648, 0.3137255, 0.41960785, 1)
+under = Color(0.18039216, 0.16470589, 0.21960784, 1)
+metal = Color(0.827451, 0.79607844, 0.73333335, 1)
+
+[sub_resource type="Resource" id="Resource_ullxw"]
+script = ExtResource("2_q6mjv")
+damage = 2.0
+marks = true
+poise_damage = 60.0
+energy = 14.0
+heavy = true
+reach = 4.0
+arc = 200.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_inpyj"]
+script = ExtResource("3_es2p8")
+hit = SubResource("Resource_ullxw")
+time = 0.16
+
+[sub_resource type="Resource" id="Resource_7pj2f"]
+script = ExtResource("4_6y10o")
+id = &"parry"
+display_name = "Parry"
+animation = &"slash_right"
+duration = 0.75
+cancel_time = 0.5
+cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_inpyj")])
+lunge_distance = 4.5
+lunge_end = 0.14
+track_until = 0.16
+invulnerable_until = 0.7
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_btmlp"]
+script = ExtResource("2_q6mjv")
+damage = 0.4
+marks = true
+poise_damage = 5.0
+energy = 2.0
+reach = 4.8
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_4skw3"]
+script = ExtResource("8_dkm8q")
+duration = 12.0
+interval = 1.6
+hit = SubResource("Resource_btmlp")
+
+[sub_resource type="Resource" id="Resource_a8nbv"]
+script = ExtResource("9_a7gu8")
+field = SubResource("Resource_4skw3")
+forward = 1.4
+time = 0.4
+
+[sub_resource type="Resource" id="Resource_0ombk"]
+script = ExtResource("4_6y10o")
+id = &"verity_skill"
+display_name = "Edict"
+description = "Plants a banner for 12 seconds. It keeps marking foes around it with Crown."
+animation = &"plant"
+duration = 0.9
+cancel_time = 0.62
+cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_a8nbv")])
+cooldown = 14.0
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_3sosd"]
+script = ExtResource("2_q6mjv")
+damage = 6.5
+marks = true
+poise_damage = 120.0
+energy = 0.0
+heavy = true
+reach = 6.5
+arc = 360.0
+knockback = 9.0
+
+[sub_resource type="Resource" id="Resource_50yhh"]
+script = ExtResource("3_es2p8")
+hit = SubResource("Resource_3sosd")
+time = 0.8
+
+[sub_resource type="Resource" id="Resource_ycn8b"]
+script = ExtResource("4_6y10o")
+id = &"verity_ultimate"
+display_name = "Verdict"
+description = "Leaps and brings the law down on everything around."
+animation = &"slam"
+duration = 1.7
+cancel_time = 1.4449999999999998
+cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_50yhh")])
+energy_cost = 100.0
+invulnerable_until = 1.7
+steadfast = true
+
+[resource]
+script = ExtResource("7_x30bh")
+title = "the Magistrate"
+summary = "Plants a banner that keeps marking foes, even after swapping out."
+combo = Array[ExtResource("4_6y10o")]([SubResource("Resource_w6dp8"), SubResource("Resource_n181c"), SubResource("Resource_0lun3")])
+charged = SubResource("Resource_tm256")
+skill = SubResource("Resource_0ombk")
+ultimate = SubResource("Resource_ycn8b")
+dodge = ExtResource("5_bween")
+parry = SubResource("Resource_7pj2f")
+id = &"verity"
+display_name = "Verity"
+emblem = 0
+max_health = 1250.0
+max_poise = 60.0
+power = 120.0
+move_speed = 5.4
+figure = SubResource("Resource_qdvr7")

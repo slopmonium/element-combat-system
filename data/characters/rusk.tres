@@ -1,0 +1,327 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_dlh3q"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_pxx4w"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_hebcw"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="4_j6u67"]
+[ext_resource type="Resource" path="res://data/abilities/dodge.tres" id="5_4dxbf"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="6_qx0b4"]
+[ext_resource type="Script" path="res://src/actors/character_definition.gd" id="7_464un"]
+[ext_resource type="Script" path="res://src/abilities/cues/empower_cue.gd" id="8_drw6l"]
+[ext_resource type="Resource" path="res://data/statuses/bloodlust.tres" id="9_rdcfy"]
+
+[sub_resource type="Resource" id="Resource_q8jql"]
+script = ExtResource("2_pxx4w")
+marks = true
+poise_damage = 14.0
+reach = 2.9
+arc = 360.0
+
+[sub_resource type="Resource" id="Resource_bo4kw"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_q8jql")
+time = 0.28
+
+[sub_resource type="Resource" id="Resource_skpr3"]
+script = ExtResource("2_pxx4w")
+damage = 1.4
+marks = true
+poise_damage = 20.0
+energy = 5.0
+heavy = true
+reach = 3.1
+arc = 360.0
+
+[sub_resource type="Resource" id="Resource_3h88p"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_skpr3")
+time = 0.46
+
+[sub_resource type="Resource" id="Resource_vqjh7"]
+script = ExtResource("4_j6u67")
+id = &"rusk_charged"
+display_name = "Circle the Prey"
+animation = &"spin"
+duration = 0.85
+cancel_time = 0.6
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_bo4kw"), SubResource("Resource_3h88p")])
+lunge_distance = 2.2
+lunge_end = 0.3
+track_until = 0.3
+
+[sub_resource type="Resource" id="Resource_v86vn"]
+script = ExtResource("2_pxx4w")
+damage = 0.55
+marks = true
+poise_damage = 7.0
+energy = 2.0
+reach = 2.3
+arc = 130.0
+
+[sub_resource type="Resource" id="Resource_aa3p4"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_v86vn")
+time = 0.13
+
+[sub_resource type="Resource" id="Resource_8b5hv"]
+script = ExtResource("4_j6u67")
+id = &"rusk_1"
+display_name = "Scratch"
+animation = &"claw_right"
+duration = 0.42
+cancel_time = 0.24
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_aa3p4")])
+lunge_distance = 1.6
+lunge_end = 0.12
+track_until = 0.12
+
+[sub_resource type="Resource" id="Resource_hwlte"]
+script = ExtResource("2_pxx4w")
+damage = 0.55
+marks = true
+poise_damage = 7.0
+energy = 2.0
+reach = 2.3
+arc = 130.0
+
+[sub_resource type="Resource" id="Resource_p2lhe"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_hwlte")
+time = 0.13
+
+[sub_resource type="Resource" id="Resource_qkyd1"]
+script = ExtResource("4_j6u67")
+id = &"rusk_2"
+display_name = "Tear"
+animation = &"claw_left"
+duration = 0.42
+cancel_time = 0.24
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_p2lhe")])
+lunge_distance = 1.2
+lunge_end = 0.12
+track_until = 0.12
+
+[sub_resource type="Resource" id="Resource_yyqpq"]
+script = ExtResource("2_pxx4w")
+damage = 0.6
+marks = true
+poise_damage = 7.0
+energy = 2.0
+reach = 2.3
+arc = 130.0
+
+[sub_resource type="Resource" id="Resource_q52rn"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_yyqpq")
+time = 0.13
+
+[sub_resource type="Resource" id="Resource_w480t"]
+script = ExtResource("4_j6u67")
+id = &"rusk_3"
+display_name = "Worry"
+animation = &"claw_right"
+duration = 0.42
+cancel_time = 0.24
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_q52rn")])
+lunge_distance = 1.2
+lunge_end = 0.12
+track_until = 0.12
+
+[sub_resource type="Resource" id="Resource_cfqqm"]
+script = ExtResource("2_pxx4w")
+damage = 1.2
+marks = true
+poise_damage = 18.0
+energy = 4.0
+heavy = true
+reach = 2.7
+arc = 160.0
+knockback = 4.0
+
+[sub_resource type="Resource" id="Resource_jxy80"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_cfqqm")
+time = 0.24
+
+[sub_resource type="Resource" id="Resource_w2wgp"]
+script = ExtResource("4_j6u67")
+id = &"rusk_4"
+display_name = "Gut"
+animation = &"claw_both"
+duration = 0.66
+cancel_time = 0.44
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_jxy80")])
+lunge_distance = 1.6
+lunge_end = 0.2
+track_until = 0.2
+
+[sub_resource type="Resource" id="Resource_8c607"]
+script = ExtResource("6_qx0b4")
+hair = 4
+weapon = 2
+bulk = 0.95
+hair_color = Color(0.6431373, 0.3372549, 0.17254902, 1)
+cloth = Color(0.43529412, 0.38431373, 0.2784314, 1)
+under = Color(0.21960784, 0.19607843, 0.16470589, 1)
+metal = Color(0.8862745, 0.8627451, 0.79607844, 1)
+
+[sub_resource type="Resource" id="Resource_jea28"]
+script = ExtResource("2_pxx4w")
+damage = 2.0
+marks = true
+poise_damage = 60.0
+energy = 14.0
+heavy = true
+reach = 4.0
+arc = 200.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_w0772"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_jea28")
+time = 0.16
+
+[sub_resource type="Resource" id="Resource_883tq"]
+script = ExtResource("4_j6u67")
+id = &"parry"
+display_name = "Parry"
+animation = &"claw_both"
+duration = 0.75
+cancel_time = 0.5
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_w0772")])
+lunge_distance = 4.5
+lunge_end = 0.14
+track_until = 0.16
+invulnerable_until = 0.7
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_4ewng"]
+script = ExtResource("2_pxx4w")
+damage = 2.2
+marks = true
+poise_damage = 30.0
+energy = 10.0
+heavy = true
+reach = 3.0
+arc = 360.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="Resource_wjlt0"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_4ewng")
+time = 0.4
+
+[sub_resource type="Resource" id="Resource_56d2u"]
+script = ExtResource("4_j6u67")
+id = &"rusk_skill"
+display_name = "Pounce"
+description = "Leaps at a foe and lands on it."
+animation = &"pounce"
+duration = 0.85
+cancel_time = 0.58
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_wjlt0")])
+cooldown = 7.0
+lunge_distance = 7.0
+lunge_start = 0.12
+lunge_end = 0.38
+track_until = 0.38
+invulnerable_from = 0.1
+invulnerable_until = 0.38
+
+[sub_resource type="Resource" id="Resource_wu4ok"]
+script = ExtResource("2_pxx4w")
+damage = 1.1
+marks = true
+poise_damage = 12.0
+energy = 0.0
+reach = 4.2
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_4n6n7"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_wu4ok")
+time = 0.35
+
+[sub_resource type="Resource" id="Resource_5n0a1"]
+script = ExtResource("2_pxx4w")
+damage = 1.1
+marks = true
+poise_damage = 12.0
+energy = 0.0
+reach = 4.2
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_hpknw"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_5n0a1")
+time = 0.55
+
+[sub_resource type="Resource" id="Resource_xhw7m"]
+script = ExtResource("2_pxx4w")
+damage = 1.1
+marks = true
+poise_damage = 12.0
+energy = 0.0
+reach = 4.2
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_v5akp"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_xhw7m")
+time = 0.75
+
+[sub_resource type="Resource" id="Resource_pavuy"]
+script = ExtResource("2_pxx4w")
+damage = 2.8
+marks = true
+poise_damage = 80.0
+energy = 0.0
+heavy = true
+reach = 4.8
+arc = 360.0
+knockback = 8.0
+
+[sub_resource type="Resource" id="Resource_vtard"]
+script = ExtResource("3_hebcw")
+hit = SubResource("Resource_pavuy")
+time = 1.05
+
+[sub_resource type="Resource" id="Resource_0fqib"]
+script = ExtResource("8_drw6l")
+status = ExtResource("9_rdcfy")
+time = 1.1
+
+[sub_resource type="Resource" id="Resource_6pf80"]
+script = ExtResource("4_j6u67")
+id = &"rusk_ultimate"
+display_name = "Feeding Time"
+description = "A flurry of claws, then Rusk attacks faster for a while."
+animation = &"claw_both"
+duration = 1.6
+cancel_time = 1.36
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_4n6n7"), SubResource("Resource_hpknw"), SubResource("Resource_v5akp"), SubResource("Resource_vtard"), SubResource("Resource_0fqib")])
+energy_cost = 100.0
+invulnerable_until = 1.6
+steadfast = true
+
+[resource]
+script = ExtResource("7_464un")
+title = "the Hunter"
+summary = "Marks with every single hit. Fast, close and hungry."
+combo = Array[ExtResource("4_j6u67")]([SubResource("Resource_8b5hv"), SubResource("Resource_qkyd1"), SubResource("Resource_w480t"), SubResource("Resource_w2wgp")])
+charged = SubResource("Resource_vqjh7")
+skill = SubResource("Resource_56d2u")
+ultimate = SubResource("Resource_6pf80")
+dodge = ExtResource("5_4dxbf")
+parry = SubResource("Resource_883tq")
+id = &"rusk"
+display_name = "Rusk"
+emblem = 2
+max_health = 1050.0
+max_poise = 35.0
+power = 95.0
+move_speed = 6.2
+figure = SubResource("Resource_8c607")

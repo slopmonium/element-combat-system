@@ -6,14 +6,14 @@ Third-person action RPG combat where the "elements" are ideologies. This records
 
 Six emblems in a circle. Position is meaning: the distance between two emblems decides how they react.
 
-| # | Emblem | Creed | Stands for | Opposite |
-|---|--------|-------|------------|----------|
-| 0 | Crown  | Obey.   | authority, law, hierarchy     | Torch |
-| 1 | Cradle | Belong. | family, shelter, loyalty      | Road  |
-| 2 | Fang   | Hunger. | instinct, predation, the wild | Veil  |
-| 3 | Torch  | Defy.   | revolt, chaos, upheaval       | Crown |
-| 4 | Road   | Wander. | freedom, trade, exile         | Cradle|
-| 5 | Veil   | Know.   | secrets, study, the occult    | Fang  |
+| # | Emblem | Stands for | Opposite |
+|---|--------|------------|----------|
+| 0 | Crown  | authority, law, hierarchy     | Torch |
+| 1 | Cradle | family, shelter, loyalty      | Road  |
+| 2 | Fang   | instinct, predation, the wild | Veil  |
+| 3 | Torch  | revolt, chaos, upheaval       | Crown |
+| 4 | Road   | freedom, trade, exile         | Cradle|
+| 5 | Veil   | secrets, study, the occult    | Fang  |
 
 ## Layer 1: marks and reactions
 

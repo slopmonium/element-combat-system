@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LawDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/ideology/law_definition.gd" id="1_auml8"]
+
+[resource]
+script = ExtResource("1_auml8")
+emblem = 1
+display_name = "Rule of Kin"
+description = "part of the damage you deal becomes a shield."
+modifiers = Dictionary[int, float]({
+7: 0.25
+})

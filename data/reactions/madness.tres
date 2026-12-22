@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_qbaxy"]
+[ext_resource type="Script" path="res://src/combat/reactions/flurry_effect.gd" id="2_t7ipu"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="3_qj68s"]
+
+[sub_resource type="Resource" id="Resource_4obru"]
+script = ExtResource("2_t7ipu")
+damage = 0.62
+
+[resource]
+script = ExtResource("3_qj68s")
+effects = Array[ExtResource("1_qbaxy")]([SubResource("Resource_4obru")])
+display_name = "Madness"
+description = "A flurry of ruptures that jumps between nearby foes."
+first = 2
+second = 5

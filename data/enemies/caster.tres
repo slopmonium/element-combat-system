@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="1_8sop1"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="2_jvqd3"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="3_ctfgy"]
+[ext_resource type="Script" path="res://src/combat/projectile_definition.gd" id="4_80im1"]
+[ext_resource type="Script" path="res://src/abilities/cues/shoot_cue.gd" id="5_wc3jd"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="6_63yom"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="7_7kxvn"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="8_mvdt0"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="9_w8i7p"]
+
+[sub_resource type="Resource" id="Resource_ge8k8"]
+script = ExtResource("3_ctfgy")
+marks = true
+poise_damage = 14.0
+reach = 0.0
+arc = 360.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="Resource_2s0q3"]
+script = ExtResource("4_80im1")
+hit = SubResource("Resource_ge8k8")
+speed = 13.0
+lifetime = 2.0
+size = 0.32
+homing = 55.0
+
+[sub_resource type="Resource" id="Resource_0ymk1"]
+script = ExtResource("5_wc3jd")
+projectile = SubResource("Resource_2s0q3")
+spread = 0.0
+time = 0.85
+
+[sub_resource type="Resource" id="Resource_idd1b"]
+script = ExtResource("6_63yom")
+id = &"caster_bolt"
+display_name = "Assertion"
+animation = &"cast"
+duration = 1.5
+cancel_time = 1.35
+cues = Array[ExtResource("2_jvqd3")]([SubResource("Resource_0ymk1")])
+track_until = 0.8
+
+[sub_resource type="Resource" id="Resource_qr1p6"]
+script = ExtResource("1_8sop1")
+ability = SubResource("Resource_idd1b")
+minimum_distance = 3.0
+maximum_distance = 14.0
+weight = 1.2
+
+[sub_resource type="Resource" id="Resource_hhn35"]
+script = ExtResource("3_ctfgy")
+damage = 0.8
+marks = true
+poise_damage = 12.0
+reach = 0.0
+arc = 360.0
+
+[sub_resource type="Resource" id="Resource_trk4l"]
+script = ExtResource("4_80im1")
+hit = SubResource("Resource_hhn35")
+speed = 11.0
+lifetime = 1.8
+size = 0.3
+
+[sub_resource type="Resource" id="Resource_pk2rd"]
+script = ExtResource("5_wc3jd")
+projectile = SubResource("Resource_trk4l")
+count = 5
+spread = 16.0
+time = 1.05
+
+[sub_resource type="Resource" id="Resource_7w35l"]
+script = ExtResource("6_63yom")
+id = &"caster_fan"
+display_name = "Tirade"
+animation = &"cast_big"
+duration = 1.9
+cancel_time = 1.7
+cues = Array[ExtResource("2_jvqd3")]([SubResource("Resource_pk2rd")])
+track_until = 0.9
+
+[sub_resource type="Resource" id="Resource_nhpx4"]
+script = ExtResource("1_8sop1")
+ability = SubResource("Resource_7w35l")
+maximum_distance = 11.0
+weight = 0.8
+
+[sub_resource type="Resource" id="Resource_86bsj"]
+script = ExtResource("7_7kxvn")
+hair = 5
+outfit = 2
+weapon = 7
+masked = true
+bulk = 0.9
+cloth = Color(0.3019608, 0.27450982, 0.34509805, 1)
+under = Color(0.16862746, 0.14901961, 0.19607843, 1)
+metal = Color(0.84705883, 0.8156863, 0.7607843, 1)
+
+[sub_resource type="Resource" id="Resource_tm7de"]
+script = ExtResource("8_mvdt0")
+time = 2.3
+
+[sub_resource type="Resource" id="Resource_vtx6x"]
+script = ExtResource("6_63yom")
+id = &"rally"
+display_name = "Rallying"
+animation = &"rally"
+announced = true
+duration = 2.7
+cancel_time = 2.6
+cues = Array[ExtResource("2_jvqd3")]([SubResource("Resource_tm7de")])
+cooldown = 12.0
+track_until = 0.0
+
+[resource]
+script = ExtResource("9_w8i7p")
+attacks = Array[ExtResource("1_8sop1")]([SubResource("Resource_qr1p6"), SubResource("Resource_nhpx4")])
+rally = SubResource("Resource_vtx6x")
+preferred_distance = 8.5
+rest_minimum = 1.4
+rest_maximum = 2.8
+rally_chance = 0.35
+id = &"caster"
+display_name = "Orator"
+max_health = 1050.0
+max_poise = 30.0
+power = 70.0
+move_speed = 3.8
+stagger_duration = 1.6
+figure = SubResource("Resource_86bsj")

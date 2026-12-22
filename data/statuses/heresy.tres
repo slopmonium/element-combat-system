@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="1_1r3x1"]
+
+[resource]
+script = ExtResource("1_1r3x1")
+id = &"heresy"
+display_name = "Heresy"
+duration = 6.0
+tick_interval = 0.6
+tick_damage = 0.2

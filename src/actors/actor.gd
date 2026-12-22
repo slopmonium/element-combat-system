@@ -1,0 +1,189 @@
+class_name Actor
+extends CharacterBody3D
+## A fighter in the world. Coordinates its components and decides what it may do now.
+## It does not know who controls it or what it looks like.
+
+## Everything is set up and it has joined the battle.
+signal prepared
+signal staggered
+signal recovered
+signal jumped
+signal fell
+
+const JUMP_SPEED := 10.0
+const WORLD_LAYER := 1
+const ACTOR_LAYER := 2
+
+var definition: ActorDefinition
+var cooldowns := Cooldowns.new()
+## Cannot be hurt, whatever it is doing. For scripted moments.
+var protected := false
+
+var _battle: Battle
+var _stagger_left := 0.0
+
+@onready var combatant: Combatant = $Combatant
+@onready var motor: ActorMotor = $Motor
+@onready var abilities: AbilityRunner = $Abilities
+@onready var _shape: CollisionShape3D = $Shape
+
+
+## Call once it is in the tree.
+func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.Id, emblem: Emblem.Id) -> void:
+	_battle = battle
+	definition = actor_definition
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = definition.radius
+	capsule.height = definition.height
+	_shape.shape = capsule
+	_shape.position.y = definition.height / 2.0
+	combatant.display_name = definition.display_name
+	combatant.emblem = emblem
+	combatant.faction = faction
+	combatant.power = definition.power
+	combatant.radius = definition.radius
+	combatant.setup(definition.max_health, definition.max_poise)
+	combatant.poise_broken.connect(stagger)
+	combatant.launched.connect(motor.push)
+	combatant.cooldowns_shortened.connect(cooldowns.advance)
+	combatant.defeated.connect(_on_defeated)
+	battle.join(combatant)
+	prepared.emit()
+
+
+func _physics_process(delta: float) -> void:
+	if combatant.health == null:
+		return
+	cooldowns.advance(delta * combatant.stats.value(Stat.Id.COOLDOWN_RATE))
+	if not combatant.on_field:
+		return
+	_advance_stagger(delta)
+	if is_helpless():
+		abilities.interrupt()
+	abilities.advance(delta * combatant.stats.value(Stat.Id.ATTACK_SPEED))
+	_apply_ability_state()
+	motor.advance(delta)
+
+
+## Staggered, stunned or defeated.
+func is_helpless() -> bool:
+	return (
+		not combatant.is_alive()
+		or _stagger_left > 0.0
+		or combatant.statuses.suffers(StatusDefinition.Affliction.STUNNED)
+	)
+
+
+func can_use(ability: AbilityDefinition) -> bool:
+	return (
+		not is_helpless()
+		and abilities.can_cancel()
+		and cooldowns.is_ready(ability)
+		and combatant.energy.can_afford(ability.energy_cost)
+	)
+
+
+## Starts an ability, paying its cost. Check [method can_use] first.
+func use(ability: AbilityDefinition, aim: Vector3, target: Combatant = null) -> void:
+	var performance := AbilityUse.new()
+	performance.ability = ability
+	performance.user = combatant
+	performance.battle = _battle
+	performance.aim = (aim * Vector3(1, 0, 1)).normalized()
+	performance.target = target
+	cooldowns.start(ability)
+	combatant.energy.drain(ability.energy_cost)
+	motor.face_now(performance.aim)
+	motor.slam_down()
+	abilities.start(performance)
+
+
+## Walks in [param direction], at up to [param pace] times its normal speed.
+func walk(direction: Vector3, pace := 1.0) -> void:
+	if is_helpless() or not abilities.can_cancel():
+		motor.walk = Vector3.ZERO
+		return
+	if abilities.is_busy() and not direction.is_zero_approx():
+		abilities.interrupt()
+	motor.walk = direction * definition.move_speed * pace * combatant.stats.value(Stat.Id.MOVE_SPEED)
+	motor.face(direction)
+
+
+func jump() -> void:
+	if is_helpless() or not motor.is_grounded() or not abilities.can_cancel():
+		return
+	abilities.interrupt()
+	motor.jump(JUMP_SPEED)
+	jumped.emit()
+
+
+func stagger(duration := -1.0) -> void:
+	if not combatant.is_alive():
+		return
+	_stagger_left = duration if duration >= 0.0 else definition.stagger_duration
+	abilities.interrupt()
+	motor.walk = Vector3.ZERO
+	staggered.emit()
+
+
+## Steps onto or off the field, for party members.
+func set_on_field(value: bool) -> void:
+	combatant.on_field = value
+	visible = value
+	_shape.set_deferred(&"disabled", not value)
+	if not value:
+		abilities.interrupt()
+		_stagger_left = 0.0
+		motor.stop()
+
+
+func _advance_stagger(delta: float) -> void:
+	if _stagger_left <= 0.0:
+		return
+	_stagger_left -= delta
+	motor.walk = Vector3.ZERO
+	if _stagger_left <= 0.0:
+		recovered.emit()
+
+
+func _apply_ability_state() -> void:
+	combatant.invulnerable = protected or abilities.is_invulnerable()
+	combatant.steadfast = abilities.is_busy() and abilities.current.ability.steadfast
+	_update_collision()
+	if not abilities.is_busy():
+		motor.lunge = Vector3.ZERO
+		return
+	var performance := abilities.current
+	if not abilities.can_cancel():
+		motor.walk = Vector3.ZERO
+	if performance.has_target() and abilities.elapsed < performance.ability.track_until:
+		var toward := (performance.target.position - global_position) * Vector3(1, 0, 1)
+		if not toward.is_zero_approx():
+			performance.aim = toward.normalized()
+			motor.face(performance.aim)
+	motor.lunge = _lunge_velocity(performance)
+
+
+## The living bump into each other, except while dodging. Everyone stops at walls.
+func _update_collision() -> void:
+	var solid := combatant.is_alive() and not combatant.invulnerable
+	collision_mask = WORLD_LAYER | ACTOR_LAYER if solid else WORLD_LAYER
+	collision_layer = ACTOR_LAYER if combatant.is_alive() else 0
+
+
+func _lunge_velocity(performance: AbilityUse) -> Vector3:
+	var ability := performance.ability
+	if not abilities.is_lunging():
+		return Vector3.ZERO
+	if ability.lunge_stops_at_target and performance.has_target():
+		var gap := CombatantRegistry.flat_distance(global_position, performance.target.position)
+		if gap <= combatant.radius + performance.target.radius + 0.5:
+			return Vector3.ZERO
+	var speed := ability.lunge_distance / (ability.lunge_end - ability.lunge_start)
+	return performance.aim * speed * combatant.stats.value(Stat.Id.ATTACK_SPEED)
+
+
+func _on_defeated() -> void:
+	abilities.interrupt()
+	motor.walk = Vector3.ZERO
+	fell.emit()

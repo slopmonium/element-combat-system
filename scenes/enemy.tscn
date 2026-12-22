@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/actor.tscn" id="1"]
+[ext_resource type="Script" path="res://src/actors/enemy_brain.gd" id="2"]
+
+[node name="Enemy" instance=ExtResource("1")]
+
+[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("actor")]
+script = ExtResource("2")
+actor = NodePath("..")

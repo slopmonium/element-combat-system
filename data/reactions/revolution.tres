@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_d1vxw"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="2_gme5f"]
+[ext_resource type="Script" path="res://src/combat/reactions/afflict_effect.gd" id="3_k3rn4"]
+[ext_resource type="Resource" path="res://data/statuses/toppled.tres" id="4_4gfbq"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="5_yje88"]
+
+[sub_resource type="Resource" id="Resource_0np6o"]
+script = ExtResource("2_gme5f")
+damage = 4.5
+delay = 0.1
+heavy = true
+
+[sub_resource type="Resource" id="Resource_mlfhn"]
+script = ExtResource("3_k3rn4")
+status = ExtResource("4_4gfbq")
+
+[resource]
+script = ExtResource("5_yje88")
+effects = Array[ExtResource("1_d1vxw")]([SubResource("Resource_0np6o"), SubResource("Resource_mlfhn")])
+display_name = "Revolution"
+description = "One huge hit, after which the victim takes more damage."
+first = 0
+second = 3

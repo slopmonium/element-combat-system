@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EmblemInfo" format=3]
+
+[ext_resource type="Script" path="res://src/ideology/emblem_info.gd" id="1_2fmlw"]
+
+[resource]
+script = ExtResource("1_2fmlw")
+emblem = 0
+display_name = "Crown"
+ideals = "Authority, law, hierarchy."
+color = Color(0.9019608, 0.7019608, 0.14509805, 1)

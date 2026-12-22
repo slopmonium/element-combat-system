@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="1_q70r2"]
+
+[resource]
+script = ExtResource("1_q70r2")
+id = &"exile"
+display_name = "Dazed"
+duration = 2.4
+afflictions = 1

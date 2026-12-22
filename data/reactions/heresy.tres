@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_43p60"]
+[ext_resource type="Resource" path="res://data/statuses/heresy_player.tres" id="2_hrqeb"]
+[ext_resource type="Script" path="res://src/combat/reactions/afflict_effect.gd" id="3_kjsj1"]
+[ext_resource type="Resource" path="res://data/statuses/heresy.tres" id="4_8jns7"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="5_2fl31"]
+
+[sub_resource type="Resource" id="Resource_cggeg"]
+script = ExtResource("3_kjsj1")
+status = ExtResource("4_8jns7")
+player_status = ExtResource("2_hrqeb")
+spread = 6.0
+
+[resource]
+script = ExtResource("5_2fl31")
+effects = Array[ExtResource("1_43p60")]([SubResource("Resource_cggeg")])
+display_name = "Heresy"
+description = "A burning idea that spreads to others nearby. On you: burns."
+first = 3
+second = 5

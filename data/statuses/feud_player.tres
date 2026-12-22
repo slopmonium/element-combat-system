@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="1_dfkuo"]
+
+[resource]
+script = ExtResource("1_dfkuo")
+id = &"feud_player"
+display_name = "Feud"
+modifiers = Dictionary[int, float]({
+12: 0.25
+})

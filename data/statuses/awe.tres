@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="1_085uu"]
+
+[resource]
+script = ExtResource("1_085uu")
+id = &"awe"
+display_name = "Awestruck"
+duration = 3.4
+afflictions = 1

@@ -1,0 +1,251 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_t7l82"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_50lms"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_poypj"]
+[ext_resource type="Script" path="res://src/abilities/cues/mend_cue.gd" id="4_hh3u0"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="5_maf5v"]
+[ext_resource type="Resource" path="res://data/abilities/dodge.tres" id="6_eoppo"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="7_rvauk"]
+[ext_resource type="Script" path="res://src/actors/character_definition.gd" id="8_7h2ki"]
+[ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="9_a1xlc"]
+[ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="10_lmumi"]
+
+[sub_resource type="Resource" id="Resource_qdj8w"]
+script = ExtResource("2_50lms")
+damage = 2.3
+marks = true
+poise_damage = 50.0
+energy = 8.0
+heavy = true
+reach = 3.2
+arc = 150.0
+knockback = 9.0
+
+[sub_resource type="Resource" id="Resource_mggug"]
+script = ExtResource("3_poypj")
+hit = SubResource("Resource_qdj8w")
+time = 0.42
+
+[sub_resource type="Resource" id="Resource_c8gme"]
+script = ExtResource("4_hh3u0")
+shield = 0.06
+time = 0.42
+
+[sub_resource type="Resource" id="Resource_irucb"]
+script = ExtResource("5_maf5v")
+id = &"oma_charged"
+display_name = "Stand Together"
+animation = &"bash"
+duration = 1.0
+cancel_time = 0.7
+cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_mggug"), SubResource("Resource_c8gme")])
+lunge_distance = 3.6
+lunge_start = 0.2
+lunge_end = 0.42
+track_until = 0.4
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_vn2e4"]
+script = ExtResource("2_50lms")
+damage = 0.75
+poise_damage = 12.0
+reach = 2.5
+arc = 130.0
+
+[sub_resource type="Resource" id="Resource_f2hso"]
+script = ExtResource("3_poypj")
+hit = SubResource("Resource_vn2e4")
+time = 0.2
+
+[sub_resource type="Resource" id="Resource_mb10d"]
+script = ExtResource("5_maf5v")
+id = &"oma_1"
+display_name = "Knock"
+animation = &"slash_right"
+duration = 0.62
+cancel_time = 0.38
+cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_f2hso")])
+lunge_distance = 1.3
+lunge_end = 0.18
+track_until = 0.18
+
+[sub_resource type="Resource" id="Resource_ha5ug"]
+script = ExtResource("2_50lms")
+damage = 0.85
+poise_damage = 20.0
+arc = 110.0
+knockback = 4.0
+
+[sub_resource type="Resource" id="Resource_8s2p4"]
+script = ExtResource("3_poypj")
+hit = SubResource("Resource_ha5ug")
+time = 0.22
+
+[sub_resource type="Resource" id="Resource_8cmt1"]
+script = ExtResource("5_maf5v")
+id = &"oma_2"
+display_name = "Threshold"
+animation = &"bash"
+duration = 0.66
+cancel_time = 0.42
+cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_8s2p4")])
+lunge_distance = 1.6
+lunge_end = 0.2
+track_until = 0.2
+
+[sub_resource type="Resource" id="Resource_bmbq1"]
+script = ExtResource("2_50lms")
+damage = 1.5
+poise_damage = 26.0
+energy = 6.0
+heavy = true
+reach = 2.8
+knockback = 5.0
+
+[sub_resource type="Resource" id="Resource_7ftb6"]
+script = ExtResource("3_poypj")
+hit = SubResource("Resource_bmbq1")
+time = 0.36
+
+[sub_resource type="Resource" id="Resource_halkm"]
+script = ExtResource("5_maf5v")
+id = &"oma_3"
+display_name = "Hearthstone"
+animation = &"overhead"
+duration = 0.9
+cancel_time = 0.62
+cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_7ftb6")])
+lunge_distance = 1.4
+lunge_end = 0.32
+track_until = 0.32
+
+[sub_resource type="Resource" id="Resource_fhcw2"]
+script = ExtResource("7_rvauk")
+hair = 2
+outfit = 1
+weapon = 1
+bulk = 1.15
+skin = Color(0.5529412, 0.35686275, 0.25882354, 1)
+hair_color = Color(0.84705883, 0.8156863, 0.7764706, 1)
+cloth = Color(0.47843137, 0.3529412, 0.32156864, 1)
+under = Color(0.23137255, 0.18431373, 0.2, 1)
+metal = Color(0.79607844, 0.7254902, 0.627451, 1)
+
+[sub_resource type="Resource" id="Resource_pvory"]
+script = ExtResource("2_50lms")
+damage = 2.0
+marks = true
+poise_damage = 60.0
+energy = 14.0
+heavy = true
+reach = 4.0
+arc = 200.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_gyeee"]
+script = ExtResource("3_poypj")
+hit = SubResource("Resource_pvory")
+time = 0.16
+
+[sub_resource type="Resource" id="Resource_ytu44"]
+script = ExtResource("5_maf5v")
+id = &"parry"
+display_name = "Parry"
+animation = &"bash"
+duration = 0.75
+cancel_time = 0.5
+cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_gyeee")])
+lunge_distance = 4.5
+lunge_end = 0.14
+track_until = 0.16
+invulnerable_until = 0.7
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_4ew0y"]
+script = ExtResource("2_50lms")
+damage = 0.3
+marks = true
+poise_damage = 5.0
+energy = 2.0
+reach = 4.2
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_8qf72"]
+script = ExtResource("9_a1xlc")
+style = 1
+interval = 1.4
+hit = SubResource("Resource_4ew0y")
+heal = 0.03
+
+[sub_resource type="Resource" id="Resource_g7c1b"]
+script = ExtResource("10_lmumi")
+field = SubResource("Resource_8qf72")
+time = 0.42
+
+[sub_resource type="Resource" id="Resource_88gmm"]
+script = ExtResource("5_maf5v")
+id = &"oma_skill"
+display_name = "Shelter"
+description = "A dome for 10 seconds. It heals the character inside and marks foes with Cradle."
+animation = &"cast_big"
+duration = 0.9
+cancel_time = 0.62
+cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_g7c1b")])
+cooldown = 16.0
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_re1mg"]
+script = ExtResource("4_hh3u0")
+heal = 0.3
+shield = 0.2
+time = 0.68
+
+[sub_resource type="Resource" id="Resource_7iagl"]
+script = ExtResource("2_50lms")
+damage = 3.6
+marks = true
+poise_damage = 90.0
+energy = 0.0
+heavy = true
+reach = 7.0
+arc = 360.0
+knockback = 12.0
+
+[sub_resource type="Resource" id="Resource_utc6y"]
+script = ExtResource("3_poypj")
+hit = SubResource("Resource_7iagl")
+time = 0.7
+
+[sub_resource type="Resource" id="Resource_jmnvu"]
+script = ExtResource("5_maf5v")
+id = &"oma_ultimate"
+display_name = "Homecoming"
+description = "Heals and shields the whole team, and drives foes out."
+animation = &"cast_big"
+duration = 1.5
+cancel_time = 1.275
+cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_re1mg"), SubResource("Resource_utc6y")])
+energy_cost = 100.0
+invulnerable_until = 1.5
+steadfast = true
+
+[resource]
+script = ExtResource("8_7h2ki")
+title = "the Warden"
+summary = "Raises a dome that heals whoever stands inside and marks foes."
+combo = Array[ExtResource("5_maf5v")]([SubResource("Resource_mb10d"), SubResource("Resource_8cmt1"), SubResource("Resource_halkm")])
+charged = SubResource("Resource_irucb")
+skill = SubResource("Resource_88gmm")
+ultimate = SubResource("Resource_jmnvu")
+dodge = ExtResource("6_eoppo")
+parry = SubResource("Resource_ytu44")
+id = &"oma"
+display_name = "Oma"
+emblem = 1
+max_health = 1500.0
+max_poise = 75.0
+power = 90.0
+move_speed = 5.2
+figure = SubResource("Resource_fhcw2")

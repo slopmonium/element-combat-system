@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_gdq6d"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="2_j68ye"]
+
+[resource]
+script = ExtResource("2_j68ye")
+id = &"dodge"
+display_name = "Dodge"
+animation = &"dodge"
+duration = 0.46
+cancel_time = 0.34
+cooldown = 0.7
+lunge_distance = 4.8
+lunge_end = 0.34
+lunge_stops_at_target = false
+track_until = 0.0
+invulnerable_until = 0.32

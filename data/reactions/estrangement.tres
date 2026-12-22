@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_b3jx6"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="2_qd4ue"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="3_u1kos"]
+
+[sub_resource type="Resource" id="Resource_lblll"]
+script = ExtResource("2_qd4ue")
+damage = 2.8
+reach = 6.5
+delay = 0.2
+heavy = true
+knockback = 8.0
+
+[resource]
+script = ExtResource("3_u1kos")
+effects = Array[ExtResource("1_b3jx6")]([SubResource("Resource_lblll")])
+display_name = "Estrangement"
+description = "An expanding ring that hits everything around the victim."
+first = 1
+second = 4

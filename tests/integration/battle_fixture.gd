@@ -1,0 +1,57 @@
+class_name BattleFixture
+extends Node3D
+## A bare battle with a floor, for tests that need living actors.
+
+const ACTOR: PackedScene = preload("res://scenes/actor.tscn")
+
+var battle := Battle.new()
+
+
+static func create(tree: SceneTree) -> BattleFixture:
+	var fixture := BattleFixture.new()
+	tree.root.add_child(fixture)
+	return fixture
+
+
+func _ready() -> void:
+	add_child(battle)
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(80, 1, 80)
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position.y = -0.5
+	var ground := StaticBody3D.new()
+	ground.add_child(collider)
+	add_child(ground)
+
+
+func add_character(id: String, at: Vector3) -> Actor:
+	var definition: CharacterDefinition = load("res://data/characters/%s.tres" % id)
+	return _add(definition, Faction.Id.PLAYER, definition.emblem, at)
+
+
+func add_enemy(id: String, emblem: Emblem.Id, at: Vector3) -> Actor:
+	return _add(load("res://data/enemies/%s.tres" % id), Faction.Id.ENEMY, emblem, at)
+
+
+func pass_time(seconds: float) -> void:
+	for frame in ceili(seconds * Engine.physics_ticks_per_second):
+		await get_tree().physics_frame
+
+
+## A hit that only leaves a mark.
+static func touch() -> HitDefinition:
+	var hit := HitDefinition.new()
+	hit.damage = 0.01
+	hit.marks = true
+	hit.poise_damage = 0.0
+	hit.knockback = 0.0
+	return hit
+
+
+func _add(definition: ActorDefinition, faction: Faction.Id, emblem: Emblem.Id, at: Vector3) -> Actor:
+	var actor: Actor = ACTOR.instantiate()
+	add_child(actor)
+	actor.global_position = at
+	actor.setup(battle, definition, faction, emblem)
+	return actor

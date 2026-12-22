@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_guaow"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="2_h8qpo"]
+[ext_resource type="Script" path="res://src/combat/reactions/gather_effect.gd" id="3_a7u6f"]
+[ext_resource type="Resource" path="res://data/statuses/stampede_player.tres" id="4_4vcq1"]
+[ext_resource type="Script" path="res://src/combat/reactions/afflict_effect.gd" id="5_1hkxu"]
+[ext_resource type="Resource" path="res://data/statuses/stampede.tres" id="6_13gt5"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="7_630p5"]
+
+[sub_resource type="Resource" id="Resource_86bhj"]
+script = ExtResource("2_h8qpo")
+damage = 0.6
+
+[sub_resource type="Resource" id="Resource_6gcpl"]
+script = ExtResource("3_a7u6f")
+
+[sub_resource type="Resource" id="Resource_afpkw"]
+script = ExtResource("5_1hkxu")
+status = ExtResource("6_13gt5")
+player_status = ExtResource("4_4vcq1")
+spread = 9.0
+
+[resource]
+script = ExtResource("7_630p5")
+effects = Array[ExtResource("1_guaow")]([SubResource("Resource_86bhj"), SubResource("Resource_6gcpl"), SubResource("Resource_afpkw")])
+display_name = "Stampede"
+description = "Drags nearby foes together and slows them. On you: slows."
+first = 2
+second = 4

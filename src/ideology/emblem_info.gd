@@ -4,6 +4,5 @@ extends Resource
 
 @export var emblem: Emblem.Id = Emblem.Id.NONE
 @export var display_name: String = ""
-@export var creed: String = ""
 @export var ideals: String = ""
 @export var color: Color = Color.WHITE

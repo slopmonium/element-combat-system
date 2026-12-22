@@ -1,0 +1,163 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="1_eo2qg"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="2_jb1jg"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="3_3c5dm"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="4_tkkqm"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="5_1kix3"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="6_mi1av"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="7_yin7u"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="8_vm6ys"]
+
+[sub_resource type="Resource" id="Resource_7efgs"]
+script = ExtResource("3_3c5dm")
+damage = 1.9
+marks = true
+poise_damage = 80.0
+heavy = true
+reach = 3.9
+arc = 80.0
+knockback = 9.0
+
+[sub_resource type="Resource" id="Resource_20l3i"]
+script = ExtResource("4_tkkqm")
+hit = SubResource("Resource_7efgs")
+time = 1.25
+
+[sub_resource type="Resource" id="Resource_eaka5"]
+script = ExtResource("5_1kix3")
+id = &"heavy_crush"
+display_name = "Crush"
+animation = &"overhead"
+duration = 2.2
+cancel_time = 2.0
+cues = Array[ExtResource("2_jb1jg")]([SubResource("Resource_20l3i")])
+lunge_distance = 2.6
+lunge_start = 1.0
+lunge_end = 1.25
+track_until = 0.95
+steadfast = true
+parry_from = 0.72
+parry_until = 1.25
+
+[sub_resource type="Resource" id="Resource_2uopd"]
+script = ExtResource("1_eo2qg")
+ability = SubResource("Resource_eaka5")
+maximum_distance = 4.6
+weight = 1.2
+
+[sub_resource type="Resource" id="Resource_ect2a"]
+script = ExtResource("3_3c5dm")
+damage = 1.3
+poise_damage = 60.0
+heavy = true
+reach = 3.7
+arc = 210.0
+knockback = 7.0
+
+[sub_resource type="Resource" id="Resource_08ony"]
+script = ExtResource("4_tkkqm")
+hit = SubResource("Resource_ect2a")
+time = 1.05
+
+[sub_resource type="Resource" id="Resource_dkpih"]
+script = ExtResource("5_1kix3")
+id = &"heavy_sweep"
+display_name = "Sweep"
+animation = &"slash_left"
+duration = 1.9
+cancel_time = 1.7
+cues = Array[ExtResource("2_jb1jg")]([SubResource("Resource_08ony")])
+lunge_distance = 1.6
+lunge_start = 0.85
+lunge_end = 1.05
+track_until = 0.8
+steadfast = true
+parry_from = 0.56
+parry_until = 1.05
+
+[sub_resource type="Resource" id="Resource_x1iqw"]
+script = ExtResource("1_eo2qg")
+ability = SubResource("Resource_dkpih")
+maximum_distance = 3.8
+
+[sub_resource type="Resource" id="Resource_ecxrk"]
+script = ExtResource("3_3c5dm")
+damage = 1.6
+marks = true
+poise_damage = 80.0
+heavy = true
+reach = 5.6
+arc = 360.0
+knockback = 8.0
+lift = 6.0
+
+[sub_resource type="Resource" id="Resource_e8qu1"]
+script = ExtResource("4_tkkqm")
+hit = SubResource("Resource_ecxrk")
+time = 1.4
+
+[sub_resource type="Resource" id="Resource_ubie2"]
+script = ExtResource("5_1kix3")
+id = &"heavy_quake"
+display_name = "Quake"
+animation = &"slam"
+duration = 2.4
+cancel_time = 2.2
+cues = Array[ExtResource("2_jb1jg")]([SubResource("Resource_e8qu1")])
+track_until = 0.3
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_mlpab"]
+script = ExtResource("1_eo2qg")
+ability = SubResource("Resource_ubie2")
+maximum_distance = 5.0
+weight = 0.6
+
+[sub_resource type="Resource" id="Resource_duj18"]
+script = ExtResource("6_mi1av")
+hair = 6
+outfit = 3
+weapon = 8
+masked = true
+cape = true
+size = 1.36
+bulk = 1.35
+cloth = Color(0.2901961, 0.26666668, 0.3137255, 1)
+under = Color(0.16470589, 0.14901961, 0.1882353, 1)
+metal = Color(0.56078434, 0.5411765, 0.5647059, 1)
+
+[sub_resource type="Resource" id="Resource_ev7vn"]
+script = ExtResource("7_yin7u")
+time = 2.3
+
+[sub_resource type="Resource" id="Resource_cw5rj"]
+script = ExtResource("5_1kix3")
+id = &"rally"
+display_name = "Rallying"
+animation = &"rally"
+announced = true
+duration = 2.7
+cancel_time = 2.6
+cues = Array[ExtResource("2_jb1jg")]([SubResource("Resource_ev7vn")])
+cooldown = 12.0
+track_until = 0.0
+
+[resource]
+script = ExtResource("8_vm6ys")
+attacks = Array[ExtResource("1_eo2qg")]([SubResource("Resource_2uopd"), SubResource("Resource_x1iqw"), SubResource("Resource_mlpab")])
+rally = SubResource("Resource_cw5rj")
+preferred_distance = 4.6
+rest_minimum = 1.6
+rest_maximum = 3.0
+rally_chance = 0.1
+id = &"heavy"
+display_name = "Enforcer"
+max_health = 3800.0
+max_poise = 130.0
+power = 105.0
+move_speed = 3.1
+radius = 0.62
+height = 2.3
+stagger_duration = 2.2
+figure = SubResource("Resource_duj18")

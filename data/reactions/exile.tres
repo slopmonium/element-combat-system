@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_pk1w5"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="2_ysy1a"]
+[ext_resource type="Resource" path="res://data/statuses/exile_player.tres" id="3_gwtgn"]
+[ext_resource type="Script" path="res://src/combat/reactions/afflict_effect.gd" id="4_h7jqf"]
+[ext_resource type="Resource" path="res://data/statuses/exile.tres" id="5_tm5nf"]
+[ext_resource type="Script" path="res://src/combat/reactions/hurl_effect.gd" id="6_068ph"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="7_kfup3"]
+
+[sub_resource type="Resource" id="Resource_5sy8s"]
+script = ExtResource("2_ysy1a")
+damage = 0.8
+
+[sub_resource type="Resource" id="Resource_u7hao"]
+script = ExtResource("4_h7jqf")
+status = ExtResource("5_tm5nf")
+player_status = ExtResource("3_gwtgn")
+
+[sub_resource type="Resource" id="Resource_5iv7u"]
+script = ExtResource("6_068ph")
+
+[resource]
+script = ExtResource("7_kfup3")
+effects = Array[ExtResource("1_pk1w5")]([SubResource("Resource_5sy8s"), SubResource("Resource_u7hao"), SubResource("Resource_5iv7u")])
+display_name = "Exile"
+description = "Hurls the victim away and dazes it. On you: throws you back."
+first = 4
+second = 0

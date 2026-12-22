@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LawDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/ideology/law_definition.gd" id="1_47ns0"]
+
+[resource]
+script = ExtResource("1_47ns0")
+emblem = 2
+display_name = "Rule of the Hunt"
+description = "more damage to wounded targets, and defeating one heals you."
+modifiers = Dictionary[int, float]({
+8: 0.35,
+9: 0.15
+})

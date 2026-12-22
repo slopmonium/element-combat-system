@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="1_28w27"]
+
+[resource]
+script = ExtResource("1_28w27")
+id = &"lullaby"
+display_name = "Asleep"
+modifiers = Dictionary[int, float]({
+1: 1.5
+})
+afflictions = 1
+breaks_on_hit = true

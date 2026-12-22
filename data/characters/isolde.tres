@@ -1,0 +1,265 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_guj0h"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_r8s68"]
+[ext_resource type="Script" path="res://src/combat/projectile_definition.gd" id="3_pp272"]
+[ext_resource type="Script" path="res://src/abilities/cues/shoot_cue.gd" id="4_8p1qk"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="5_en6cc"]
+[ext_resource type="Resource" path="res://data/abilities/dodge.tres" id="6_umtsn"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="7_ywttv"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="8_mavrh"]
+[ext_resource type="Script" path="res://src/actors/character_definition.gd" id="9_0g14o"]
+[ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="10_0txbf"]
+[ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="11_4qxbo"]
+
+[sub_resource type="Resource" id="Resource_buawq"]
+script = ExtResource("2_r8s68")
+damage = 2.4
+marks = true
+poise_damage = 34.0
+energy = 9.0
+heavy = true
+reach = 0.0
+arc = 360.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="Resource_y46q3"]
+script = ExtResource("3_pp272")
+hit = SubResource("Resource_buawq")
+speed = 24.0
+lifetime = 1.4
+size = 0.5
+homing = 220.0
+
+[sub_resource type="Resource" id="Resource_t15m5"]
+script = ExtResource("4_8p1qk")
+projectile = SubResource("Resource_y46q3")
+spread = 0.0
+time = 0.42
+
+[sub_resource type="Resource" id="Resource_hnkeh"]
+script = ExtResource("5_en6cc")
+id = &"isolde_charged"
+display_name = "Revelation"
+animation = &"cast_big"
+duration = 1.0
+cancel_time = 0.72
+cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_t15m5")])
+track_until = 0.4
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_kablj"]
+script = ExtResource("2_r8s68")
+damage = 0.75
+poise_damage = 8.0
+reach = 0.0
+arc = 360.0
+knockback = 1.0
+
+[sub_resource type="Resource" id="Resource_cd1e6"]
+script = ExtResource("3_pp272")
+hit = SubResource("Resource_kablj")
+speed = 21.0
+lifetime = 1.4
+homing = 260.0
+
+[sub_resource type="Resource" id="Resource_cfwd8"]
+script = ExtResource("4_8p1qk")
+projectile = SubResource("Resource_cd1e6")
+time = 0.18
+
+[sub_resource type="Resource" id="Resource_r4fxa"]
+script = ExtResource("5_en6cc")
+id = &"isolde_1"
+display_name = "Citation"
+animation = &"cast"
+duration = 0.52
+cancel_time = 0.32
+cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_cfwd8")])
+track_until = 0.18
+
+[sub_resource type="Resource" id="Resource_fo2o1"]
+script = ExtResource("2_r8s68")
+damage = 0.75
+poise_damage = 8.0
+reach = 0.0
+arc = 360.0
+knockback = 1.0
+
+[sub_resource type="Resource" id="Resource_qwrw8"]
+script = ExtResource("3_pp272")
+hit = SubResource("Resource_fo2o1")
+speed = 21.0
+lifetime = 1.4
+homing = 260.0
+
+[sub_resource type="Resource" id="Resource_np7hf"]
+script = ExtResource("4_8p1qk")
+projectile = SubResource("Resource_qwrw8")
+time = 0.18
+
+[sub_resource type="Resource" id="Resource_e1a5p"]
+script = ExtResource("5_en6cc")
+id = &"isolde_2"
+display_name = "Footnote"
+animation = &"cast"
+duration = 0.52
+cancel_time = 0.32
+cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_np7hf")])
+track_until = 0.18
+
+[sub_resource type="Resource" id="Resource_divgf"]
+script = ExtResource("2_r8s68")
+damage = 0.6
+poise_damage = 9.0
+reach = 0.0
+arc = 360.0
+
+[sub_resource type="Resource" id="Resource_s572g"]
+script = ExtResource("3_pp272")
+hit = SubResource("Resource_divgf")
+speed = 20.0
+lifetime = 1.4
+homing = 260.0
+
+[sub_resource type="Resource" id="Resource_3r5vp"]
+script = ExtResource("4_8p1qk")
+projectile = SubResource("Resource_s572g")
+count = 3
+spread = 16.0
+time = 0.34
+
+[sub_resource type="Resource" id="Resource_t1yru"]
+script = ExtResource("5_en6cc")
+id = &"isolde_3"
+display_name = "Appendix"
+animation = &"cast_big"
+duration = 0.85
+cancel_time = 0.56
+cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_3r5vp")])
+track_until = 0.32
+
+[sub_resource type="Resource" id="Resource_mscio"]
+script = ExtResource("7_ywttv")
+hair = 2
+outfit = 2
+weapon = 5
+bulk = 0.92
+skin = Color(0.9254902, 0.7882353, 0.6784314, 1)
+hair_color = Color(0.13725491, 0.1254902, 0.18039216, 1)
+cloth = Color(0.27058825, 0.22745098, 0.36862746, 1)
+under = Color(0.14901961, 0.12941177, 0.2, 1)
+metal = Color(0.7882353, 0.7490196, 0.84705883, 1)
+
+[sub_resource type="Resource" id="Resource_huqsw"]
+script = ExtResource("2_r8s68")
+damage = 2.0
+marks = true
+poise_damage = 60.0
+energy = 14.0
+heavy = true
+reach = 4.0
+arc = 200.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_ojcdf"]
+script = ExtResource("8_mavrh")
+hit = SubResource("Resource_huqsw")
+time = 0.16
+
+[sub_resource type="Resource" id="Resource_46x6d"]
+script = ExtResource("5_en6cc")
+id = &"parry"
+display_name = "Parry"
+animation = &"cast"
+duration = 0.75
+cancel_time = 0.5
+cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_ojcdf")])
+lunge_distance = 4.5
+lunge_end = 0.14
+track_until = 0.16
+invulnerable_until = 0.7
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_c5gpx"]
+script = ExtResource("2_r8s68")
+damage = 0.35
+marks = true
+poise_damage = 5.0
+energy = 2.0
+reach = 3.4
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_bi4ap"]
+script = ExtResource("10_0txbf")
+style = 2
+duration = 12.0
+interval = 1.4
+hit = SubResource("Resource_c5gpx")
+follows_ally = true
+
+[sub_resource type="Resource" id="Resource_hc630"]
+script = ExtResource("11_4qxbo")
+field = SubResource("Resource_bi4ap")
+time = 0.36
+
+[sub_resource type="Resource" id="Resource_fvchu"]
+script = ExtResource("5_en6cc")
+id = &"isolde_skill"
+display_name = "Marginalia"
+description = "Pages orbit whoever is on the field for 12 seconds and mark foes with Veil."
+animation = &"cast_big"
+duration = 0.8
+cancel_time = 0.54
+cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_hc630")])
+cooldown = 14.0
+
+[sub_resource type="Resource" id="Resource_pd8ax"]
+script = ExtResource("2_r8s68")
+damage = 5.8
+marks = true
+poise_damage = 100.0
+energy = 0.0
+heavy = true
+reach = 5.2
+arc = 360.0
+forward_offset = 4.5
+knockback = 4.0
+
+[sub_resource type="Resource" id="Resource_o0rtd"]
+script = ExtResource("8_mavrh")
+hit = SubResource("Resource_pd8ax")
+time = 0.75
+
+[sub_resource type="Resource" id="Resource_j6gxh"]
+script = ExtResource("5_en6cc")
+id = &"isolde_ultimate"
+display_name = "Redaction"
+description = "Strikes a whole passage of the battlefield out."
+animation = &"cast_big"
+duration = 1.6
+cancel_time = 1.36
+cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_o0rtd")])
+energy_cost = 100.0
+invulnerable_until = 1.6
+steadfast = true
+
+[resource]
+script = ExtResource("9_0g14o")
+title = "the Archivist"
+summary = "Fights from range. Her pages stay with whoever is on the field."
+combo = Array[ExtResource("5_en6cc")]([SubResource("Resource_r4fxa"), SubResource("Resource_e1a5p"), SubResource("Resource_t1yru")])
+charged = SubResource("Resource_hnkeh")
+skill = SubResource("Resource_fvchu")
+ultimate = SubResource("Resource_j6gxh")
+dodge = ExtResource("6_umtsn")
+parry = SubResource("Resource_46x6d")
+id = &"isolde"
+display_name = "Isolde"
+emblem = 5
+max_health = 950.0
+max_poise = 30.0
+power = 95.0
+move_speed = 5.3
+figure = SubResource("Resource_mscio")

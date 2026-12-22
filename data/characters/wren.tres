@@ -1,0 +1,360 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_cn3sy"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_qtlfx"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_hj0c3"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="4_megrx"]
+[ext_resource type="Resource" path="res://data/abilities/dodge.tres" id="5_1cdwb"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="6_j3i1f"]
+[ext_resource type="Script" path="res://src/actors/character_definition.gd" id="7_gu75x"]
+[ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="8_l8tdw"]
+[ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="9_dnnd6"]
+
+[sub_resource type="Resource" id="Resource_v7f5p"]
+script = ExtResource("2_qtlfx")
+damage = 2.4
+marks = true
+poise_damage = 30.0
+energy = 8.0
+heavy = true
+reach = 3.9
+arc = 60.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_sa2i1"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_v7f5p")
+time = 0.34
+
+[sub_resource type="Resource" id="Resource_2utg8"]
+script = ExtResource("4_megrx")
+id = &"wren_charged"
+display_name = "Express"
+animation = &"thrust"
+duration = 0.85
+cancel_time = 0.58
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_sa2i1")])
+lunge_distance = 5.0
+lunge_start = 0.16
+lunge_end = 0.34
+track_until = 0.3
+
+[sub_resource type="Resource" id="Resource_00ecf"]
+script = ExtResource("2_qtlfx")
+damage = 0.7
+poise_damage = 9.0
+reach = 3.4
+arc = 50.0
+
+[sub_resource type="Resource" id="Resource_3agnu"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_00ecf")
+time = 0.17
+
+[sub_resource type="Resource" id="Resource_mwmj7"]
+script = ExtResource("4_megrx")
+id = &"wren_1"
+display_name = "First Mile"
+animation = &"thrust"
+cancel_time = 0.3
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_3agnu")])
+lunge_distance = 1.5
+lunge_end = 0.16
+track_until = 0.16
+
+[sub_resource type="Resource" id="Resource_kgk4q"]
+script = ExtResource("2_qtlfx")
+damage = 0.75
+reach = 3.1
+arc = 150.0
+
+[sub_resource type="Resource" id="Resource_mthc3"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_kgk4q")
+time = 0.2
+
+[sub_resource type="Resource" id="Resource_gh1bo"]
+script = ExtResource("4_megrx")
+id = &"wren_2"
+display_name = "Detour"
+animation = &"slash_left"
+duration = 0.56
+cancel_time = 0.34
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_mthc3")])
+lunge_distance = 1.2
+lunge_end = 0.18
+track_until = 0.18
+
+[sub_resource type="Resource" id="Resource_b6inn"]
+script = ExtResource("2_qtlfx")
+damage = 0.8
+poise_damage = 9.0
+reach = 3.4
+arc = 50.0
+
+[sub_resource type="Resource" id="Resource_ibyar"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_b6inn")
+time = 0.17
+
+[sub_resource type="Resource" id="Resource_gs7hr"]
+script = ExtResource("4_megrx")
+id = &"wren_3"
+display_name = "Second Wind"
+animation = &"thrust"
+cancel_time = 0.3
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_ibyar")])
+lunge_distance = 1.5
+lunge_end = 0.16
+track_until = 0.16
+
+[sub_resource type="Resource" id="Resource_qiaoj"]
+script = ExtResource("2_qtlfx")
+damage = 1.4
+poise_damage = 24.0
+energy = 6.0
+heavy = true
+reach = 3.3
+arc = 360.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="Resource_7ppsj"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_qiaoj")
+time = 0.32
+
+[sub_resource type="Resource" id="Resource_xp1s6"]
+script = ExtResource("4_megrx")
+id = &"wren_4"
+display_name = "Crossroads"
+animation = &"spin"
+duration = 0.85
+cancel_time = 0.56
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_7ppsj")])
+lunge_distance = 1.0
+lunge_end = 0.28
+track_until = 0.28
+
+[sub_resource type="Resource" id="Resource_jc4id"]
+script = ExtResource("6_j3i1f")
+hair = 5
+weapon = 4
+cape = true
+bulk = 0.94
+skin = Color(0.8901961, 0.72156864, 0.5803922, 1)
+hair_color = Color(0.32941177, 0.2509804, 0.18431373, 1)
+cloth = Color(0.3019608, 0.38431373, 0.45490196, 1)
+under = Color(0.17254902, 0.20392157, 0.23921569, 1)
+metal = Color(0.8039216, 0.827451, 0.8392157, 1)
+
+[sub_resource type="Resource" id="Resource_d1nst"]
+script = ExtResource("2_qtlfx")
+damage = 2.0
+marks = true
+poise_damage = 60.0
+energy = 14.0
+heavy = true
+reach = 4.0
+arc = 200.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_66sd7"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_d1nst")
+time = 0.16
+
+[sub_resource type="Resource" id="Resource_ux1j2"]
+script = ExtResource("4_megrx")
+id = &"parry"
+display_name = "Parry"
+animation = &"thrust"
+duration = 0.75
+cancel_time = 0.5
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_66sd7")])
+lunge_distance = 4.5
+lunge_end = 0.14
+track_until = 0.16
+invulnerable_until = 0.7
+steadfast = true
+
+[sub_resource type="Resource" id="Resource_sp47u"]
+script = ExtResource("2_qtlfx")
+damage = 0.3
+marks = true
+poise_damage = 4.0
+energy = 1.0
+reach = 1.9
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_726wi"]
+script = ExtResource("8_l8tdw")
+style = 3
+duration = 5.0
+hit = SubResource("Resource_sp47u")
+
+[sub_resource type="Resource" id="Resource_jlm12"]
+script = ExtResource("9_dnnd6")
+field = SubResource("Resource_726wi")
+time = 0.04
+
+[sub_resource type="Resource" id="Resource_hmieq"]
+script = ExtResource("2_qtlfx")
+damage = 0.3
+marks = true
+poise_damage = 4.0
+energy = 1.0
+reach = 1.9
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_2tgd7"]
+script = ExtResource("8_l8tdw")
+style = 3
+duration = 5.0
+hit = SubResource("Resource_hmieq")
+
+[sub_resource type="Resource" id="Resource_8apww"]
+script = ExtResource("9_dnnd6")
+field = SubResource("Resource_2tgd7")
+time = 0.15
+
+[sub_resource type="Resource" id="Resource_m1ywa"]
+script = ExtResource("2_qtlfx")
+damage = 0.3
+marks = true
+poise_damage = 4.0
+energy = 1.0
+reach = 1.9
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_ifmlt"]
+script = ExtResource("8_l8tdw")
+style = 3
+duration = 5.0
+hit = SubResource("Resource_m1ywa")
+
+[sub_resource type="Resource" id="Resource_febdt"]
+script = ExtResource("9_dnnd6")
+field = SubResource("Resource_ifmlt")
+time = 0.26
+
+[sub_resource type="Resource" id="Resource_2psq1"]
+script = ExtResource("2_qtlfx")
+damage = 1.5
+marks = true
+poise_damage = 20.0
+energy = 9.0
+reach = 3.2
+arc = 360.0
+
+[sub_resource type="Resource" id="Resource_8i8aq"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_2psq1")
+time = 0.28
+
+[sub_resource type="Resource" id="Resource_bgvpg"]
+script = ExtResource("4_megrx")
+id = &"wren_skill"
+display_name = "Shortcut"
+description = "Dashes through foes and leaves a trail behind that marks them with Road."
+animation = &"thrust"
+duration = 0.7
+cancel_time = 0.46
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_jlm12"), SubResource("Resource_8apww"), SubResource("Resource_febdt"), SubResource("Resource_8i8aq")])
+cooldown = 8.0
+lunge_distance = 8.0
+lunge_end = 0.3
+lunge_stops_at_target = false
+track_until = 0.02
+invulnerable_until = 0.34
+
+[sub_resource type="Resource" id="Resource_pqwoq"]
+script = ExtResource("2_qtlfx")
+damage = 1.4
+marks = true
+poise_damage = 12.0
+energy = 0.0
+reach = 6.0
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_1jtwx"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_pqwoq")
+time = 0.4
+
+[sub_resource type="Resource" id="Resource_8j5p8"]
+script = ExtResource("2_qtlfx")
+damage = 1.4
+poise_damage = 12.0
+energy = 0.0
+reach = 6.0
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_i2iin"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_8j5p8")
+time = 0.62
+
+[sub_resource type="Resource" id="Resource_onncj"]
+script = ExtResource("2_qtlfx")
+damage = 1.4
+poise_damage = 12.0
+energy = 0.0
+reach = 6.0
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="Resource_agy5l"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_onncj")
+time = 0.84
+
+[sub_resource type="Resource" id="Resource_k7twe"]
+script = ExtResource("2_qtlfx")
+damage = 2.8
+marks = true
+poise_damage = 80.0
+energy = 0.0
+heavy = true
+reach = 7.0
+arc = 360.0
+knockback = 8.0
+
+[sub_resource type="Resource" id="Resource_bafx5"]
+script = ExtResource("3_hj0c3")
+hit = SubResource("Resource_k7twe")
+time = 1.15
+
+[sub_resource type="Resource" id="Resource_rnogi"]
+script = ExtResource("4_megrx")
+id = &"wren_ultimate"
+display_name = "No Fixed Address"
+description = "Everywhere at once."
+animation = &"spin"
+duration = 1.6
+cancel_time = 1.36
+cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_1jtwx"), SubResource("Resource_i2iin"), SubResource("Resource_agy5l"), SubResource("Resource_bafx5")])
+energy_cost = 100.0
+invulnerable_until = 1.6
+steadfast = true
+
+[resource]
+script = ExtResource("7_gu75x")
+title = "the Courier"
+summary = "Always passing through. Leaves a trail that marks foes."
+combo = Array[ExtResource("4_megrx")]([SubResource("Resource_mwmj7"), SubResource("Resource_gh1bo"), SubResource("Resource_gs7hr"), SubResource("Resource_xp1s6")])
+charged = SubResource("Resource_2utg8")
+skill = SubResource("Resource_bgvpg")
+ultimate = SubResource("Resource_rnogi")
+dodge = ExtResource("5_1cdwb")
+parry = SubResource("Resource_ux1j2")
+id = &"wren"
+display_name = "Wren"
+emblem = 4
+max_health = 1100.0
+move_speed = 6.3
+figure = SubResource("Resource_jc4id")

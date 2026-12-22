@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_k1kgx"]
+[ext_resource type="Resource" path="res://data/statuses/lullaby_player.tres" id="2_ra1vb"]
+[ext_resource type="Script" path="res://src/combat/reactions/afflict_effect.gd" id="3_dyt70"]
+[ext_resource type="Resource" path="res://data/statuses/lullaby.tres" id="4_5g3oa"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="5_pklkv"]
+
+[sub_resource type="Resource" id="Resource_wsbtc"]
+script = ExtResource("3_dyt70")
+status = ExtResource("4_5g3oa")
+player_status = ExtResource("2_ra1vb")
+
+[resource]
+script = ExtResource("5_pklkv")
+effects = Array[ExtResource("1_k1kgx")]([SubResource("Resource_wsbtc")])
+display_name = "Lullaby"
+description = "Puts the victim to sleep. The hit that wakes it does far more damage. On you: slows."
+first = 5
+second = 1

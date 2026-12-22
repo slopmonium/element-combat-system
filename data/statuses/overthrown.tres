@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="1_50wwj"]
+
+[resource]
+script = ExtResource("1_50wwj")
+id = &"overthrown"
+display_name = "Overthrown"
+duration = 2.5
+afflictions = 1

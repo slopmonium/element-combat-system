@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_lnaws"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="2_vdtbh"]
+[ext_resource type="Resource" path="res://data/statuses/leashed.tres" id="3_bbf1f"]
+[ext_resource type="Script" path="res://src/combat/reactions/afflict_effect.gd" id="4_aoo0e"]
+[ext_resource type="Resource" path="res://data/statuses/tamed.tres" id="5_w4pj7"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="6_r3jto"]
+
+[sub_resource type="Resource" id="Resource_fulwd"]
+script = ExtResource("2_vdtbh")
+damage = 0.5
+
+[sub_resource type="Resource" id="Resource_ykhu3"]
+script = ExtResource("4_aoo0e")
+status = ExtResource("5_w4pj7")
+player_status = ExtResource("3_bbf1f")
+
+[resource]
+script = ExtResource("6_r3jto")
+effects = Array[ExtResource("1_lnaws")]([SubResource("Resource_fulwd"), SubResource("Resource_ykhu3")])
+display_name = "Taming"
+description = "The victim fights for you. On you: no dodging for a moment."
+first = 0
+second = 2

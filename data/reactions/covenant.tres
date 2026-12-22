@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_te838"]
+[ext_resource type="Script" path="res://src/combat/reactions/shield_effect.gd" id="2_osm5c"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="3_lveid"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="4_0gfdj"]
+
+[sub_resource type="Resource" id="Resource_q4paa"]
+script = ExtResource("2_osm5c")
+
+[sub_resource type="Resource" id="Resource_powxq"]
+script = ExtResource("3_lveid")
+damage = 0.8
+reach = 3.6
+
+[resource]
+script = ExtResource("4_0gfdj")
+effects = Array[ExtResource("1_te838")]([SubResource("Resource_q4paa"), SubResource("Resource_powxq")])
+display_name = "Covenant"
+description = "Shields whoever is on the field."
+first = 0
+second = 1

@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="1_ui1gg"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="2_ucyp0"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="3_isnk6"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="4_qcdwm"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="5_w6orq"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="6_8vguk"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="7_hchjg"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="8_fs83j"]
+
+[sub_resource type="Resource" id="Resource_mrtxy"]
+script = ExtResource("3_isnk6")
+poise_damage = 14.0
+reach = 2.5
+knockback = 3.0
+
+[sub_resource type="Resource" id="Resource_u321s"]
+script = ExtResource("4_qcdwm")
+hit = SubResource("Resource_mrtxy")
+time = 0.82
+
+[sub_resource type="Resource" id="Resource_sbuif"]
+script = ExtResource("5_w6orq")
+id = &"grunt_swing"
+display_name = "Swing"
+animation = &"slash_right"
+duration = 1.45
+cancel_time = 1.3
+cues = Array[ExtResource("2_ucyp0")]([SubResource("Resource_u321s")])
+lunge_distance = 2.4
+lunge_start = 0.66
+lunge_end = 0.82
+track_until = 0.62
+parry_from = 0.42
+parry_until = 0.82
+
+[sub_resource type="Resource" id="Resource_7i6nc"]
+script = ExtResource("1_ui1gg")
+ability = SubResource("Resource_sbuif")
+maximum_distance = 3.4
+
+[sub_resource type="Resource" id="Resource_jilrd"]
+script = ExtResource("3_isnk6")
+damage = 1.5
+marks = true
+poise_damage = 40.0
+heavy = true
+reach = 2.7
+arc = 90.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="Resource_j4x4w"]
+script = ExtResource("4_qcdwm")
+hit = SubResource("Resource_jilrd")
+time = 1.05
+
+[sub_resource type="Resource" id="Resource_kx8co"]
+script = ExtResource("5_w6orq")
+id = &"grunt_smash"
+display_name = "Smash"
+animation = &"overhead"
+duration = 1.8
+cancel_time = 1.6
+cues = Array[ExtResource("2_ucyp0")]([SubResource("Resource_j4x4w")])
+lunge_distance = 2.8
+lunge_start = 0.85
+lunge_end = 1.05
+track_until = 0.8
+parry_from = 0.6
+parry_until = 1.05
+
+[sub_resource type="Resource" id="Resource_anvyi"]
+script = ExtResource("1_ui1gg")
+ability = SubResource("Resource_kx8co")
+maximum_distance = 3.8
+weight = 1.2
+
+[sub_resource type="Resource" id="Resource_kiea0"]
+script = ExtResource("6_8vguk")
+hair = 5
+masked = true
+cloth = Color(0.3647059, 0.34117648, 0.3882353, 1)
+under = Color(0.2, 0.18039216, 0.22352941, 1)
+metal = Color(0.8117647, 0.7764706, 0.7137255, 1)
+
+[sub_resource type="Resource" id="Resource_6o1gt"]
+script = ExtResource("7_hchjg")
+time = 2.3
+
+[sub_resource type="Resource" id="Resource_eve1u"]
+script = ExtResource("5_w6orq")
+id = &"rally"
+display_name = "Rallying"
+animation = &"rally"
+announced = true
+duration = 2.7
+cancel_time = 2.6
+cues = Array[ExtResource("2_ucyp0")]([SubResource("Resource_6o1gt")])
+cooldown = 12.0
+track_until = 0.0
+
+[resource]
+script = ExtResource("8_fs83j")
+attacks = Array[ExtResource("1_ui1gg")]([SubResource("Resource_7i6nc"), SubResource("Resource_anvyi")])
+rally = SubResource("Resource_eve1u")
+preferred_distance = 4.2
+rally_chance = 0.12
+id = &"grunt"
+display_name = "Partisan"
+max_health = 1500.0
+max_poise = 42.0
+power = 75.0
+move_speed = 4.3
+stagger_duration = 1.3
+figure = SubResource("Resource_kiea0")

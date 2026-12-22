@@ -1,0 +1,276 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/hud.gd" id="hud"]
+[ext_resource type="Script" path="res://src/ui/overhead_layer.gd" id="overhead"]
+[ext_resource type="Script" path="res://src/ui/floating_text_layer.gd" id="floating"]
+[ext_resource type="Script" path="res://src/ui/compass_widget.gd" id="compass"]
+[ext_resource type="Script" path="res://src/ui/party_panel.gd" id="party"]
+[ext_resource type="Script" path="res://src/ui/vitals_bar.gd" id="vitals"]
+[ext_resource type="Script" path="res://src/ui/action_button.gd" id="button"]
+[ext_resource type="Script" path="res://src/ui/action_bar.gd" id="bar"]
+[ext_resource type="Script" path="res://src/ui/reaction_feed.gd" id="feed"]
+[ext_resource type="Script" path="res://src/ui/regime_announcer.gd" id="announcer"]
+[ext_resource type="Script" path="res://src/ui/touch/virtual_stick.gd" id="stick"]
+[ext_resource type="Script" path="res://src/ui/touch/look_area.gd" id="look"]
+[ext_resource type="Script" path="res://src/ui/sandbox/sandbox_menu.gd" id="menu"]
+[ext_resource type="Script" path="res://src/ui/sandbox/enemy_page.gd" id="enemies"]
+[ext_resource type="Script" path="res://src/ui/sandbox/team_page.gd" id="team"]
+[ext_resource type="Script" path="res://src/ui/sandbox/log_page.gd" id="log"]
+[ext_resource type="Script" path="res://src/ui/sandbox/codex_page.gd" id="codex"]
+[ext_resource type="Script" path="res://src/ui/sandbox/controls_page.gd" id="controls"]
+
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "game_layer", "touch_layer", "menu_button", "click_prompt", "side_feed")]
+process_mode = 3
+script = ExtResource("hud")
+menu = NodePath("Menu")
+game_layer = NodePath("Game")
+touch_layer = NodePath("Game/Touch")
+menu_button = NodePath("Game/MenuButton")
+click_prompt = NodePath("Game/ClickPrompt")
+side_feed = NodePath("Game/Feed")
+
+[node name="Game" type="Control" parent="."]
+process_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Overhead" type="Control" parent="Game"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("overhead")
+
+[node name="Floating" type="Control" parent="Game"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("floating")
+
+[node name="Touch" type="Control" parent="Game"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Look" type="Control" parent="Game/Touch"]
+anchor_left = 0.42
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("look")
+
+[node name="Stick" type="Control" parent="Game/Touch"]
+anchor_top = 0.2
+anchor_right = 0.42
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("stick")
+
+[node name="Announcer" type="Control" parent="Game"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("announcer")
+
+[node name="Compass" type="Control" parent="Game"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_top = 8.0
+offset_right = 72.0
+offset_bottom = 152.0
+mouse_filter = 2
+script = ExtResource("compass")
+
+[node name="Party" type="VBoxContainer" parent="Game"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -212.0
+offset_top = 56.0
+offset_right = -14.0
+offset_bottom = 240.0
+theme_override_constants/separation = 4
+mouse_filter = 2
+script = ExtResource("party")
+
+[node name="Vitals" type="Control" parent="Game"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -62.0
+offset_right = 165.0
+offset_bottom = -20.0
+mouse_filter = 2
+script = ExtResource("vitals")
+
+[node name="Feed" type="VBoxContainer" parent="Game"]
+offset_left = 18.0
+offset_top = 72.0
+offset_right = 380.0
+offset_bottom = 230.0
+mouse_filter = 2
+script = ExtResource("feed")
+
+[node name="Attack" type="Control" parent="Game"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -168.0
+offset_right = -56.0
+offset_bottom = -56.0
+mouse_filter = 2
+script = ExtResource("button")
+action = &"attack"
+
+[node name="Jump" type="Control" parent="Game"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -236.0
+offset_right = -12.0
+offset_bottom = -172.0
+mouse_filter = 2
+script = ExtResource("button")
+action = &"jump"
+symbol = 2
+
+[node name="Dodge" type="Control" parent="Game"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -262.0
+offset_top = -92.0
+offset_right = -186.0
+offset_bottom = -16.0
+mouse_filter = 2
+script = ExtResource("button")
+action = &"dodge"
+symbol = 1
+
+[node name="Skill" type="Control" parent="Game"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -268.0
+offset_top = -194.0
+offset_right = -186.0
+offset_bottom = -112.0
+mouse_filter = 2
+script = ExtResource("button")
+action = &"skill"
+symbol = 3
+
+[node name="Ultimate" type="Control" parent="Game"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -184.0
+offset_top = -272.0
+offset_right = -96.0
+offset_bottom = -184.0
+mouse_filter = 2
+script = ExtResource("button")
+action = &"ultimate"
+symbol = 4
+
+[node name="ActionBar" type="Node" parent="Game" node_paths=PackedStringArray("skill", "ultimate", "touch_only")]
+script = ExtResource("bar")
+skill = NodePath("../Skill")
+ultimate = NodePath("../Ultimate")
+touch_only = [NodePath("../Attack"), NodePath("../Jump"), NodePath("../Dodge")]
+
+[node name="MenuButton" type="Button" parent="Game"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 136.0
+offset_bottom = 58.0
+focus_mode = 0
+text = "Menu"
+
+[node name="ClickPrompt" type="Label" parent="Game"]
+anchor_left = 0.5
+anchor_top = 0.62
+anchor_right = 0.5
+anchor_bottom = 0.62
+offset_left = -250.0
+offset_top = -24.0
+offset_right = 250.0
+offset_bottom = 24.0
+theme_type_variation = &"Heading"
+text = "Click to take control"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu" type="Control" parent="." node_paths=PackedStringArray("tabs", "enemy_page", "team_page", "resume_button")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("menu")
+tabs = NodePath("Panel/Layout/Tabs")
+enemy_page = NodePath("Panel/Layout/Tabs/Enemies")
+team_page = NodePath("Panel/Layout/Tabs/Team")
+resume_button = NodePath("Panel/Layout/Bar/Resume")
+
+[node name="Shade" type="ColorRect" parent="Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.05, 0.07, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="Menu"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -270.0
+offset_right = 485.0
+offset_bottom = 270.0
+
+[node name="Layout" type="VBoxContainer" parent="Menu/Panel"]
+theme_override_constants/separation = 8
+
+[node name="Bar" type="HBoxContainer" parent="Menu/Panel/Layout"]
+
+[node name="Title" type="Label" parent="Menu/Panel/Layout/Bar"]
+size_flags_horizontal = 3
+theme_type_variation = &"Title"
+text = "Training ground"
+
+[node name="Resume" type="Button" parent="Menu/Panel/Layout/Bar"]
+custom_minimum_size = Vector2(130, 44)
+text = "Resume"
+
+[node name="Tabs" type="TabContainer" parent="Menu/Panel/Layout"]
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Enemies" type="VBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+script = ExtResource("enemies")
+
+[node name="Team" type="VBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+script = ExtResource("team")
+
+[node name="Reaction log" type="ScrollContainer" parent="Menu/Panel/Layout/Tabs"]
+script = ExtResource("log")
+
+[node name="Codex" type="HBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+script = ExtResource("codex")
+
+[node name="Controls" type="RichTextLabel" parent="Menu/Panel/Layout/Tabs"]
+script = ExtResource("controls")

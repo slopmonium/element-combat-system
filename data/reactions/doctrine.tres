@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_wgnje"]
+[ext_resource type="Script" path="res://src/combat/reactions/empower_effect.gd" id="2_etkjw"]
+[ext_resource type="Resource" path="res://data/statuses/doctrine.tres" id="3_npnyk"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="4_psijq"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="5_lwvch"]
+
+[sub_resource type="Resource" id="Resource_k2r15"]
+script = ExtResource("2_etkjw")
+status = ExtResource("3_npnyk")
+
+[sub_resource type="Resource" id="Resource_xjtk8"]
+script = ExtResource("4_psijq")
+damage = 0.8
+reach = 3.6
+
+[resource]
+script = ExtResource("5_lwvch")
+effects = Array[ExtResource("1_wgnje")]([SubResource("Resource_k2r15"), SubResource("Resource_xjtk8")])
+display_name = "Doctrine"
+description = "The team deals more damage."
+first = 5
+second = 0

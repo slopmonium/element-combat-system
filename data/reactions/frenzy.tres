@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CombatReaction" format=3]
+
+[ext_resource type="Script" path="res://src/combat/reactions/reaction_effect.gd" id="1_jxfrp"]
+[ext_resource type="Script" path="res://src/combat/reactions/empower_effect.gd" id="2_7dno4"]
+[ext_resource type="Resource" path="res://data/statuses/frenzy.tres" id="3_xku01"]
+[ext_resource type="Script" path="res://src/combat/reactions/blast_effect.gd" id="4_v8u7v"]
+[ext_resource type="Script" path="res://src/combat/reactions/combat_reaction.gd" id="5_rbo4r"]
+
+[sub_resource type="Resource" id="Resource_3fk0y"]
+script = ExtResource("2_7dno4")
+status = ExtResource("3_xku01")
+
+[sub_resource type="Resource" id="Resource_rtvho"]
+script = ExtResource("4_v8u7v")
+damage = 0.8
+reach = 3.6
+
+[resource]
+script = ExtResource("5_rbo4r")
+effects = Array[ExtResource("1_jxfrp")]([SubResource("Resource_3fk0y"), SubResource("Resource_rtvho")])
+display_name = "Frenzy"
+description = "The team attacks faster."
+first = 2
+second = 3
