@@ -4,11 +4,16 @@ extends Node
 
 const GOLD := Color("ffd76a")
 const DANGER := Color("ff5a4a")
+const CHEST := Vector3.UP * 1.15
+## Blows that reach further do so with a shockwave, not with the weapon.
+const LONGEST_TRACE := 4.0
+## A weapon that turns less than this much, in degrees, was hardly swung.
+const FULL_SWING := 100.0
+## The arc that a thrust is drawn for, if what it sets off hits all around.
+const SLENDER := 60.0
 
 @export var battle: Battle
 @export var effects: EffectFactory
-
-var _reverse_next := false
 
 
 func _ready() -> void:
@@ -54,11 +59,32 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 	var color := EmblemCatalog.color_of(attacker.emblem) if hit.marks else EmblemCatalog.NEUTRAL
 	color.a = 0.9 if attacker.faction == Faction.Id.PLAYER else 0.65
 	var centre := origin + forward * hit.forward_offset
+	var visual := ActorVisual.of(attacker.body)
+	var sweeps := visual.sweeps() if visual else [] as Array[Sweep]
 	if hit.arc >= 360.0:
 		effects.ring(centre, hit.reach, color, 0.5, 0.34)
+	elif sweeps.is_empty():
+		sweeps = [Sweep.new(Vector3.UP, Vector3.FORWARD)]
+	var facing := Basis.looking_at(forward)
+	for sweep in sweeps:
+		_trace(origin + CHEST, facing, sweep, hit, color)
+
+
+## The path of the weapon. A level cut covers what the hit covers, which is measured on the
+## ground. The more upright the cut is, the more it keeps to how far the weapon turns.
+func _trace(at: Vector3, facing: Basis, sweep: Sweep, hit: HitDefinition, color: Color) -> void:
+	var reach := minf(hit.reach, LONGEST_TRACE)
+	var all_around := hit.arc >= 360.0
+	if sweep.is_thrust():
+		effects.stab(at, facing * sweep.middle, reach, SLENDER if all_around else hit.arc, color)
 		return
-	_reverse_next = not _reverse_next
-	effects.slash(centre + Vector3.UP * 1.0, forward, hit.reach, hit.arc, color, randf_range(0.12, 0.5) * (1.0 if _reverse_next else -1.0), _reverse_next)
+	if all_around and sweep.turn < FULL_SWING:
+		return # a gesture that calls something down, not a swing
+	var level := absf(sweep.axis.y)
+	var middle := sweep.middle.lerp(Vector3.FORWARD, level)
+	# A level cut dips ahead, which from behind would show only its edge.
+	var axis := (sweep.axis * Vector3(1, 1, 1.0 - level)).normalized()
+	effects.slash(at, facing * axis, facing * middle, reach, lerpf(sweep.turn, hit.arc, level), color)
 
 
 func _on_dealt(report: HitReport) -> void:

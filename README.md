@@ -85,7 +85,7 @@ Content is data. Files placed in these folders are picked up without code change
 
 ### Animating the built-in figures
 
-Actions are poses over time in `src/visuals/figure/posing/`: `blade_clips.gd` for held weapons, `claw_clips.gd` for claws, `gesture_clips.gd` for the rest. A pose says where the hands, feet and weapon should be, and the joints are worked out from that. A clip marks its `beats`, the moments its blows land. They always fall on the ability's cues, so retiming an ability never breaks its animation. The clip names are what an ability's `animation` can be.
+Actions are poses over time in `src/visuals/figure/posing/`: `blade_clips.gd` for held weapons, `claw_clips.gd` for claws, `gesture_clips.gd` for the rest. A pose says where the hands, feet and weapon should be, and the joints are worked out from that. A clip marks its `beats`, the moments its blows land. They always fall on the ability's cues, so retiming an ability never breaks its animation. The clip names are what an ability's `animation` can be. The trace a blow leaves follows the weapon through the clip, so a new clip gets the right one by itself. A model of your own can tell its path by overriding `sweeps()` of `ActorVisual`, and otherwise gets a level cut.
 
 What hangs loose is listed in `sway_plan.gd`, with its stiffness, weight and drag. Hair, capes, coats and banners are simulated joints that share one wind with the grass and trees.
 

@@ -11,11 +11,17 @@ const SIGIL := preload("res://assets/shaders/effects/sigil.gdshader")
 const NOISE: Texture2D = preload("res://assets/textures/noise.png")
 
 const ARC_SEGMENTS := 28
+## How deep the bowl is that a stroke is cut from, as a share of its reach. A flat stroke
+## would vanish for a camera that looks along it.
+const BOWL := 0.32
 const SHARD_COUNT := 16
+## A blow lands in the middle of the weapon's path, so its trace is on the way by then.
+const TRACE_LEAD := 0.04
 
 var _quad := QuadMesh.new()
 var _plane := PlaneMesh.new()
 var _shards := _shard_mesh()
+var _streak := _streak_mesh()
 var _arcs: Dictionary[int, ArrayMesh] = {}
 
 
@@ -24,11 +30,28 @@ func _init() -> void:
 	_plane.size = Vector2.ONE * 2.0
 
 
-func slash(at: Vector3, forward: Vector3, reach: float, arc_degrees: float, color: Color, tilt: float, reverse: bool) -> void:
-	var effect := OneShotEffect.new(_arc_mesh(minf(arc_degrees, 350.0)), SLASH, 0.32).with(&"color", color).with(&"noise", NOISE)
+## A stroke that turns about [param axis], by the right-hand rule. The middle of it lies
+## toward [param middle].
+func slash(at: Vector3, axis: Vector3, middle: Vector3, reach: float, arc_degrees: float, color: Color) -> void:
+	var effect := OneShotEffect.new(_arc_mesh(minf(arc_degrees, 350.0)), SLASH, 0.32).with(&"color", color).with(&"noise", NOISE).begun(TRACE_LEAD)
 	add_child(effect)
-	var facing := Basis.looking_at(forward) * Basis(Vector3.FORWARD, tilt)
-	effect.global_transform = Transform3D(facing.scaled_local(Vector3(-reach if reverse else reach, 1.0, reach)), at)
+	var facing := Basis.looking_at(middle.slide(axis), -axis) # the mesh turns clockwise, seen from above
+	var rise := -reach if axis.y > 0.0 else reach # the bowl opens upward, toward the camera
+	effect.global_transform = Transform3D(facing.scaled_local(Vector3(reach, rise, reach)), at)
+
+
+## A straight stroke along [param way], wider for a blow that hits a wider arc. It bursts
+## through a ring, which is what a camera behind the fighter sees of it.
+func stab(at: Vector3, way: Vector3, reach: float, arc_degrees: float, color: Color) -> void:
+	var effect := OneShotEffect.new(_streak, SLASH, 0.28).with(&"color", color).with(&"noise", NOISE).with(&"straight", true).begun(TRACE_LEAD)
+	add_child(effect)
+	var width := lerpf(0.35, 1.3, clampf(arc_degrees / 180.0, 0.0, 1.0))
+	var facing := Basis.looking_at(way)
+	effect.global_transform = Transform3D(facing.scaled_local(Vector3(width, width, reach)), at)
+	var burst := OneShotEffect.new(_plane, RING, 0.32).with(&"color", color).with(&"noise", NOISE).with(&"thickness", 0.3).begun(TRACE_LEAD)
+	add_child(burst)
+	var upright := facing * Basis(Vector3.RIGHT, PI / 2.0) # the ring lies flat by itself
+	burst.global_transform = Transform3D(upright.scaled_local(Vector3.ONE * (0.6 + width * 0.6)), at + way.normalized() * reach * 0.6)
 
 
 func star(at: Vector3, size: float, color: Color, seconds := 0.22, turn := 0.0) -> void:
@@ -80,6 +103,17 @@ static func materials() -> Array[Material]:
 
 
 ## Quads that hold their direction in the vertex colour.
+## Two strips along -Z that cross, so that one is seen from every side.
+static func _streak_mesh() -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for across: Vector3 in [Vector3(0.5, 0, 0), Vector3(0, 0.5, 0)]:
+		for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
+			tool.set_uv(corner)
+			tool.add_vertex(Vector3.FORWARD * corner.x + across * (corner.y * 2.0 - 1.0))
+	return tool.commit()
+
+
 static func _shard_mesh() -> ArrayMesh:
 	var chance := RandomNumberGenerator.new()
 	chance.seed = 9
@@ -109,8 +143,8 @@ func _arc_mesh(degrees: float) -> ArrayMesh:
 		var angle := deg_to_rad(degrees) * (0.5 - along)
 		var direction := Vector3(-sin(angle), 0.0, -cos(angle))
 		tool.set_uv(Vector2(along, 0.0))
-		tool.add_vertex(direction * 0.30)
+		tool.add_vertex(direction * 0.30 + Vector3.DOWN * BOWL * 0.7)
 		tool.set_uv(Vector2(along, 1.0))
-		tool.add_vertex(direction)
+		tool.add_vertex(direction + Vector3.UP * BOWL * 0.3)
 	_arcs[key] = tool.commit()
 	return _arcs[key]

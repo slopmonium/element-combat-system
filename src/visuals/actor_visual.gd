@@ -10,6 +10,14 @@ extends Node3D
 signal stepped
 
 
+## The looks of [param actor], or null.
+static func of(actor: Node) -> ActorVisual:
+	for child in actor.get_children():
+		if child is ActorVisual:
+			return child
+	return null
+
+
 ## Called once, before anything else. [param tint] is the emblem's colour.
 func configure(_definition: ActorDefinition, _tint: Color) -> void:
 	pass
@@ -47,6 +55,11 @@ func play_defeat() -> void:
 ## long for an ordinary hit.
 func recoil(_push: Vector3) -> void:
 	pass
+
+
+## How the weapons travel through the blow that lands right now. Empty if that is not known.
+func sweeps() -> Array[Sweep]:
+	return []
 
 
 ## Tints the whole body briefly.

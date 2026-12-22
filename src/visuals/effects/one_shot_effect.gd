@@ -23,6 +23,12 @@ func with(parameter: StringName, value: Variant) -> OneShotEffect:
 	return self
 
 
+## Skips the first part of it.
+func begun(seconds: float) -> OneShotEffect:
+	_age = seconds
+	return self
+
+
 func _process(delta: float) -> void:
 	_age += delta
 	_shader.set_shader_parameter(&"progress", minf(_age / duration, 1.0))

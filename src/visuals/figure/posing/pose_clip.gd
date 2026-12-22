@@ -45,6 +45,14 @@ func progress(elapsed: float, cues: PackedFloat32Array, length: float) -> float:
 	return minf(remap(elapsed, from.x, maxf(length, from.x + 0.02), from.y, 1.0), 1.0)
 
 
+func beat_near(place: float) -> float:
+	var nearest := beats[0]
+	for beat in beats:
+		if absf(beat - place) < absf(nearest - place):
+			nearest = beat
+	return nearest
+
+
 static func _eased(share: float, how: int) -> float:
 	match how:
 		RUSH:

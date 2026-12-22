@@ -89,6 +89,12 @@ func flash(color: Color, seconds: float) -> void:
 	_material.flash(color, seconds)
 
 
+func sweeps() -> Array[Sweep]:
+	if _clip == null or _clip.beats.is_empty():
+		return []
+	return SweepFinder.find(_clip, _clip.beat_near(_clip.progress(_elapsed, _cues, _length)), _weapon)
+
+
 func recoil(push: Vector3) -> void:
 	var local := global_basis.orthonormalized().inverse() * push
 	_inertia.take_blow(local)
