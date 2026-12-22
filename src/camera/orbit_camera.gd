@@ -5,18 +5,21 @@ extends Node3D
 const PITCH_LIMITS := Vector2(-1.15, 0.2)
 const FOLLOW_SPEED := 12.0
 const SHAKE_DECAY := 7.0
+const PUNCH_DECAY := 5.0
 
 @export var look: LookInput
-@export var distance := 6.4
-@export var focus_height := 1.45
+@export var distance := 5.3
+@export var focus_height := 1.4
 
 var target: Node3D
 
 var _yaw := 0.0
-var _pitch := -0.32
+var _pitch := -0.2
 var _shake := 0.0
+var _punch := 0.0
 
 @onready var _lens: Camera3D = $Lens
+@onready var _view := _lens.fov
 
 
 func _process(delta: float) -> void:
@@ -27,6 +30,8 @@ func _process(delta: float) -> void:
 		var focus := target.get_global_transform_interpolated().origin + Vector3.UP * focus_height
 		global_position = global_position.lerp(focus, 1.0 - exp(-FOLLOW_SPEED * delta))
 	_place_lens(delta)
+	_punch = move_toward(_punch, 0.0, _punch * PUNCH_DECAY * delta + 0.01 * delta)
+	_lens.fov = _view * (1.0 - _punch)
 
 
 ## Turns a stick direction into a world direction as seen from the camera.
@@ -36,6 +41,11 @@ func flat_direction(stick: Vector2) -> Vector3:
 
 func shake(strength: float) -> void:
 	_shake = maxf(_shake, strength)
+
+
+## Narrows the view for a moment, by a share of its width.
+func punch(strength: float) -> void:
+	_punch = maxf(_punch, strength)
 
 
 func snap_to(point: Vector3, yaw: float) -> void:

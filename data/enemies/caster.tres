@@ -94,9 +94,9 @@ outfit = 2
 weapon = 7
 masked = true
 bulk = 0.9
-cloth = Color(0.3019608, 0.27450982, 0.34509805, 1)
-under = Color(0.16862746, 0.14901961, 0.19607843, 1)
-metal = Color(0.84705883, 0.8156863, 0.7607843, 1)
+cloth = Color(0.3686, 0.3294, 0.4549, 1)
+under = Color(0.2118, 0.1843, 0.2588, 1)
+metal = Color(0.9255, 0.8863, 0.8235, 1)
 
 [sub_resource type="Resource" id="Resource_tm7de"]
 script = ExtResource("8_mvdt0")

@@ -41,7 +41,7 @@ func _draw() -> void:
 	if _change == null or _age > DURATION:
 		return
 	var shown := smoothstep(0.0, 0.18, _age) * (1.0 - smoothstep(DURATION - 0.7, DURATION, _age))
-	var centre := Vector2(size.x / 2.0, size.y * 0.33)
+	var centre := Vector2(size.x / 2.0, size.y * 0.32)
 	var spread := 0.6 + 0.4 * smoothstep(0.0, 0.35, _age)
 	_draw_ribbon(centre, spread, shown)
 	var color := EmblemCatalog.color_of(_change.current)
@@ -61,10 +61,10 @@ func _draw_line(font: Font, at: Vector2, content: String, text_size: int, color:
 
 
 func _draw_ribbon(centre: Vector2, spread: float, shown: float) -> void:
-	var half := Vector2(size.x * 0.4 * spread, 92)
+	var half := Vector2(size.x * 0.42 * spread, 104)
 	var solid := Color(Arcane.BACKGROUND, 0.72 * shown)
 	var clear := Color(Arcane.BACKGROUND, 0.0)
-	var middle := centre + Vector2(0, 16)
+	var middle := centre + Vector2(0, 18)
 	for side: float in [-1.0, 1.0]:
 		draw_polygon(
 			[middle - Vector2(0, half.y), middle + Vector2(half.x * side, -half.y), middle + Vector2(half.x * side, half.y), middle + Vector2(0, half.y)],

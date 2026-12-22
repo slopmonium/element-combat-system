@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://src/sandbox/sandbox.gd" id="sandbox"]
 [ext_resource type="Script" path="res://src/combat/battle.gd" id="battle"]
+[ext_resource type="Script" path="res://src/performance/quality_governor.gd" id="governor"]
 [ext_resource type="PackedScene" path="res://scenes/arena.tscn" id="arena"]
 [ext_resource type="Script" path="res://src/team/team.gd" id="team"]
 [ext_resource type="PackedScene" path="res://scenes/actor.tscn" id="actor"]
@@ -27,7 +28,7 @@
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
-[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud")]
+[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "governor")]
 script = ExtResource("sandbox")
 battle = NodePath("Battle")
 arena = NodePath("Arena")
@@ -38,6 +39,7 @@ rewards = NodePath("RegimeRewards")
 spawner = NodePath("Enemies")
 camera = NodePath("Camera")
 hud = NodePath("Hud")
+governor = NodePath("Governor")
 
 [node name="Input" type="Node" parent="."]
 process_mode = 3
@@ -104,14 +106,18 @@ script = ExtResource("camera")
 look = NodePath("../Input/Look")
 
 [node name="Lens" type="Camera3D" parent="Camera"]
-fov = 62.0
-far = 90.0
+fov = 56.0
+far = 900.0
+near = 0.1
 current = true
 
 [node name="NearHider" type="Node" parent="Camera" node_paths=PackedStringArray("battle", "lens")]
 script = ExtResource("near")
 battle = NodePath("../../Battle")
 lens = NodePath("../Lens")
+
+[node name="Governor" type="Node" parent="."]
+script = ExtResource("governor")
 
 [node name="Effects" type="Node3D" parent="."]
 script = ExtResource("effects")

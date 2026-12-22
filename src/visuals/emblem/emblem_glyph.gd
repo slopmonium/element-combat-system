@@ -17,7 +17,7 @@ static func polygons(emblem: Emblem.Id) -> Array:
 
 static func draw(canvas: CanvasItem, emblem: Emblem.Id, centre: Vector2, radius: float, color: Color) -> void:
 	if emblem != Emblem.Id.NONE:
-		canvas.draw_texture_rect(_texture(emblem), Rect2(centre - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false, color)
+		canvas.draw_texture_rect(texture(emblem), Rect2(centre - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false, color)
 
 
 ## A flat mesh standing upright, facing +Z.
@@ -35,7 +35,7 @@ static func mesh(emblem: Emblem.Id) -> ArrayMesh:
 
 
 ## White on clear, drawn smoothly at a generous size.
-static func _texture(emblem: Emblem.Id) -> Texture2D:
+static func texture(emblem: Emblem.Id) -> Texture2D:
 	if _textures.has(emblem):
 		return _textures[emblem]
 	var shapes := ""

@@ -64,7 +64,7 @@ func _on_enemy_fell(enemy: Actor) -> void:
 
 
 func _free_spot(near: Vector3) -> Vector3:
-	var limit := Arena.APOTHEM - 2.5
+	var limit := Court.APOTHEM - 2.5
 	for attempt in 12:
 		var offset := Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(0.75, 1.15) * SPAWN_DISTANCE
 		var spot := (near + offset) * Vector3(1, 0, 1)

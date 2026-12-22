@@ -123,9 +123,9 @@ masked = true
 cape = true
 size = 1.36
 bulk = 1.35
-cloth = Color(0.2901961, 0.26666668, 0.3137255, 1)
-under = Color(0.16470589, 0.14901961, 0.1882353, 1)
-metal = Color(0.56078434, 0.5411765, 0.5647059, 1)
+cloth = Color(0.3294, 0.3137, 0.3725, 1)
+under = Color(0.2039, 0.1882, 0.2353, 1)
+metal = Color(0.5412, 0.5294, 0.5804, 1)
 
 [sub_resource type="Resource" id="Resource_ev7vn"]
 script = ExtResource("7_yin7u")

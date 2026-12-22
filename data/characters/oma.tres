@@ -126,11 +126,15 @@ hair = 2
 outfit = 1
 weapon = 1
 bulk = 1.15
-skin = Color(0.5529412, 0.35686275, 0.25882354, 1)
-hair_color = Color(0.84705883, 0.8156863, 0.7764706, 1)
-cloth = Color(0.47843137, 0.3529412, 0.32156864, 1)
-under = Color(0.23137255, 0.18431373, 0.2, 1)
-metal = Color(0.79607844, 0.7254902, 0.627451, 1)
+gaze = 2
+collar = 2
+eyes = Color(0.6588, 0.3765, 0.1647, 1)
+hair_color = Color(0.8667, 0.8392, 0.8471, 1)
+metal = Color(0.8471, 0.7961, 0.7216, 1)
+trim = Color(0.8471, 0.6627, 0.3608, 1)
+cloth = Color(0.6902, 0.4157, 0.3451, 1)
+under = Color(0.3608, 0.2667, 0.3137, 1)
+skin = Color(0.6118, 0.4157, 0.3137, 1)
 
 [sub_resource type="Resource" id="Resource_pvory"]
 script = ExtResource("2_50lms")

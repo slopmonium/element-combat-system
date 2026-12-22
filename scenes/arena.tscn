@@ -1,36 +1,94 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/arena/arena.gd" id="1"]
-[ext_resource type="Shader" path="res://assets/shaders/sky.gdshader" id="2"]
+[ext_resource type="Script" path="res://src/arena/arena.gd" id="arena"]
+[ext_resource type="Script" path="res://src/arena/regime_mood.gd" id="mood"]
+[ext_resource type="Script" path="res://src/arena/scenery/court_floor.gd" id="floor"]
+[ext_resource type="Script" path="res://src/arena/scenery/emblem_stones.gd" id="stones"]
+[ext_resource type="Script" path="res://src/arena/scenery/ruins.gd" id="ruins"]
+[ext_resource type="Script" path="res://src/arena/scenery/home_island.gd" id="island"]
+[ext_resource type="Script" path="res://src/arena/scenery/meadow.gd" id="meadow"]
+[ext_resource type="Script" path="res://src/arena/scenery/petals.gd" id="petals"]
+[ext_resource type="Script" path="res://src/arena/scenery/skyline.gd" id="skyline"]
+[ext_resource type="Script" path="res://src/arena/scenery/sky_wheel.gd" id="wheel"]
+[ext_resource type="Shader" path="res://assets/shaders/world/sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise"]
 
 [sub_resource type="ShaderMaterial" id="sky_material"]
-shader = ExtResource("2")
+shader = ExtResource("sky_shader")
+shader_parameter/noise = ExtResource("noise")
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("sky_material")
 radiance_size = 0
 
 [sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.66, 0.58, 0.72, 1)
-ambient_light_energy = 0.55
+ambient_light_color = Color(0.74, 0.68, 0.86, 1)
+ambient_light_energy = 0.36
 reflected_light_source = 1
+glow_enabled = true
+glow_intensity = 0.4
+glow_strength = 1.0
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_light_color = Color(1, 0.83, 0.72, 1)
+fog_density = 0.0021
+fog_sky_affect = 0.0
 
-[node name="Arena" type="Node3D" node_paths=PackedStringArray("environment")]
-script = ExtResource("1")
-environment = NodePath("WorldEnvironment")
+[node name="Arena" type="Node3D" node_paths=PackedStringArray("mood", "floor_slab", "stones", "wheel", "meadow", "world")]
+script = ExtResource("arena")
+mood = NodePath("Mood")
+floor_slab = NodePath("Floor")
+stones = NodePath("Stones")
+wheel = NodePath("Wheel")
+meadow = NodePath("Island/Meadow")
+world = NodePath("WorldEnvironment")
+
+[node name="Mood" type="Node" parent="."]
+script = ExtResource("mood")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-52, 38, 0)
-light_color = Color(1, 0.88, 0.74, 1)
-light_energy = 0.95
+transform = Transform3D(-0.492, 0.4535, -0.743, 0, 0.8535, 0.521, 0.8705, 0.2563, -0.42, 0, 20, 0)
+light_color = Color(1, 0.945, 0.85, 1)
+light_energy = 1.0
 shadow_enabled = true
 shadow_bias = 0.05
-shadow_normal_bias = 2.5
+shadow_normal_bias = 1.6
+shadow_blur = 1.4
 directional_shadow_mode = 0
-directional_shadow_max_distance = 34.0
+directional_shadow_max_distance = 36.0
+
+[node name="Floor" type="Node3D" parent="."]
+script = ExtResource("floor")
+
+[node name="Stones" type="Node3D" parent="."]
+script = ExtResource("stones")
+
+[node name="Ruins" type="Node3D" parent="."]
+script = ExtResource("ruins")
+
+[node name="Island" type="Node3D" parent="." node_paths=PackedStringArray("meadow")]
+script = ExtResource("island")
+meadow = NodePath("Meadow")
+
+[node name="Meadow" type="Node3D" parent="Island"]
+script = ExtResource("meadow")
+
+[node name="Petals" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("petals")
+
+[node name="Skyline" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("skyline")
+sun = NodePath("../Sun")
+
+[node name="Wheel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21, -78)
+script = ExtResource("wheel")

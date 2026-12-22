@@ -141,11 +141,14 @@ hair = 5
 weapon = 4
 cape = true
 bulk = 0.94
-skin = Color(0.8901961, 0.72156864, 0.5803922, 1)
-hair_color = Color(0.32941177, 0.2509804, 0.18431373, 1)
-cloth = Color(0.3019608, 0.38431373, 0.45490196, 1)
-under = Color(0.17254902, 0.20392157, 0.23921569, 1)
-metal = Color(0.8039216, 0.827451, 0.8392157, 1)
+gaze = 3
+eyes = Color(0.2471, 0.6235, 0.8157, 1)
+skin = Color(0.9490, 0.7882, 0.6706, 1)
+metal = Color(0.8627, 0.9020, 0.9255, 1)
+trim = Color(0.8471, 0.6980, 0.4157, 1)
+cloth = Color(0.4000, 0.5647, 0.6902, 1)
+under = Color(0.2431, 0.3216, 0.4078, 1)
+hair_color = Color(0.6588, 0.4471, 0.2902, 1)
 
 [sub_resource type="Resource" id="Resource_d1nst"]
 script = ExtResource("2_qtlfx")

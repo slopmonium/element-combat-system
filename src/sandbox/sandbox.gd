@@ -13,10 +13,13 @@ const REVIVE_DELAY := 1.5
 @export var spawner: EnemySpawner
 @export var camera: OrbitCamera
 @export var hud: Hud
+@export var governor: QualityGovernor
 
 
 func _ready() -> void:
 	arena.watch(battle.compass)
+	governor.reduced.connect(arena.simplify)
+	_prepare_figures()
 	team.setup(battle)
 	controller.setup(battle)
 	chain_attack.setup(battle)
@@ -33,6 +36,16 @@ func _ready() -> void:
 	_field_team(Roster.starting_team())
 	camera.snap_to(team.active.global_position, 0.0)
 	_spawn_opening_group()
+
+
+## Builds every figure while loading, so that nobody's arrival costs a frame.
+func _prepare_figures() -> void:
+	var everyone: Array[ActorDefinition] = []
+	everyone.append_array(Roster.all())
+	everyone.append_array(EnemySpawner.archetypes())
+	for definition in everyone:
+		if definition.figure:
+			FigureBuilder.prepare(definition.figure)
 
 
 func _field_team(definitions: Array[CharacterDefinition]) -> void:

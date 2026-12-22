@@ -1,0 +1,63 @@
+shader_type spatial;
+render_mode specular_disabled;
+// Cel-shaded characters. The vertex colour's alpha is the kind of surface, as FigurePaint
+// writes it: 0 glow, 1 tinted cloth, 2 metal, 3 hair, 4 skin, 5 cloth.
+
+#include "res://assets/shaders/toon.gdshaderinc"
+
+const vec3 SKIN_SHADE = vec3(0.80, 0.50, 0.50);
+const vec3 INK = vec3(0.022, 0.010, 0.020);
+
+uniform vec4 tint : source_color = vec4(1.0);
+uniform sampler2D faces : filter_linear_mipmap, repeat_disable;
+uniform float gaze = 0.0;
+uniform float closed = 0.0;
+uniform vec4 eyes : source_color = vec4(0.4, 0.3, 0.2, 1.0);
+uniform vec4 flash : source_color = vec4(0.0);
+
+varying flat float kind;
+varying vec3 paint;
+
+void vertex() {
+	kind = floor(COLOR.a * 5.0 + 0.5);
+	paint = kind < 1.5 ? painted(COLOR.rgb) * tint.rgb : painted(COLOR.rgb);
+}
+
+vec3 with_face(vec3 skin, vec2 at) {
+	float blush = smoothstep(0.17, 0.0, distance(vec2(abs(at.x - 0.5), at.y * 1.3), vec2(0.27, 0.82)));
+	skin = mix(skin, skin * vec3(1.0, 0.62, 0.58), blush * 0.5);
+	vec3 face = texture(faces, vec2((clamp(at.x, 0.01, 0.99) + gaze) / 5.0, (at.y + closed) * 0.5)).rgb;
+	vec3 iris = eyes.rgb * mix(0.45, 1.7, smoothstep(0.40, 0.60, at.y));
+	return skin * (1.0 - min(face.r + face.g + face.b, 1.0)) + iris * face.r + vec3(0.97, 0.95, 0.96) * face.g + INK * face.b;
+}
+
+void fragment() {
+	vec3 color = paint;
+	float light_up = NORMAL.y;
+	if (kind > 3.5 && kind < 4.5) {
+		if (UV.x > 0.0 && UV.x < 1.0 && UV.y > 0.0 && UV.y < 1.0) {
+			color = with_face(color, UV);
+		}
+	} else if (kind > 2.5 && kind < 3.5) {
+		// The halo of light on glossy hair.
+		float band = abs(light_up - 0.46 + sin(NORMAL.x * 26.0) * 0.035);
+		color += (color * 1.1 + 0.05) * smoothstep(0.13, 0.07, band) * step(0.0, NORMAL.z);
+	} else if (kind > 1.5 && kind < 2.5) {
+		// Polished metal reflects a bright sky, a dark horizon and the warm floor.
+		float bounce = NORMAL.y * 0.8 + NORMAL.x * 0.35;
+		color *= 0.50 + 0.62 * smoothstep(0.02, 0.16, bounce) + 0.25 * smoothstep(-0.25, -0.7, bounce);
+		color += vec3(0.55, 0.52, 0.46) * smoothstep(0.62, 0.70, bounce) * smoothstep(0.94, 0.86, bounce);
+	}
+	ALBEDO = mix(color, vec3(0.0), flash.a);
+	EMISSION = (kind < 0.5 ? color * 1.5 : vec3(0.0)) + flash.rgb * flash.a;
+}
+
+void light() {
+	float facing = dot(NORMAL, LIGHT) * 0.5 + 0.5;
+	bool is_skin = kind > 3.5 && kind < 4.5;
+	float lit = smoothstep(0.46, 0.54, facing) * smoothstep(0.15, 0.65, ATTENUATION);
+	DIFFUSE_LIGHT += LIGHT_COLOR / PI * mix(is_skin ? SKIN_SHADE : SHADE, vec3(1.0), lit) * 1.08;
+	// A rim of sunlight along the edge.
+	float rim = smoothstep(0.60, 0.72, 1.0 - max(dot(NORMAL, VIEW), 0.0)) * smoothstep(0.40, 0.75, facing);
+	DIFFUSE_LIGHT += LIGHT_COLOR / PI * rim * (is_skin ? 0.45 : 0.85);
+}

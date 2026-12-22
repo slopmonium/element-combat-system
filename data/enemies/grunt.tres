@@ -80,9 +80,9 @@ weight = 1.2
 script = ExtResource("6_8vguk")
 hair = 5
 masked = true
-cloth = Color(0.3647059, 0.34117648, 0.3882353, 1)
-under = Color(0.2, 0.18039216, 0.22352941, 1)
-metal = Color(0.8117647, 0.7764706, 0.7137255, 1)
+cloth = Color(0.4157, 0.3922, 0.4706, 1)
+under = Color(0.2275, 0.2118, 0.2667, 1)
+metal = Color(0.8941, 0.8627, 0.8000, 1)
 
 [sub_resource type="Resource" id="Resource_6o1gt"]
 script = ExtResource("7_hchjg")

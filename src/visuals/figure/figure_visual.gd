@@ -18,19 +18,16 @@ var _helpless := false
 var _defeated := false
 var _phase := 0.0
 var _breath := randf() * TAU
-var _flash := StandardMaterial3D.new()
-var _flash_left := 0.0
-var _meshes: Array[MeshInstance3D] = []
+var _material: FigureMaterial
+var _sway := FigureSway.new()
 
 
 func configure(definition: ActorDefinition, tint: Color) -> void:
 	var look := definition.figure if definition.figure else FigureDefinition.new()
-	_rig = FigureBuilder.build(look, tint)
+	_material = FigureMaterial.new(look, tint)
+	_rig = FigureBuilder.build(look, _material)
 	add_child(_rig)
 	_rest = PoseLibrary.rest_for(look.weapon)
-	_meshes.assign(_rig.find_children("*", "MeshInstance3D", true, false))
-	_flash.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_flash.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_pose(_locomotion(), 1.0)
 
 
@@ -67,18 +64,17 @@ func play_defeat() -> void:
 
 
 func flash(color: Color, seconds: float) -> void:
-	_flash.albedo_color = color
-	_flash_left = seconds
-	_set_overlay(_flash)
+	_material.flash(color, seconds)
 
 
 func _process(delta: float) -> void:
 	if _rig == null:
 		return
-	_fade_flash(delta)
+	_material.advance(delta, _defeated)
 	_breath += delta * 2.2
 	_phase = fmod(_phase + delta * STRIDE * maxf(_pace, 0.4), TAU)
 	_pose(_current_pose(delta), 1.0 - exp(-RESPONSE * delta))
+	_sway.apply(_rig, global_transform, delta)
 
 
 func _current_pose(delta: float) -> Dictionary:
@@ -142,24 +138,7 @@ func _dazed() -> Dictionary:
 
 
 func _pose(pose: Dictionary, weight: float) -> void:
-	for joint: StringName in _rig.joints:
+	for joint in FigureRig.POSED:
 		var degrees: Vector3 = pose.get(joint, Vector3.ZERO)
-		var wanted := Quaternion.from_euler(degrees * PI / 180.0)
-		var node := _rig.joints[joint]
-		node.quaternion = node.quaternion.slerp(wanted, weight)
-	var lift: Vector3 = pose.get(PoseClip.LIFT, Vector3.ZERO)
-	var hips := _rig.joints[FigureRig.HIPS]
-	hips.position = hips.position.lerp(Vector3.UP * FigureRig.HIP_HEIGHT + lift, weight)
-
-
-func _fade_flash(delta: float) -> void:
-	if _flash_left <= 0.0:
-		return
-	_flash_left -= delta
-	if _flash_left <= 0.0:
-		_set_overlay(null)
-
-
-func _set_overlay(material: Material) -> void:
-	for mesh in _meshes:
-		mesh.material_overlay = material
+		_rig.turn(joint, Quaternion.from_euler(degrees * PI / 180.0), weight)
+	_rig.lift_hips(pose.get(PoseClip.LIFT, Vector3.ZERO), weight)

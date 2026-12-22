@@ -23,12 +23,25 @@ func _ready() -> void:
 
 func _on_joined(combatant: Combatant) -> void:
 	var actor := combatant.body as Actor
-	if actor == null or combatant.faction != Faction.Id.ENEMY:
+	if actor == null:
+		return
+	if combatant.faction == Faction.Id.PLAYER:
+		actor.abilities.started.connect(func(use: AbilityUse) -> void:
+			if use.ability.energy_cost > 0.0:
+				_flourish(combatant))
 		return
 	actor.abilities.parry_window_opened.connect(func() -> void: _glint(actor, GOLD))
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
 		if not use.ability.can_be_parried() and use.has_target():
 			_glint(actor, DANGER))
+
+
+## Announces an ultimate.
+func _flourish(combatant: Combatant) -> void:
+	var color := EmblemCatalog.color_of(combatant.emblem)
+	effects.sigil(combatant.position + Vector3.UP * 1.5, combatant.emblem, 2.6, 0.9)
+	effects.ring(combatant.position, 4.5, color, 0.7)
+	effects.pillar(combatant.position, 0.9, color, Color.WHITE, 0.8)
 
 
 func _glint(actor: Actor, color: Color) -> void:
@@ -41,26 +54,29 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 	color.a = 0.9 if attacker.faction == Faction.Id.PLAYER else 0.65
 	var centre := origin + forward * hit.forward_offset
 	if hit.arc >= 360.0:
-		effects.ring(centre, hit.reach, color, 0.45, 0.3)
+		effects.ring(centre, hit.reach, color, 0.5, 0.34)
 		return
 	_reverse_next = not _reverse_next
-	effects.slash(centre + Vector3.UP * 1.0, forward, hit.reach, hit.arc, color, randf_range(-0.3, 0.3), _reverse_next)
+	effects.slash(centre + Vector3.UP * 1.0, forward, hit.reach, hit.arc, color, randf_range(0.12, 0.5) * (1.0 if _reverse_next else -1.0), _reverse_next)
 
 
 func _on_dealt(report: HitReport) -> void:
 	var color := EmblemCatalog.color_of(report.emblem)
-	var size := 1.5 if report.heavy else 0.85
+	var size := 1.2 if report.heavy else 0.7
 	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED]:
 		size = 0.45
 	var at := report.position + Vector3(randf_range(-0.2, 0.2), randf_range(0.8, 1.3), randf_range(-0.2, 0.2))
-	effects.star(at, size, color.lightened(0.25), 0.2, randf() * PI)
+	effects.star(at, size, color.lightened(0.2), 0.22, randf() * PI)
+	effects.shards(at, size * 1.5, color)
 
 
 func _on_projectile_launched(projectile: Projectile) -> void:
 	projectile.add_child(ProjectileLook.new(projectile))
 	projectile.expired.connect(func(impact: bool) -> void:
 		if impact:
-			effects.star(projectile.global_position, 1.0, EmblemCatalog.color_of(projectile.owner_combatant.emblem)))
+			var color := EmblemCatalog.color_of(projectile.owner_combatant.emblem)
+			effects.star(projectile.global_position, 1.1, color)
+			effects.shards(projectile.global_position, 1.6, color))
 
 
 func _on_field_placed(field: LingeringField) -> void:
@@ -69,8 +85,9 @@ func _on_field_placed(field: LingeringField) -> void:
 
 func _on_parried(by: Combatant, attacker: Combatant) -> void:
 	var middle := (by.position + attacker.position) / 2.0 + Vector3.UP * 1.1
-	effects.star(middle, 3.4, GOLD, 0.4, PI / 4.0)
-	effects.star(middle, 2.2, Color.WHITE, 0.3)
+	effects.star(middle, 2.8, GOLD, 0.4, PI / 4.0)
+	effects.star(middle, 1.4, Color.WHITE, 0.3)
+	effects.shards(middle, 3.4, GOLD, 0.6)
 	effects.ring(middle, 4.0, GOLD, 0.5)
 
 
