@@ -47,11 +47,13 @@ func _add_column(part: PartMesh, at: Vector3, chance: RandomNumberGenerator) -> 
 	var drums := ceili(height / 1.25)
 	for index in drums:
 		var low := 0.8 + index * height / drums
-		var high := low + height / drums - 0.05
+		var high := low + height / drums
 		var width := lerpf(0.66, 0.56, float(index) / drums)
+		# Closed below as well, and worn at the edges, which leaves a groove between drums.
+		var profile := [[low, 0.01, 0.01], [low, width * 0.93, width * 0.93], [low + 0.05, width, width], [high - 0.05, width * 0.98, width * 0.98], [high, width * 0.91, width * 0.91], [high, 0.01, 0.01]]
 		var slip := Vector3(chance.randf_range(-0.04, 0.04), 0, chance.randf_range(-0.04, 0.04))
 		var tone := WorldMaterial.PALE.lerp(WorldMaterial.WORN, chance.randf() * 0.7)
-		part.merge(PartMesh.new().loft([[low, width, width], [high, width * 0.98, width * 0.98], [high, 0.01, 0.01]], tone, 12), Transform3D(Basis(Vector3.UP, chance.randf()), at + slip))
+		part.merge(PartMesh.new().loft(profile, tone, 12), Transform3D(Basis(Vector3.UP, chance.randf()), at + slip))
 	if height > 6.0:
 		part.box(Vector3(1.7, 0.4, 1.7), WorldMaterial.PALE, at + Vector3(0, height + 0.98, 0))
 		part.box(Vector3(1.45, 0.12, 1.45), WorldMaterial.GOLD, at + Vector3(0, height + 0.76, 0))
