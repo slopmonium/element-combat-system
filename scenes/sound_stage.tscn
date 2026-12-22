@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/audio/sound_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://src/audio/sound_mixer.gd" id="mixer"]
+[ext_resource type="Script" path="res://src/audio/page_silence.gd" id="silence"]
+[ext_resource type="Script" path="res://src/audio/music/fight_watch.gd" id="watch"]
+[ext_resource type="Script" path="res://src/audio/music/music_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://src/audio/music/score_level.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/music/music_director.gd" id="director"]
+[ext_resource type="Script" path="res://src/audio/music/takeover_fanfare.gd" id="fanfare"]
+[ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world"]
+[ext_resource type="Script" path="res://src/audio/effects/plain_sounds.gd" id="plain"]
+[ext_resource type="Script" path="res://src/audio/effects/combat_sounds.gd" id="combat"]
+[ext_resource type="Script" path="res://src/audio/effects/movement_sounds.gd" id="movement"]
+[ext_resource type="Script" path="res://src/audio/effects/team_sounds.gd" id="team"]
+[ext_resource type="Script" path="res://src/audio/effects/menu_sounds.gd" id="menu"]
+[ext_resource type="Script" path="res://src/audio/effects/wind_sound.gd" id="wind"]
+[ext_resource type="Resource" path="res://data/music/peace.tres" id="track_peace"]
+[ext_resource type="Resource" path="res://data/music/fight.tres" id="track_fight"]
+[ext_resource type="Resource" path="res://data/music/takeover.tres" id="track_takeover"]
+[ext_resource type="Resource" path="res://data/sounds/combat/combat_sounds.tres" id="combat_set"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wind.ogg" id="wind_stream"]
+[ext_resource type="Resource" path="res://data/sounds/step.tres" id="cue_step"]
+[ext_resource type="Resource" path="res://data/sounds/enemy_step.tres" id="cue_enemy_step"]
+[ext_resource type="Resource" path="res://data/sounds/jump.tres" id="cue_jump"]
+[ext_resource type="Resource" path="res://data/sounds/land.tres" id="cue_land"]
+[ext_resource type="Resource" path="res://data/sounds/dodge.tres" id="cue_dodge"]
+[ext_resource type="Resource" path="res://data/sounds/swap.tres" id="cue_swap"]
+[ext_resource type="Resource" path="res://data/sounds/chain.tres" id="cue_chain"]
+[ext_resource type="Resource" path="res://data/sounds/open.tres" id="cue_open"]
+[ext_resource type="Resource" path="res://data/sounds/close.tres" id="cue_close"]
+[ext_resource type="Resource" path="res://data/sounds/page.tres" id="cue_page"]
+[ext_resource type="Resource" path="res://data/sounds/press.tres" id="cue_press"]
+[ext_resource type="Resource" path="res://data/sounds/focus.tres" id="cue_focus"]
+
+[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "movement", "team_sounds", "menu_sounds", "wind")]
+script = ExtResource("stage")
+mixer = NodePath("Mixer")
+watch = NodePath("Music/FightWatch")
+score = NodePath("Music/ScoreLevel")
+decks = [NodePath("Music/Peace"), NodePath("Music/Fight")]
+fanfare = NodePath("Music/Fanfare")
+combat = NodePath("Effects/Combat")
+movement = NodePath("Effects/Movement")
+team_sounds = NodePath("Effects/Team")
+menu_sounds = NodePath("Effects/Menu")
+wind = NodePath("Effects/Wind")
+
+[node name="Mixer" type="Node" parent="."]
+script = ExtResource("mixer")
+
+[node name="PageSilence" type="Node" parent="."]
+script = ExtResource("silence")
+
+[node name="Music" type="Node" parent="."]
+
+[node name="FightWatch" type="Node" parent="Music"]
+script = ExtResource("watch")
+
+[node name="Peace" type="Node" parent="Music"]
+script = ExtResource("deck")
+track = ExtResource("track_peace")
+
+[node name="Fight" type="Node" parent="Music"]
+script = ExtResource("deck")
+track = ExtResource("track_fight")
+
+[node name="Director" type="Node" parent="Music" node_paths=PackedStringArray("watch", "calm", "fight")]
+script = ExtResource("director")
+watch = NodePath("../FightWatch")
+calm = NodePath("../Peace")
+fight = NodePath("../Fight")
+
+[node name="ScoreLevel" type="Node" parent="Music"]
+script = ExtResource("score")
+
+[node name="Fanfare" type="Node" parent="Music" node_paths=PackedStringArray("score")]
+script = ExtResource("fanfare")
+score = NodePath("../ScoreLevel")
+fanfare = ExtResource("track_takeover")
+
+[node name="Effects" type="Node" parent="."]
+
+[node name="World" type="Node3D" parent="Effects"]
+script = ExtResource("world")
+
+[node name="Plain" type="Node" parent="Effects"]
+script = ExtResource("plain")
+
+[node name="Combat" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("combat")
+world = NodePath("../World")
+sounds = ExtResource("combat_set")
+
+[node name="Movement" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("movement")
+world = NodePath("../World")
+step = ExtResource("cue_step")
+enemy_step = ExtResource("cue_enemy_step")
+jump = ExtResource("cue_jump")
+landing = ExtResource("cue_land")
+dodge = ExtResource("cue_dodge")
+
+[node name="Team" type="Node" parent="Effects" node_paths=PackedStringArray("plain")]
+script = ExtResource("team")
+plain = NodePath("../Plain")
+swap = ExtResource("cue_swap")
+chain = ExtResource("cue_chain")
+
+[node name="Menu" type="Node" parent="Effects" node_paths=PackedStringArray("plain")]
+script = ExtResource("menu")
+plain = NodePath("../Plain")
+opening = ExtResource("cue_open")
+closing = ExtResource("cue_close")
+page = ExtResource("cue_page")
+press = ExtResource("cue_press")
+focus = ExtResource("cue_focus")
+
+[node name="Wind" type="Node" parent="Effects"]
+script = ExtResource("wind")
+stream = ExtResource("wind_stream")

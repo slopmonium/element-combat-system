@@ -48,6 +48,10 @@ The menu's Graphics page has four presets, and every part can be set on its own.
 
 Godot's browser builds can only use its Compatibility renderer. The desktop builds use Forward+ and need a graphics card with Vulkan or Direct3D 12. Without one they fall back to the browser's renderer.
 
+## Sound
+
+The calm track gives way to the battle track when an enemy comes near, and returns a few seconds after the last one falls. A battle track that is interrupted for less than a minute and a half goes on where it stopped. When an ideology takes over, the music steps back for a flourish. The menu's Sound page sets the volume.
+
 ## Running it
 
 Open the folder in Godot 4.8 and press play. From a terminal:
@@ -89,6 +93,12 @@ The built-in figures are built in code from a `FigureDefinition`: hair, outfit, 
 3. Fill in `action_clips`, which maps each ability's `animation` name to one of your clips. Clips are sped up or slowed down to fit the ability's duration. `play_action` also receives the times of its blows, if you want to line them up.
 4. Set the scene as `visual` in the character's or enemy's data file.
 
+### Changing the sounds
+
+- **A sound effect:** each file in `data/sounds/` is a cue: its variations, volume, pitch, and how many may sound at once. `data/sounds/combat/combat_sounds.tres` says which cue belongs to which weapon, emblem and kind of reaction.
+- **The music:** `data/music/` holds the calm track, the battle track and the takeover flourish, with their fades and how long a place in the music is remembered.
+- **The recordings:** `tools/audio/sounds.py` downloads the originals and layers, trims and levels them. Whatever you add needs a file in `data/credits/`.
+
 ### Repainting the world
 
 The textures in `assets/textures` are painted by the Python scripts in `tools/textures` (they need numpy and Pillow). Run one to redraw its texture.
@@ -101,6 +111,35 @@ Every push is tested and exported by GitHub Actions. Pushes to the default branc
 
 Pushing a version tag such as `v1.0.0` builds the Windows and Linux versions and publishes them as a release. To try those builds without a release, start the "Desktop builds" workflow by hand and download its artifact.
 
-## Licence
+## Licence and credits
 
-The code is under the [MIT licence](LICENSE). The interface follows [Arcane UI](https://github.com/slopmonium/arcane-ui) (MIT). The rock, bark and turf in `assets/textures/surfaces` are repainted from [Rock Face 03](https://polyhaven.com/a/rock_face_03), [Sakura Bark](https://polyhaven.com/a/sakura_bark) and [Forrest Ground 01](https://polyhaven.com/a/forrest_ground_01) by Poly Haven (CC0). The fonts in `assets/fonts` are under the SIL Open Font License and the [Lucide](https://lucide.dev) icons in `assets/icons` under the ISC licence, both included next to them.
+The code is under the [MIT licence](LICENSE). The interface follows [Arcane UI](https://github.com/slopmonium/arcane-ui) (MIT). The texts of the font and icon licences are next to the files.
+
+The game also uses the work below, which keeps its own licence. The menu's Credits page shows the same list, from `data/credits`.
+
+| Work | By | Licence | Changes |
+|---|---|---|---|
+| [Echoes Of Home](https://www.scottbuckley.com.au/library/echoes-of-home/) | Scott Buckley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | only the first two minutes |
+| [Into The Wilds](https://www.scottbuckley.com.au/library/into-the-wilds/) | Scott Buckley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | shortened to a loop, its last chord is used for takeovers |
+| [8 Heals and Buffs SFX](https://opengameart.org/content/8-heals-and-buffs-sfx) | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed and mixed |
+| [8 Magic Attacks](https://opengameart.org/content/8-magic-attacks) | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed and mixed |
+| [12 Player Movement SFX](https://opengameart.org/content/12-player-movement-sfx) | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed and mixed |
+| [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | Fantozzi | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [37 hits/punches](https://opengameart.org/content/37-hitspunches) | Independent.nu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [Interface Sounds](https://opengameart.org/content/interface-sounds) | Kenney | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [Wind whoosh loop](https://opengameart.org/content/wind-whoosh-loop) | SketchMan3 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [10 Impact/Shield Blocks](https://opengameart.org/content/10-impactshield-blocks) | StarNinjas | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [20 Sword Sound Effects](https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes) | StarNinjas | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | artisticdude | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) | artisticdude | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [Forrest Ground 01](https://polyhaven.com/a/forrest_ground_01) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
+| [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
+| [Sakura Bark](https://polyhaven.com/a/sakura_bark) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
+| [Geist and Geist Mono](https://vercel.com/font) | Vercel and basement.studio | [SIL Open Font License](https://openfontlicense.org) | unchanged |
+| [Cinzel](https://github.com/NDISCOVER/Cinzel) | the Cinzel project authors | [SIL Open Font License](https://openfontlicense.org) | unchanged |
+| [Lucide icons](https://lucide.dev) | the Lucide contributors | [ISC](https://lucide.dev/license) | unchanged |
+| [Godot Engine](https://godotengine.org) | Juan Linietsky, Ariel Manzur and contributors | [MIT](https://godotengine.org/license) | unchanged |

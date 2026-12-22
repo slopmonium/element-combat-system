@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_of5rb"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_blade_1.ogg" id="2_7nhkb"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_blade_2.ogg" id="3_vt0ku"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_blade_3.ogg" id="4_fqceh"]
+
+[resource]
+script = ExtResource("1_of5rb")
+variations = Array[AudioStream]([ExtResource("2_7nhkb"), ExtResource("3_vt0ku"), ExtResource("4_fqceh")])
+volume = -12.0
+pitch_spread = 0.08
+voices = 3

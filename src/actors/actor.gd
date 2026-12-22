@@ -8,6 +8,9 @@ signal prepared
 signal staggered
 signal recovered
 signal jumped
+## A foot came down. Raised by whatever animates it.
+@warning_ignore("unused_signal")
+signal stepped
 signal fell
 
 const JUMP_SPEED := 10.0

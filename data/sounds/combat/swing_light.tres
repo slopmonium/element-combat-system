@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_nhed7"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_light_1.ogg" id="2_52wj7"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_light_2.ogg" id="3_m5jsc"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_light_3.ogg" id="4_1bb30"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_light_4.ogg" id="5_b5wqq"]
+
+[resource]
+script = ExtResource("1_nhed7")
+variations = Array[AudioStream]([ExtResource("2_52wj7"), ExtResource("3_m5jsc"), ExtResource("4_1bb30"), ExtResource("5_b5wqq")])
+volume = -14.0
+pitch_spread = 0.1
+voices = 3

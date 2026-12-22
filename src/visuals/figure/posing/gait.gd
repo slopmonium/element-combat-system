@@ -2,6 +2,9 @@ class_name Gait
 extends RefCounted
 ## Walks and runs a pose. Steps are timed by the ground covered, so feet do not slide.
 
+## A foot came down.
+signal stepped
+
 const P := preload("res://src/visuals/figure/posing/figure_pose.gd")
 ## Below the first speed it walks, above the second it runs. Metres a second.
 const WALK := 2.0
@@ -21,7 +24,10 @@ func stride(pose: FigurePose, velocity: Vector3, arm_swing: float, delta: float)
 	var running := smoothstep(WALK, RUN, speed)
 	var grounded := lerpf(0.58, 0.29, running) # share of the cycle a foot is down
 	var reach := lerpf(minf(0.24 + speed * 0.22, 0.62), 0.80, running)
+	var before := _phase
 	_phase = fposmod(_phase + delta * speed * grounded / reach, 1.0)
+	if _phase < before or (before < 0.5 and _phase >= 0.5):
+		stepped.emit()
 	var beat := cos(_phase * TAU)
 	var bounce := -cos((_phase - grounded * 0.5) * 2.0 * TAU)
 	var sway := sin((_phase - grounded * 0.5 + 0.25) * TAU)

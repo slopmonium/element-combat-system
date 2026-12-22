@@ -1,6 +1,7 @@
 class_name ActorVisualDriver
 extends Node
-## Watches an actor and tells its visual what to show. Neither knows the other.
+## Watches an actor and tells its visual what to show. Neither knows the other. Where the
+## feet land is the one thing that goes the other way.
 ##
 ## The visual follows the actor from outside the physics step, so that hair and cloth see
 ## smooth movement at any frame rate.
@@ -27,6 +28,7 @@ func _on_prepared() -> void:
 	actor.add_child(visual)
 	visual.global_transform = actor.global_transform
 	visual.configure(actor.definition, EmblemCatalog.color_of(actor.combatant.emblem))
+	visual.stepped.connect(actor.stepped.emit)
 	actor.abilities.started.connect(_on_ability_started)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())

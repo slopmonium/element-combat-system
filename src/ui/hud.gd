@@ -11,6 +11,7 @@ extends CanvasLayer
 @export var mouse: MouseInput
 @export var player_input: PlayerInput
 @export var graphics: GraphicsSettings
+@export var volume: VolumeSettings
 
 @export_group("Widgets")
 @export var menu: SandboxMenu
@@ -26,6 +27,7 @@ extends CanvasLayer
 @export var action_bar: ActionBar
 @export var look_area: LookArea
 @export var graphics_page: GraphicsPage
+@export var sound_page: SoundPage
 @export var frame_rate: FrameRate
 
 
@@ -43,6 +45,7 @@ func _enter_tree() -> void:
 	log_page.log = reaction_log
 	look_area.look = look
 	graphics_page.settings = graphics
+	sound_page.volume = volume
 	frame_rate.settings = graphics
 	visibility.devices = devices
 	visibility.mouse = mouse

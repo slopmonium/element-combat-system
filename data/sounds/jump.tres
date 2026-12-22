@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_2v0yi"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/jump_1.ogg" id="2_7juy6"]
+
+[resource]
+script = ExtResource("1_2v0yi")
+variations = Array[AudioStream]([ExtResource("2_7juy6")])
+volume = -16.0
+voices = 2

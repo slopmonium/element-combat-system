@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_e8w62"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/glint_1.ogg" id="2_434ul"]
+
+[resource]
+script = ExtResource("1_e8w62")
+variations = Array[AudioStream]([ExtResource("2_434ul")])
+volume = -9.0
+pitch_spread = 0.02
+gap = 0.1
+voices = 2
+carry = 12.0

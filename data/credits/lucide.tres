@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_ot556"]
+
+[resource]
+script = ExtResource("1_ot556")
+kind = 2
+title = "Lucide icons"
+author = "the Lucide contributors"
+link = "https://lucide.dev"
+licence = "ISC"
+licence_link = "https://lucide.dev/license"

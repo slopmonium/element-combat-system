@@ -20,9 +20,11 @@ Dependencies point downward only.
 |---|---|---|
 | `src/ideology`, `src/stats` | pure rules, no nodes | nothing else |
 | `src/graphics` | graphics settings: what can be chosen, saving, giving up detail under strain | nothing else |
+| `src/volume`, `src/credits` | volume settings and saving them, whose work is used | nothing else |
 | `src/combat`, `src/abilities` | hits, reactions, statuses, timed actions | the above |
 | `src/actors`, `src/team` | bodies, enemy AI, the player's team | the above |
 | `src/visuals`, `src/ui`, `src/arena`, `src/camera` | everything seen | listens to the above, never decides outcomes |
+| `src/audio` | everything heard | listens to all of the above, never decides outcomes |
 | `src/sandbox` | connects it all | everything |
 
 ## Conventions
@@ -50,5 +52,9 @@ Dependencies point downward only.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
 - Never use `relative` of a touch drag: on the web it is wrong while several fingers are down. A control that follows a finger holds a `TouchGrip`.
 - Widgets belong in a `SafeFrame`, which keeps clear of notches. Only what should reach the screen's edges or is placed by world position stays outside of it.
+- A sound effect is a `SoundCue` in `data/sounds`, played by a listener in `src/audio/effects` through `WorldSounds` (at a place) or `PlainSounds` (without one). Combat, figures and widgets never play sounds. Its loudness is set in the cue: `tools/audio/sounds.py` brings all recordings to one level.
+- Every recording needs a free licence that allows it in a public repository, a file in `data/credits`, and a line in the README. A test compares the two.
+- Browsers play sounds as samples, so bus effects and `AudioStreamRandomizer` do nothing there, and a stream takes 350 KB of memory for each second. Keep music loops at about 150 seconds. A new stream has to be found by `SoundStage.all_streams`, or its first use stalls the game.
+- Loops are import settings: `loop` and `loop_offset` in the `.import` file. `sounds.py` prints the offset for the battle track.
 - `web/` holds what makes the page an installable app. The build copies it next to the export. There is no service worker on purpose: it would keep serving old versions.
 - After changing the interface or input, check an exported build in a browser, not just the tests.

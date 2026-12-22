@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="CombatSoundSet" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_byk77"]
+[ext_resource type="Resource" path="res://data/sounds/combat/hit_blade.tres" id="2_pv4wx"]
+[ext_resource type="Resource" path="res://data/sounds/combat/hit_light.tres" id="3_q3tj8"]
+[ext_resource type="Resource" path="res://data/sounds/combat/hit_heavy.tres" id="4_agu3e"]
+[ext_resource type="Resource" path="res://data/sounds/combat/burst.tres" id="5_rbuit"]
+[ext_resource type="Resource" path="res://data/sounds/combat/danger.tres" id="6_mjw6t"]
+[ext_resource type="Resource" path="res://data/sounds/combat/defeat.tres" id="7_irvst"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crown.tres" id="8_a0mdq"]
+[ext_resource type="Resource" path="res://data/sounds/combat/cradle.tres" id="9_i6phi"]
+[ext_resource type="Resource" path="res://data/sounds/combat/fang.tres" id="10_qptba"]
+[ext_resource type="Resource" path="res://data/sounds/combat/torch.tres" id="11_e8cm8"]
+[ext_resource type="Resource" path="res://data/sounds/combat/road.tres" id="12_2lmx7"]
+[ext_resource type="Resource" path="res://data/sounds/combat/veil.tres" id="13_xjpyh"]
+[ext_resource type="Resource" path="res://data/sounds/combat/glint.tres" id="14_g5b3x"]
+[ext_resource type="Resource" path="res://data/sounds/combat/swing_heavy.tres" id="15_13slt"]
+[ext_resource type="Resource" path="res://data/sounds/combat/parry.tres" id="16_1pol6"]
+[ext_resource type="Resource" path="res://data/sounds/combat/rally.tres" id="17_a7pre"]
+[ext_resource type="Resource" path="res://data/sounds/combat/accord.tres" id="18_2pkeg"]
+[ext_resource type="Resource" path="res://data/sounds/combat/tension.tres" id="19_bm7u7"]
+[ext_resource type="Resource" path="res://data/sounds/combat/schism.tres" id="20_j2yv5"]
+[ext_resource type="Script" path="res://src/audio/effects/combat_sound_set.gd" id="21_65c6u"]
+[ext_resource type="Resource" path="res://data/sounds/combat/cast.tres" id="22_1js26"]
+[ext_resource type="Resource" path="res://data/sounds/combat/stagger.tres" id="23_eq8mj"]
+[ext_resource type="Resource" path="res://data/sounds/combat/swing_blade.tres" id="24_558qh"]
+[ext_resource type="Resource" path="res://data/sounds/combat/swing_light.tres" id="25_tjfac"]
+[ext_resource type="Resource" path="res://data/sounds/combat/ultimate.tres" id="26_msjtc"]
+
+[resource]
+script = ExtResource("21_65c6u")
+swings = Dictionary[int, ExtResource("1_byk77")]({
+0: ExtResource("24_558qh"),
+1: ExtResource("25_tjfac"),
+2: ExtResource("25_tjfac"),
+3: ExtResource("15_13slt"),
+4: ExtResource("24_558qh"),
+5: ExtResource("22_1js26"),
+6: ExtResource("25_tjfac"),
+7: ExtResource("22_1js26"),
+8: ExtResource("15_13slt")
+})
+heavy_swing = ExtResource("15_13slt")
+blows = Dictionary[int, ExtResource("1_byk77")]({
+0: ExtResource("2_pv4wx"),
+1: ExtResource("3_q3tj8"),
+2: ExtResource("2_pv4wx"),
+3: ExtResource("4_agu3e"),
+4: ExtResource("2_pv4wx"),
+5: ExtResource("5_rbuit"),
+6: ExtResource("3_q3tj8"),
+7: ExtResource("5_rbuit"),
+8: ExtResource("4_agu3e")
+})
+heavy_blow = ExtResource("4_agu3e")
+shot = ExtResource("22_1js26")
+parry = ExtResource("16_1pol6")
+stagger = ExtResource("23_eq8mj")
+defeat = ExtResource("7_irvst")
+ultimate = ExtResource("26_msjtc")
+rally = ExtResource("17_a7pre")
+glint = ExtResource("14_g5b3x")
+danger = ExtResource("6_mjw6t")
+emblems = Dictionary[int, ExtResource("1_byk77")]({
+0: ExtResource("8_a0mdq"),
+1: ExtResource("9_i6phi"),
+2: ExtResource("10_qptba"),
+3: ExtResource("11_e8cm8"),
+4: ExtResource("12_2lmx7"),
+5: ExtResource("13_xjpyh")
+})
+reactions = Dictionary[int, ExtResource("1_byk77")]({
+1: ExtResource("18_2pkeg"),
+2: ExtResource("19_bm7u7"),
+3: ExtResource("20_j2yv5")
+})

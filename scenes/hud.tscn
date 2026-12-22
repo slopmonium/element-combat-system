@@ -20,6 +20,8 @@
 [ext_resource type="Script" path="res://src/ui/sandbox/codex_page.gd" id="codex"]
 [ext_resource type="Script" path="res://src/ui/sandbox/controls_page.gd" id="controls"]
 [ext_resource type="Script" path="res://src/ui/sandbox/graphics_page.gd" id="graphics"]
+[ext_resource type="Script" path="res://src/ui/sandbox/sound_page.gd" id="sound"]
+[ext_resource type="Script" path="res://src/ui/sandbox/credits_page.gd" id="credits"]
 [ext_resource type="Script" path="res://src/ui/frame_rate.gd" id="frame_rate"]
 [ext_resource type="Script" path="res://src/ui/safe_frame.gd" id="safe"]
 [ext_resource type="Script" path="res://src/ui/fitted_box.gd" id="fitted"]
@@ -33,7 +35,7 @@
 [sub_resource type="ShaderMaterial" id="starfield"]
 shader = ExtResource("stars")
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "frame_rate")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "sound_page", "frame_rate")]
 process_mode = 3
 script = ExtResource("hud")
 menu = NodePath("Menu")
@@ -49,6 +51,7 @@ log_page = NodePath("Menu/Frame/Window/Panel/Layout/Tabs/Reaction log")
 action_bar = NodePath("Game/Frame/ActionBar")
 look_area = NodePath("Game/Frame/Touch/Look")
 graphics_page = NodePath("Menu/Frame/Window/Panel/Layout/Tabs/Graphics")
+sound_page = NodePath("Menu/Frame/Window/Panel/Layout/Tabs/Sound")
 frame_rate = NodePath("Game/Frame/FrameRate")
 
 [node name="Game" type="Control" parent="."]
@@ -348,6 +351,12 @@ script = ExtResource("controls")
 
 [node name="Graphics" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("graphics")
+
+[node name="Sound" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
+script = ExtResource("sound")
+
+[node name="Credits" type="RichTextLabel" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
+script = ExtResource("credits")
 
 [node name="Corners" type="Control" parent="Menu/Frame/Window"]
 anchors_preset = 15

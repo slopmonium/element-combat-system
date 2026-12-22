@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_snhbf"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/burst_1.ogg" id="2_ty4m1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/burst_2.ogg" id="3_wfsx8"]
+
+[resource]
+script = ExtResource("1_snhbf")
+variations = Array[AudioStream]([ExtResource("2_ty4m1"), ExtResource("3_wfsx8")])
+volume = -6.0
+pitch_spread = 0.1

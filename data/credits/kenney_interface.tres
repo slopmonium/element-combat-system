@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_tobp2"]
+
+[resource]
+script = ExtResource("1_tobp2")
+title = "Interface Sounds"
+author = "Kenney"
+link = "https://opengameart.org/content/interface-sounds"
+licence = "CC0"
+licence_link = "https://creativecommons.org/publicdomain/zero/1.0/"
+changes = "trimmed and mixed"

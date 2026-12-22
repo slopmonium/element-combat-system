@@ -3,3 +3,4 @@ export/*
 !export/.gdignore
 *.tmp
 tools/textures/scans/
+tools/audio/recordings/

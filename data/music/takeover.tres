@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MusicTrack" format=3]
+
+[ext_resource type="Script" path="res://src/audio/music/music_track.gd" id="1_ro5t2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/takeover.ogg" id="2_isfno"]
+
+[resource]
+script = ExtResource("1_ro5t2")
+stream = ExtResource("2_isfno")
+volume = -2.0

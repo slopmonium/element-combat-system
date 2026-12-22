@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_kem1k"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/stagger_1.ogg" id="2_be88p"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/stagger_2.ogg" id="3_jlewb"]
+
+[resource]
+script = ExtResource("1_kem1k")
+variations = Array[AudioStream]([ExtResource("2_be88p"), ExtResource("3_jlewb")])
+volume = -5.0
+gap = 0.1
+voices = 2

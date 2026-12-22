@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_mi3gg"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ultimate_1.ogg" id="2_hl6pb"]
+
+[resource]
+script = ExtResource("1_mi3gg")
+variations = Array[AudioStream]([ExtResource("2_hl6pb")])
+volume = -4.0
+pitch_spread = 0.02
+gap = 0.2
+voices = 1
+carry = 14.0

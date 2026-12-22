@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_nxkb3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_light_1.ogg" id="2_qdiqk"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_light_2.ogg" id="3_xqnvv"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_light_3.ogg" id="4_iuajg"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_light_4.ogg" id="5_vfwmd"]
+
+[resource]
+script = ExtResource("1_nxkb3")
+variations = Array[AudioStream]([ExtResource("2_qdiqk"), ExtResource("3_xqnvv"), ExtResource("4_iuajg"), ExtResource("5_vfwmd")])
+volume = -5.0
+pitch_spread = 0.08

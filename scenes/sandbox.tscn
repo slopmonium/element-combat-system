@@ -29,6 +29,8 @@
 [ext_resource type="Script" path="res://src/visuals/effects/air_push.gd" id="air"]
 [ext_resource type="Script" path="res://src/ui/ui_scale.gd" id="ui_scale"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://src/volume/volume_settings.gd" id="volume"]
+[ext_resource type="PackedScene" path="res://scenes/sound_stage.tscn" id="sound"]
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
@@ -160,8 +162,12 @@ governor = NodePath("../Governor")
 arena = NodePath("../../Arena")
 sparks = NodePath("../../Effects/SparkVfx")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("graphics", "battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
+[node name="Volume" type="Node" parent="."]
+script = ExtResource("volume")
+
+[node name="Hud" parent="." node_paths=PackedStringArray("graphics", "volume", "battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
 graphics = NodePath("../Graphics")
+volume = NodePath("../Volume")
 battle = NodePath("../Battle")
 team = NodePath("../Team")
 reaction_log = NodePath("../ReactionLog")
@@ -169,3 +175,10 @@ devices = NodePath("../Input/Devices")
 look = NodePath("../Input/Look")
 mouse = NodePath("../Input/Mouse")
 player_input = NodePath("../Input/Player")
+
+[node name="Sound" parent="." node_paths=PackedStringArray("volume", "battle", "team", "chain_attack", "hud") instance=ExtResource("sound")]
+volume = NodePath("../Volume")
+battle = NodePath("../Battle")
+team = NodePath("../Team")
+chain_attack = NodePath("../ChainAttack")
+hud = NodePath("../Hud")

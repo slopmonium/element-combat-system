@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_arcyi"]
+
+[resource]
+script = ExtResource("1_arcyi")
+title = "75 CC0 breaking / falling / hit sfx"
+author = "rubberduck"
+link = "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+licence = "CC0"
+licence_link = "https://creativecommons.org/publicdomain/zero/1.0/"
+changes = "trimmed and mixed"

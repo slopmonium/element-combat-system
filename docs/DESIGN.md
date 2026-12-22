@@ -106,7 +106,17 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 - **Subtle surfaces.** Relief and shine support the painted look and never replace it. The relief comes from scans, recoloured and simplified until they look brushed. Characters stay clean and cel-shaded, as in Genshin, so that they stand out.
 - **Releases** are made from version tags only.
 
+## Sound
+
+- **Orchestral, two tracks.** Calm outside of fights, driving within them. The two are in related keys, so that they can cross over.
+- **The battle track keeps its place**, as in Genshin. A fight that starts within 90 seconds of the last one goes on where the music stopped, a later one starts from the top. The calm track plays through, rests with only the wind to hear, and plays again.
+- **A takeover has a flourish:** the battle track's own last chord over a gong, while the score steps back.
+- **Warnings can be heard.** The gold flash rings high, the red one low, so a parry can be timed by ear.
+- **Every emblem has its own sound,** and so does each kind of reaction.
+- **Free licences only,** and every author is named on the menu's Credits page and in the README, including those who do not ask for it.
+
 ## Decided for later
 
+- **Voices** for the characters.
 - **Breakable beliefs** for bosses and tougher enemies: the emblem works as a shield, its opposite cracks it fastest, its neighbours barely work, and breaking it staggers.
 - Waves or runs, after the sandbox.

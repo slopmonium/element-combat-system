@@ -10,7 +10,7 @@ signal opened
 signal closed
 
 ## In the order of the tabs.
-const TAB_ICONS: Array[Texture2D] = [Icons.ENEMIES, Icons.TEAM, Icons.LOG, Icons.CODEX, Icons.CONTROLS, Icons.GRAPHICS]
+const TAB_ICONS: Array[Texture2D] = [Icons.ENEMIES, Icons.TEAM, Icons.LOG, Icons.CODEX, Icons.CONTROLS, Icons.GRAPHICS, Icons.SOUND, Icons.CREDITS]
 
 @export var tabs: TabContainer
 @export var enemy_page: EnemyPage

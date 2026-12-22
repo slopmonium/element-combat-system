@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_ui1ea"]
+
+[resource]
+script = ExtResource("1_ui1ea")
+kind = 0
+title = "Into The Wilds"
+author = "Scott Buckley"
+link = "https://www.scottbuckley.com.au/library/into-the-wilds/"
+licence = "CC BY 4.0"
+licence_link = "https://creativecommons.org/licenses/by/4.0/"
+changes = "shortened to a loop, its last chord is used for takeovers"

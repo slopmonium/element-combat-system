@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_uci1a"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/defeat_1.ogg" id="2_6gfow"]
+
+[resource]
+script = ExtResource("1_uci1a")
+variations = Array[AudioStream]([ExtResource("2_6gfow")])
+volume = -6.0
+gap = 0.12
+voices = 3

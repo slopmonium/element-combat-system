@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MusicTrack" format=3]
+
+[ext_resource type="Script" path="res://src/audio/music/music_track.gd" id="1_123ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/echoes_of_home.ogg" id="2_dbkxm"]
+
+[resource]
+script = ExtResource("1_123ae")
+stream = ExtResource("2_dbkxm")
+volume = -3.0
+fade_in = 4.0
+fade_out = 1.6
+remembered = 600.0
+rest = 25.0

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_kjdha"]
+
+[resource]
+script = ExtResource("1_kjdha")
+title = "8 Magic Attacks"
+author = "leohpaz"
+link = "https://opengameart.org/content/8-magic-attacks"
+licence = "CC BY 4.0"
+licence_link = "https://creativecommons.org/licenses/by/4.0/"
+changes = "trimmed and mixed"

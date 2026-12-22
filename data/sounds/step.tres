@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_a74mc"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/step_1.ogg" id="2_451c2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/step_2.ogg" id="3_l1j31"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/step_3.ogg" id="4_byyti"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/step_4.ogg" id="5_fud7a"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/step_5.ogg" id="6_ijnp5"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/step_6.ogg" id="7_itx1q"]
+
+[resource]
+script = ExtResource("1_a74mc")
+variations = Array[AudioStream]([ExtResource("2_451c2"), ExtResource("3_l1j31"), ExtResource("4_byyti"), ExtResource("5_fud7a"), ExtResource("6_ijnp5"), ExtResource("7_itx1q")])
+volume = -20.0
+pitch_spread = 0.08
+gap = 0.12
+voices = 2

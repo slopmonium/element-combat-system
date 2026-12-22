@@ -2,6 +2,9 @@ class_name ActorMotor
 extends Node
 ## Moves and turns a body: walking, jumping, lunging, being pushed.
 
+## It came down on the ground, falling at [param speed].
+signal landed(speed: float)
+
 const GRAVITY := 28.0
 const ACCELERATION := 60.0
 const PUSH_FRICTION := 5.5
@@ -70,7 +73,10 @@ func advance(delta: float) -> void:
 	_fall_velocity -= GRAVITY * delta
 	var ground := lunge if not lunge.is_zero_approx() else _walk_velocity
 	body.velocity = ground + _push_velocity + Vector3.UP * _fall_velocity
+	var was_airborne := not is_grounded()
 	body.move_and_slide()
+	if was_airborne and is_grounded():
+		landed.emit(-_fall_velocity)
 	if body.is_on_floor():
 		_fall_velocity = maxf(_fall_velocity, -1.0) if _fall_velocity < 0.0 else _fall_velocity
 	_turn(delta)

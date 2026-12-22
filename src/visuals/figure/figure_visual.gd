@@ -43,6 +43,7 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_rig = FigureBuilder.build(look, _material)
 	_solver = PoseSolver.new(_rig, stance.fit)
 	_bearing = Bearing.new(stance)
+	_bearing.stepped.connect(stepped.emit)
 	_shown = stance.ready
 	_solver.apply(_shown)
 	add_child(_rig)

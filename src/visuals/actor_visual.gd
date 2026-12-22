@@ -5,6 +5,10 @@ extends Node3D
 ## The built-in [FigureVisual] is assembled from shapes in code. [ModelVisual] wraps an
 ## imported scene with an AnimationPlayer. Set the scene in ActorDefinition.visual.
 
+## A foot came down. It is up to the visual to raise it, and makes the step heard.
+@warning_ignore("unused_signal")
+signal stepped
+
 
 ## Called once, before anything else. [param tint] is the emblem's colour.
 func configure(_definition: ActorDefinition, _tint: Color) -> void:

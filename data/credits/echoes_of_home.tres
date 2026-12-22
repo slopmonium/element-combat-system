@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_12810"]
+
+[resource]
+script = ExtResource("1_12810")
+kind = 0
+title = "Echoes Of Home"
+author = "Scott Buckley"
+link = "https://www.scottbuckley.com.au/library/echoes-of-home/"
+licence = "CC BY 4.0"
+licence_link = "https://creativecommons.org/licenses/by/4.0/"
+changes = "only the first two minutes"

@@ -15,6 +15,7 @@ static func build() -> Theme:
 	_add_panels(theme)
 	_add_tabs(theme)
 	_add_scrolling(theme)
+	_add_sliders(theme)
 	return theme
 
 
@@ -159,3 +160,30 @@ static func _focus_ring() -> StyleBoxFlat:
 	ring.draw_center = false
 	ring.set_expand_margin_all(2)
 	return ring
+
+
+static func _add_sliders(theme: Theme) -> void:
+	var groove := Vector2(0, 3)
+	theme.set_stylebox(&"slider", &"HSlider", surface(Arcane.INPUT, Color.TRANSPARENT, 3, 0, groove))
+	theme.set_stylebox(&"grabber_area", &"HSlider", surface(Color(Arcane.PRIMARY, 0.75), Color.TRANSPARENT, 3, 0, groove))
+	theme.set_stylebox(&"grabber_area_highlight", &"HSlider", surface(Arcane.PRIMARY, Color.TRANSPARENT, 3, 0, groove))
+	theme.set_icon(&"grabber", &"HSlider", _knob(Arcane.FOREGROUND))
+	theme.set_icon(&"grabber_highlight", &"HSlider", _knob(Color.WHITE))
+	theme.set_stylebox(&"focus", &"HSlider", StyleBoxEmpty.new())
+
+
+## A round grip, smooth at its edge.
+static func _knob(color: Color) -> Texture2D:
+	var fill := Gradient.new()
+	fill.set_color(0, color)
+	fill.set_color(1, Color(color, 0.0))
+	fill.set_offset(0, 0.86)
+	fill.set_offset(1, 0.98)
+	var knob := GradientTexture2D.new()
+	knob.gradient = fill
+	knob.fill = GradientTexture2D.FILL_RADIAL
+	knob.fill_from = Vector2(0.5, 0.5)
+	knob.fill_to = Vector2(1.0, 0.5)
+	knob.width = 20
+	knob.height = 20
+	return knob

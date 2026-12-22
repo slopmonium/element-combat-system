@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_7ol5s"]
+
+[resource]
+script = ExtResource("1_7ol5s")
+title = "37 hits/punches"
+author = "Independent.nu"
+link = "https://opengameart.org/content/37-hitspunches"
+licence = "CC0"
+licence_link = "https://creativecommons.org/publicdomain/zero/1.0/"
+changes = "trimmed and mixed"

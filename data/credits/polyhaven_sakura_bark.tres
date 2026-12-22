@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Credit" format=3]
+
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_48vfu"]
+
+[resource]
+script = ExtResource("1_48vfu")
+kind = 2
+title = "Sakura Bark"
+author = "Poly Haven"
+link = "https://polyhaven.com/a/sakura_bark"
+licence = "CC0"
+licence_link = "https://creativecommons.org/publicdomain/zero/1.0/"
+changes = "repainted"

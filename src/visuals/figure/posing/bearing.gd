@@ -2,6 +2,9 @@ class_name Bearing
 extends RefCounted
 ## What a figure does when it is not acting: breathing, walking, falling, reeling.
 
+## A foot came down on the ground.
+signal stepped
+
 const P := preload("res://src/visuals/figure/posing/figure_pose.gd")
 ## How long it takes to raise or lower the weapon when setting off or stopping, in seconds.
 const CHANGE := 0.18
@@ -20,6 +23,7 @@ var _breath := randf() * TAU
 
 func _init(stance: Stance) -> void:
 	_stance = stance
+	_gait.stepped.connect(_on_stepped)
 
 
 ## [param velocity] is relative to the figure, as if it were of ordinary size.
@@ -37,6 +41,11 @@ func pose(velocity: Vector3, delta: float) -> FigurePose:
 	if _reeled > 0.0:
 		result = result.blended(_dazed(), smoothstep(0.0, 1.0, _reeled))
 	return result
+
+
+func _on_stepped() -> void:
+	if is_walking and not airborne:
+		stepped.emit()
 
 
 func _breathing(pose: FigurePose) -> FigurePose:

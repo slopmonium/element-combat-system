@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_0w3q8"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/torch_1.ogg" id="2_o6h7y"]
+
+[resource]
+script = ExtResource("1_0w3q8")
+variations = Array[AudioStream]([ExtResource("2_o6h7y")])
+volume = -8.0
+pitch_spread = 0.04
+gap = 0.25
+voices = 2
+carry = 11.0

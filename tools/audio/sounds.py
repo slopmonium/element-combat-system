@@ -1,0 +1,333 @@
+"""Prepares the game's music and sound effects from recordings with free licences.
+
+Every sound is a few layers of recordings: trimmed, sped up or slowed down, mixed, and
+brought to one loudness, so that data/sounds decides alone how loud something is.
+Who made the recordings is in data/credits. Add new ones there too.
+
+Recordings are downloaded once, into tools/audio/recordings. Needs ffmpeg, numpy and py7zr.
+Give names to prepare only those: python3 tools/audio/sounds.py parry wind"""
+import subprocess
+import sys
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+RECORDINGS = HERE / 'recordings'
+OUT_DIR = HERE.parents[1] / 'assets/audio'
+RATE = 44100
+
+ART = 'https://opengameart.org/sites/default/files/'
+BUCKLEY = 'https://www.scottbuckley.com.au/library/wp-content/uploads/'
+SOURCES = {
+    'battle': BUCKLEY + '2024/11/IntoTheWilds.mp3',
+    'calm': BUCKLEY + '2025/05/EchoesOfHome.mp3',
+    'swords': ART + 'sword_-_starninjas_1.zip',
+    'clashes': ART + 'sword_clash_-_starninjas_0.zip',
+    'blocks': ART + 'impact_-_starninjas.zip',
+    'swishes': ART + 'swishes.zip',
+    'rpg': ART + 'rpg_sound_pack.zip',
+    'punches': ART + 'independent_nu_ljudbank-hits_and_punches.7z',
+    'steps': ART + 'Fantozzi-footsteps.7z',
+    'spells': ART + '80-CC0-RPG-SFX_0.zip',
+    'breaking': ART + 'sfx_breaking_and_falling.zip',
+    'gongs': ART + '100-CC0-SFX_0.zip',
+    'magic': ART + '8_rpg_battle_magic_sfx_free_samples.zip',
+    'buffs': ART + '8_rpg_heals_buffs_sfx_samples.zip',
+    'moves': ART + 'player_movement_samples.zip',
+    'interface': ART + 'kenney_interfaceSounds.zip',
+    'things': ART + 'RPGsounds_Kenney.zip',
+    'gusts': ART + 'wind%20woosh%20loop_0.ogg',
+}
+
+
+def layer(source, file, db=0.0, speed=1.0, at=0.0, length=None, sharp=False):
+    """One recording: how loud against the others, how fast, when it starts, how much of it
+    is used in seconds, and whether to skip to its blow."""
+    return dict(source=source, file=file, db=db, speed=speed, at=at, length=length, sharp=sharp)
+
+
+def punch(number, db=0.0, length=0.26):
+    return layer('punches', f'hit{number}', db, length=length, sharp=True)
+
+
+def each(names, *others, **how):
+    """A variation for each file, all with the same layers added."""
+    source, files = names
+    return [[layer(source, file, **how), *others] for file in files]
+
+
+EFFECTS = {
+    # Weapons through the air
+    'swing_light': each(('swishes', ['swish-10', 'swish-11', 'swish-12', 'swish-13'])),
+    'swing_blade': [
+        [layer('swishes', 'swish-4'), layer('swords', 'sword.3', -9)],
+        [layer('swishes', 'swish-6'), layer('swords', 'sword.4', -9)],
+        [layer('swishes', 'swish-9'), layer('swords', 'sword.6', -9)],
+    ],
+    'swing_heavy': [
+        [layer('swishes', 'swish-1', speed=0.62), layer('rpg', 'swing', -5, 0.7, 0.03)],
+        [layer('swishes', 'swish-7', speed=0.62), layer('rpg', 'swing2', -5, 0.7, 0.03)],
+        [layer('swishes', 'swish-8', speed=0.62), layer('rpg', 'swing3', -5, 0.7, 0.03)],
+    ],
+    'cast': [
+        [layer('spells', 'spell_01')],
+        [layer('spells', 'spell_01', speed=1.12)],
+        [layer('spells', 'spell_02', speed=0.8)],
+    ],
+    # Weapons on bodies
+    'hit_light': [[punch(14)], [punch(16)], [punch(17)], [punch(23)]],
+    'hit_blade': [
+        [punch(14), layer('things', 'knifeSlice.', -6, 1.2, length=0.25)],
+        [punch(18), layer('things', 'knifeSlice.', -6, 1.35, length=0.25)],
+        [punch(23), layer('swords', 'sword.6', -6, 1.2, length=0.2)],
+    ],
+    'hit_heavy': [
+        [punch(21, length=0.4), layer('breaking', 'bfh1_hit_07', -2)],
+        [punch(22, length=0.4), layer('breaking', 'bfh1_hit_02', -2)],
+        [punch(33, length=0.4), layer('breaking', 'bfh1_hit_07', -2, 0.88)],
+    ],
+    'burst': [
+        [layer('spells', 'spell_02', speed=1.1), layer('breaking', 'bfh1_hit_07', -6, 1.2)],
+        [layer('spells', 'spell_02', speed=1.25), layer('breaking', 'bfh1_hit_02', -6, 1.3)],
+    ],
+    'stagger': [
+        [layer('blocks', 'impact.2', sharp=True), punch(21, -3, 0.4)],
+        [layer('blocks', 'impact.7', sharp=True), punch(22, -3, 0.4)],
+    ],
+    'defeat': [[layer('buffs', '21_Debuff', length=1.6), layer('breaking', 'bfh1_hit_02', -1, 0.8)]],
+    'parry': [
+        [layer('clashes', 'sword_clash.1.'), layer('clashes', 'sword_clash.9', -3), layer('things', 'metalPot1', -9, 1.5)],
+        [layer('clashes', 'sword_clash.3'), layer('clashes', 'sword_clash.10', -3), layer('things', 'metalPot1', -9, 1.6)],
+    ],
+    # Warnings: an attack that can be parried, and one that cannot
+    'glint': [[layer('gongs', 'bell_02', speed=1.2), layer('rpg', 'metal-ringing', -8, 1.6, length=0.3)]],
+    'danger': [[layer('rpg', 'metal-ringing', speed=0.45, length=0.7), layer('swords', 'sword.1.', -8, 0.7, length=0.5)]],
+    # The three families of reactions
+    'accord': [[layer('buffs', '16_Atk_buff', length=1.3), layer('interface', 'glass_004', -4, 0.75)]],
+    'tension': [[layer('magic', '18_Thunder', length=1.1), punch(21, -3, 0.4)]],
+    'schism': [[layer('magic', '30_Earth', length=1.4, at=0.02), layer('magic', '04_Fire', -3, 0.8, length=1.4)]],
+    # What an emblem's power sounds like
+    'crown': [[layer('buffs', '17_Def_buff', length=1.5), layer('gongs', 'bell_01', -12, 0.5)]],
+    'cradle': [[layer('buffs', '02_Heal')]],
+    'fang': [[layer('spells', 'creature_roar_03'), layer('swords', 'sword.7', -12, 0.8)]],
+    'torch': [[layer('magic', '04_Fire', length=1.4), layer('spells', 'spell_fire_06', -4)]],
+    'road': [[layer('magic', '25_Wind'), layer('swishes', 'swish-7', -4, 0.5)]],
+    'veil': [[layer('buffs', '39_Absorb', length=1.6)]],
+    'ultimate': [[layer('magic', '45_Charge', length=1.3), layer('gongs', 'gong_02', -8, 0.75)]],
+    'rally': [[layer('buffs', '16_Atk_buff', length=1.5, speed=0.8)]],
+    # Bodies moving
+    'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),
+    'jump': [[layer('moves', '30_Jump'), layer('rpg', 'cloth.', -8)]],
+    'land': [[layer('moves', '45_Landing'), layer('steps', 'StoneL1.ogg', -4, 0.85, length=0.24)]],
+    'dodge': [
+        [layer('swishes', 'swish-7', speed=0.5), layer('things', 'cloth3', -5, 1.3, length=0.35)],
+        [layer('swishes', 'swish-8', speed=0.5), layer('things', 'cloth1', -5, 1.3, length=0.35)],
+    ],
+    # The interface: a book, since the emblems come from one
+    'press': [[layer('interface', 'select_002')]],
+    'focus': [[layer('interface', 'select_001')]],
+    'page': each(('things', ['bookFlip2', 'bookFlip3']), length=0.3),
+    'open': [[layer('things', 'bookOpen')]],
+    'close': [[layer('things', 'bookClose')]],
+    'swap': [[layer('swishes', 'swish-4', speed=0.7), layer('interface', 'glass_003', -5), layer('things', 'cloth2', -8, 1.4, length=0.25)]],
+    'chain': [[layer('gongs', 'bell_01', speed=0.75), layer('swishes', 'swish-7', -2, 0.4)]],
+}
+
+# How loud the loudest twentieth of a second of an effect is, and the highest peak, in dB
+EFFECT_LEVEL = -15.0
+PEAK = -1.5
+MUSIC_LEVEL = -17.0 # LUFS
+
+
+def fetch(source):
+    """The path of a source's recording, or the folder of its unpacked archive."""
+    url = SOURCES[source]
+    target = RECORDINGS / (source if Path(url).suffix in ('.zip', '.7z') else source + Path(url).suffix)
+    if target.exists():
+        return target
+    RECORDINGS.mkdir(exist_ok=True)
+    request = urllib.request.Request(url, headers={'User-Agent': 'sound-fetch'})
+    archive = RECORDINGS / f'{source}.part'
+    archive.write_bytes(urllib.request.urlopen(request, timeout=120).read())
+    if target.suffix:
+        archive.rename(target)
+        return target
+    unpack(archive, Path(url).suffix, target)
+    archive.unlink()
+    return target
+
+
+def unpack(archive, kind, folder):
+    """Into a folder of its own. Both libraries refuse to write anywhere else."""
+    if kind == '.zip':
+        with zipfile.ZipFile(archive) as packed:
+            packed.extractall(folder)
+        return
+    import py7zr
+    with py7zr.SevenZipFile(archive) as packed:
+        packed.extractall(folder)
+
+
+def find(source, name):
+    path = fetch(source)
+    if path.is_file():
+        return path
+    found = sorted(p for p in path.rglob(f'*{name}*') if p.suffix.lower() in ('.wav', '.ogg', '.flac', '.mp3') and '__MACOSX' not in p.parts)
+    if not found:
+        raise SystemExit(f'{source} has no {name}')
+    return found[0]
+
+
+def read(path, channels=1, rate=RATE):
+    command = ['ffmpeg', '-v', 'error', '-i', path, '-ac', str(channels), '-ar', str(rate), '-f', 'f32le', '-']
+    data = np.frombuffer(subprocess.run(command, capture_output=True, check=True).stdout, np.float32)
+    return data.reshape(-1, channels).astype(np.float64)
+
+
+def write(path, sound, quality):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    command = ['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', str(sound.shape[1]), '-i', '-',
+               '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-c:a', 'libvorbis', '-q:a', str(quality), path]
+    subprocess.run(command, input=sound.astype(np.float32).tobytes(), check=True)
+
+
+def gain(db):
+    return 10 ** (db / 20)
+
+
+def loudest(sound):
+    """Loudness of the loudest twentieth of a second, in dB."""
+    window = RATE // 20
+    power = np.convolve((sound ** 2).mean(1), np.ones(window) / window)
+    return 10 * np.log10(power.max() + 1e-12)
+
+
+def trimmed(sound, sharp):
+    """Without the silence before and after, and without what comes before the blow."""
+    size = np.abs(sound).max(1) / np.abs(sound).max()
+    start = np.argmax(size > gain(-9 if sharp else -42))
+    return sound[max(start - 80, 0):len(size) - np.argmax(size[::-1] > gain(-42))]
+
+
+def faded(sound, start, end):
+    """Fades in and out over so many seconds."""
+    sound = sound.copy()
+    first, last = min(int(start * RATE), len(sound)), min(int(end * RATE), len(sound))
+    if first:
+        sound[:first] *= np.linspace(0, 1, first)[:, None]
+    if last:
+        sound[-last:] *= np.cos(np.linspace(0, np.pi / 2, last))[:, None] ** 2
+    return sound
+
+
+def without_rumble(sound, below):
+    spectrum = np.fft.rfft(sound, axis=0)
+    frequencies = np.fft.rfftfreq(len(sound), 1 / RATE)
+    return np.fft.irfft(spectrum * (1 / (1 + (below / np.maximum(frequencies, 1)) ** 4))[:, None], len(sound), axis=0)
+
+
+def prepared(part):
+    # Reading it at another rate changes speed and pitch together, as a tape would.
+    sound = trimmed(read(find(part['source'], part['file']), rate=int(RATE / part['speed'])), part['sharp'])
+    if part['length']:
+        sound = faded(sound[:int(part['length'] * RATE)], 0, part['length'] * 0.55)
+    sound = faded(sound, 0.001, 0.02) * gain(part['db'] - loudest(sound))
+    return np.concatenate([np.zeros((int(part['at'] * RATE), 1)), sound])
+
+
+def mixed(sounds):
+    total = np.zeros((max(map(len, sounds)), sounds[0].shape[1]))
+    for sound in sounds:
+        total[:len(sound)] += sound
+    return total
+
+
+def levelled(sound, level=EFFECT_LEVEL):
+    """Brought to a loudness. Peaks that stick out are rounded off."""
+    sound = sound * gain(level - loudest(sound))
+    top = gain(PEAK)
+    return np.tanh(sound / top) * top if np.abs(sound).max() > top else sound
+
+
+def loudness(sound):
+    """LUFS of a whole piece."""
+    command = ['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(RATE), '-ac', str(sound.shape[1]), '-i', '-', '-af', 'ebur128', '-f', 'null', '-']
+    report = subprocess.run(command, input=sound.astype(np.float32).tobytes(), capture_output=True, check=True).stderr.decode()
+    return float(report.rsplit('I:', 1)[1].split('LUFS')[0])
+
+
+def as_music(sound, level=MUSIC_LEVEL):
+    sound = sound * gain(level - loudness(sound))
+    return sound * min(1.0, gain(PEAK) / np.abs(sound).max())
+
+
+def looped(track, start, end, ring=0.35):
+    """Ends so that jumping back sounds like going on: the music at the end rings out under
+    the same bar near the beginning. Returns it with where to jump back to, in seconds."""
+    lead = int(0.02 * RATE)
+    first, last, tail = int(start * RATE), int(end * RATE), int(ring * RATE)
+    result = track[:last + tail].copy()
+    joint = slice(last - lead, last + tail)
+    coming = np.concatenate([np.linspace(0, 1, lead), np.ones(tail)])
+    going = np.concatenate([np.linspace(1, 0.35, lead), 0.35 * np.cos(np.linspace(0, np.pi / 2, tail)) ** 2])
+    result[joint] = track[joint] * going[:, None] + track[first - lead:first + tail] * coming[:, None]
+    return result, start + ring
+
+
+def battle_track():
+    """Nine phrases of 16 seconds that lead into each other."""
+    track, back_to = looped(read(find('battle', ''), 2), 6.4, 150.4)
+    write(OUT_DIR / 'music/into_the_wilds.ogg', as_music(track), 3)
+    print(f'into_the_wilds: {len(track) / RATE:.2f} s, loop_offset = {back_to:.2f}')
+
+
+def calm_track():
+    """The gentle first part, before the piece swells."""
+    track = read(find('calm', ''), 2)[:126 * RATE]
+    write(OUT_DIR / 'music/echoes_of_home.ogg', as_music(faded(track, 0, 6.0), MUSIC_LEVEL - 3), 3)
+
+
+def takeover():
+    """An ideology takes over the arena: the battle track's last chord over a gong."""
+    chord = read(find('battle', ''), 2)[int(223.99 * RATE):int(228.2 * RATE)]
+    chord = faded(chord, 0.005, 2.0)
+    gong = np.repeat(prepared(layer('gongs', 'gong_02', speed=0.5)), 2, axis=1)
+    write(OUT_DIR / 'music/takeover.ogg', levelled(mixed([chord * gain(-loudest(chord)), gong * gain(-7)]), -13), 3)
+
+
+def wind():
+    """A breeze that goes round without a seam."""
+    gusts = without_rumble(read(find('gusts', '')), 90)
+    slow = without_rumble(read(find('gusts', ''), rate=int(RATE / 0.63)), 90)
+    length = len(slow) * 2
+    turn = lambda sound: np.resize(np.roll(sound[:, 0], len(sound) // 3), length)[:, None]
+    seam = int(0.5 * RATE)
+    sound = turn(slow) + 0.6 * turn(gusts)
+    rise = np.linspace(0, 1, seam)[:, None]
+    sound[-seam:] = sound[-seam:] * np.sqrt(1 - rise) + sound[:seam] * np.sqrt(rise)
+    write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
+
+
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'takeover': takeover, 'wind': wind}
+
+
+def effect(name):
+    for number, parts in enumerate(EFFECTS[name], 1):
+        sound = levelled(mixed([prepared(part) for part in parts]))
+        write(OUT_DIR / f'effects/{name}_{number}.ogg', faded(sound, 0, 0.03), 4)
+
+
+def main(names):
+    for source in SOURCES:
+        fetch(source)
+    names = names or [*SPECIAL, *EFFECTS]
+    with ThreadPoolExecutor(3) as workers:
+        list(workers.map(lambda name: SPECIAL[name]() if name in SPECIAL else effect(name), names))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

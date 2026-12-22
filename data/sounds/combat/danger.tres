@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_g37wv"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/danger_1.ogg" id="2_0winq"]
+
+[resource]
+script = ExtResource("1_g37wv")
+variations = Array[AudioStream]([ExtResource("2_0winq")])
+volume = -8.0
+pitch_spread = 0.02
+gap = 0.15
+voices = 2
+carry = 12.0

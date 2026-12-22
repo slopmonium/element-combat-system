@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MusicTrack" format=3]
+
+[ext_resource type="Script" path="res://src/audio/music/music_track.gd" id="1_unb0l"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/into_the_wilds.ogg" id="2_nbefy"]
+
+[resource]
+script = ExtResource("1_unb0l")
+stream = ExtResource("2_nbefy")
+volume = -4.0
+fade_in = 1.2
+fade_out = 4.0

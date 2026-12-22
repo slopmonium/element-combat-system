@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_075f4"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cast_1.ogg" id="2_mvlmq"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cast_2.ogg" id="3_j377h"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cast_3.ogg" id="4_gqrmu"]
+
+[resource]
+script = ExtResource("1_075f4")
+variations = Array[AudioStream]([ExtResource("2_mvlmq"), ExtResource("3_j377h"), ExtResource("4_gqrmu")])
+volume = -12.0
+voices = 3
