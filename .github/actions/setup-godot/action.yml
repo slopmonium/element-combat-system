@@ -1,0 +1,66 @@
+name: Set up Godot
+description: Installs the pinned Godot editor and imports the project. Adds the web export template when asked.
+
+inputs:
+  web-template:
+    description: Also install the single-threaded web export template.
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Set versions and checksums
+      shell: bash
+      run: |
+        {
+          echo "GODOT_VERSION=4.8"
+          echo "GODOT_URL=https://github.com/godotengine/godot/releases/download/4.8-stable"
+          echo "GODOT_EDITOR_SHA512=3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b"
+          echo "GODOT_TEMPLATES_SHA512=1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307"
+        } >> "$GITHUB_ENV"
+
+    - name: Restore the editor
+      id: editor
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/godot-editor
+        key: godot-editor-${{ env.GODOT_VERSION }}-linux-x86_64
+
+    - name: Download the editor
+      if: steps.editor.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        archive="$RUNNER_TEMP/godot-editor.zip"
+        curl -fsSL --retry 3 -o "$archive" "$GODOT_URL/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
+        echo "$GODOT_EDITOR_SHA512  $archive" | sha512sum --check --strict
+        mkdir -p ~/godot-editor
+        unzip -p "$archive" "Godot_v$GODOT_VERSION-stable_linux.x86_64" > ~/godot-editor/godot
+        chmod +x ~/godot-editor/godot
+        rm "$archive"
+
+    - name: Restore the web template
+      if: inputs.web-template == 'true'
+      id: template
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+        key: godot-web-template-${{ env.GODOT_VERSION }}
+
+    # The official archive holds every platform and is over 1 GB, so only the part in use is kept.
+    - name: Download the web template
+      if: inputs.web-template == 'true' && steps.template.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        archive="$RUNNER_TEMP/godot-templates.zip"
+        folder=~/.local/share/godot/export_templates/"$GODOT_VERSION.stable"
+        curl -fsSL --retry 3 -o "$archive" "$GODOT_URL/Godot_v$GODOT_VERSION-stable_export_templates.tpz"
+        echo "$GODOT_TEMPLATES_SHA512  $archive" | sha512sum --check --strict
+        mkdir -p "$folder"
+        unzip -j "$archive" templates/version.txt templates/web_nothreads_release.zip -d "$folder"
+        rm "$archive"
+
+    - name: Import the project
+      shell: bash
+      run: |
+        echo "$HOME/godot-editor" >> "$GITHUB_PATH"
+        ~/godot-editor/godot --headless --path . --import

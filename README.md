@@ -1,0 +1,74 @@
+# Element Combat System
+
+A third-person action RPG combat sandbox for the web, made with Godot 4.8. Teams of three, swapping, parries and elemental reactions, except that the elements are ideologies.
+
+![Rusk brings Fang to power, which sets off a shockwave](docs/screenshot.png)
+
+**Play:** <https://slopmonium.github.io/element-combat-system/> (once deployed, see [Deploying](#deploying))
+
+## How it plays
+
+Six emblems sit in a circle: **Crown, Cradle, Fang, Torch, Road, Veil**.
+
+1. **Mark, then react.** Skills and some attacks leave an emblem's mark. A different emblem landing on a marked target causes a reaction. Neighbours help your side (Accord), emblems two apart twist the victim (Tension), and opposites do heavy damage (Schism). There are 15 reactions, one for each pair.
+2. **Fight over the arena.** Every reaction pushes the compass toward the emblem that triggered it. An emblem pushed far enough rules, and its law benefits everyone who follows it, enemies included.
+3. **Change the regime.** If the change was mostly your doing, you get a reward that grows with how far the new ruler is from the old one.
+
+Enemies hold emblems too. They mark you, react on you and rally for their own side.
+
+| Action | Keyboard | Controller | Touch |
+|---|---|---|---|
+| Move | W A S D | left stick | left side of the screen |
+| Camera | mouse | right stick | drag on the right |
+| Attack, hold to charge | left click | X | crossed blades |
+| Skill | E | Y | emblem |
+| Ultimate | Q | RT | emblem with rays |
+| Dodge, hold to sprint | Shift | B | chevrons |
+| Jump | Space | A | arrow |
+| Swap, and parry on a gold flash | 1 2 3 | LB, RB | tap a portrait |
+| Menu | Tab | Start | menu button |
+
+The menu spawns enemies, changes the team, and holds the reaction log and a codex of every emblem.
+
+The full design and the reasons behind it are in [docs/DESIGN.md](docs/DESIGN.md).
+
+## Running it
+
+Open the folder in Godot 4.8 and press play. From a terminal:
+
+```sh
+godot --headless --path . --import     # once, and after adding files
+godot --path .                         # play
+godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd              # all tests
+godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd -- unit/     # some tests
+godot --headless --path . --export-release Web      # needs the web export templates
+```
+
+A web build has to be opened through a web server, for example `python3 -m http.server -d export/web`.
+
+## Extending it
+
+Content is data. Files placed in these folders are picked up without code changes.
+
+- **A character:** duplicate a file in `data/characters/`, then change its `id`, `emblem`, abilities and figure. It appears in the menu's Team page.
+- **An enemy type:** the same in `data/enemies/`. Any emblem can be given to it when it is spawned.
+- **An ability:** a list of timed cues (strike, shoot, leave a field, mend, empower, rally) plus its duration, movement and cost. For something new, extend `AbilityCue`.
+- **A reaction:** each file in `data/reactions/` is a list of effects. Reorder them, retune them, or extend `ReactionEffect`.
+- **Balance of the arena:** `data/tuning/compass.tres`.
+
+### Using a real model
+
+The built-in figures are assembled from shapes in code. Combat only knows the `ActorVisual` interface, so any character can use an imported model instead:
+
+1. Make a scene with `ModelVisual` (`src/visuals/model_visual.gd`) on its root, and your model below it, facing -Z.
+2. Assign the model's `AnimationPlayer`, and name its idle, run, fall, stagger and defeat clips.
+3. Fill in `action_clips`, which maps each ability's `animation` name to one of your clips. Clips are sped up or slowed down to fit the ability's duration.
+4. Set the scene as `visual` in the character's or enemy's data file.
+
+## Deploying
+
+Every push is tested and exported by GitHub Actions. Pushes to the default branch are also published to GitHub Pages. That needs one setting, once: **Settings → Pages → Source: GitHub Actions**.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The fonts in `assets/fonts` are under the SIL Open Font License, included next to them.
