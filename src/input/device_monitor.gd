@@ -8,7 +8,10 @@ enum Device { KEYBOARD, CONTROLLER, TOUCH }
 
 const STICK_THRESHOLD := 0.4
 
-var current := Device.KEYBOARD
+## Outlasts travelling between places.
+static var _last := Device.KEYBOARD
+
+var current := _last
 
 
 func _ready() -> void:
@@ -32,6 +35,7 @@ func _switch_to(device: Device) -> void:
 	if device == current:
 		return
 	current = device
+	_last = device
 	changed.emit(device)
 
 
