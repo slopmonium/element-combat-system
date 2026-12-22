@@ -41,6 +41,8 @@ Dependencies point downward only.
 - Emblem colours are never baked into figure meshes. Tinted parts hold a brightness and the shader applies the tint, so a mesh is built once per look.
 - Shaders that should react to the ruler read the globals `regime_color` and `regime_strength`, set by `RegimeMood`.
 - Light and shade come from `toon()` in `assets/shaders/toon.gdshaderinc`. The arena is bright, so effects need saturated colour and a dark edge, not white glow.
+- Relief on stone, bark and turf comes from `surface.gdshaderinc` and the repainted scans in `assets/textures/surfaces`. It stays subtle, and shows only where `surface_detail` is on. Patterns on things that float follow the thing, not the world, or they slide.
+- A texture used in the world needs `mipmaps/generate=true` in its `.import` file. Headless imports leave it off, and the surface then flickers.
 - A new graphics setting is a property of `GraphicsQuality`, a line in `GraphicsCatalog`, a value in each `data/graphics/*.tres`, and whoever draws it reading the quality it is handed. `GraphicsDirector` does the handing. Mark a choice that needs Forward+ as `advanced`.
 - The renderers add light differently, so `Atmosphere` holds separate values for each, and shaders can ask `CURRENT_RENDERER`. Look at both after changing light or surfaces.
 - In `light()`, `return` is not allowed. A uniform must not share a name with a local of `toon.gdshaderinc`, or Forward+ fails to compile it.

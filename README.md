@@ -93,6 +93,8 @@ The built-in figures are built in code from a `FigureDefinition`: hair, outfit, 
 
 The textures in `assets/textures` are painted by the Python scripts in `tools/textures` (they need numpy and Pillow). Run one to redraw its texture.
 
+`surfaces.py` starts from scans instead. It downloads them from Poly Haven, brushes away their small noise and keeps only relief and tone, so the colours stay the game's own. To try another scan, change its name in the table at the top.
+
 ## Deploying
 
 Every push is tested and exported by GitHub Actions. Pushes to the default branch are also published to GitHub Pages. That needs one setting, once: **Settings → Pages → Source: GitHub Actions**.
@@ -101,4 +103,4 @@ Pushing a version tag such as `v1.0.0` builds the Windows and Linux versions and
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The interface follows [Arcane UI](https://github.com/slopmonium/arcane-ui) (MIT). The fonts in `assets/fonts` are under the SIL Open Font License and the [Lucide](https://lucide.dev) icons in `assets/icons` under the ISC licence, both included next to them.
+The code is under the [MIT licence](LICENSE). The interface follows [Arcane UI](https://github.com/slopmonium/arcane-ui) (MIT). The rock, bark and turf in `assets/textures/surfaces` are repainted from [Rock Face 03](https://polyhaven.com/a/rock_face_03), [Sakura Bark](https://polyhaven.com/a/sakura_bark) and [Forrest Ground 01](https://polyhaven.com/a/forrest_ground_01) by Poly Haven (CC0). The fonts in `assets/fonts` are under the SIL Open Font License and the [Lucide](https://lucide.dev) icons in `assets/icons` under the ISC licence, both included next to them.

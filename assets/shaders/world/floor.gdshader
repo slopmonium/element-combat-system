@@ -4,10 +4,10 @@ render_mode specular_disabled;
 // and its colour runs out along the inlays.
 
 #include "res://assets/shaders/toon.gdshaderinc"
+#include "res://assets/shaders/world/surface.gdshaderinc"
 
 global uniform vec4 regime_color : source_color;
 global uniform float regime_strength;
-global uniform float surface_detail;
 global uniform float surface_wetness;
 
 uniform vec4 stone : source_color = vec4(0.55, 0.505, 0.45, 1.0);
@@ -17,6 +17,8 @@ uniform vec4 inlay : source_color = vec4(0.74, 0.55, 0.30, 1.0);
 uniform vec3 sectors[6]; // linear
 uniform int ruler = -1;
 uniform float apothem = 17.0;
+uniform sampler2D scan : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform float span = 2.6; // metres until the scan repeats
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap_anisotropic;
 
 const float COURSE = 0.86;
@@ -69,6 +71,14 @@ void fragment() {
 	float cracks = (1.0 - smoothstep(0.0, 0.16, texture(noise, p * 0.06 + tone * 3.0).g)) * step(0.72, tone);
 	base = mix(base, joint.rgb, cracks * 0.45);
 
+	// Every slab shows another piece of the scan, and its edges are rounded off.
+	Relief relief = Relief(vec3(0.0), 0.5, 0.5);
+	if (surface_detail > 0.0) {
+		vec2 at = p / span;
+		relief = relief_on_ground(textureGrad(scan, at + vec2(hash(tile + 3.0), hash(tile + 5.0)), dFdx(at), dFdy(at)));
+		base = weathered(base, relief, surface_detail);
+	}
+
 	float is_ruler = (sector == ruler) ? 1.0 : 0.0;
 	base = mix(base, base * (0.35 + regime_color.rgb * 1.3), regime_strength * (0.16 + is_ruler * 0.55));
 
@@ -94,7 +104,8 @@ void fragment() {
 
 	float polish = inlays * surface_detail * 0.25;
 	vec2 ripple = (texture(noise, p * 0.9 + TIME * 0.03).rg - 0.5) * 0.02 * puddle;
-	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(ripple.x, 0.0, ripple.y, 0.0)).xyz);
+	vec3 lean = relief.lean * surface_detail * (1.0 - joints) * (1.0 - inlays * 0.8) * (1.0 - puddle);
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(lean + vec3(ripple.x, 0.0, ripple.y), 0.0)).xyz);
 
 	// Low sun glances off the gold as you move.
 	float glance = pow(clamp(1.0 - dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
@@ -106,5 +117,7 @@ void fragment() {
 }
 
 void light() {
-	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, 0.5, 0.2, LIGHT_COLOR) : lamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, ATTENUATION, LIGHT_COLOR);
+	float facing = dot(NORMAL, LIGHT) * 0.5 + 0.5;
+	DIFFUSE_LIGHT += LIGHT_IS_DIRECTIONAL ? toon(facing, ATTENUATION, 0.5, 0.2, LIGHT_COLOR) * modelled(facing, surface_detail) : lamp(facing, ATTENUATION, LIGHT_COLOR);
+	SPECULAR_LIGHT += gleam(NORMAL, LIGHT, VIEW, 0.75) * METALLIC * 1.6 * ATTENUATION * LIGHT_COLOR / PI;
 }

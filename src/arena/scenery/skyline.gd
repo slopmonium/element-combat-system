@@ -73,8 +73,8 @@ func _add_island(place: Vector4, index: int) -> void:
 	# The larger, the slower. Rising and falling further makes up for the distance.
 	island.add_child(Hover.new(place.w * 0.11, 7.0 + place.w * 0.28, 0.9, index * 2.4))
 	var shape := IslandShape.new(place.w, place.w * 1.25, 40 + index)
-	_place(shape.turf(), WorldMaterial.of(WorldMaterial.GROUND), Vector3.ZERO, island)
-	_place(shape.rock(), WorldMaterial.stone(0.4), Vector3.ZERO, island)
+	_place(shape.turf(), WorldMaterial.turf(), Vector3.ZERO, island)
+	_place(shape.rock(), WorldMaterial.cliff(0.4, 16.0), Vector3.ZERO, island)
 	for grown in 2 + index % 2:
 		var tree := BlossomTree.new(60 + index * 4 + grown, 36)
 		var out := Vector2.from_angle(_chance.randf() * TAU) * place.w * _chance.randf_range(0.2, 0.6)

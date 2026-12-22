@@ -103,7 +103,7 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 ## Graphics
 
 - **Two renderers.** The browser can only run Compatibility, so SDFGI and the like exist only in the Windows and Linux builds, which use Forward+. Browser players see Ultra greyed out, with a link to the download.
-- **Subtle surfaces.** Relief and shine support the painted look and never replace it. Characters stay cel-shaded.
+- **Subtle surfaces.** Relief and shine support the painted look and never replace it. The relief comes from scans, recoloured and simplified until they look brushed. Characters stay clean and cel-shaded, as in Genshin, so that they stand out.
 - **Releases** are made from version tags only.
 
 ## Decided for later

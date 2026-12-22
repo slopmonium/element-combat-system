@@ -7,6 +7,10 @@ const STONE := preload("res://assets/shaders/world/stone.gdshader")
 const GROUND := preload("res://assets/shaders/world/ground.gdshader")
 const GRASS := preload("res://assets/shaders/world/grass.gdshader")
 
+const ROCK: Texture2D = preload("res://assets/textures/surfaces/rock.png")
+const BARK: Texture2D = preload("res://assets/textures/surfaces/bark.png")
+const TURF: Texture2D = preload("res://assets/textures/surfaces/turf.png")
+
 const PALE := Color("cdb9a6")
 const WORN := Color("a8958f")
 const DEEP := Color("7d6c78")
@@ -26,7 +30,35 @@ static func of(shader: Shader) -> ShaderMaterial:
 	return material
 
 
+## Cut stone, as in walls and pillars.
 static func stone(mossiness := 0.55) -> ShaderMaterial:
-	var material := of(STONE)
+	return _rough(STONE, ROCK, 4.0, mossiness)
+
+
+## Living rock. [param span] is how many metres the scan covers: more for what is far away.
+static func cliff(mossiness: float, span: float) -> ShaderMaterial:
+	return _rough(STONE, ROCK, span, mossiness)
+
+
+static func bark() -> ShaderMaterial:
+	return _rough(STONE, BARK, 1.6, 0.0)
+
+
+static func paving() -> ShaderMaterial:
+	var material := of(FLOOR)
+	material.set_shader_parameter(&"scan", ROCK)
+	return material
+
+
+static func turf() -> ShaderMaterial:
+	var material := of(GROUND)
+	material.set_shader_parameter(&"scan", TURF)
+	return material
+
+
+static func _rough(shader: Shader, scan: Texture2D, span: float, mossiness: float) -> ShaderMaterial:
+	var material := of(shader)
+	material.set_shader_parameter(&"scan", scan)
+	material.set_shader_parameter(&"span", span)
 	material.set_shader_parameter(&"mossiness", mossiness)
 	return material

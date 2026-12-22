@@ -2,3 +2,4 @@
 export/*
 !export/.gdignore
 *.tmp
+tools/textures/scans/

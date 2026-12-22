@@ -6,7 +6,7 @@ const EMBLEM_DISTANCE := 11.0
 const DIM := 0.4
 const BRIGHT := 1.6
 
-var _paving := WorldMaterial.of(WorldMaterial.FLOOR)
+var _paving := WorldMaterial.paving()
 var _inlays: Dictionary[Emblem.Id, StandardMaterial3D] = {}
 
 

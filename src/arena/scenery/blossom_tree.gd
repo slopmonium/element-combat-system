@@ -4,7 +4,7 @@ extends Node3D
 
 const LEAVES := preload("res://assets/shaders/world/leaves.gdshader")
 const CLUMP: Texture2D = preload("res://assets/textures/leaves.png")
-const BARK := Color("6d5260", 0.0)
+const BARK := Color("7d6068")
 ## How far it leans in the wind, for each metre of height squared.
 const GIVE := 0.0065
 
@@ -15,7 +15,7 @@ func _init(seed: int, clumps := 110) -> void:
 	_chance.seed = seed
 	var wood := PartMesh.new()
 	var masses := _grow(wood)
-	var bark := WorldMaterial.stone(0.0)
+	var bark := WorldMaterial.bark()
 	bark.set_shader_parameter(&"give", GIVE)
 	add_child(wood.build(bark))
 	add_child(_canopy(masses, clumps))
