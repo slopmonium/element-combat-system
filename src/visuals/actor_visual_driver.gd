@@ -32,6 +32,8 @@ func _on_prepared() -> void:
 	actor.abilities.started.connect(_on_ability_started)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())
+	actor.climbed.connect(func(seconds: float) -> void: visual.play_action(&"climb", seconds, []))
+	actor.motor.hauled.connect(func() -> void: visual.stop_action())
 	actor.combatant.hit_taken.connect(_on_hit_taken)
 	actor.fell.connect(func() -> void: visual.play_defeat())
 

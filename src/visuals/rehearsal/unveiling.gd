@@ -4,7 +4,6 @@ extends RefCounted
 ## graphics driver prepare its shaders, and all kinds at once would keep a loading screen
 ## from moving for seconds.
 
-const CAPTION := "Raising the ruins"
 const COST := 130.0
 
 var _shapes: Array[GeometryInstance3D] = []
@@ -12,13 +11,13 @@ var _shown: Array[GeometryInstance3D] = []
 
 
 ## Hides everything visible in [param world] right away. The steps bring it back.
-static func steps(world: Node) -> Array[LoadingStep]:
+static func steps(world: Node, caption := "") -> Array[LoadingStep]:
 	var unveiling := Unveiling.new()
 	var result: Array[LoadingStep] = []
 	var kinds := unveiling._veil(world)
 	for kind in kinds:
-		result.append(LoadingStep.new(CAPTION, func() -> void: unveiling._show_only(kinds[kind]), COST, true))
-	result.append(LoadingStep.new(CAPTION, func() -> void: unveiling._show_all(), COST, true))
+		result.append(LoadingStep.new(caption, func() -> void: unveiling._show_only(kinds[kind]), COST, true))
+	result.append(LoadingStep.new(caption, func() -> void: unveiling._show_all(), COST, true))
 	return result
 
 

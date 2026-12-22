@@ -1,5 +1,5 @@
 class_name GestureClips
-## Casting, shield blows, dashing, cheering and falling: whatever does not swing a blade.
+## Casting, shield blows, dashing, climbing, cheering and falling: whatever does not swing a blade.
 
 const P := preload("res://src/visuals/figure/posing/figure_pose.gd")
 const SOFT := PoseClip.SOFT
@@ -11,7 +11,7 @@ const EVEN := PoseClip.EVEN
 static func all(stance: Stance) -> Dictionary[StringName, PoseClip]:
 	return {
 		&"cast": _cast(stance), &"cast_big": _cast_big(stance), &"bash": _bash(stance),
-		&"dodge": _dash(stance), &"rally": _rally(stance), &"defeat": _defeat(stance),
+		&"dodge": _dash(stance), &"climb": _climb(stance), &"rally": _rally(stance), &"defeat": _defeat(stance),
 	}
 
 
@@ -77,6 +77,24 @@ static func _dash(stance: Stance) -> PoseClip:
 		[0.80, SOFT, { P.HIPS: Vector3(0, -0.24, 0.10), P.PELVIS: Vector3(0, -26, 0), P.CHEST: Vector3(-14, -34, 0), P.HEAD: Vector3.ZERO, P.FOOT_L: Vector3(-0.12, 0.05, -0.42), P.FOOT_R: Vector3(0.16, 0.05, 0.26), P.SOLE_L: Vector3(12, 0, 0), P.SOLE_R: Vector3(0, -40, 0), P.HOLD: Vector3.ZERO }],
 		[1.0, SOFT, { P.HIPS: Vector3(0, -0.10, 0.02), P.CHEST: Vector3(-12, -20, 0), P.FOOT_L: Vector3(-0.11, 0.05, -0.18), P.FOOT_R: Vector3(0.14, 0.05, 0.16) }],
 	], [0.0])
+
+
+## Hands on the edge, a pull that brings the knees up, and a step onto the top.
+static func _climb(stance: Stance) -> PoseClip:
+	var hang := {
+		P.HIPS: Vector3(0, 0.02, 0.10), P.PELVIS: Vector3(8, 0, 0), P.CHEST: Vector3(10, 0, 0), P.HEAD: Vector3(18, 0, 0), P.HOLD: Vector3.ZERO,
+		P.HAND_L: Vector3(-0.22, 1.86, -0.30), P.HAND_R: Vector3(0.24, 1.84, -0.28), P.ELBOW_L: Vector3(-0.7, -0.5, 0.3), P.ELBOW_R: Vector3(0.7, -0.5, 0.3), P.AIM_R: Vector3(0.55, 0.75, 0.30), P.AIM_L: Vector3(-0.3, 0.5, -0.8),
+		P.FOOT_L: Vector3(-0.10, 0.16, 0.06), P.FOOT_R: Vector3(0.12, 0.02, 0.20), P.SOLE_L: Vector3(-30, 0, 0), P.SOLE_R: Vector3(-55, 0, 0),
+	}
+	var push := {
+		P.HIPS: Vector3(0, -0.12, 0.02), P.PELVIS: Vector3(-22, 0, 0), P.CHEST: Vector3(-34, 0, 0), P.HEAD: Vector3(16, 0, 0), P.HOLD: Vector3.ZERO,
+		P.HAND_L: Vector3(-0.30, 0.80, -0.36), P.HAND_R: Vector3(0.32, 0.82, -0.34), P.ELBOW_L: Vector3(-0.8, 0.2, 0.5), P.ELBOW_R: Vector3(0.8, 0.2, 0.5), P.AIM_R: Vector3(0.80, 0.45, 0.30), P.AIM_L: Vector3(-0.4, 0.2, -0.9),
+		P.FOOT_L: Vector3(-0.11, 0.42, -0.24), P.FOOT_R: Vector3(0.12, 0.06, 0.26), P.SOLE_L: Vector3(0, 0, 0), P.SOLE_R: Vector3(-50, 0, 0),
+	}
+	return PoseClip.new(stance.ready, [
+		[0.0, LAND, hang], [0.14, SOFT, hang], [0.58, SOFT, push],
+		[0.84, SOFT, push.merged({ P.HIPS: Vector3(0, -0.16, -0.06), P.CHEST: Vector3(-20, 0, 0), P.FOOT_L: Vector3(-0.12, 0.05, -0.20), P.FOOT_R: Vector3(0.12, 0.22, 0.10), P.HAND_L: Vector3(-0.34, 1.0, -0.20), P.HAND_R: Vector3(0.36, 1.0, -0.18) }, true)], [1.0, SOFT, {}],
+	], [])
 
 
 ## Two pumps of the weapon, then a roar at the sky.

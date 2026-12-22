@@ -64,7 +64,7 @@ func star(at: Vector3, size: float, color: Color, seconds := 0.22, turn := 0.0) 
 func ring(at: Vector3, radius: float, color: Color, seconds := 0.55, thickness := 0.16) -> void:
 	var effect := OneShotEffect.new(_plane, RING, seconds).with(&"color", color).with(&"noise", NOISE).with(&"thickness", thickness)
 	add_child(effect)
-	effect.global_position = Vector3(at.x, 0.06, at.z)
+	effect.global_position = Ground.under(self, at) + Vector3.UP * 0.06
 	effect.scale = Vector3.ONE * radius
 
 
@@ -78,7 +78,7 @@ func pillar(at: Vector3, radius: float, color: Color, second: Color, seconds := 
 	tube.cap_bottom = false
 	var effect := OneShotEffect.new(tube, PILLAR, seconds).with(&"color", color).with(&"second_color", second).with(&"noise", NOISE)
 	add_child(effect)
-	effect.global_position = Vector3(at.x, 3.5, at.z)
+	effect.global_position = Ground.under(self, at) + Vector3.UP * 3.5
 
 
 ## Slivers flying up to [param reach] metres from a blow.

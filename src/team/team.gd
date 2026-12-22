@@ -47,6 +47,7 @@ func can_swap_to(index: int) -> bool:
 		and members[index] != active
 		and members[index].combatant.is_alive()
 		and _swap_left <= 0.0
+		and not active.motor.is_hauling()
 		and not _is_mid_ultimate()
 	)
 

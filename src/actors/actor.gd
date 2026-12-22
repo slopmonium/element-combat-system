@@ -8,14 +8,23 @@ signal prepared
 signal staggered
 signal recovered
 signal jumped
+## It pulls itself up onto something, which takes this many seconds.
+signal climbed(seconds: float)
 ## A foot came down. Raised by whatever animates it.
 @warning_ignore("unused_signal")
 signal stepped
 signal fell
 
 const JUMP_SPEED := 10.0
-const WORLD_LAYER := 1
+const WORLD_LAYER := Ground.SOLID
 const ACTOR_LAYER := 2
+## How high above its feet it can take hold, as a share of its height.
+const GRASP := 1.25
+## What it steps over while walking, and what it has to climb, in metres.
+const STEP := 0.55
+const SMALLEST_STEP := 0.08
+## It only takes hold once it hardly rises any more.
+const SLOW_RISE := 4.5
 
 var definition: ActorDefinition
 var cooldowns := Cooldowns.new()
@@ -80,6 +89,7 @@ func is_helpless() -> bool:
 func can_use(ability: AbilityDefinition) -> bool:
 	return (
 		not is_helpless()
+		and not motor.is_hauling()
 		and abilities.can_cancel()
 		and cooldowns.is_ready(ability)
 		and combatant.energy.can_afford(ability.energy_cost)
@@ -113,11 +123,33 @@ func walk(direction: Vector3, pace := 1.0) -> void:
 
 
 func jump() -> void:
-	if is_helpless() or not motor.is_grounded() or not abilities.can_cancel():
+	if is_helpless() or motor.is_hauling() or not motor.is_grounded() or not abilities.can_cancel():
 		return
 	abilities.interrupt()
 	motor.jump(JUMP_SPEED)
 	jumped.emit()
+
+
+## Steps or climbs onto what is ahead in [param direction], if it can reach the top.
+func climb(direction: Vector3) -> void:
+	if is_helpless() or motor.is_hauling() or not abilities.can_cancel() or motor.rise() > SLOW_RISE:
+		return
+	var walking := motor.is_grounded()
+	if walking and not is_on_wall():
+		return
+	var highest := STEP if walking else definition.height * GRASP
+	var foothold := LedgeFinder.find(self, direction, _shape.shape as CapsuleShape3D, SMALLEST_STEP if walking else STEP * 0.5, highest)
+	if foothold == LedgeFinder.NONE:
+		return
+	var height := foothold.y - global_position.y
+	if walking:
+		motor.haul(foothold, 0.08 + height * 0.12)
+		return
+	abilities.interrupt()
+	motor.face(direction)
+	var seconds := 0.26 + height * 0.14
+	motor.haul(foothold, seconds)
+	climbed.emit(seconds)
 
 
 func stagger(duration := -1.0) -> void:

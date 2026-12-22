@@ -12,6 +12,7 @@ extends CanvasLayer
 @export var player_input: PlayerInput
 @export var graphics: GraphicsSettings
 @export var volume: VolumeSettings
+@export var attention: Attention
 
 @export_group("Widgets")
 @export var menu: SandboxMenu
@@ -29,6 +30,10 @@ extends CanvasLayer
 @export var graphics_page: GraphicsPage
 @export var sound_page: SoundPage
 @export var frame_rate: FrameRate
+@export var use_prompt: UsePrompt
+@export var words: WordsPanel
+@export var quiet: QuietParts
+@export var fight_watch: FightWatch
 
 
 ## Entering the tree comes before the widgets' own _ready, where they start listening.
@@ -47,6 +52,10 @@ func _enter_tree() -> void:
 	graphics_page.settings = graphics
 	sound_page.volume = volume
 	frame_rate.settings = graphics
+	use_prompt.attention = attention
+	use_prompt.devices = devices
+	words.attention = attention
+	fight_watch.battle = battle
 	visibility.devices = devices
 	visibility.mouse = mouse
 	visibility.player_input = player_input

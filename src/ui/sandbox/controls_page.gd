@@ -15,6 +15,8 @@ Swap characters as an enemy flashes gold to parry. A red flash cannot be parried
 [cell]Ultimate[/cell][cell][code]Q[/code][/cell][cell][code]RT[/code][/cell][cell]ringed emblem[/cell]
 [cell]Dodge, hold to sprint[/cell][cell][code]Shift[/code][/cell][cell][code]B[/code][/cell][cell]gust of wind[/cell]
 [cell]Jump[/cell][cell][code]Space[/code][/cell][cell][code]A[/code][/cell][cell]double chevron[/cell]
+[cell]Climb[/cell][cell]jump at a ledge[/cell][cell]jump at a ledge[/cell][cell]jump at a ledge[/cell]
+[cell]Use what is close by[/cell][cell][code]F[/code][/cell][cell][code]LT[/code][/cell][cell]tap the offer[/cell]
 [cell]Swap[/cell][cell][code]1 2 3[/code][/cell][cell][code]LB and RB[/code][/cell][cell]tap a portrait[/cell]
 [cell]This menu[/cell][cell][code]Tab[/code][/cell][cell][code]Start[/code][/cell][cell]menu button[/cell][/table]"""
 

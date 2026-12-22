@@ -46,6 +46,8 @@ func _physics_process(delta: float) -> void:
 		team.active.jump()
 	_sprinting = intent.dodge_held and (_sprinting or intent.dodge) and not direction.is_zero_approx()
 	team.active.walk(direction, SPRINT_PACE if _sprinting else 1.0)
+	if not direction.is_zero_approx():
+		team.active.climb(direction)
 
 
 func _handle_swap(intent: PlayerIntent) -> bool:
@@ -143,7 +145,7 @@ func _attack_with(ability: AbilityDefinition, direction: Vector3) -> void:
 func _try_dodge(direction: Vector3) -> void:
 	var actor := team.active
 	var dodge := _kit().dodge
-	if actor.is_helpless() or not actor.cooldowns.is_ready(dodge):
+	if actor.is_helpless() or actor.motor.is_hauling() or not actor.cooldowns.is_ready(dodge):
 		return
 	if actor.combatant.statuses.suffers(StatusDefinition.Affliction.LEASHED):
 		return

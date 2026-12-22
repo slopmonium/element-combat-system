@@ -24,6 +24,11 @@
 [ext_resource type="Script" path="res://src/ui/sandbox/credits_page.gd" id="credits"]
 [ext_resource type="Script" path="res://src/ui/frame_rate.gd" id="frame_rate"]
 [ext_resource type="Script" path="res://src/ui/safe_frame.gd" id="safe"]
+[ext_resource type="Script" path="res://src/ui/use_prompt.gd" id="use"]
+[ext_resource type="Script" path="res://src/ui/words_panel.gd" id="words"]
+[ext_resource type="Script" path="res://src/ui/quiet_parts.gd" id="quiet"]
+[ext_resource type="Script" path="res://src/combat/fight_watch.gd" id="watch"]
+[ext_resource type="Script" path="res://src/ui/sandbox/places_page.gd" id="places"]
 [ext_resource type="Script" path="res://src/ui/fitted_box.gd" id="fitted"]
 [ext_resource type="Script" path="res://src/ui/arcane/corner_frame.gd" id="corners"]
 [ext_resource type="Script" path="res://src/ui/arcane/ornament.gd" id="ornament"]
@@ -35,7 +40,7 @@
 [sub_resource type="ShaderMaterial" id="starfield"]
 shader = ExtResource("stars")
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "sound_page", "frame_rate")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "sound_page", "frame_rate", "use_prompt", "words", "quiet", "fight_watch")]
 process_mode = 3
 script = ExtResource("hud")
 menu = NodePath("Menu")
@@ -53,6 +58,10 @@ look_area = NodePath("Game/Frame/Touch/Look")
 graphics_page = NodePath("Menu/Frame/Window/Panel/Layout/Tabs/Graphics")
 sound_page = NodePath("Menu/Frame/Window/Panel/Layout/Tabs/Sound")
 frame_rate = NodePath("Game/Frame/FrameRate")
+use_prompt = NodePath("Game/Frame/Use")
+words = NodePath("Game/Frame/Words")
+quiet = NodePath("Quiet")
+fight_watch = NodePath("Quiet/FightWatch")
 
 [node name="Game" type="Control" parent="."]
 process_mode = 1
@@ -253,6 +262,28 @@ theme_override_colors/font_outline_color = Color(0.055, 0.051, 0.071, 0.9)
 theme_override_constants/outline_size = 5
 script = ExtResource("frame_rate")
 
+[node name="Use" type="Control" parent="Game/Frame"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 110.0
+offset_top = 20.0
+offset_right = 430.0
+offset_bottom = 80.0
+mouse_filter = 2
+script = ExtResource("use")
+
+[node name="Words" type="Control" parent="Game/Frame"]
+anchor_left = 0.14
+anchor_top = 0.72
+anchor_right = 0.86
+anchor_bottom = 0.72
+offset_top = -90.0
+offset_bottom = 90.0
+mouse_filter = 2
+script = ExtResource("words")
+
 [node name="ClickPrompt" type="Label" parent="Game/Frame"]
 anchor_left = 0.5
 anchor_top = 0.78
@@ -269,13 +300,14 @@ text = "Click to take control"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Menu" type="Control" parent="." node_paths=PackedStringArray("tabs", "enemy_page", "team_page", "resume_button")]
+[node name="Menu" type="Control" parent="." node_paths=PackedStringArray("tabs", "places_page", "enemy_page", "team_page", "resume_button")]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("menu")
 tabs = NodePath("Frame/Window/Panel/Layout/Tabs")
+places_page = NodePath("Frame/Window/Panel/Layout/Tabs/Places")
 enemy_page = NodePath("Frame/Window/Panel/Layout/Tabs/Enemies")
 team_page = NodePath("Frame/Window/Panel/Layout/Tabs/Team")
 resume_button = NodePath("Frame/Window/Panel/Layout/Bar/Resume")
@@ -334,6 +366,9 @@ script = ExtResource("ornament")
 size_flags_vertical = 3
 current_tab = 0
 
+[node name="Places" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
+script = ExtResource("places")
+
 [node name="Enemies" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("enemies")
 
@@ -373,3 +408,12 @@ menu_button = NodePath("../Game/Frame/MenuButton")
 menu_key = NodePath("../Game/Frame/MenuButton/Key")
 click_prompt = NodePath("../Game/Frame/ClickPrompt")
 side_feed = NodePath("../Game/Frame/Feed")
+
+[node name="Quiet" type="Node" parent="." node_paths=PackedStringArray("watch", "parts")]
+script = ExtResource("quiet")
+watch = NodePath("FightWatch")
+parts = [NodePath("../Game/Frame/Compass"), NodePath("../Game/Frame/Vitals")]
+
+[node name="FightWatch" type="Node" parent="Quiet"]
+process_mode = 1
+script = ExtResource("watch")

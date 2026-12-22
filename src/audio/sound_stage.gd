@@ -12,6 +12,11 @@ const MENU_HUSH := 7.0
 @export var chain_attack: ChainAttack
 @export var hud: Hud
 
+## What is heard in peace, by the id of the place. The rest have the first track.
+@export var calm_tracks: Dictionary[StringName, MusicTrack] = {}
+
+var place: StringName
+
 @export_group("Parts")
 @export var mixer: SoundMixer
 @export var watch: FightWatch
@@ -28,6 +33,7 @@ const MENU_HUSH := 7.0
 ## Entering the tree comes before the parts' own _ready, where they start listening.
 func _enter_tree() -> void:
 	mixer.settings = volume
+	decks[0].track = calm_tracks.get(place, decks[0].track)
 	for part: Node in [watch, fanfare, combat, movement]:
 		part.set(&"battle", battle)
 	team_sounds.team = team

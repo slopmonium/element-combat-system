@@ -1,11 +1,14 @@
 class_name ActorMotor
 extends Node
-## Moves and turns a body: walking, jumping, lunging, being pushed.
+## Moves and turns a body: walking, jumping, lunging, being pushed, pulling itself up. How
+## much it weighs is up to the place, which can change gravity with an Area3D.
 
 ## It came down on the ground, falling at [param speed].
 signal landed(speed: float)
+## It has pulled itself up.
+signal hauled
 
-const GRAVITY := 28.0
+const TERMINAL_SPEED := 32.0
 const ACCELERATION := 60.0
 const PUSH_FRICTION := 5.5
 const TURN_SPEED := 16.0
@@ -22,6 +25,10 @@ var heading := Vector3.FORWARD
 var _walk_velocity := Vector3.ZERO
 var _push_velocity := Vector3.ZERO
 var _fall_velocity := 0.0
+var _haul_from := Vector3.ZERO
+var _haul_to := Vector3.ZERO
+var _haul_length := 0.0
+var _haul_time := 0.0
 
 
 func is_grounded() -> bool:
@@ -34,6 +41,24 @@ func walk_speed() -> float:
 
 func jump(speed: float) -> void:
 	_fall_velocity = speed
+
+
+## Pulls the body up to [param foothold], past the edge in between.
+func haul(foothold: Vector3, seconds: float) -> void:
+	stop()
+	_haul_from = body.global_position
+	_haul_to = foothold
+	_haul_length = seconds
+	_haul_time = 0.0
+
+
+func is_hauling() -> bool:
+	return _haul_length > 0.0
+
+
+## Upward speed. Negative while it falls.
+func rise() -> float:
+	return _fall_velocity
 
 
 ## Brings an airborne body down fast, so attacks connect.
@@ -54,6 +79,7 @@ func stop() -> void:
 	_walk_velocity = Vector3.ZERO
 	_push_velocity = Vector3.ZERO
 	_fall_velocity = 0.0
+	_haul_length = 0.0
 
 
 func face(direction: Vector3) -> void:
@@ -68,9 +94,12 @@ func face_now(direction: Vector3) -> void:
 
 
 func advance(delta: float) -> void:
+	if is_hauling():
+		_advance_haul(delta)
+		return
 	_walk_velocity = _walk_velocity.move_toward(walk, ACCELERATION * delta)
 	_push_velocity *= exp(-PUSH_FRICTION * delta)
-	_fall_velocity -= GRAVITY * delta
+	_fall_velocity = maxf(_fall_velocity + body.get_gravity().y * delta, -TERMINAL_SPEED)
 	var ground := lunge if not lunge.is_zero_approx() else _walk_velocity
 	body.velocity = ground + _push_velocity + Vector3.UP * _fall_velocity
 	var was_airborne := not is_grounded()
@@ -80,6 +109,21 @@ func advance(delta: float) -> void:
 	if body.is_on_floor():
 		_fall_velocity = maxf(_fall_velocity, -1.0) if _fall_velocity < 0.0 else _fall_velocity
 	_turn(delta)
+
+
+## Up along the wall first, then over the edge.
+func _advance_haul(delta: float) -> void:
+	_haul_time += delta
+	var share := minf(_haul_time / _haul_length, 1.0)
+	var up := 1.0 - pow(1.0 - minf(share / 0.75, 1.0), 2.0)
+	var over := smoothstep(0.45, 1.0, share)
+	body.global_position = Vector3(lerpf(_haul_from.x, _haul_to.x, over), lerpf(_haul_from.y, _haul_to.y, up), lerpf(_haul_from.z, _haul_to.z, over))
+	_turn(delta)
+	if share >= 1.0:
+		stop()
+		body.velocity = Vector3.ZERO
+		body.apply_floor_snap()
+		hauled.emit()
 
 
 func _turn(delta: float) -> void:

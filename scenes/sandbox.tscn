@@ -6,11 +6,11 @@
 [ext_resource type="Script" path="res://src/graphics/graphics_settings.gd" id="graphics"]
 [ext_resource type="Script" path="res://src/sandbox/graphics_director.gd" id="director"]
 [ext_resource type="Script" path="res://src/visuals/effects/spark_vfx.gd" id="sparks"]
-[ext_resource type="PackedScene" path="res://scenes/arena.tscn" id="arena"]
 [ext_resource type="Script" path="res://src/team/team.gd" id="team"]
 [ext_resource type="PackedScene" path="res://scenes/actor.tscn" id="actor"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
 [ext_resource type="Script" path="res://src/team/player_controller.gd" id="controller"]
+[ext_resource type="Script" path="res://src/team/safe_footing.gd" id="footing"]
 [ext_resource type="Script" path="res://src/team/chain_attack.gd" id="chain"]
 [ext_resource type="Script" path="res://src/team/regime_rewards.gd" id="rewards"]
 [ext_resource type="Script" path="res://src/sandbox/enemy_spawner.gd" id="spawner"]
@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://src/time/battle_clock.gd" id="clock"]
 [ext_resource type="Script" path="res://src/input/player_input.gd" id="input"]
 [ext_resource type="Script" path="res://src/input/look_input.gd" id="look"]
+[ext_resource type="Script" path="res://src/interaction/attention.gd" id="attention"]
 [ext_resource type="Script" path="res://src/input/mouse_input.gd" id="mouse"]
 [ext_resource type="Script" path="res://src/input/device_monitor.gd" id="devices"]
 [ext_resource type="Script" path="res://src/visuals/effects/effect_factory.gd" id="effects"]
@@ -34,10 +35,9 @@
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
-[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "sound", "sparks")]
+[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "sound", "sparks", "graphics", "footing")]
 script = ExtResource("sandbox")
 battle = NodePath("Battle")
-arena = NodePath("Arena")
 team = NodePath("Team")
 controller = NodePath("Controller")
 chain_attack = NodePath("ChainAttack")
@@ -47,6 +47,8 @@ camera = NodePath("Camera")
 hud = NodePath("Hud")
 sound = NodePath("Sound")
 sparks = NodePath("Effects/SparkVfx")
+graphics = NodePath("Graphics/Director")
+footing = NodePath("SafeFooting")
 
 [node name="Input" type="Node" parent="."]
 process_mode = 3
@@ -71,8 +73,6 @@ devices = NodePath("../Devices")
 [node name="Clock" type="Node" parent="."]
 script = ExtResource("clock")
 
-[node name="Arena" parent="." instance=ExtResource("arena")]
-
 [node name="Controller" type="Node" parent="." node_paths=PackedStringArray("team", "input", "view")]
 script = ExtResource("controller")
 team = NodePath("../Team")
@@ -85,6 +85,15 @@ script = ExtResource("battle")
 [node name="Team" type="Node3D" parent="."]
 script = ExtResource("team")
 actor_scene = ExtResource("actor")
+
+[node name="Attention" type="Node" parent="." node_paths=PackedStringArray("team", "input")]
+script = ExtResource("attention")
+team = NodePath("../Team")
+input = NodePath("../Input/Player")
+
+[node name="SafeFooting" type="Node" parent="." node_paths=PackedStringArray("team")]
+script = ExtResource("footing")
+team = NodePath("../Team")
 
 [node name="Enemies" type="Node3D" parent="."]
 script = ExtResource("spawner")
@@ -156,18 +165,18 @@ script = ExtResource("graphics")
 [node name="Governor" type="Node" parent="Graphics"]
 script = ExtResource("governor")
 
-[node name="Director" type="Node" parent="Graphics" node_paths=PackedStringArray("settings", "governor", "arena", "sparks")]
+[node name="Director" type="Node" parent="Graphics" node_paths=PackedStringArray("settings", "governor", "sparks")]
 script = ExtResource("director")
 settings = NodePath("..")
 governor = NodePath("../Governor")
-arena = NodePath("../../Arena")
 sparks = NodePath("../../Effects/SparkVfx")
 
 [node name="Volume" type="Node" parent="."]
 script = ExtResource("volume")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("graphics", "volume", "battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
+[node name="Hud" parent="." node_paths=PackedStringArray("graphics", "volume", "attention", "battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
 graphics = NodePath("../Graphics")
+attention = NodePath("../Attention")
 volume = NodePath("../Volume")
 battle = NodePath("../Battle")
 team = NodePath("../Team")

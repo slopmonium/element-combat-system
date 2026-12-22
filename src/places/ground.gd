@@ -1,0 +1,22 @@
+class_name Ground
+## Finds what is underfoot, wherever that is.
+
+## What bodies stand on and bump into.
+const SOLID := 1
+## What the camera does not look through.
+const OPAQUE := 4
+
+
+## The ground below [param at], looking from a little above it. [param at] itself where there
+## is none within [param reach].
+static func under(anyone: Node3D, at: Vector3, above := 1.0, reach := 9.0) -> Vector3:
+	var found := _look(anyone, at + Vector3.UP * above, at + Vector3.DOWN * reach)
+	return found.position if found else at
+
+
+static func is_under(anyone: Node3D, at: Vector3, above := 1.0, reach := 9.0) -> bool:
+	return not _look(anyone, at + Vector3.UP * above, at + Vector3.DOWN * reach).is_empty()
+
+
+static func _look(anyone: Node3D, from: Vector3, to: Vector3) -> Dictionary:
+	return anyone.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, SOLID))

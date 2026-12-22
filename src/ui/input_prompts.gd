@@ -3,11 +3,11 @@ class_name InputPrompts
 
 const KEYBOARD: Dictionary[StringName, String] = {
 	&"attack": "LMB", &"skill": "E", &"ultimate": "Q", &"dodge": "Shift", &"jump": "Space",
-	&"swap_1": "1", &"swap_2": "2", &"swap_3": "3", &"menu": "Tab",
+	&"swap_1": "1", &"swap_2": "2", &"swap_3": "3", &"menu": "Tab", &"use": "F",
 }
 const CONTROLLER: Dictionary[StringName, String] = {
 	&"attack": "X", &"skill": "Y", &"ultimate": "RT", &"dodge": "B", &"jump": "A",
-	&"swap_previous": "LB", &"swap_next": "RB", &"menu": "Start",
+	&"swap_previous": "LB", &"swap_next": "RB", &"menu": "Start", &"use": "LT",
 }
 
 

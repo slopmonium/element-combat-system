@@ -6,13 +6,15 @@ signal team_chosen(definitions: Array[CharacterDefinition])
 signal spawn_requested(definition: EnemyDefinition, emblem: Emblem.Id, count: int)
 signal clear_requested
 signal restore_requested
+signal travel_requested(place: PlaceDefinition)
 signal opened
 signal closed
 
 ## In the order of the tabs.
-const TAB_ICONS: Array[Texture2D] = [Icons.ENEMIES, Icons.TEAM, Icons.LOG, Icons.CODEX, Icons.CONTROLS, Icons.GRAPHICS, Icons.SOUND, Icons.CREDITS]
+const TAB_ICONS: Array[Texture2D] = [Icons.PLACES, Icons.ENEMIES, Icons.TEAM, Icons.LOG, Icons.CODEX, Icons.CONTROLS, Icons.GRAPHICS, Icons.SOUND, Icons.CREDITS]
 
 @export var tabs: TabContainer
+@export var places_page: PlacesPage
 @export var enemy_page: EnemyPage
 @export var team_page: TeamPage
 @export var resume_button: Button
@@ -24,6 +26,7 @@ func _ready() -> void:
 	hide()
 	for page in TAB_ICONS.size():
 		tabs.set_tab_icon(page, TAB_ICONS[page])
+	places_page.travel_requested.connect(func(place: PlaceDefinition) -> void: travel_requested.emit(place))
 	enemy_page.spawn_requested.connect(func(definition: EnemyDefinition, emblem: Emblem.Id, count: int) -> void:
 		spawn_requested.emit(definition, emblem, count))
 	enemy_page.clear_requested.connect(func() -> void: clear_requested.emit())

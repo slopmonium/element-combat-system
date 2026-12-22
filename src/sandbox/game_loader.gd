@@ -19,7 +19,7 @@ func _ready() -> void:
 	# drawn, reading scripts takes a browser half a second longer.
 	var packed := load(game_path) as PackedScene
 	var start := PageProgress.share()
-	screen.show_progress(start, "Waking the court")
+	screen.show_progress(start, Journey.destination().caption)
 	await _pictures(2)
 	var game := packed.instantiate()
 	game.process_mode = Node.PROCESS_MODE_DISABLED

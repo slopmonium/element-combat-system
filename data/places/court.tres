@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlaceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/places/place_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"court"
+title = "The Council Court"
+summary = "A ruin in the evening sky, where six beliefs fight over who rules. The place to try out teams, reactions and enemies."
+caption = "Waking the court"
+scene = "res://scenes/arena.tscn"
+order = 0

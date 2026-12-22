@@ -5,11 +5,15 @@ extends Node
 
 @export var settings: GraphicsSettings
 @export var governor: QualityGovernor
-@export var arena: Arena
 @export var sparks: SparkVfx
+
+## Set before this enters the tree.
+var place: Place
 
 
 func _ready() -> void:
+	if not place.is_node_ready():
+		await place.ready
 	settings.changed.connect(_start_over)
 	governor.strained.connect(_show)
 	_start_over()
@@ -25,5 +29,5 @@ func _show(relief: int) -> void:
 	settings.relief = relief
 	var quality := QualityRelief.eased(settings.quality, relief)
 	Picture.show_quality(get_viewport(), quality)
-	arena.show_quality(quality, settings.advanced)
+	place.show_quality(quality, settings.advanced)
 	sparks.detail = quality.effects

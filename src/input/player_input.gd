@@ -8,6 +8,10 @@ const SWAP_SLOTS: Array[StringName] = [&"swap_1", &"swap_2", &"swap_3"]
 var enabled := true
 
 
+func wants_to_use() -> bool:
+	return enabled and Input.is_action_just_pressed(&"use")
+
+
 func read() -> PlayerIntent:
 	var intent := PlayerIntent.new()
 	if not enabled:
