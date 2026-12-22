@@ -5,7 +5,7 @@ extends Control
 const WIDTH := 84.0
 const FADE_DISTANCE := 30.0
 
-@export var battle: Battle
+var battle: Battle
 
 
 func _process(_delta: float) -> void:

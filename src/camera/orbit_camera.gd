@@ -2,7 +2,7 @@ class_name OrbitCamera
 extends Node3D
 ## Follows the fielded character from behind, turned by the player, shaken by impacts.
 
-const PITCH_LIMITS := Vector2(-1.15, 0.35)
+const PITCH_LIMITS := Vector2(-1.15, 0.2)
 const FOLLOW_SPEED := 12.0
 const SHAKE_DECAY := 7.0
 

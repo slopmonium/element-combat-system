@@ -5,7 +5,7 @@ extends VBoxContainer
 const SHOWN := 4
 const LINGER := 7.0
 
-@export var log: ReactionLog
+var log: ReactionLog
 
 
 func _ready() -> void:

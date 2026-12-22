@@ -21,6 +21,7 @@ func _init(report: ReactionReport, detailed: bool) -> void:
 	elif report.faction == Faction.Id.ENEMY:
 		_add_text("on you", UiStyle.BODY, UiStyle.HEALTH.lightened(0.25), 0)
 	_damage.add_theme_font_override(&"font", UiStyle.STRONG)
+	_outline(_damage)
 	add_child(_damage)
 	report.damage_added.connect(_show_damage)
 	_show_damage()
@@ -36,4 +37,11 @@ func _add_text(text: String, font: Font, color: Color, width: float) -> void:
 	label.custom_minimum_size.x = width
 	label.add_theme_font_override(&"font", font)
 	label.add_theme_color_override(&"font_color", color)
+	_outline(label)
 	add_child(label)
+
+
+## Keeps the text readable over the arena.
+func _outline(label: Label) -> void:
+	label.add_theme_constant_override(&"outline_size", 5)
+	label.add_theme_color_override(&"font_outline_color", UiStyle.INK)

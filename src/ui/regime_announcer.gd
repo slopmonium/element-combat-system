@@ -10,7 +10,7 @@ const PAYOFFS: Dictionary[RegimeChange.Kind, String] = {
 }
 const DURATION := 3.4
 
-@export var battle: Battle
+var battle: Battle
 
 var _change: RegimeChange
 var _age := INF

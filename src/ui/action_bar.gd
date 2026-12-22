@@ -3,8 +3,8 @@ extends Node
 ## Feeds the fielded character's cooldowns and energy to the action buttons, and shows
 ## only the ones the current device needs.
 
-@export var team: Team
-@export var devices: DeviceMonitor
+var team: Team
+var devices: DeviceMonitor
 @export var skill: ActionButton
 @export var ultimate: ActionButton
 ## Shown on touch only, since other devices have real buttons for them.

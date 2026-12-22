@@ -12,13 +12,11 @@ const REVIVE_DELAY := 1.5
 @export var rewards: RegimeRewards
 @export var spawner: EnemySpawner
 @export var camera: OrbitCamera
-@export var compass_widget: CompassWidget
-@export var menu: SandboxMenu
+@export var hud: Hud
 
 
 func _ready() -> void:
 	arena.watch(battle.compass)
-	compass_widget.watch(battle.compass, battle.rules.tuning)
 	team.setup(battle)
 	controller.setup(battle)
 	chain_attack.setup(battle)
@@ -27,11 +25,11 @@ func _ready() -> void:
 	team.assembled.connect(_follow_active)
 	team.swapped.connect(func(_from: Actor, _to: Actor) -> void: _follow_active())
 	team.wiped.connect(_on_team_wiped)
-	menu.team_chosen.connect(_field_team)
-	menu.spawn_requested.connect(_spawn)
-	menu.clear_requested.connect(spawner.clear)
-	menu.restore_requested.connect(team.restore)
-	spawner.count_changed.connect(menu.show_enemy_count)
+	hud.menu.team_chosen.connect(_field_team)
+	hud.menu.spawn_requested.connect(_spawn)
+	hud.menu.clear_requested.connect(spawner.clear)
+	hud.menu.restore_requested.connect(team.restore)
+	spawner.count_changed.connect(hud.menu.show_enemy_count)
 	_field_team(Roster.starting_team())
 	camera.snap_to(team.active.global_position, 0.0)
 	_spawn_opening_group()

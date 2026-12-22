@@ -2,8 +2,8 @@ class_name PartyPanel
 extends VBoxContainer
 ## The team's portraits.
 
-@export var team: Team
-@export var devices: DeviceMonitor
+var team: Team
+var devices: DeviceMonitor
 
 var _slots: Array[PartySlot] = []
 

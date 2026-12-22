@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/hud.gd" id="hud"]
+[ext_resource type="Script" path="res://src/ui/hud_visibility.gd" id="visibility"]
 [ext_resource type="Script" path="res://src/ui/overhead_layer.gd" id="overhead"]
 [ext_resource type="Script" path="res://src/ui/floating_text_layer.gd" id="floating"]
 [ext_resource type="Script" path="res://src/ui/compass_widget.gd" id="compass"]
@@ -19,15 +20,21 @@
 [ext_resource type="Script" path="res://src/ui/sandbox/codex_page.gd" id="codex"]
 [ext_resource type="Script" path="res://src/ui/sandbox/controls_page.gd" id="controls"]
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "game_layer", "touch_layer", "menu_button", "click_prompt", "side_feed")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area")]
 process_mode = 3
 script = ExtResource("hud")
 menu = NodePath("Menu")
-game_layer = NodePath("Game")
-touch_layer = NodePath("Game/Touch")
-menu_button = NodePath("Game/MenuButton")
-click_prompt = NodePath("Game/ClickPrompt")
-side_feed = NodePath("Game/Feed")
+visibility = NodePath("Visibility")
+overhead = NodePath("Game/Overhead")
+floating_text = NodePath("Game/Floating")
+announcer = NodePath("Game/Announcer")
+compass = NodePath("Game/Compass")
+party = NodePath("Game/Party")
+vitals = NodePath("Game/Vitals")
+feed = NodePath("Game/Feed")
+log_page = NodePath("Menu/Panel/Layout/Tabs/Reaction log")
+action_bar = NodePath("Game/ActionBar")
+look_area = NodePath("Game/Touch/Look")
 
 [node name="Game" type="Control" parent="."]
 process_mode = 1
@@ -274,3 +281,12 @@ script = ExtResource("codex")
 
 [node name="Controls" type="RichTextLabel" parent="Menu/Panel/Layout/Tabs"]
 script = ExtResource("controls")
+
+[node name="Visibility" type="Node" parent="." node_paths=PackedStringArray("menu", "game_layer", "touch_layer", "menu_button", "click_prompt", "side_feed")]
+script = ExtResource("visibility")
+menu = NodePath("../Menu")
+game_layer = NodePath("../Game")
+touch_layer = NodePath("../Game/Touch")
+menu_button = NodePath("../Game/MenuButton")
+click_prompt = NodePath("../Game/ClickPrompt")
+side_feed = NodePath("../Game/Feed")

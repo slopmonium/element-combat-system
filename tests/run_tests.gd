@@ -1,6 +1,7 @@
 extends SceneTree
 ## Headless test runner:
-##   godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd [-- name_filter]
+##   godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd [-- filter]
+## The filter is part of a test's label, such as "unit/", "test_compass" or one test's name.
 
 const FOLDERS: PackedStringArray = ["res://tests/unit", "res://tests/integration"]
 
@@ -22,7 +23,7 @@ func _run() -> void:
 			continue
 		for method in script.get_script_method_list():
 			var test_name: String = method.name
-			var label := "%s.%s" % [path.get_file().get_basename(), test_name]
+			var label := "%s.%s" % [path.trim_prefix("res://tests/").get_basename(), test_name]
 			if not test_name.begins_with("test_") or (filter and not label.contains(filter)):
 				continue
 			var test: TestCase = script.new()

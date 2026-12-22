@@ -17,13 +17,26 @@ func _ready() -> void:
 		button.button_pressed = emblem == current
 		button.custom_minimum_size = Vector2(92, 84)
 		button.pressed.connect(_choose.bind(emblem))
-		var icon := EmblemIcon.new(emblem, 40.0)
-		icon.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-		icon.position += Vector2(0, 8)
-		button.add_child(icon)
-		button.text = "\n\n" + EmblemCatalog.name_of(emblem)
-		button.add_theme_font_size_override(&"font_size", 17)
+		button.add_child(_face(emblem))
 		add_child(button)
+
+
+func _face(emblem: Emblem.Id) -> Control:
+	var face := VBoxContainer.new()
+	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	face.alignment = BoxContainer.ALIGNMENT_CENTER
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.add_theme_constant_override(&"separation", 2)
+	var icon := EmblemIcon.new(emblem, 40.0)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	face.add_child(icon)
+	var label := Label.new()
+	label.text = EmblemCatalog.name_of(emblem)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override(&"font", UiStyle.STRONG)
+	label.add_theme_font_size_override(&"font_size", 17)
+	face.add_child(label)
+	return face
 
 
 func _choose(emblem: Emblem.Id) -> void:

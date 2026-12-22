@@ -2,7 +2,7 @@ class_name LogPage
 extends ScrollContainer
 ## Every remembered reaction, newest first.
 
-@export var log: ReactionLog
+var log: ReactionLog
 
 var _rows := VBoxContainer.new()
 

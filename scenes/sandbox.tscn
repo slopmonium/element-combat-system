@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://src/sandbox/enemy_spawner.gd" id="spawner"]
 [ext_resource type="Script" path="res://src/sandbox/reaction_log.gd" id="log"]
 [ext_resource type="Script" path="res://src/camera/orbit_camera.gd" id="camera"]
+[ext_resource type="Script" path="res://src/camera/near_hider.gd" id="near"]
 [ext_resource type="Script" path="res://src/time/battle_clock.gd" id="clock"]
 [ext_resource type="Script" path="res://src/input/player_input.gd" id="input"]
 [ext_resource type="Script" path="res://src/input/look_input.gd" id="look"]
@@ -26,7 +27,7 @@
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
-[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "compass_widget", "menu")]
+[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "arena", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud")]
 script = ExtResource("sandbox")
 battle = NodePath("Battle")
 arena = NodePath("Arena")
@@ -36,8 +37,7 @@ chain_attack = NodePath("ChainAttack")
 rewards = NodePath("RegimeRewards")
 spawner = NodePath("Enemies")
 camera = NodePath("Camera")
-compass_widget = NodePath("Hud/Game/Compass")
-menu = NodePath("Hud/Menu")
+hud = NodePath("Hud")
 
 [node name="Input" type="Node" parent="."]
 process_mode = 3
@@ -108,6 +108,11 @@ fov = 62.0
 far = 90.0
 current = true
 
+[node name="NearHider" type="Node" parent="Camera" node_paths=PackedStringArray("battle", "lens")]
+script = ExtResource("near")
+battle = NodePath("../../Battle")
+lens = NodePath("../Lens")
+
 [node name="Effects" type="Node3D" parent="."]
 script = ExtResource("effects")
 
@@ -127,38 +132,11 @@ battle = NodePath("../../Battle")
 clock = NodePath("../../Clock")
 camera = NodePath("../../Camera")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("devices", "mouse", "player_input") instance=ExtResource("hud")]
+[node name="Hud" parent="." node_paths=PackedStringArray("battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
+battle = NodePath("../Battle")
+team = NodePath("../Team")
+reaction_log = NodePath("../ReactionLog")
 devices = NodePath("../Input/Devices")
+look = NodePath("../Input/Look")
 mouse = NodePath("../Input/Mouse")
 player_input = NodePath("../Input/Player")
-
-[node name="Overhead" parent="Hud/Game" index="0" node_paths=PackedStringArray("battle")]
-battle = NodePath("../../../Battle")
-
-[node name="Floating" parent="Hud/Game" index="1" node_paths=PackedStringArray("battle")]
-battle = NodePath("../../../Battle")
-
-[node name="Look" parent="Hud/Game/Touch" index="0" node_paths=PackedStringArray("look")]
-look = NodePath("../../../../Input/Look")
-
-[node name="Announcer" parent="Hud/Game" index="3" node_paths=PackedStringArray("battle")]
-battle = NodePath("../../../Battle")
-
-[node name="Party" parent="Hud/Game" index="5" node_paths=PackedStringArray("team", "devices")]
-team = NodePath("../../../Team")
-devices = NodePath("../../../Input/Devices")
-
-[node name="Vitals" parent="Hud/Game" index="6" node_paths=PackedStringArray("team")]
-team = NodePath("../../../Team")
-
-[node name="Feed" parent="Hud/Game" index="7" node_paths=PackedStringArray("log")]
-log = NodePath("../../../ReactionLog")
-
-[node name="ActionBar" parent="Hud/Game" index="13" node_paths=PackedStringArray("team", "devices")]
-team = NodePath("../../../Team")
-devices = NodePath("../../../Input/Devices")
-
-[node name="Reaction log" parent="Hud/Menu/Panel/Layout/Tabs" index="2" node_paths=PackedStringArray("log")]
-log = NodePath("../../../../../../ReactionLog")
-
-[editable path="Hud"]

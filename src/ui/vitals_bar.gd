@@ -2,7 +2,7 @@ class_name VitalsBar
 extends Control
 ## The fielded character's health, shield, mark and conditions.
 
-@export var team: Team
+var team: Team
 
 
 func _process(_delta: float) -> void:

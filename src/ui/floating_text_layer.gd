@@ -16,7 +16,7 @@ class Entry:
 
 const MAXIMUM := 48
 
-@export var battle: Battle
+var battle: Battle
 
 var _entries: Array[Entry] = []
 

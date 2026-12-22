@@ -7,16 +7,21 @@ extends Node
 signal capture_changed(captured: bool)
 
 const SENSITIVITY := 0.0024
+## Browsers can report one huge movement around the moment the cursor is captured.
+const SETTLE_TIME_MS := 150
+const LARGEST_STEP := 260.0
 
 @export var look: LookInput
 
 var _was_captured := false
+var _captured_at := 0
 
 
 func _process(_delta: float) -> void:
 	var captured := is_captured()
 	if captured != _was_captured:
 		_was_captured = captured
+		_captured_at = Time.get_ticks_msec()
 		if not captured:
 			Input.action_release(&"attack")
 		capture_changed.emit(captured)
@@ -34,9 +39,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.device == InputEvent.DEVICE_ID_EMULATION:
 		return
 	if event is InputEventMouseMotion and is_captured():
-		look.add((event as InputEventMouseMotion).screen_relative * SENSITIVITY)
+		_turn((event as InputEventMouseMotion).screen_relative)
 	elif event is InputEventMouseButton:
 		_on_button(event as InputEventMouseButton)
+
+
+func _turn(step: Vector2) -> void:
+	var settled := Time.get_ticks_msec() - _captured_at > SETTLE_TIME_MS
+	if settled and step.length() < LARGEST_STEP:
+		look.add(step * SENSITIVITY)
 
 
 func _on_button(event: InputEventMouseButton) -> void:

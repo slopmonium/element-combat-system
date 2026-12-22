@@ -1,0 +1,48 @@
+class_name Hud
+extends CanvasLayer
+## The interface's single way in. It takes what the widgets show and hands it to them, so
+## that no other scene has to reach inside this one.
+
+@export var battle: Battle
+@export var team: Team
+@export var reaction_log: ReactionLog
+@export var devices: DeviceMonitor
+@export var look: LookInput
+@export var mouse: MouseInput
+@export var player_input: PlayerInput
+
+@export_group("Widgets")
+@export var menu: SandboxMenu
+@export var visibility: HudVisibility
+@export var overhead: OverheadLayer
+@export var floating_text: FloatingTextLayer
+@export var announcer: RegimeAnnouncer
+@export var compass: CompassWidget
+@export var party: PartyPanel
+@export var vitals: VitalsBar
+@export var feed: ReactionFeed
+@export var log_page: LogPage
+@export var action_bar: ActionBar
+@export var look_area: LookArea
+
+
+## Entering the tree comes before the widgets' own _ready, where they start listening.
+func _enter_tree() -> void:
+	overhead.battle = battle
+	floating_text.battle = battle
+	announcer.battle = battle
+	party.team = team
+	party.devices = devices
+	vitals.team = team
+	action_bar.team = team
+	action_bar.devices = devices
+	feed.log = reaction_log
+	log_page.log = reaction_log
+	look_area.look = look
+	visibility.devices = devices
+	visibility.mouse = mouse
+	visibility.player_input = player_input
+
+
+func _ready() -> void:
+	compass.watch(battle.compass, battle.rules.tuning)

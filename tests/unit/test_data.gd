@@ -78,3 +78,11 @@ func _marks(ability: AbilityDefinition) -> bool:
 		if cue is FieldCue:
 			return (cue as FieldCue).field.hit.marks
 		return cue is ShootCue and (cue as ShootCue).projectile.hit.marks)
+
+
+## Exporting writes layout resets onto the children of an editable instance, so a scene that
+## works in the editor falls apart in the build. Give the inner scene's root exports instead.
+func test_no_scene_edits_the_inside_of_another() -> void:
+	for file in ResourceLoader.list_directory("res://scenes"):
+		var text := FileAccess.get_file_as_string("res://scenes/" + file)
+		check(not text.contains("[editable path="), "%s leaves its instances closed" % file)

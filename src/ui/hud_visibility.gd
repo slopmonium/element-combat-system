@@ -1,16 +1,17 @@
-class_name Hud
-extends CanvasLayer
+class_name HudVisibility
+extends Node
 ## Decides which parts of the interface show: menu or game, touch or not.
 
-@export var devices: DeviceMonitor
-@export var mouse: MouseInput
-@export var player_input: PlayerInput
 @export var menu: SandboxMenu
 @export var game_layer: Control
 @export var touch_layer: Control
 @export var menu_button: Button
 @export var click_prompt: Control
 @export var side_feed: Control
+
+var devices: DeviceMonitor
+var mouse: MouseInput
+var player_input: PlayerInput
 
 
 func _ready() -> void:

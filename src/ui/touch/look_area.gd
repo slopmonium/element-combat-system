@@ -4,7 +4,7 @@ extends Control
 
 const SENSITIVITY := 0.0052
 
-@export var look: LookInput
+var look: LookInput
 
 var _finger := -1
 
