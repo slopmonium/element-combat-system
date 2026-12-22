@@ -62,6 +62,8 @@ godot --headless --path . --export-release Web      # or Windows, or Linux. Need
 
 A web build has to be opened through a web server, for example `python3 -m http.server -d export/web`.
 
+On a phone, add the page to the home screen to play it as an app. It then covers the whole screen, and the interface stays clear of the notch and the home bar.
+
 ## Extending it
 
 Content is data. Files placed in these folders are picked up without code changes.

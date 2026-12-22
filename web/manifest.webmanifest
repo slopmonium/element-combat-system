@@ -1,0 +1,17 @@
+{
+	"name": "Element Combat System",
+	"short_name": "Elements",
+	"description": "An action combat demo where the elements are ideologies.",
+	"id": "./",
+	"start_url": "./",
+	"scope": "./",
+	"display": "fullscreen",
+	"display_override": ["fullscreen", "standalone"],
+	"orientation": "landscape",
+	"background_color": "#1a161e",
+	"theme_color": "#1a161e",
+	"icons": [
+		{ "src": "icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+		{ "src": "icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "maskable" }
+	]
+}

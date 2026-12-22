@@ -23,7 +23,7 @@ var cooldown_ratio := 0.0
 ## How charged it is. Below 1 it is not usable.
 var charge := 1.0
 
-var _finger := -1
+var _grip := TouchGrip.new()
 
 
 func _process(_delta: float) -> void:
@@ -34,11 +34,11 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or not event is InputEventScreenTouch:
 		return
 	var touch := event as InputEventScreenTouch
-	if touch.pressed and _finger < 0 and _is_inside(touch):
-		_finger = touch.index
+	if touch.pressed and not _grip.is_held and _is_inside(touch):
+		_grip.take(touch)
 		Input.action_press(action)
 		get_viewport().set_input_as_handled()
-	elif not touch.pressed and touch.index == _finger:
+	elif not touch.pressed and _grip.is_by(touch.index):
 		_release()
 		get_viewport().set_input_as_handled()
 
@@ -54,8 +54,8 @@ func _is_inside(touch: InputEventScreenTouch) -> bool:
 
 
 func _release() -> void:
-	if _finger >= 0:
-		_finger = -1
+	if _grip.is_held:
+		_grip.let_go()
 		Input.action_release(action)
 
 
@@ -80,7 +80,7 @@ func _draw() -> void:
 
 ## The one gold control: attacking is what you do most.
 func _draw_main(centre: Vector2, radius: float) -> void:
-	var pressed := _finger >= 0
+	var pressed := _grip.is_held
 	draw_circle(centre, radius, Color(Arcane.BACKGROUND, 0.5), true, -1.0, true)
 	draw_circle(centre, radius - 4.0, Color(Arcane.PRIMARY.darkened(0.15 if pressed else 0.0), 0.94), true, -1.0, true)
 	ArcanePaint.icon(self, Icons.ATTACK, centre, radius * 0.92, Arcane.PRIMARY_FOREGROUND)
@@ -88,7 +88,7 @@ func _draw_main(centre: Vector2, radius: float) -> void:
 
 func _draw_face(centre: Vector2, radius: float, usable: bool) -> void:
 	var tinted := symbol in [Symbol.SKILL, Symbol.ULTIMATE]
-	var strength := 0.24 if _finger >= 0 else (0.13 if usable and tinted else 0.0)
+	var strength := 0.24 if _grip.is_held else (0.13 if usable and tinted else 0.0)
 	draw_circle(centre, radius, Color(Arcane.CARD.lerp(accent, strength), 0.85), true, -1.0, true)
 	if charge < 1.0:
 		_draw_charge(centre, radius)

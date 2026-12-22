@@ -21,6 +21,8 @@
 [ext_resource type="Script" path="res://src/ui/sandbox/controls_page.gd" id="controls"]
 [ext_resource type="Script" path="res://src/ui/sandbox/graphics_page.gd" id="graphics"]
 [ext_resource type="Script" path="res://src/ui/frame_rate.gd" id="frame_rate"]
+[ext_resource type="Script" path="res://src/ui/safe_frame.gd" id="safe"]
+[ext_resource type="Script" path="res://src/ui/fitted_box.gd" id="fitted"]
 [ext_resource type="Script" path="res://src/ui/arcane/corner_frame.gd" id="corners"]
 [ext_resource type="Script" path="res://src/ui/arcane/ornament.gd" id="ornament"]
 [ext_resource type="Script" path="res://src/ui/arcane/key_cap.gd" id="key"]
@@ -39,15 +41,15 @@ visibility = NodePath("Visibility")
 overhead = NodePath("Game/Overhead")
 floating_text = NodePath("Game/Floating")
 announcer = NodePath("Game/Announcer")
-compass = NodePath("Game/Compass")
-party = NodePath("Game/Party")
-vitals = NodePath("Game/Vitals")
-feed = NodePath("Game/Feed")
-log_page = NodePath("Menu/Panel/Layout/Tabs/Reaction log")
-action_bar = NodePath("Game/ActionBar")
-look_area = NodePath("Game/Touch/Look")
-graphics_page = NodePath("Menu/Panel/Layout/Tabs/Graphics")
-frame_rate = NodePath("Game/FrameRate")
+compass = NodePath("Game/Frame/Compass")
+party = NodePath("Game/Frame/Party")
+vitals = NodePath("Game/Frame/Vitals")
+feed = NodePath("Game/Frame/Feed")
+log_page = NodePath("Menu/Frame/Window/Panel/Layout/Tabs/Reaction log")
+action_bar = NodePath("Game/Frame/ActionBar")
+look_area = NodePath("Game/Frame/Touch/Look")
+graphics_page = NodePath("Menu/Frame/Window/Panel/Layout/Tabs/Graphics")
+frame_rate = NodePath("Game/Frame/FrameRate")
 
 [node name="Game" type="Control" parent="."]
 process_mode = 1
@@ -70,20 +72,27 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("floating")
 
-[node name="Touch" type="Control" parent="Game"]
+[node name="Frame" type="Control" parent="Game"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Touch" type="Control" parent="Game/Frame"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Look" type="Control" parent="Game/Touch"]
+[node name="Look" type="Control" parent="Game/Frame/Touch"]
 anchor_left = 0.42
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("look")
 
-[node name="Stick" type="Control" parent="Game/Touch"]
+[node name="Stick" type="Control" parent="Game/Frame/Touch"]
 anchor_top = 0.2
 anchor_right = 0.42
 anchor_bottom = 1.0
@@ -97,7 +106,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("announcer")
 
-[node name="Compass" type="Control" parent="Game"]
+[node name="Compass" type="Control" parent="Game/Frame"]
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -58.0
@@ -107,7 +116,7 @@ offset_bottom = 124.0
 mouse_filter = 2
 script = ExtResource("compass")
 
-[node name="Party" type="VBoxContainer" parent="Game"]
+[node name="Party" type="VBoxContainer" parent="Game/Frame"]
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -210.0
@@ -118,7 +127,7 @@ theme_override_constants/separation = 6
 mouse_filter = 2
 script = ExtResource("party")
 
-[node name="Vitals" type="Control" parent="Game"]
+[node name="Vitals" type="Control" parent="Game/Frame"]
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -130,7 +139,7 @@ offset_bottom = -16.0
 mouse_filter = 2
 script = ExtResource("vitals")
 
-[node name="Feed" type="VBoxContainer" parent="Game"]
+[node name="Feed" type="VBoxContainer" parent="Game/Frame"]
 offset_left = 18.0
 offset_top = 72.0
 offset_right = 380.0
@@ -138,7 +147,7 @@ offset_bottom = 230.0
 mouse_filter = 2
 script = ExtResource("feed")
 
-[node name="Attack" type="Control" parent="Game"]
+[node name="Attack" type="Control" parent="Game/Frame"]
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -151,7 +160,7 @@ mouse_filter = 2
 script = ExtResource("button")
 action = &"attack"
 
-[node name="Jump" type="Control" parent="Game"]
+[node name="Jump" type="Control" parent="Game/Frame"]
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -165,7 +174,7 @@ script = ExtResource("button")
 action = &"jump"
 symbol = 2
 
-[node name="Dodge" type="Control" parent="Game"]
+[node name="Dodge" type="Control" parent="Game/Frame"]
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -179,7 +188,7 @@ script = ExtResource("button")
 action = &"dodge"
 symbol = 1
 
-[node name="Skill" type="Control" parent="Game"]
+[node name="Skill" type="Control" parent="Game/Frame"]
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -193,7 +202,7 @@ script = ExtResource("button")
 action = &"skill"
 symbol = 3
 
-[node name="Ultimate" type="Control" parent="Game"]
+[node name="Ultimate" type="Control" parent="Game/Frame"]
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -207,13 +216,13 @@ script = ExtResource("button")
 action = &"ultimate"
 symbol = 4
 
-[node name="ActionBar" type="Node" parent="Game" node_paths=PackedStringArray("skill", "ultimate", "touch_only")]
+[node name="ActionBar" type="Node" parent="Game/Frame" node_paths=PackedStringArray("skill", "ultimate", "touch_only")]
 script = ExtResource("bar")
 skill = NodePath("../Skill")
 ultimate = NodePath("../Ultimate")
 touch_only = [NodePath("../Attack"), NodePath("../Jump"), NodePath("../Dodge")]
 
-[node name="MenuButton" type="Button" parent="Game"]
+[node name="MenuButton" type="Button" parent="Game/Frame"]
 offset_left = 16.0
 offset_top = 14.0
 offset_right = 156.0
@@ -223,7 +232,7 @@ text = "Menu"
 icon = ExtResource("menu_icon")
 alignment = 0
 
-[node name="Key" type="Control" parent="Game/MenuButton"]
+[node name="Key" type="Control" parent="Game/Frame/MenuButton"]
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -231,7 +240,7 @@ offset_left = -56.0
 offset_right = -8.0
 script = ExtResource("key")
 
-[node name="FrameRate" type="Label" parent="Game"]
+[node name="FrameRate" type="Label" parent="Game/Frame"]
 offset_left = 170.0
 offset_top = 24.0
 offset_right = 330.0
@@ -241,7 +250,7 @@ theme_override_colors/font_outline_color = Color(0.055, 0.051, 0.071, 0.9)
 theme_override_constants/outline_size = 5
 script = ExtResource("frame_rate")
 
-[node name="ClickPrompt" type="Label" parent="Game"]
+[node name="ClickPrompt" type="Label" parent="Game/Frame"]
 anchor_left = 0.5
 anchor_top = 0.78
 anchor_right = 0.5
@@ -263,10 +272,10 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("menu")
-tabs = NodePath("Panel/Layout/Tabs")
-enemy_page = NodePath("Panel/Layout/Tabs/Enemies")
-team_page = NodePath("Panel/Layout/Tabs/Team")
-resume_button = NodePath("Panel/Layout/Bar/Resume")
+tabs = NodePath("Frame/Window/Panel/Layout/Tabs")
+enemy_page = NodePath("Frame/Window/Panel/Layout/Tabs/Enemies")
+team_page = NodePath("Frame/Window/Panel/Layout/Tabs/Team")
+resume_button = NodePath("Frame/Window/Panel/Layout/Bar/Resume")
 
 [node name="Shade" type="ColorRect" parent="Menu"]
 anchors_preset = 15
@@ -275,82 +284,83 @@ anchor_bottom = 1.0
 material = SubResource("starfield")
 color = Color(0.055, 0.051, 0.071, 0.78)
 
-[node name="Panel" type="PanelContainer" parent="Menu"]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -500.0
-offset_top = -290.0
-offset_right = 500.0
-offset_bottom = 290.0
+[node name="Frame" type="Control" parent="Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
 
-[node name="Layout" type="VBoxContainer" parent="Menu/Panel"]
+[node name="Window" type="Control" parent="Menu/Frame"]
+mouse_filter = 2
+script = ExtResource("fitted")
+
+[node name="Panel" type="PanelContainer" parent="Menu/Frame/Window"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Layout" type="VBoxContainer" parent="Menu/Frame/Window/Panel"]
 theme_override_constants/separation = 12
 
-[node name="Bar" type="HBoxContainer" parent="Menu/Panel/Layout"]
+[node name="Bar" type="HBoxContainer" parent="Menu/Frame/Window/Panel/Layout"]
 
-[node name="Titles" type="VBoxContainer" parent="Menu/Panel/Layout/Bar"]
+[node name="Titles" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Bar"]
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
-[node name="Eyebrow" type="Label" parent="Menu/Panel/Layout/Bar/Titles"]
+[node name="Eyebrow" type="Label" parent="Menu/Frame/Window/Panel/Layout/Bar/Titles"]
 theme_type_variation = &"Eyebrow"
 text = "SANDBOX"
 
-[node name="Title" type="Label" parent="Menu/Panel/Layout/Bar/Titles"]
+[node name="Title" type="Label" parent="Menu/Frame/Window/Panel/Layout/Bar/Titles"]
 theme_type_variation = &"Title"
 text = "Training ground"
 
-[node name="Resume" type="Button" parent="Menu/Panel/Layout/Bar"]
+[node name="Resume" type="Button" parent="Menu/Frame/Window/Panel/Layout/Bar"]
 custom_minimum_size = Vector2(0, 44)
 size_flags_vertical = 4
 theme_type_variation = &"PrimaryButton"
 text = "Resume"
 icon = ExtResource("play_icon")
 
-[node name="Ornament" type="Control" parent="Menu/Panel/Layout"]
+[node name="Ornament" type="Control" parent="Menu/Frame/Window/Panel/Layout"]
 script = ExtResource("ornament")
 
-[node name="Tabs" type="TabContainer" parent="Menu/Panel/Layout"]
+[node name="Tabs" type="TabContainer" parent="Menu/Frame/Window/Panel/Layout"]
 size_flags_vertical = 3
 current_tab = 0
 
-[node name="Enemies" type="VBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+[node name="Enemies" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("enemies")
 
-[node name="Team" type="VBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+[node name="Team" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("team")
 
-[node name="Reaction log" type="ScrollContainer" parent="Menu/Panel/Layout/Tabs"]
+[node name="Reaction log" type="ScrollContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("log")
 
-[node name="Codex" type="HBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+[node name="Codex" type="HBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("codex")
 
-[node name="Controls" type="RichTextLabel" parent="Menu/Panel/Layout/Tabs"]
+[node name="Controls" type="RichTextLabel" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("controls")
 
-[node name="Graphics" type="VBoxContainer" parent="Menu/Panel/Layout/Tabs"]
+[node name="Graphics" type="VBoxContainer" parent="Menu/Frame/Window/Panel/Layout/Tabs"]
 script = ExtResource("graphics")
 
-[node name="Corners" type="Control" parent="Menu"]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -500.0
-offset_top = -290.0
-offset_right = 500.0
-offset_bottom = 290.0
+[node name="Corners" type="Control" parent="Menu/Frame/Window"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 script = ExtResource("corners")
 
 [node name="Visibility" type="Node" parent="." node_paths=PackedStringArray("menu", "game_layer", "touch_layer", "menu_button", "menu_key", "click_prompt", "side_feed")]
 script = ExtResource("visibility")
 menu = NodePath("../Menu")
 game_layer = NodePath("../Game")
-touch_layer = NodePath("../Game/Touch")
-menu_button = NodePath("../Game/MenuButton")
-menu_key = NodePath("../Game/MenuButton/Key")
-click_prompt = NodePath("../Game/ClickPrompt")
-side_feed = NodePath("../Game/Feed")
+touch_layer = NodePath("../Game/Frame/Touch")
+menu_button = NodePath("../Game/Frame/MenuButton")
+menu_key = NodePath("../Game/Frame/MenuButton/Key")
+click_prompt = NodePath("../Game/Frame/ClickPrompt")
+side_feed = NodePath("../Game/Frame/Feed")

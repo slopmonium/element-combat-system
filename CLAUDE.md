@@ -8,6 +8,7 @@ Godot 4.8, typed GDScript. Desktop builds use the Forward+ renderer, the single-
 godot --headless --path . --import      # after adding or renaming files, or class_name errors appear
 godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd -- [filter]   # "unit/", "test_compass", one test's name
 godot --headless --path . --export-release Web    # writes export/web. Also Windows and Linux
+cp web/manifest.webmanifest web/icon.svg export/web/    # makes the web export installable
 godot --path . --rendering-method gl_compatibility    # see the browser's picture without a browser
 ```
 
@@ -41,4 +42,7 @@ Dependencies point downward only.
 - In `light()`, `return` is not allowed. A uniform must not share a name with a local of `toon.gdshaderinc`, or Forward+ fails to compile it.
 - The web engine lacks some classes, such as `RenderingDevice`. Naming one in a script breaks the web build while every test passes.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
+- Never use `relative` of a touch drag: on the web it is wrong while several fingers are down. A control that follows a finger holds a `TouchGrip`.
+- Widgets belong in a `SafeFrame`, which keeps clear of notches. Only what should reach the screen's edges or is placed by world position stays outside of it.
+- `web/` holds what makes the page an installable app. The build copies it next to the export. There is no service worker on purpose: it would keep serving old versions.
 - After changing the interface or input, check an exported build in a browser, not just the tests.

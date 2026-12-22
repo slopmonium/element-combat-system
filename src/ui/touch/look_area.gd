@@ -1,12 +1,12 @@
 class_name LookArea
 extends Control
-## Dragging here turns the camera.
+## Dragging here turns the camera. It reaches to the edges of the screen, past its own.
 
 const SENSITIVITY := 0.0052
 
 var look: LookInput
 
-var _finger := -1
+var _grip := TouchGrip.new()
 
 
 ## Touches must stay unhandled by the interface to arrive here.
@@ -19,14 +19,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
-		if touch.pressed and _finger < 0 and Rect2(Vector2.ZERO, size).has_point(make_input_local(touch).position):
-			_finger = touch.index
-		elif not touch.pressed and touch.index == _finger:
-			_finger = -1
-	elif event is InputEventScreenDrag and (event as InputEventScreenDrag).index == _finger:
-		look.add((event as InputEventScreenDrag).relative * SENSITIVITY)
+		if touch.pressed and not _grip.is_held and make_input_local(touch).position.x >= 0.0:
+			_grip.take(touch)
+		elif not touch.pressed and _grip.is_by(touch.index):
+			_grip.let_go()
+	elif event is InputEventScreenDrag and _grip.is_by((event as InputEventScreenDrag).index):
+		look.add(_grip.follow(event as InputEventScreenDrag) * SENSITIVITY)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
-		_finger = -1
+		_grip.let_go()
