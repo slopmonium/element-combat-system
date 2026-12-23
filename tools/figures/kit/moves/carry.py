@@ -1,7 +1,7 @@
 """Turns neutral moves into actions for the controls, one for each move.
 
 Blows become pose markers named "blow". The ground covered by a walk or run cycle is kept in
-the action's property "stride", in metres, and "loop" says whether it repeats."""
+the action's property "stride", in metres, "planted" the frames in which a weapon rests on the ground, and "loop" says whether it repeats."""
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
@@ -37,6 +37,8 @@ def carry(rig, moves, follow_ups=None, clear=True):
         action["loop"] = move["loop"]
         if "stride" in move:
             action["stride"] = move["stride"]
+        if "planted" in move:
+            action["planted"] = [end for ends in move["planted"] for end in ends]
         for frame in move["blows"]:
             action.pose_markers.new(BLOW).frame = frame
         frames = move["frames"] if len(move["frames"]) > 1 else move["frames"] * 2
