@@ -25,6 +25,10 @@ func move(shoulders: Transform3D, outward: PackedVector3Array) -> void:
 			_concerned.append(out.dot(_back) > BEHIND)
 
 
+func concerns(column: int) -> bool:
+	return _concerned[column]
+
+
 func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
 	if not _concerned[column]:
 		return Vector3.ZERO

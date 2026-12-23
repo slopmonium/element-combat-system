@@ -3,7 +3,7 @@ extends RefCounted
 ## Cloth as a net of points: columns that hang from pinned places, side by side. It knows nothing
 ## of skeletons. Points are numbered column by column, each from its pinned place down.
 
-const ROUNDS := 3
+const ROUNDS := 2
 ## In one step no point gets faster than this.
 const FASTEST := 14.0
 ## How much of a gap between two columns closes in a round.
@@ -113,28 +113,32 @@ func _keep_gaps() -> void:
 			points[other] -= off
 
 
-## Looks at the points, and between them too, as a knee may be there.
+## Looks at the points, and between them too, as a knee may be there. Not just below the pinned
+## ones: those are inside the body, and cloth would stand out in a bulge to keep clear of it.
 func _lie_on(layers: Array[DrapeLayer]) -> void:
 	var thickness := _fabric.thickness
 	var linked := _fabric.widest > 0.0
-	for point in points.size():
-		if point % size == 0:
-			continue
-		var column := point / size
-		var pinned := point % size == 1
+	for column in columns:
+		var first := column * size
+		var other := (column + 1) % columns * size - first
+		var has_other := linked and (_closed or column < columns - 1)
 		for layer in layers:
-			_push(point, layer.way_out(points[point], column, thickness))
-			var off := layer.way_out((points[point] + points[point - 1]) * 0.5, column, thickness)
-			if off != Vector3.ZERO:
-				_push(point, off * (2.0 if pinned else 1.0))
-				if not pinned:
-					_push(point - 1, off)
-			if linked and (_closed or column < columns - 1):
-				var other := _next_to(point)
-				off = layer.way_out((points[point] + points[other]) * 0.5, column, thickness)
-				if off != Vector3.ZERO:
+			if not layer.concerns(column):
+				continue
+			for point in range(first + 1, first + size):
+				var off := layer.way_out(points[point], column, thickness)
+				if off:
 					_push(point, off)
-					_push(other, off)
+				if point > first + 1:
+					off = layer.way_out((points[point] + points[point - 1]) * 0.5, column, thickness)
+					if off:
+						_push(point, off)
+						_push(point - 1, off)
+				if has_other:
+					off = layer.way_out((points[point] + points[point + other]) * 0.5, column, thickness)
+					if off:
+						_push(point, off)
+						_push(point + other, off)
 
 
 func _push(point: int, off: Vector3) -> void:

@@ -128,31 +128,69 @@ func test_what_floats_goes_straight_between_two_poses() -> void:
 	check(held.away.is_empty(), "blending changes neither pose")
 
 
-## The legs come through a skirt where its joints are closer to the body than they are.
-func test_a_skirt_makes_room_for_the_legs() -> void:
+## A knee inside the skirt has cloth further out than itself, wherever a column hangs beside it.
+func test_a_skirt_falls_over_the_knees() -> void:
 	var visual := _visual_of(load("res://data/characters/isolde.tres"))
 	tree.root.add_child(visual)
 	var skeleton := visual._skeleton
-	var room: LegRoom = skeleton.find_children("*", "LegRoom", true, false)[0]
+	var skirt := _drape_of(visual, &"skirt")
 	var deepest := [0.0]
-	room.modification_processed.connect(func() -> void:
-		var hips := skeleton.get_bone_global_pose(skeleton.find_bone(JointTree.HIPS))
-		for side in ["l", "r"]:
-			var knee := skeleton.get_bone_global_pose(skeleton.find_bone("shin_" + side)).origin
-			for column in room._columns:
-				var end := skeleton.get_bone_global_pose(column.bones[1]) * column.ends[1]
-				var out := room._upright.basis.inverse() * column.out
-				out = hips.basis * out
-				var beside := (knee - end).slide(out).slide(Vector3.UP).length()
-				if beside < 0.03 and absf(knee.y - end.y) < 0.05:
-					deepest[0] = maxf(deepest[0], (knee - end).dot(out)))
-	for title: StringName in [&"revelation", &"redaction", &"book_parry"]:
-		visual.play_action(title, 1.0, [0.4])
-		for frame in 60:
-			await tree.process_frame
-		visual.stop_action()
+	skirt.modification_processed.connect(func() -> void:
+		var hips := skeleton.get_bone_global_pose(skeleton.find_bone(JointTree.HIPS)).origin
+		for joint in ["shin_l", "shin_r"]:
+			var knee := skeleton.get_bone_global_pose(skeleton.find_bone(joint)).origin
+			var out := ((knee - hips) * Vector3(1, 0, 1)).normalized()
+			for point in skirt.weave.points:
+				var gap := point - knee
+				if gap.dot(out) > -0.15 and gap.slide(out).length() < 0.06:
+					deepest[0] = maxf(deepest[0], -gap.dot(out)))
+	for title: StringName in [&"citation", &"appendix", &"revelation", &"redaction", &"book_parry"]:
+		await _play(visual, title)
 	check(deepest[0] < 0.02, "a knee is %.2f m outside the skirt" % deepest[0])
 	visual.free()
+
+
+func test_a_skirt_does_not_bulge_at_the_hips() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	for frame in 90:
+		await tree.process_frame
+	var weave := _drape_of(visual, &"skirt").weave
+	var hips := visual._skeleton.get_bone_global_pose(visual._skeleton.find_bone(JointTree.HIPS)).origin
+	for column in weave.columns:
+		var upper := weave.points[column * weave.size + 1] - hips
+		var lower := weave.points[column * weave.size + 2] - hips
+		check(Vector2(upper.x, upper.z).length() < Vector2(lower.x, lower.z).length() + 0.015, "column %d gets wider from the waist down" % column)
+	visual.free()
+
+
+func test_long_hair_stays_over_the_mantle() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	var hair := _drape_of(visual, &"hair")
+	var worst := [0.0]
+	hair.modification_processed.connect(func() -> void:
+		for point in hair.weave.points.size():
+			if point % hair.weave.size:
+				worst[0] = maxf(worst[0], hair._under.way_out(hair.weave.points[point], point / hair.weave.size, 0.0).length()))
+	for title: StringName in [&"citation", &"footnote", &"appendix", &"dodge"]:
+		await _play(visual, title)
+	check(worst[0] < 0.03, "hair is %.2f m inside the mantle" % worst[0])
+	visual.free()
+
+
+func _drape_of(visual: SculptedVisual, title: StringName) -> SculptedDrape:
+	for drape: SculptedDrape in visual._skeleton.find_children("*", "SculptedDrape", true, false):
+		if drape._fabric.title == title:
+			return drape
+	return null
+
+
+func _play(visual: SculptedVisual, title: StringName) -> void:
+	visual.play_action(title, 1.0, [0.4])
+	for frame in 60:
+		await tree.process_frame
+	visual.stop_action()
 
 
 func test_feet_stay_planted_when_the_body_gives_way() -> void:

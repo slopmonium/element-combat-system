@@ -49,6 +49,10 @@ func move(from: Vector3, to: Vector3, outward: PackedVector3Array, up: Vector3) 
 		_sides[column] = (out + up * rising).slide(along).normalized() if concerned else Vector3.ZERO
 
 
+func concerns(column: int) -> bool:
+	return _sides[column] != Vector3.ZERO
+
+
 func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
 	var side := _sides[column]
 	if side == Vector3.ZERO:

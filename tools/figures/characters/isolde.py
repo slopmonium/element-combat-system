@@ -92,10 +92,10 @@ def pieces():
         *head.neck(), *_hair(), *hands.open_hands(B),
         *legs.stockings(B, (-0.265, "stocking", "trim"), thigh=0.5), *legs.heels(B, stuff="under"),
         *robes.worn(surface, pattern), Piece(bits, "torso", SPINE), *robes.collar(), *cloth.sash(B, "accent", out=0.009), Piece(belt, "hips", SPINE),
-        *armour.sleeves(B), *robes.wide_sleeves(B, inside="pale"),
+        *armour.sleeves(B, shoulder=0.72), *robes.wide_sleeves(B, inside="pale"),
         *robes.gown(B, SKIRT, lambda d: _hem(d), start=180, end=540, band="accent", flare=FLARE, out=0.007),
         *robes.gown(B, SKIRT, lambda d: _hem(d) - 0.075, start=180, end=540, stuff="pale", inside="pale", flare=FLARE, out=-0.009),
-        *robes.mantle(B, MANTLE, lambda d: 0.17 - 0.11 * (0.5 - 0.5 * np.cos(np.radians(d))) - 0.05 * np.cos(np.radians(d - 270)), start=lambda v: 5 + 26 * v**1.4, end=lambda v: 355 - 22 * v**1.4, emblem=EYE, out=0.008),
+        *robes.mantle(B, MANTLE, lambda d: 0.17 - 0.11 * (0.5 - 0.5 * np.cos(np.radians(d))) - 0.05 * np.cos(np.radians(d - 270)), start=lambda v: 5 + 26 * v**1.4, end=lambda v: 355 - 22 * v**1.4, inside="cloth", emblem=EYE, out=0.008),
         *robes.brooch((0, 0.452, -0.092), 0.022, 0.10), *books.tome(),
     ]
 

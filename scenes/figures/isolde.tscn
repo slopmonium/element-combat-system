@@ -29,11 +29,12 @@ lies_on = Array[StringName]([&"chest"])
 [sub_resource type="Resource" id="hair"]
 script = ExtResource("3_fabric")
 title = &"hair"
-hold_top = 120.0
-hold_hem = 14.0
-drag = 4.0
-carried = 0.6
-thickness = 0.02
+hold_top = 130.0
+hold_hem = 30.0
+drag = 6.0
+carried = 0.8
+steepest = -0.15
+thickness = 0.03
 lies_on = Array[StringName]([&"chest", &"seat", &"back"])
 deepest = 0.5
 spread = 0.1
