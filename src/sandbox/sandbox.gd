@@ -60,7 +60,7 @@ func _ready() -> void:
 ## What is worth doing behind a loading screen. Call it before the scene is first drawn, which
 ## would otherwise prepare every shader at once.
 func preparations() -> Array[LoadingStep]:
-	return Unveiling.steps(self, Journey.destination().caption) + Rehearsal.steps(camera, EffectSamples.all(sparks.detail)) + SamplePreparer.steps(sound.all_streams() + place.streams())
+	return Unveiling.steps(self, Journey.destination().caption) + Rehearsal.steps(camera, EffectSamples.all(sparks.detail)) + Rehearsal.overlay_steps(self, EffectSamples.overlays()) + SamplePreparer.steps(sound.all_streams() + place.streams())
 
 
 ## Builds every figure while loading, so that nobody's arrival costs a frame.

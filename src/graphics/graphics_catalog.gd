@@ -37,6 +37,7 @@ static func display_options(windowed: bool) -> Array[GraphicsOption]:
 		GraphicsOption.new(&"frame_limit", "Frame limit", "Saves power and heat.")
 			.offer("30", 30).offer("60", 60).offer("120", 120, windowed).offer("144", 144, windowed).offer("None", 0),
 		GraphicsOption.new(&"adaptive", "Adapt to frame rate", "Gives up detail when frames run slow.").offer("Off", false).offer("On", true),
+		GraphicsOption.new(&"burst_camera", "Burst camera", "Films ultimates from close by. Off leaves the view to you.").offer("Off", false).offer("On", true),
 		GraphicsOption.new(&"show_frame_rate", "Frame rate counter", "").offer("Off", false).offer("On", true),
 	]
 	return options.filter(func(option: GraphicsOption) -> bool: return not option.is_moot())

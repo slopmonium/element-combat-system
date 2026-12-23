@@ -32,7 +32,7 @@ func _on_joined(combatant: Combatant) -> void:
 	if actor == null or combatant.faction != Faction.Id.PLAYER:
 		return
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
-		if use.ability.energy_cost > 0.0:
+		if use.ability.energy_cost > 0.0 and not BurstCatalog.of(use.ability):
 			camera.punch(0.22))
 
 

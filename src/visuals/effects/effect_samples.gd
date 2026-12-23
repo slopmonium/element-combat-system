@@ -8,7 +8,7 @@ const MOMENT := 0.1
 
 static func all(detail: GraphicsQuality.Effects) -> Array[GeometryInstance3D]:
 	var samples: Array[GeometryInstance3D] = []
-	for material in EffectFactory.materials() + ProjectileLook.materials() + FieldLook.materials():
+	for material in EffectFactory.materials() + ProjectileLook.materials() + FieldLook.materials() + VerdictShow.materials() + RedactionShow.materials():
 		samples.append(_patch(material))
 	if detail != GraphicsQuality.Effects.SIMPLE:
 		for burst: ParticleBurst in [ParticleBurst.sparks(Color.WHITE, 1, 1.0), ParticleBurst.embers(Color.WHITE, 1, 1.0), ParticleBurst.dust(1, 1.0)]:
@@ -16,6 +16,11 @@ static func all(detail: GraphicsQuality.Effects) -> Array[GeometryInstance3D]:
 			burst.emitting = true
 			samples.append(burst)
 	return samples
+
+
+## Those that are laid over the finished picture.
+static func overlays() -> Array[Material]:
+	return [InkWash.paint()]
 
 
 static func of_shaders(shaders: Array[Shader]) -> Array[Material]:

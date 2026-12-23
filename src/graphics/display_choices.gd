@@ -9,3 +9,5 @@ extends Resource
 ## Lets the QualityGovernor give up detail when frames run slow.
 @export var adaptive := true
 @export var show_frame_rate := false
+## Films ultimates from close by. Some people feel sick when the view moves by itself.
+@export var burst_camera := true

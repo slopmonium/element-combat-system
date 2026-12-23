@@ -59,8 +59,9 @@ func test_a_limb_pushes_cloth_only_to_its_own_side() -> void:
 func test_what_hangs_down_the_back_stays_there() -> void:
 	var back := BackLayer.new()
 	back.move(Transform3D(Basis.IDENTITY, Vector3(0, 1.4, 0)), [Vector3.FORWARD, Vector3.BACK])
-	check(back.way_out(Vector3(0, 1.0, 0.1), 0, 0.02).is_equal_approx(Vector3(0, 0, -0.12)), "hair from the back returns to it")
-	check(back.way_out(Vector3(0, 1.0, 0.1), 1, 0.02) == Vector3.ZERO, "a lock at the front stays in front")
+	check(back.way_out(Vector3(0, 1.2, 0.1), 0, 0.02).is_equal_approx(Vector3(0, 0, -0.12)), "hair from the back returns to it")
+	check(back.way_out(Vector3(0, 1.2, 0.1), 1, 0.02) == Vector3.ZERO, "a lock at the front stays in front")
+	check(back.way_out(Vector3(0, 0.9, 0.1), 0, 0.02) == Vector3.ZERO, "below the back it falls freely")
 	check(back.way_out(Vector3(0, 1.6, 0.1), 0, 0.02) == Vector3.ZERO, "over the shoulders nothing holds it")
 
 

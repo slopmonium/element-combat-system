@@ -23,6 +23,29 @@ static func steps(stage: Node3D, samples: Array[GeometryInstance3D]) -> Array[Lo
 	return result
 
 
+## The same for what is laid over the finished picture. A dot of it is enough.
+static func overlay_steps(stage: Node, materials: Array[Material]) -> Array[LoadingStep]:
+	var shown: Array[Node] = []
+	var result: Array[LoadingStep] = []
+	for material in materials:
+		result.append(LoadingStep.new(CAPTION, func() -> void: shown.append(_lay_over(stage, material)), COST, true))
+	result.append(LoadingStep.new(CAPTION, func() -> void:
+		for layer in shown:
+			layer.queue_free()))
+	return result
+
+
+static func _lay_over(stage: Node, material: Material) -> CanvasLayer:
+	var dot := ColorRect.new()
+	dot.size = Vector2.ONE * 2.0
+	dot.material = material
+	var layer := CanvasLayer.new()
+	layer.layer = 0
+	layer.add_child(dot)
+	stage.add_child(layer)
+	return layer
+
+
 static func _show(stage: Node3D, sample: GeometryInstance3D) -> void:
 	sample.position = AHEAD
 	sample.scale = Vector3.ONE * TINY

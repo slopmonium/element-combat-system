@@ -55,6 +55,12 @@ func moves() -> SculptedMoves:
 	return SculptedMoves.of(model, _swinging(), even_weapon)
 
 
+func joint(title: StringName) -> Transform3D:
+	if not _moves.joints.names.has(title):
+		return super(title)
+	return global_transform * _body.transform * _moves.joints.place_of(_shown as JointPose, title)
+
+
 func _drape_over(skeleton: Skeleton3D) -> void:
 	var layers: Dictionary[StringName, SculptedDrape] = {}
 	for fabric in drapes:

@@ -13,6 +13,7 @@ extends CanvasLayer
 @export var graphics: GraphicsSettings
 @export var volume: VolumeSettings
 @export var attention: Attention
+@export var scenes: SceneCamera
 
 @export_group("Widgets")
 @export var menu: SandboxMenu
@@ -35,6 +36,7 @@ extends CanvasLayer
 @export var quiet: QuietParts
 ## The wheel of ideologies, which means nothing to wild creatures.
 @export var wheel: QuietParts
+@export var curtain: SceneCurtain
 
 
 ## Entering the tree comes before the widgets' own _ready, where they start listening.
@@ -58,6 +60,7 @@ func _enter_tree() -> void:
 	words.attention = attention
 	quiet.watch.battle = battle
 	wheel.watch.battle = battle
+	curtain.scenes = scenes
 	visibility.devices = devices
 	visibility.mouse = mouse
 	visibility.player_input = player_input
