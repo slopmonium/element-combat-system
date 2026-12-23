@@ -110,15 +110,24 @@ What hangs loose is listed in `sway_plan.gd`, with its stiffness, weight and dra
 Verity is modelled and animated in Blender, and the others will follow. `art/figures/verity.blend` is the source: her body, her skeleton, controls to pose her with, and one action for each move. Open it in Blender 4.0 or newer, and after changing something write it out for the game:
 
 ```sh
-blender -b art/figures/verity.blend -P tools/figures/export.py -- assets/figures/verity.glb
+python3 tools/figures/figure.py export verity    # --help lists everything else it can do
 godot --headless --path . --import
 ```
 
 - **Moves** are named after the `animation` of the ability that uses them, besides `ready`, `walk`, `run`, `fall`, `dazed`, `climb` and `defeat`. A marker named `blow` says when a blow lands. The game plays a move so that its blows fall on the ability's cues, and reads the trace of a blow from the weapon's path. A walk or run carries the ground it covers as its `stride`, so that feet do not slide.
 - **Cloth and hair** have joints in Blender, but nobody animates them: they swing by themselves in the game. How stiff or heavy they are, and what they cannot pass through, is set in `scenes/figures/verity.tscn`.
-- **Three tools help with moves.** `touch.py` tells where parts go through each other, `untangle.py` moves them apart with the smallest change that works, and `roll.py` keeps the weapon from spinning in the hand and turns its edge into the blow. Each says at its top how to run it.
-- **The body** is still described by `tools/figures/verity.py`. `remodel.py` builds it again from there and keeps the moves. Once someone has sculpted on the model by hand, only the `.blend` knows how it looks, and that tool must not be used on it any more.
-- **A new character** gets its first file from `start.py`, with a script like `verity.py` that describes it and with the moves of a built-in figure. From then on the `.blend` is what counts.
+- **Tools help with moves.** `figure.py touch` tells where parts go through each other, `untangle` moves them apart with the smallest change that works, and `roll` keeps the weapon from spinning in the hand and turns its edge into the blow. `look`, `sheet` and `film` make pictures. `characters/verity_moves.py` holds the moves that are described by key poses, and `pose` makes them.
+- **The body** is described by `tools/figures/characters/verity.py`. `remodel` builds it again from there and keeps the moves. Once someone has sculpted on the model by hand, only the `.blend` knows how it looks, and that command must not be used on it any more.
+- **A built-in figure** becomes a Blender character in four steps:
+
+```sh
+xvfb-run -a godot --path . --rendering-method gl_compatibility --audio-driver Dummy --script res://tools/figures/read_look.gd -- res://data/characters/wren.tres /tmp/wren
+godot --headless --path . --script res://tools/figures/read_moves.gd -- res://data/characters/wren.tres /tmp/wren.json
+cp /tmp/wren/wren.py tools/figures/characters/
+python3 tools/figures/figure.py start wren --moves /tmp/wren.json
+```
+
+Its colours, proportions and moves are then right. Hair and outfit have to be modelled, in its script or by hand. `tools/figures/kit` comes from the `blender-characters` skill in [agent-tools](https://github.com/slopmonium/agent-tools), which also explains how to go on. Change the kit there, not here.
 
 ### Using another model
 

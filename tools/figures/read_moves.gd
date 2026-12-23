@@ -3,8 +3,8 @@ extends SceneTree
 ##   godot --headless --path . --script res://tools/figures/read_moves.gd -- res://data/characters/verity.tres moves.json
 ##
 ## Every move is read as its first ability plays it, 60 frames a second, with each blow moved
-## to the nearest whole frame. Places are the figure's own, facing -Z: position, then the turn
-## from rest as a quaternion. A stride is the ground covered by one walk or run cycle.
+## to the nearest whole frame. The file is what kit/moves/neutral.py describes: places are the
+## figure's own, facing -Z, as a position and the turn from rest as a quaternion.
 
 const RATE := 60
 const RUNNING_SPEED := 5.5
@@ -36,7 +36,9 @@ func _read() -> void:
 			moves[ability.animation] = _played(PoseLibrary.find(ability.animation, look.weapon), ability.duration, cues)
 	for title in EXTRAS:
 		moves[title] = _played(PoseLibrary.find(title, look.weapon), EXTRAS[title], [])
-	FileAccess.open(arguments[1], FileAccess.WRITE).store_string(JSON.stringify(moves))
+	# The built-in figure changes its size as a whole, after it is posed.
+	var written := { "fps": RATE, "body": { "bulk": look.bulk }, "moves": moves }
+	FileAccess.open(arguments[1], FileAccess.WRITE).store_string(JSON.stringify(written))
 	for title: String in moves:
 		print(title, " ", moves[title].frames.size(), " frames, blows at ", moves[title].blows)
 	_rig.free()
@@ -90,7 +92,7 @@ func _steps(stance: Stance, speed: float, stride: float) -> Dictionary:
 
 
 func _dazed(stance: Stance) -> Dictionary:
-	var bearing := Bearing.new(stance)
+	var bearing := Bearing.new(stance, Carriage.new())
 	var frames := []
 	const LENGTH := 96
 	for frame in LENGTH + 1:

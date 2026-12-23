@@ -2,7 +2,7 @@ class_name JointTree
 extends RefCounted
 ## How the joints of a sculpted body hang together, and where a pose takes them.
 ##
-## All sculpted bodies have the joints that tools/figures/measures.py gives them. Joints are
+## All sculpted bodies have the joints that tools/figures/kit/body/standard.py gives them. Joints are
 ## numbered like the skeleton's bones, parents first. Those of cloth and hair are left out.
 
 const HIPS := &"hips"

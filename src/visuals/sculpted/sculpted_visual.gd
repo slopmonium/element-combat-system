@@ -1,7 +1,7 @@
 class_name SculptedVisual
 extends PosedVisual
 ## A character modelled and animated in Blender. The .blend files are in art/figures, and
-## tools/figures/export.py writes the [member model]. Cloth and hair have joints in there
+## tools/figures/figure.py exports the [member model]. Cloth and hair have joints in there
 ## but swing by themselves here.
 ##
 ## The figure in the actor's definition still says which weapon it holds, its eyes and size.
