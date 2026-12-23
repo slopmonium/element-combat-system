@@ -34,10 +34,10 @@ const WEAKER := 0.8
 ## Her boot meets the furnace.
 @export var kick := 0.6
 ## The furnace falls shut.
-@export var shut := 3.98
+@export var shut := 4.08
 ## She grins at her foes, and minds her work again.
 @export var grin := 1.02
-@export var sober := 3.5
+@export var sober := 3.6
 
 @export_group("Heat")
 ## How hot the hammer is after the kick, after each blow, and before the last one.
@@ -66,7 +66,7 @@ func _set_up() -> void:
 		var split := GroundSplit.new([MAGMA, EMBER, FLAME][mini(blow, 2)], DEEP).chasm(DEPTHS[0])
 		_cracks.append(split)
 		add_child(split)
-		split.shatter(_anvil, 5 + blow * 2, _blows[blow].hit.reach, 0.30 + blow * 0.08)
+		split.shatter(_anvil, 5 + blow * 2, _blows[blow].hit.reach, 0.38 + blow * 0.04)
 		split.visible = false
 	add_child(_slabs)
 	_slabs.lay_out(_anvil, SLABS)
@@ -126,7 +126,7 @@ func _show_flame(seconds: float, heat: float, strength: float) -> void:
 	color.a = lerpf(1.0, 0.75, smoking) * strength
 	var hammer := performance.joint(&"item_r")
 	_flame.follow(hammer * HAMMER_HEAD, delta, size, color)
-	_trail.follow(hammer, HAMMER_HEAD, delta, size * lerpf(0.45, 1.15, hotness) * (1.0 - smoking), color, hotness)
+	_trail.follow(hammer, HAMMER_HEAD, delta, size * lerpf(0.95, 1.15, hotness) * (1.0 - smoking), color, hotness)
 
 
 func _show_cracks(blow: int, seconds: float, strength: float) -> void:
@@ -144,7 +144,8 @@ func _throw_effects() -> void:
 		effects.shards(furnace, 1.6, EMBER, 0.4)
 	for blow in _blows.size():
 		if _has_come(_blows[blow].time):
-			effects.shards(middle + Vector3.UP * 0.3, 2.4 + blow * 1.6, FLAME, 0.45 + blow * 0.08)
+			effects.star(middle + Vector3.UP * 0.3, 1.8 + blow * 0.4, FLAME, 0.22)
+			effects.shards(middle + Vector3.UP * 0.3, 4.2 + blow * 0.8, FLAME, 0.5 + blow * 0.06)
 	for wave in range(1, WAVES):
 		if _has_come(performance.strike + wave * BETWEEN_WAVES):
 			effects.ring(middle, performance.reach * pow(WEAKER, wave), EMBER, 0.6, 0.2)
