@@ -96,7 +96,9 @@ func _show(pose: Pose, offset: Vector3, delta: float) -> void:
 	_body.position = offset
 	_sway.advance(delta)
 	if _face:
-		_face.advance(delta, _expression(), _material.eyes_closed())
+		var expression := _expression()
+		var pulls_face := not expression.is_empty() and expression == _asked
+		_face.advance(delta, expression, _material.eyes_closed() and not pulls_face)
 
 
 func _expression() -> StringName:
