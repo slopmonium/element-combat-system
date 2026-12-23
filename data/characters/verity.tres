@@ -145,7 +145,7 @@ knockback = 6.0
 [sub_resource type="Resource" id="Resource_inpyj"]
 script = ExtResource("3_es2p8")
 hit = SubResource("Resource_ullxw")
-time = 0.2
+time = 0.25
 
 [sub_resource type="Resource" id="Resource_7pj2f"]
 script = ExtResource("4_6y10o")
@@ -156,8 +156,8 @@ duration = 0.75
 cancel_time = 0.5
 cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_inpyj")])
 lunge_distance = 4.5
-lunge_end = 0.18
-track_until = 0.2
+lunge_end = 0.2
+track_until = 0.25
 invulnerable_until = 0.7
 steadfast = true
 
