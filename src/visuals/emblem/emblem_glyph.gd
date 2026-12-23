@@ -73,11 +73,7 @@ static func _build() -> void:
 		PackedVector2Array([Vector2(0.06, -0.98), Vector2(0.2, -0.62), Vector2(0.46, -0.36), Vector2(0.44, -0.02), Vector2(0.22, 0.18), Vector2(-0.22, 0.18), Vector2(-0.44, -0.04), Vector2(-0.4, -0.38), Vector2(-0.2, -0.5), Vector2(-0.1, -0.74)]),
 		PackedVector2Array([Vector2(-0.34, 0.28), Vector2(0.34, 0.28), Vector2(0.12, 0.52), Vector2(0.08, 0.96), Vector2(-0.08, 0.96), Vector2(-0.12, 0.52)]),
 	]
-	var lane := PackedVector2Array([Vector2(-0.24, -0.82), Vector2(-0.07, -0.82), Vector2(-0.18, 0.84), Vector2(-0.86, 0.84)])
-	_polygons[Emblem.Id.ROAD] = [
-		lane, _mirrored(lane),
-		_rect(-0.03, -0.62, 0.03, -0.34), _rect(-0.05, -0.14, 0.05, 0.18), _rect(-0.08, 0.42, 0.08, 0.84),
-	]
+	_polygons[Emblem.Id.SWIFT] = [_swallow()]
 	_polygons[Emblem.Id.VEIL] = [
 		_lid(-1.0), _lid(1.0), _disc(Vector2(0, -0.1), 0.24),
 		_rect(-0.5, 0.52, -0.38, 0.8), _rect(-0.06, 0.6, 0.06, 0.96), _rect(0.38, 0.52, 0.5, 0.8),
@@ -115,6 +111,27 @@ static func _lid(side: float) -> PackedVector2Array:
 	for step in range(11, 0, -1):
 		var x := -1.0 + step / 6.0
 		points.append(Vector2(x, -0.1 + side * (1.0 - x * x) * 0.44))
+	return points
+
+
+## A swallow seen from below: curved wings and a forked tail.
+static func _swallow() -> PackedVector2Array:
+	var right := _curve(Vector2(0, -0.76), Vector2(0.1, -0.74), Vector2(0.14, -0.62), Vector2(0.13, -0.48)).slice(1)
+	right.append_array(_curve(Vector2(0.14, -0.3), Vector2(0.56, -0.44), Vector2(0.9, -0.16), Vector2(0.98, 0.36)))
+	right.append_array(_curve(Vector2(0.98, 0.36), Vector2(0.74, 0.04), Vector2(0.46, -0.02), Vector2(0.14, 0.1)).slice(1))
+	right.append_array([Vector2(0.12, 0.34), Vector2(0.38, 0.94)])
+	var points: PackedVector2Array = [Vector2(0, -0.76)]
+	points.append_array(right)
+	points.append(Vector2(0, 0.52))
+	points.append_array(_mirrored(right))
+	return points
+
+
+## A cubic curve as points, both ends included.
+static func _curve(from: Vector2, leaving: Vector2, arriving: Vector2, to: Vector2) -> PackedVector2Array:
+	var points: PackedVector2Array = []
+	for step in 13:
+		points.append(from.bezier_interpolate(leaving, arriving, to, step / 12.0))
 	return points
 
 

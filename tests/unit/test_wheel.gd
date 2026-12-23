@@ -11,7 +11,7 @@ func test_every_emblem_has_two_neighbours_two_apart_and_one_opposite() -> void:
 
 func test_agreed_opposites() -> void:
 	check_equal(Emblem.opposite(Emblem.Id.CROWN), Emblem.Id.TORCH, "Crown")
-	check_equal(Emblem.opposite(Emblem.Id.ROAD), Emblem.Id.CRADLE, "Road")
+	check_equal(Emblem.opposite(Emblem.Id.SWIFT), Emblem.Id.CRADLE, "Swift")
 	check_equal(Emblem.opposite(Emblem.Id.VEIL), Emblem.Id.FANG, "Veil")
 
 

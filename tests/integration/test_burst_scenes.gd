@@ -110,7 +110,7 @@ func test_foes_who_vanish_do_not_stop_the_show() -> void:
 	for leader in BURSTS:
 		var actor := await _begin(leader)
 		for spot: Vector3 in [Vector3(-1, 0, -3), Vector3(1, 0, -4)]:
-			var foe := _sandbox.spawner.spawn(load("res://data/enemies/grunt.tres"), Emblem.Id.ROAD, Vector3.ZERO)
+			var foe := _sandbox.spawner.spawn(load("res://data/enemies/grunt.tres"), Emblem.Id.SWIFT, Vector3.ZERO)
 			foe.get_node(^"Brain").set_physics_process(false)
 			foe.global_position = actor.global_position + spot
 		var ability := _burst(actor)

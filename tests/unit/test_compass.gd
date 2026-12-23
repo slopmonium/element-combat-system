@@ -40,7 +40,7 @@ func test_marker_stays_inside_the_wheel() -> void:
 
 func test_drifts_back_and_regime_falls() -> void:
 	var compass := _new_compass()
-	compass.push(E.ROAD, 0.6, PLAYER)
+	compass.push(E.SWIFT, 0.6, PLAYER)
 	compass.advance(60.0)
 	check_equal(compass.ruler, E.NONE, "fell")
 	check(compass.position.length() < 0.1, "near the centre")

@@ -9,10 +9,10 @@ Six emblems in a circle. Position is meaning: the distance between two emblems d
 | # | Emblem | Stands for | Opposite |
 |---|--------|------------|----------|
 | 0 | Crown  | authority, law, hierarchy     | Torch |
-| 1 | Cradle | family, shelter, loyalty      | Road  |
+| 1 | Cradle | family, shelter, loyalty      | Swift |
 | 2 | Fang   | instinct, predation, the wild | Veil  |
 | 3 | Torch  | revolt, chaos, upheaval       | Crown |
-| 4 | Road   | freedom, trade, exile         | Cradle|
+| 4 | Swift  | freedom, motion, restlessness | Cradle|
 | 5 | Veil   | secrets, study, the occult    | Fang  |
 
 ## Layer 1: marks and reactions
@@ -28,10 +28,10 @@ Some attacks leave their emblem's **mark** on the victim. A different emblem lan
 | Accord | | Tension | | Schism | |
 |---|---|---|---|---|---|
 | Crown + Cradle | Covenant: shield | Crown + Fang | Taming: fights for you | Crown + Torch | Revolution: one huge hit, victim then takes more damage |
-| Cradle + Fang | Pack: hits are echoed | Cradle + Torch | Feud: damage shared with allies | Cradle + Road | Estrangement: expanding ring |
-| Fang + Torch | Frenzy: attack speed | Fang + Road | Stampede: dragged together, slowed | Fang + Veil | Madness: flurry of ruptures |
-| Torch + Road | Plunder: steal energy | Torch + Veil | Heresy: burns, spreads | | |
-| Road + Veil | Pilgrimage: cooldowns cut | Road + Crown | Exile: hurled away, dazed | | |
+| Cradle + Fang | Pack: hits are echoed | Cradle + Torch | Feud: damage shared with allies | Cradle + Swift | Estrangement: expanding ring |
+| Fang + Torch | Frenzy: attack speed | Fang + Swift | Stampede: dragged together, slowed | Fang + Veil | Madness: flurry of ruptures |
+| Torch + Swift | Plunder: steal energy | Torch + Veil | Heresy: burns, spreads | | |
+| Swift + Veil | Pilgrimage: cooldowns cut | Swift + Crown | Exile: hurled away, dazed | | |
 | Veil + Crown | Doctrine: damage up | Veil + Cradle | Lullaby: sleeps, next hit is huge | | |
 
 Rules:
@@ -51,7 +51,7 @@ Far enough out, that emblem **rules**. Followers of the ruler get its law in ful
 | Cradle | part of the damage you deal becomes a shield |
 | Fang   | more damage to wounded targets; defeats heal you |
 | Torch  | faster attacks, but you take more damage |
-| Road   | faster movement; the first hit after a dodge or swap is stronger |
+| Swift  | faster movement; the first hit after a dodge or swap is stronger |
 | Veil   | skills recharge faster, more energy |
 
 Enemies contest the compass by reacting on you, and by **rallying**: a visible chant that pushes the compass toward their emblem unless it is interrupted. Rallying exists because a group that shares one emblem could never react, and so could never fight for the arena.
@@ -79,7 +79,7 @@ One character per emblem, team of three.
 | Cradle | Oma, the Warden | shield | skill: a dome that heals and marks |
 | Fang   | Rusk, the Hunter | claws | every hit |
 | Torch  | Ember, the Agitator | hammer | heavy trigger: charged attack and skill |
-| Road   | Wren, the Courier | spear | charged attack; skill leaves a trail |
+| Swift  | Wren, the Courier | spear | charged attack; skill leaves a trail |
 | Veil   | Isolde, the Archivist | tome | skill: orbiting pages follow whoever is on the field |
 
 Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and **parry swap** (swap as an attack flashes gold).
