@@ -9,14 +9,14 @@
 script = ExtResource("3_fabric")
 title = &"skirt"
 hold_top = 170.0
-hold_hem = 130.0
+hold_hem = 30.0
 carried = 0.7
 drag = 4.0
 lies_on = Array[StringName]([&"thigh_l", &"thigh_r", &"calf_l", &"calf_r", &"knees", &"ankles"])
-spread = 0.16
+spread = 0.12
 sewn = 0.25
 thickness = 0.022
-widest = 1.4
+widest = 1.05
 gravity = 18.0
 steepest = 0.5
 

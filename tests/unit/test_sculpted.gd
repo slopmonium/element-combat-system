@@ -181,6 +181,29 @@ func test_a_skirt_does_not_bulge_at_the_hips() -> void:
 	visual.free()
 
 
+## Bent legs that hardly move are the hardest case: cloth that is held up at one place and let go right
+## beside it would jump between the two.
+func test_a_skirt_rests_on_bent_legs() -> void:
+	for id: String in ["isolde", "ember"]:
+		var visual := _visual_of(load("res://data/characters/%s.tres" % id))
+		tree.root.add_child(visual)
+		visual.set_helpless(true)
+		for frame in 60:
+			await tree.process_frame
+		var weave := _drape_of(visual, &"skirt").weave
+		var seen: Array[PackedVector3Array] = []
+		var worst := 0.0
+		for frame in 60:
+			await tree.process_frame
+			seen.append(weave.points.duplicate())
+			if frame < 2:
+				continue
+			for point in weave.points.size():
+				worst = maxf(worst, (seen[frame][point] - 2.0 * seen[frame - 1][point] + seen[frame - 2][point]).length())
+		check(worst < 0.012, "%s: a point of the skirt jumps by %.3f m" % [id, worst])
+		visual.free()
+
+
 ## It would where two things pull it to different places, and that looks torn.
 func test_a_skirt_does_not_flutter() -> void:
 	var visual := _visual_of(load("res://data/characters/isolde.tres"))
