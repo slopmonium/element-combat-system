@@ -4,6 +4,7 @@ extends TestCase
 const W := FigureDefinition.Weapon
 const HAND := &"hand_r"
 const FEET: Array[StringName] = [&"foot_l", &"foot_r"]
+const BOOK := &"item_l"
 const STEPS := 40
 const IN_BLOW := 0.06 ## seconds around a beat
 
@@ -78,7 +79,8 @@ func test_traces_follow_the_weapon() -> void:
 	for definition in _sculpted():
 		var visual := _visual_of(definition)
 		var joints := _moves_of(definition).joints
-		var reach: float = SweepFinder.LENGTHS[definition.figure.weapon]
+		var has_blade := SweepFinder.LENGTHS.has(definition.figure.weapon)
+		var reach: float = SweepFinder.LENGTHS.get(definition.figure.weapon, 0.0)
 		for ability in _abilities_of(definition):
 			var clip := _moves_of(definition).find(ability.animation)
 			for cue in ability.cues:
@@ -91,10 +93,66 @@ func test_traces_follow_the_weapon() -> void:
 				var before := joints.place_of(clip.sample(beat - 0.012), JointTree.ITEM_R)
 				var after := joints.place_of(clip.sample(beat), JointTree.ITEM_R)
 				var way := (after * Vector3(0, reach, 0) - before * Vector3(0, reach, 0)).normalized()
-				check(not sweep.is_thrust(), "%s is swung" % ability.id)
+				if sweep.is_thrust():
+					check(not has_blade, "%s is swung" % ability.id)
+					continue
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
-				check(absf(way.dot(before.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(before.basis.x))])
+				check(not has_blade or absf(way.dot(before.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(before.basis.x))])
 		visual.free()
+
+
+## A book that floats beside its reader goes its own way, and is back in the hand when nothing happens.
+func test_isoldes_book_leaves_her_hand_only_to_cast() -> void:
+	var isolde: ActorDefinition = load("res://data/characters/isolde.tres")
+	var moves := _moves_of(isolde)
+	for title: StringName in [&"ready", &"walk", &"run", &"fall", &"dazed", &"dodge"]:
+		for step in 9:
+			var gap := _from_hand(moves, moves.find(title).sample(step / 8.0))
+			check(gap < 0.02, "%s: the book is %.2f m from its place in the hand" % [title, gap])
+	for ability in _abilities_of(isolde):
+		if ability.cues.is_empty():
+			continue
+		var clip := moves.find(ability.animation)
+		check(_from_hand(moves, clip.sample(clip.beats[0])) > 0.2, "%s: it floats" % ability.id)
+		check(_from_hand(moves, clip.sample(1.0)) < 0.02, "%s: it comes back" % ability.id)
+
+
+func test_what_floats_goes_straight_between_two_poses() -> void:
+	var moves := _moves_of(load("res://data/characters/isolde.tres"))
+	var held := moves.find(&"ready").sample(0.0)
+	var clip := moves.find(&"citation")
+	var floating := clip.sample(clip.beats[0])
+	var halfway := moves.joints.place_of(held.blended(floating, 0.5), BOOK).origin
+	var expected := moves.joints.place_of(held, BOOK).origin.lerp(moves.joints.place_of(floating, BOOK).origin, 0.5)
+	check(halfway.distance_to(expected) < 0.01, "%.3f m off the straight way" % halfway.distance_to(expected))
+	check(held.away.is_empty(), "blending changes neither pose")
+
+
+## The legs come through a skirt where its joints are closer to the body than they are.
+func test_a_skirt_makes_room_for_the_legs() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	var skeleton := visual._skeleton
+	var room: LegRoom = skeleton.find_children("*", "LegRoom", true, false)[0]
+	var deepest := [0.0]
+	room.modification_processed.connect(func() -> void:
+		var hips := skeleton.get_bone_global_pose(skeleton.find_bone(JointTree.HIPS))
+		for side in ["l", "r"]:
+			var knee := skeleton.get_bone_global_pose(skeleton.find_bone("shin_" + side)).origin
+			for column in room._columns:
+				var end := skeleton.get_bone_global_pose(column.bones[1]) * column.ends[1]
+				var out := room._upright.basis.inverse() * column.out
+				out = hips.basis * out
+				var beside := (knee - end).slide(out).slide(Vector3.UP).length()
+				if beside < 0.03 and absf(knee.y - end.y) < 0.05:
+					deepest[0] = maxf(deepest[0], (knee - end).dot(out)))
+	for title: StringName in [&"revelation", &"redaction", &"book_parry"]:
+		visual.play_action(title, 1.0, [0.4])
+		for frame in 60:
+			await tree.process_frame
+		visual.stop_action()
+	check(deepest[0] < 0.02, "a knee is %.2f m outside the skirt" % deepest[0])
+	visual.free()
 
 
 func test_feet_stay_planted_when_the_body_gives_way() -> void:
@@ -201,6 +259,12 @@ func _farthest(moves: SculptedMoves, a: JointPose, b: JointPose) -> float:
 	for joint: StringName in [JointTree.HEAD, &"hand_l", HAND, &"foot_l", &"foot_r"]:
 		result = maxf(result, moves.joints.place_of(a, joint).origin.distance_to(moves.joints.place_of(b, joint).origin))
 	return result
+
+
+## How far the book is from where it lies in the hand.
+func _from_hand(moves: SculptedMoves, pose: JointPose) -> float:
+	var hand := moves.joints.place_in_skeleton(pose, &"hand_l")
+	return (hand * moves.joints.offset_of(BOOK)).distance_to(moves.joints.place_in_skeleton(pose, BOOK).origin)
 
 
 func _sculpted() -> Array[ActorDefinition]:

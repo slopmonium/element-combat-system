@@ -2,6 +2,9 @@ class_name SculptedClip
 extends Clip
 ## A move made in Blender.
 
+## A joint that moves further than this from its place has left it. Metres.
+const LEFT := 0.004
+
 ## In seconds.
 var length: float
 var loops := false
@@ -12,6 +15,7 @@ var _animation: Animation
 var _rest: JointPose
 var _hips_track := -1
 var _tracks: PackedInt32Array = [] # for each joint, or -1 if it stays at rest
+var _away: Dictionary[int, int] = {} # tracks of the joints that leave their place
 
 
 ## [param about] is what the Blender file says about the move: "loop", "blows" in seconds and
@@ -32,8 +36,11 @@ func _init(animation: Animation, joints: JointTree, about: Dictionary) -> void:
 			continue
 		if animation.track_get_type(track) == Animation.TYPE_ROTATION_3D:
 			_tracks[joints.number_of(joint)] = track
-		elif animation.track_get_type(track) == Animation.TYPE_POSITION_3D and joint == JointTree.HIPS:
-			_hips_track = track
+		elif animation.track_get_type(track) == Animation.TYPE_POSITION_3D:
+			if joint == JointTree.HIPS:
+				_hips_track = track
+			elif _leaves(track, joints.offset_of(joint)):
+				_away[joints.number_of(joint)] = track
 
 
 func sample(time: float) -> JointPose:
@@ -44,4 +51,11 @@ func sample(time: float) -> JointPose:
 	for joint in _tracks.size():
 		if _tracks[joint] >= 0:
 			pose.turns[joint] = _animation.rotation_track_interpolate(_tracks[joint], at)
+	for joint in _away:
+		pose.away[joint] = _animation.position_track_interpolate(_away[joint], at)
 	return pose
+
+
+func _leaves(track: int, place: Vector3) -> bool:
+	return range(_animation.track_get_key_count(track)).any(func(key: int) -> bool:
+		return place.distance_to(_animation.track_get_key_value(track, key)) > LEFT)

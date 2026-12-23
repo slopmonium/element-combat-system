@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://src/actors/character_definition.gd" id="9_0g14o"]
 [ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="10_0txbf"]
 [ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="11_4qxbo"]
+[ext_resource type="PackedScene" path="res://scenes/figures/isolde.tscn" id="12_isold"]
 
 [sub_resource type="Resource" id="Resource_buawq"]
 script = ExtResource("2_r8s68")
@@ -41,7 +42,7 @@ time = 0.42
 script = ExtResource("5_en6cc")
 id = &"isolde_charged"
 display_name = "Revelation"
-animation = &"cast_big"
+animation = &"revelation"
 duration = 1.0
 cancel_time = 0.72
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_t15m5")])
@@ -72,7 +73,7 @@ time = 0.18
 script = ExtResource("5_en6cc")
 id = &"isolde_1"
 display_name = "Citation"
-animation = &"cast"
+animation = &"citation"
 duration = 0.52
 cancel_time = 0.32
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_cfwd8")])
@@ -102,7 +103,7 @@ time = 0.18
 script = ExtResource("5_en6cc")
 id = &"isolde_2"
 display_name = "Footnote"
-animation = &"cast"
+animation = &"footnote"
 duration = 0.52
 cancel_time = 0.32
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_np7hf")])
@@ -133,7 +134,7 @@ time = 0.34
 script = ExtResource("5_en6cc")
 id = &"isolde_3"
 display_name = "Appendix"
-animation = &"cast_big"
+animation = &"appendix"
 duration = 0.85
 cancel_time = 0.56
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_3r5vp")])
@@ -174,7 +175,7 @@ time = 0.16
 script = ExtResource("5_en6cc")
 id = &"parry"
 display_name = "Parry"
-animation = &"cast"
+animation = &"book_parry"
 duration = 0.75
 cancel_time = 0.5
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_ojcdf")])
@@ -212,7 +213,7 @@ script = ExtResource("5_en6cc")
 id = &"isolde_skill"
 display_name = "Marginalia"
 description = "Pages orbit whoever is on the field for 12 seconds and mark foes with Veil."
-animation = &"cast_big"
+animation = &"marginalia"
 duration = 0.8
 cancel_time = 0.54
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_hc630")])
@@ -240,7 +241,7 @@ script = ExtResource("5_en6cc")
 id = &"isolde_ultimate"
 display_name = "Redaction"
 description = "Strikes a whole passage of the battlefield out."
-animation = &"cast_big"
+animation = &"redaction"
 duration = 1.6
 cancel_time = 1.36
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_o0rtd")])
@@ -266,3 +267,4 @@ max_poise = 30.0
 power = 95.0
 move_speed = 5.3
 figure = SubResource("Resource_mscio")
+visual = ExtResource("12_isold")
