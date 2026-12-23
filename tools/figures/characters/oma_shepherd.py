@@ -37,14 +37,14 @@ def _hem(degrees):
     return -0.50 - 0.10 * (0.5 - 0.5 * np.cos(np.radians(degrees)))
 
 
-def _pieces():
+def _pieces(fringe=oma.FRINGE):
     outline = standard.trunk(B)
     surface, pattern = robes.bodice(outline, _vest)
     toggles = Form()
     for side in (-1, 1):
         toggles.merge(ball(0.0250, "wood", (0.062 * side, 0.432, -0.112), (1.5, 0.62, 0.6), 8, 5), ball(0.012, "trim", (0.062 * side, 0.432, -0.126), (1, 1, 0.6), 6, 4))
     return [
-        *oma.hair_and_braids(0.060), *figure.body(B, _worn, ("fist", "fist"), ease=legs.creased()),
+        *oma.hair_and_braids(0.060, fringe), *figure.body(B, _worn, ("fist", "fist"), ease=legs.creased()),
         *robes.worn(B, surface, pattern), *armour.sleeves(B, "pale", shoulder=0.72), *armour.bracers(B), *robes.collar(),
         *robes.gown(B, SKIRT, _hem, start=180, end=540, folds=13, flare=1.10, out=0.008, emblem=weaves.diamonds(26), emblem_at=(0.5, 0.875), emblem_size=(0.5, 0.035), emblem_stuff="accent"),
         *robes.gown(B, SKIRT, lambda d: _hem(d) - 0.10, start=180, end=540, stuff="pale", inside="pale", border="accent", folds=13, flare=1.10, out=-0.008),
