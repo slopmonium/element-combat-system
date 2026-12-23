@@ -23,7 +23,7 @@ class Part:
 
 def joined(parts):
     """All parts as one, with normals for those that have none of their own."""
-    from modelled_face.surface import soft_normals
+    from kit.face.surface import soft_normals
     points, faces, colors, normals, inks, first = [], [], [], [], [], 0
     for part in parts:
         points.append(part.points)

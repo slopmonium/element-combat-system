@@ -24,6 +24,7 @@ var _bearing: SculptedBearing
 var _give: JointGive
 var _sway: SculptedSway
 var _look: FigureDefinition
+var _face: FaceShapes # null for a face that is drawn
 var _away: Array[int] = [] # joints that are not in their place now
 
 
@@ -39,6 +40,7 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
 	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		shape.material_override = _material
+	_face = FaceShapes.found_in(_body)
 	_shown = _moves.find(SculptedMoves.READY).sample(0.0)
 	_pose_skeleton(_shown as JointPose)
 	add_child(_body)
@@ -66,6 +68,16 @@ func _show(pose: Pose, offset: Vector3, delta: float) -> void:
 	_pose_skeleton(_give.applied(pose as JointPose, _inertia))
 	_body.position = offset
 	_sway.advance(delta)
+	if _face:
+		_face.advance(delta, _expression(), _material.eyes_closed())
+
+
+func _expression() -> StringName:
+	if _defeated:
+		return FaceShapes.CALM
+	if _carriage.reeling:
+		return FaceShapes.SURPRISED
+	return FaceShapes.DETERMINED if _clip else FaceShapes.CALM
 
 
 func _sweeps_at(clip: Clip, beat: float) -> Array[Sweep]:

@@ -2,9 +2,9 @@
 import numpy as np
 
 from kit.shapes.form import unit
-from modelled_face import colors, lines
-from modelled_face.part import Part, mix, smooth, turned
-from modelled_face.surface import soft_normals
+from kit.face import lines
+from kit.face.part import Part, mix, smooth, turned
+from kit.face.surface import soft_normals
 
 ROOT = np.array([0.0815, 0.0905, 0.0100]) ## the middle, on her right side
 TALL = 0.027
@@ -15,7 +15,7 @@ ROWS = [(0.0, -0.10, 0.85), (0.30, -0.08, 0.75), (0.48, 0.09, 0.15), (0.64, 0.10
 COUNT = 26
 
 
-def ear():
+def ear(shades):
     loop = lines.evenly([*OUTLINE, OUTLINE[0]], COUNT + 1)[:-1] * TALL
     middle = np.array([0.16, 0.05]) * TALL
     out = unit(np.array([1.0, 0.05, -0.52]))
@@ -31,7 +31,7 @@ def ear():
         rim = smooth(-0.30, 0.10, flat[:, 0] / TALL)
         height = lift * TALL * rim + (1 - rim) * 0.02 * TALL * (lift > 0)
         points.append(ROOT + flat[:, :1] * back + flat[:, 1:] * up + height[:, None] * out + (flat[:, :1] / TALL) ** 2 * out * 0.004)
-        paints.append(mix(colors.SKIN, colors.WARM, np.full(COUNT, dark * 0.7) * np.maximum(rim, 0.4)))
+        paints.append(mix(shades.skin, shades.warm, np.full(COUNT, dark * 0.7) * np.maximum(rim, 0.4)))
     points = np.concatenate(points)
     faces = [(r * COUNT + i, r * COUNT + (i + 1) % COUNT, (r + 1) * COUNT + (i + 1) % COUNT, (r + 1) * COUNT + i) for r in range(len(ROWS) - 1) for i in range(COUNT)]
     front = 6 * COUNT # faces of the dish look out, those behind the rim look back

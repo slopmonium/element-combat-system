@@ -6,6 +6,7 @@ from kit.body import standard
 from kit.body.body import Body
 from kit.body.skin import HEAD, SPINE, TORSO
 from kit.character import Character
+from kit.face.look import BrowShape, EyeShape, FaceLook, FacePaint, MouthShape
 from kit.parts import armour, books, cloth, hair, hands, head, legs, robes, tresses, trinkets
 from kit.shapes.form import Form, ball
 from kit.shapes.paint import palette, rgb
@@ -25,7 +26,7 @@ def _lid(way):
 EYE = [_lid(1), _lid(-1), [(np.cos(a) * 0.24, 0.10 + np.sin(a) * 0.24) for a in np.linspace(0, 2 * np.pi, 13)[:-1]]] + [[(x - 0.06, -0.52), (x + 0.06, -0.52), (x + 0.06, low), (x - 0.06, low)] for x, low in ((-0.44, -0.80), (0.0, -0.96), (0.44, -0.80))]
 
 
-PALETTE = palette(skin=rgb("f4d9c9"), hair=rgb("62548f"), cloth=rgb("6153a0"), under=rgb("3a3260"), metal=rgb("d8d0ea"), trim=rgb("dcb872"),
+PALETTE = palette(skin=rgb("f0cdbf"), hair=rgb("62548f"), cloth=rgb("6153a0"), under=rgb("3a3260"), metal=rgb("d8d0ea"), trim=rgb("dcb872"),
                    pale=rgb("e2daf0"), stocking=rgb("453c72"), page=rgb("f4ead2"), ink=rgb("8d7f9c"), inner=rgb("9a88d2"), **TINTED)
 
 B = BODY.bulk
@@ -88,7 +89,7 @@ def pieces():
     belt = Form()
     belt.merge(trinkets.chain([(0.112, 0.070, -0.060), (0.150, 0.000, -0.070), (0.130, -0.050, -0.120), (0.055, 0.045, -0.112)]), trinkets.key((0.100, 0.055, -0.095), 0.13, (0.5, 0, -1)))
     return [
-        *head.head(), *head.neck(), *_hair(), *hands.open_hands(B),
+        *head.neck(), *_hair(), *hands.open_hands(B),
         *legs.stockings(B, (-0.265, "stocking", "trim"), thigh=0.88), *legs.heels(B, stuff="under"),
         *robes.worn(surface, pattern), Piece(bits, "torso", SPINE), *robes.collar(), *cloth.sash(B, "accent", out=0.009), Piece(belt, "hips", SPINE),
         *armour.sleeves(B), *robes.wide_sleeves(B, inside="pale"),
@@ -99,4 +100,15 @@ def pieces():
     ]
 
 
-CHARACTER = Character(body=BODY, palette=PALETTE, pieces=pieces, sheets=[SKIRT, MANTLE, HAIR], companion=books.COMPANION, open_hands=True)
+## Cool and a little sleepy: heavy lids that rise toward the outer corner, and thin high brows.
+FACE = FaceLook(
+    FacePaint(skin=rgb("f0cdbf"), eyes=rgb("8c62d8"), blush=0.24, painted_lips=0.42),
+    EyeShape(
+        upper=((-18.4, -6.2), (-16.0, -0.2), (-11.0, 4.8), (-3.6, 7.8), (5.0, 8.8), (13.0, 8.0), (18.4, 5.4), (21.2, 2.8)),
+        lower=((-18.4, -6.2), (-14.4, -9.8), (-7.6, -12.4), (0.8, -13.0), (9.0, -11.4), (15.8, -6.4), (21.2, 2.8)),
+        shut=((-18.4, -6.0), (-14.6, -8.8), (-8.0, -11.0), (0.5, -11.6), (8.8, -9.8), (15.4, -5.4), (21.0, 0.8)),
+        iris=(11.6, 14.0), lashes=1.05, wing=1.15),
+    BrowShape(line=((-16.5, 25.6), (-7.0, 27.6), (4.0, 29.4), (15.0, 30.0), (25.5, 27.6)), thick=(0.8, 2.0, 2.3, 1.7, 0.0)),
+    MouthShape(wide=8.6, corners=0.25))
+
+CHARACTER = Character(body=BODY, palette=PALETTE, pieces=pieces, modelled_face=FACE, sheets=[SKIRT, MANTLE, HAIR], companion=books.COMPANION, open_hands=True)

@@ -2,8 +2,8 @@
 import numpy as np
 
 from kit.shapes.form import unit
-from modelled_face.part import Part, turned
-from modelled_face.surface import raised, soft_normals
+from kit.face.part import Part, turned
+from kit.face.surface import raised, soft_normals
 
 
 def ribbon(line, widths, lift, color, ridge=0.0, lean=0.0, ink=0.0, grows=(1.0, 1.0)):

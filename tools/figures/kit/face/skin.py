@@ -5,11 +5,11 @@ from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
 
 from kit.shapes.patch import inside
-from modelled_face import colors, lines
-from modelled_face.expression import CALM
-from modelled_face.part import Part, smooth, turned
-from modelled_face.surface import angle_at, on_head, soft_normals
-from modelled_face.untangle import Untangler
+from kit.face import lines, paint
+from kit.face.expression import CALM
+from kit.face.part import Part, smooth, turned
+from kit.face.surface import angle_at, on_head, soft_normals
+from kit.face.untangle import Untangler
 
 ## Loops around the eye as a share of its size, and how far they go along with the lid.
 EYE_LOOPS = [(0.0, 1.0), (0.055, 0.96), (0.13, 0.84), (0.23, 0.62), (0.36, 0.32), (0.52, 0.08)]
@@ -26,8 +26,9 @@ JAW = 0.0052 ## how far the chin drops when the mouth is wide open
 class Skin:
     """The same points for every expression."""
 
-    def __init__(self):
-        self._eye, self._lip = _eye_loop(CALM), _lip_loop(CALM)
+    def __init__(self, look, shades):
+        self._look, self._shades = look, shades
+        self._eye, self._lip = _eye_loop(look, CALM), _lip_loop(look, CALM)
         self._layout, self._faces = self._laid_out()
         eyes, lips = len(EYE_LOOPS) * len(self._eye), len(LIP_LOOPS) * len(self._lip)
         held = np.abs(self._layout[:, 0]) < 1e-6 # the middle line, the lids and the lips
@@ -35,13 +36,14 @@ class Skin:
         self._net = Untangler(self._layout, self._faces, held)
 
     def shaped(self, face=CALM):
-        half = Part(self._points(face), self._faces, colors.skin(self._layout), ink=1.0)
-        parts = [half, _eye_wall(face), _lip_wall(face), _nape(), _under(half.points[self._layout[:, 1] < 1e-6])]
+        look, shades = self._look, self._shades
+        half = Part(self._points(face), self._faces, shades.on_skin(look, self._layout), ink=1.0)
+        parts = [half, _eye_wall(look, shades, face), _lip_wall(look, face), _nape(shades), _under(shades, half.points[self._layout[:, 1] < 1e-6])]
         return [side for part in parts for side in (part, part.mirrored())]
 
     def _points(self, face):
         """The layout, moved along by lids and lips."""
-        eye, lip = _eye_loop(face) - self._eye, _lip_loop(face) - self._lip
+        eye, lip = _eye_loop(self._look, face) - self._eye, _lip_loop(self._look, face) - self._lip
         places, first = self._layout.copy(), 0
         for _size, share in EYE_LOOPS:
             places[first:first + len(eye)] += eye * share
@@ -60,7 +62,8 @@ class Skin:
 
     def _laid_out(self):
         """Places seen from the front, and faces between them."""
-        loops = [lines.EYE + (self._eye - lines.EYE) * (1 + size) for size, _share in EYE_LOOPS]
+        middle = self._look.middle
+        loops = [middle + (self._eye - middle) * (1 + size) for size, _share in EYE_LOOPS]
         turn = np.linspace(0, np.pi, len(self._lip))
         way = np.stack([np.sin(turn), np.cos(turn)], 1)
         loops += [self._lip + way * size for size, _share in LIP_LOOPS]
@@ -87,14 +90,14 @@ class Skin:
         return seen, faces
 
 
-def _eye_loop(face):
-    upper, lower = lines.lids(face)
+def _eye_loop(look, face):
+    upper, lower = lines.lids(look, face)
     return np.concatenate([upper, lower[-2:0:-1]])
 
 
-def _lip_loop(face):
+def _lip_loop(look, face):
     """From the middle of the upper lip around the corner to the middle of the lower one."""
-    lips = lines.lips(face)
+    lips = lines.lips(look, face)
     return np.concatenate([lips.upper, lips.lower[-2::-1]])
 
 
@@ -141,56 +144,56 @@ def _outward(places, face):
     return tuple(face) if turned < 0 else tuple(face[::-1])
 
 
-def _eye_wall(face):
+def _eye_wall(look, shades, face):
     """From the lids inward. Dark under the upper lid, as its lashes are, and wet red at the lower."""
-    loop = _eye_loop(face)
+    loop = _eye_loop(look, face)
     edge = on_head(angle_at(*loop.T), loop[:, 1])
-    out = lines.EYE + (loop - lines.EYE) * 1.03
+    out = look.middle + (loop - look.middle) * 1.03
     inner = on_head(angle_at(*out.T), out[:, 1]) + (0, 0, 0.0052)
     count = len(loop)
     upper = np.arange(count) < lines.UPPER_COUNT
-    paint = np.where(upper[:, None], colors.LASH, colors.WATERLINE)
+    color = np.where(upper[:, None], shades.ink, shades.waterline)
     faces = [(i, count + i, count + (i + 1) % count, (i + 1) % count) for i in range(count)]
     points = np.concatenate([edge, inner])
-    middle = np.array([*lines.EYE, 0]) * (1, 1, 0)
-    return Part(points, turned(points, faces, (middle - points) * (1, 1, 0)), np.concatenate([paint, paint * 0.9]), soft_normals(np.concatenate([edge, edge])))
+    middle = np.array([*look.middle, 0]) * (1, 1, 0)
+    return Part(points, turned(points, faces, (middle - points) * (1, 1, 0)), np.concatenate([color, color * 0.9]), soft_normals(np.concatenate([edge, edge])))
 
 
-def _lip_wall(face):
+def _lip_wall(look, face):
     """The slit between the lips, and the mouth behind it."""
-    loop = _lip_loop(face)
+    loop = _lip_loop(look, face)
     edge = on_head(angle_at(*loop.T), loop[:, 1])
-    rows, paints = [edge], [colors.LIP_LINE]
+    rows, paints = [edge], [paint.LIP_LINE]
     middle = np.array([0.0, lines.MOUTH[1] - face.open * 0.3])
-    for deep, size, paint in ((0.0016, 1.0, colors.LIP_LINE), (0.0070, 1.12, colors.MOUTH), (0.0150, 0.8, colors.MOUTH_DEEP)):
+    for deep, size, color in ((0.0016, 1.0, paint.LIP_LINE), (0.0070, 1.12, paint.MOUTH), (0.0150, 0.8, paint.MOUTH_DEEP)):
         ring = middle + (loop - middle) * size
         row = np.column_stack([ring, edge[:, 2] + deep])
         rows.append(row)
-        paints.append(paint)
+        paints.append(color)
     back = np.array([[0.0, middle[1], edge[:, 2].max() + 0.018]])
     count = len(loop)
     faces = [(r * count + i, r * count + i + 1, (r + 1) * count + i + 1, (r + 1) * count + i) for r in range(3) for i in range(count - 1)]
     faces += [(3 * count + i, 3 * count + i + 1, 4 * count) for i in range(count - 1)]
     points = np.concatenate([*rows, back])
-    paint = np.concatenate([np.tile(paint, (count, 1)) for paint in paints] + [[colors.MOUTH_DEEP]])
-    return Part(points, turned(points, faces, np.array([0, middle[1], back[0, 2] - 0.010]) - points), paint, soft_normals(np.concatenate([edge] * 4 + [edge[:1]])))
+    color = np.concatenate([np.tile(each, (count, 1)) for each in paints] + [[paint.MOUTH_DEEP]])
+    return Part(points, turned(points, faces, np.array([0, middle[1], back[0, 2] - 0.010]) - points), color, soft_normals(np.concatenate([edge] * 4 + [edge[:1]])))
 
 
-def _nape():
+def _nape(shades):
     """Closes the head behind the ears, down to under the chin."""
     rows, columns = side_rows()[:11], np.array([SIDE, 140, 160, 180])
     across, up = np.meshgrid(columns, rows)
     points = on_head(across.ravel(), up.ravel())
     wide = len(columns)
     faces = [(r * wide + i, (r + 1) * wide + i, (r + 1) * wide + i + 1, r * wide + i + 1) for r in range(len(rows) - 1) for i in range(wide - 1)]
-    return Part(points, turned(points, faces, points - (0, 0.05, 0)), colors.skin(points[:, :2]), ink=1.0)
+    return Part(points, turned(points, faces, points - (0, 0.05, 0)), np.tile(shades.skin, (len(points), 1)), ink=1.0)
 
 
-def _under(rim):
+def _under(shades, rim):
     """Closes the small gap under the chin."""
     rim = rim[np.argsort(rim[:, 2])]
     middle = np.array([[0.0, rim[:, 1].mean(), rim[:, 2].mean()]])
     ring = np.concatenate([rim, on_head(np.array([140.0, 160.0, 180.0]), np.zeros(3)), middle])
     last = len(ring) - 1
     faces = [(i, i + 1, last) for i in range(last - 1)]
-    return Part(ring, turned(ring, faces, np.tile((0.0, -1.0, 0.0), (len(ring), 1))), colors.skin(ring[:, :2]), ink=1.0)
+    return Part(ring, turned(ring, faces, np.tile((0.0, -1.0, 0.0), (len(ring), 1))), np.tile(shades.skin, (len(ring), 1)), ink=1.0)

@@ -5,6 +5,8 @@ extends RefCounted
 
 const BLINK := &"blink"
 const CALM := &""
+const DETERMINED := &"determined"
+const SURPRISED := &"surprised"
 ## How much of a change happens in a second.
 const LID_SPEED := 22.0
 const FACE_SPEED := 9.0
