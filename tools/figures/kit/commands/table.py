@@ -25,8 +25,11 @@ COMMANDS = [
     Command("give", "write its moves down as neutral moves", "moves.give"),
     Command("roll", "stop weapon and fists from spinning, and land blows on the edge", "clean.calm", saves=True),
     Command("untangle", "move arms and weapon apart where they go through things. Takes minutes for each move", "clean.apart", saves=True),
+    Command("reach", "keep arms from snapping straight where a hand should go further than it can", "clean.within_reach", saves=True),
+    Command("steady", "stop elbows from fidgeting, after untangle", "clean.even", saves=True),
     Command("settle", "let moves end exactly in the ready pose", "clean.settle", saves=True),
     Command("touch", "tell which parts go through each other", "clean.touches"),
+    Command("still", "tell which elbows and knees fidget, and how far planted weapons are off the ground", "clean.restless"),
     Command("look", "a picture of the figure from several sides", "show.look", draws=True),
     Command("bends", "a picture of shoulder, elbow, hip and knee bent as far as they go", "show.bent", draws=True),
     Command("sheet", "a picture with frames of moves", "show.sheet", draws=True),
@@ -47,7 +50,7 @@ def parser():
             part.add_argument("drawing")
         else:
             part.add_argument("name", help="of the character, as its script is called")
-    for name in ("take", "borrow", "pose", "roll", "untangle", "settle", "touch", "sheet", "film"):
+    for name in ("take", "borrow", "pose", "reach", "roll", "untangle", "steady", "settle", "touch", "still", "sheet", "film"):
         if name == "take":
             parts[name].add_argument("source", help="the .json")
         if name == "borrow":
