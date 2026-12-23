@@ -5,3 +5,4 @@ export/*
 tools/textures/scans/
 tools/audio/recordings/
 __pycache__/
+*.blend1

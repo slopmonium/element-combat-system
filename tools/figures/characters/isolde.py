@@ -7,7 +7,7 @@ from kit.body.body import Body
 from kit.body.skin import HEAD, SPINE, TORSO
 from kit.character import Character
 from kit.face.look import BrowShape, EyeShape, FaceLook, FacePaint, MouthShape
-from kit.parts import armour, books, cloth, hair, hands, head, legs, robes, tresses, trinkets
+from kit.parts import armour, books, cloth, figure, hair, head, legs, robes, tresses, trinkets
 from kit.shapes.form import Form, ball
 from kit.shapes.paint import palette, rgb
 from kit.shapes.piece import Piece
@@ -79,6 +79,18 @@ def _hem(degrees):
     return -0.53 - 0.19 * (0.5 - 0.5 * np.cos(np.radians(degrees))) ** 0.8
 
 
+STOCKINGS = legs.Stockings(-0.265, thigh=0.5)
+
+
+def _worn(place):
+    """What the body is dressed in, or None where nobody sees it."""
+    if place.part == "leg":
+        return STOCKINGS.made(place.along)
+    if place.part == "trunk":
+        return "under" if place.along < 0 else None
+    return None if place.part == "arm" and place.along > -0.40 else "skin"
+
+
 def pieces():
     outline = standard.trunk(B)
     surface, pattern = robes.bodice(outline, _bodice)
@@ -89,9 +101,9 @@ def pieces():
     belt = Form()
     belt.merge(trinkets.chain([(0.112, 0.070, -0.060), (0.150, 0.000, -0.070), (0.130, -0.050, -0.120), (0.055, 0.045, -0.112)]), trinkets.key((0.100, 0.055, -0.095), 0.13, (0.5, 0, -1)))
     return [
-        *head.neck(), *_hair(), *hands.open_hands(B),
-        *legs.stockings(B, (-0.265, "stocking", "trim"), thigh=0.5), *legs.heels(B, stuff="under"),
-        *robes.worn(surface, pattern), Piece(bits, "torso", SPINE), *robes.collar(), *cloth.sash(B, "accent", out=0.009), Piece(belt, "hips", SPINE),
+        *_hair(), *figure.body(B, _worn, ("open", "open"), ease=STOCKINGS.ease, borders=STOCKINGS.borders),
+        *legs.heels(B, stuff="under"),
+        *robes.worn(B, surface, pattern), Piece(bits, "torso", figure.on_trunk(B)), *robes.collar(), *cloth.sash(B, "accent", out=0.009), Piece(belt, "hips", SPINE),
         *armour.sleeves(B, shoulder=0.72), *robes.wide_sleeves(B, inside="pale"),
         *robes.gown(B, SKIRT, lambda d: _hem(d), start=180, end=540, band="accent", flare=FLARE, out=0.007),
         *robes.gown(B, SKIRT, lambda d: _hem(d) - 0.075, start=180, end=540, stuff="pale", inside="pale", flare=FLARE, out=-0.009),
