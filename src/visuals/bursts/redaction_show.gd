@@ -52,8 +52,16 @@ func _set_up() -> void:
 	for piece: WrittenRibbon in [_coil] + _rings:
 		piece.with(&"color", VIOLET).with(&"deep", DEEP)
 		piece.global_transform = Transform3D(performance.ground.basis, performance.centre)
+	_leave_out(ActorVisual.of(performance.actor))
 	_coil.global_transform = performance.ground
 	_stroke.global_transform = performance.ground
+
+
+## She keeps her colours on the paper.
+func _leave_out(figure: Node) -> void:
+	var mask := FigureMask.new(figure)
+	add_child(mask)
+	_wash.keep(mask)
 
 
 func _show_moment(seconds: float, strength: float) -> void:

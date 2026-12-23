@@ -5,6 +5,7 @@ extends MeshInstance3D
 var duration := 0.3
 
 var _age := 0.0
+var _flow_seconds := 0.0
 var _shader: ShaderMaterial
 
 
@@ -29,8 +30,17 @@ func begun(seconds: float) -> OneShotEffect:
 	return self
 
 
+## Also counts the shader's "flow" up by 1 every so many seconds, without regard to how long it
+## all lasts. Otherwise what lasts longer moves slower, as if time did.
+func flowing(seconds: float) -> OneShotEffect:
+	_flow_seconds = seconds
+	return self
+
+
 func _process(delta: float) -> void:
 	_age += delta
 	_shader.set_shader_parameter(&"progress", minf(_age / duration, 1.0))
+	if _flow_seconds > 0.0:
+		_shader.set_shader_parameter(&"flow", _age / _flow_seconds)
 	if _age >= duration:
 		queue_free()

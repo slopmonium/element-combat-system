@@ -1,10 +1,12 @@
 shader_type canvas_item;
 render_mode unshaded;
 // Turns the picture into dark ink on warm paper. What is as violet as the ink of the archive
-// keeps its colour. Six looks at the picture, so that phones manage.
+// keeps its colour. Seven looks at pictures, so that phones manage.
 
 uniform sampler2D picture : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D noise : repeat_enable, filter_linear;
+// What the paper leaves as it is, wherever this is not clear.
+uniform sampler2D kept : hint_default_transparent, repeat_disable, filter_linear;
 // How far the paper has spread from the middle, from 0 to 1, and how far the colours have
 // come back after it.
 uniform float spread = 0.0;
@@ -53,5 +55,6 @@ void fragment() {
 	float left = reach + 0.15 - cleared * 1.6;
 	float covered = smoothstep(0.0, 0.05, soaked) * smoothstep(0.0, 0.05, left);
 	drawn = mix(drawn, ink.rgb, smoothstep(0.14, 0.02, min(soaked, left)) * 0.8);
+	covered *= 1.0 - smoothstep(0.25, 0.75, texture(kept, at).a);
 	COLOR = vec4(mix(seen, drawn, covered), 1.0);
 }

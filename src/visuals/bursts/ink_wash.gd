@@ -24,6 +24,11 @@ static func paint() -> ShaderMaterial:
 	return wash
 
 
+## Leaves out whatever a [FigureMask] shows.
+func keep(mask: FigureMask) -> void:
+	(_sheet.material as ShaderMaterial).set_shader_parameter(&"kept", mask.get_texture())
+
+
 ## [param spread] is how far the paper covers the picture, and [param cleared] how far the
 ## colours have come back after it, both from 0 to 1. In the [param negative], ink is light and
 ## paper dark.

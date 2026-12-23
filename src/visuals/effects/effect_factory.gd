@@ -8,6 +8,8 @@ const STAR := preload("res://assets/shaders/effects/star.gdshader")
 const PILLAR := preload("res://assets/shaders/effects/pillar.gdshader")
 const SHARDS := preload("res://assets/shaders/effects/shards.gdshader")
 const SIGIL := preload("res://assets/shaders/effects/sigil.gdshader")
+## Seconds in which the light of a pillar runs its course.
+const PILLAR_FLOW := 0.8
 const NOISE: Texture2D = preload("res://assets/textures/noise.png")
 
 const ARC_SEGMENTS := 28
@@ -76,7 +78,7 @@ func pillar(at: Vector3, radius: float, color: Color, second: Color, seconds := 
 	tube.radial_segments = 24
 	tube.cap_top = false
 	tube.cap_bottom = false
-	var effect := OneShotEffect.new(tube, PILLAR, seconds).with(&"color", color).with(&"second_color", second).with(&"noise", NOISE)
+	var effect := OneShotEffect.new(tube, PILLAR, seconds).flowing(PILLAR_FLOW).with(&"color", color).with(&"second_color", second).with(&"noise", NOISE)
 	add_child(effect)
 	effect.global_position = Ground.under(self, at) + Vector3.UP * 3.5
 

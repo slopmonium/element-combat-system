@@ -18,6 +18,11 @@ const CRUMBLING := 0.6
 ## Seconds for which everything stands after the blow.
 const LINGERING := 0.75
 const SLABS := 2.1
+## The blow goes on in waves, each this share as strong as the one before. Slower ones would look
+## as if time itself went slower.
+const WAVES := 3
+const BETWEEN_WAVES := 0.4
+const WEAKER := 0.8
 
 @export_group("Moments")
 ## Her sword meets the ground.
@@ -96,9 +101,15 @@ func _throw_effects(strike: float) -> void:
 	if _has_come(leap):
 		effects.ring(feet, 2.6, Color.WHITE, 0.4, 0.3)
 	if _has_come(strike):
-		effects.ring(_split_mouth(), performance.reach * 1.35, GOLD, 1.2, 0.22)
 		effects.pillar(_split_mouth(), 1.7, GOLD, Color.WHITE, 1.5)
-		effects.shards(_split_mouth() + Vector3.UP * 0.6, 6.5, GOLD, 1.5)
+	for wave in WAVES:
+		if _has_come(strike + wave * BETWEEN_WAVES):
+			_send_wave(pow(WEAKER, wave))
+
+
+func _send_wave(strength: float) -> void:
+	effects.ring(_split_mouth(), performance.reach * 1.35 * strength, GOLD, 0.65, 0.22)
+	effects.shards(_split_mouth() + Vector3.UP * 0.6, 6.5 * strength, GOLD, 0.6)
 
 
 ## Bright right after a moment, and over soon.
