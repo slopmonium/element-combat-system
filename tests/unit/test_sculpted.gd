@@ -26,6 +26,8 @@ func test_blows_land_when_the_ability_says() -> void:
 			if cues.is_empty():
 				continue
 			check(clip.beats.size() >= cues.size(), "%s: a beat for each of its %d blows" % [ability.id, cues.size()])
+			if clip.beats.is_empty():
+				continue
 			check_near(clip.progress(cues[0], cues, ability.duration), clip.beats[0], "%s: on the beat" % ability.id)
 
 
@@ -83,6 +85,8 @@ func test_traces_follow_the_weapon() -> void:
 		var reach: float = SweepFinder.LENGTHS.get(definition.figure.weapon, 0.0)
 		for ability in _abilities_of(definition):
 			var clip := _moves_of(definition).find(ability.animation)
+			if clip.beats.is_empty(): # as long as its move is missing, which another test says
+				continue
 			for cue in ability.cues:
 				if not cue is StrikeCue:
 					continue
