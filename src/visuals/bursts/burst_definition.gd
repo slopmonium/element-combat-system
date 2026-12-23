@@ -8,3 +8,5 @@ extends Resource
 @export var camera: CameraScene
 ## A scene whose root is a [BurstShow].
 @export var show: PackedScene
+## Whether the path of the weapon is drawn too when the blow lands.
+@export var traces_weapon := true

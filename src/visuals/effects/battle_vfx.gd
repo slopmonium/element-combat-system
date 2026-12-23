@@ -60,7 +60,7 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 	color.a = 0.9 if attacker.faction == Faction.Id.PLAYER else 0.65
 	var centre := origin + forward * hit.forward_offset
 	var visual := ActorVisual.of(attacker.body)
-	var sweeps := visual.sweeps() if visual else [] as Array[Sweep]
+	var sweeps := visual.sweeps() if visual and _is_traced(attacker) else [] as Array[Sweep]
 	if hit.arc >= 360.0:
 		effects.ring(centre, hit.reach, color, 0.5, 0.34)
 	elif sweeps.is_empty():
@@ -68,6 +68,13 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 	var facing := Basis.looking_at(forward)
 	for sweep in sweeps:
 		_trace(origin + CHEST, facing, sweep, hit, color)
+
+
+## A staged ultimate may have better things to show than how the weapon moves.
+static func _is_traced(attacker: Combatant) -> bool:
+	var use := (attacker.body as Actor).abilities.current
+	var burst := BurstCatalog.of(use.ability) if use else null
+	return burst == null or burst.traces_weapon
 
 
 ## The path of the weapon. A level cut covers what the hit covers, which is measured on the

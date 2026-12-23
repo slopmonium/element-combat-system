@@ -58,7 +58,7 @@ func moves() -> SculptedMoves:
 func joint(title: StringName) -> Transform3D:
 	if not _moves.joints.names.has(title):
 		return super(title)
-	return global_transform * _body.transform * _moves.joints.place_in_skeleton(_shown as JointPose, title)
+	return global_transform * _body.transform * _moves.joints.place_of(_shown as JointPose, title)
 
 
 func _drape_over(skeleton: Skeleton3D) -> void:
