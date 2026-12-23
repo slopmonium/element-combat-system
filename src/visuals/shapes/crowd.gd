@@ -4,9 +4,11 @@ extends RefCounted
 ## Compatibility reads a colour for each copy even where a [MultiMesh] has none, and finds
 ## anything there, so all of them get one.
 
+## How many numbers describe one copy.
+const NUMBERS_EACH := 20
+
 var _mesh: Mesh
 var _numbers: PackedFloat32Array = []
-var _count := 0
 
 
 func _init(mesh: Mesh) -> void:
@@ -22,15 +24,19 @@ func add(place: Transform3D, data: Color, tint := Color.WHITE) -> void:
 		tint.r, tint.g, tint.b, tint.a,
 		data.r, data.g, data.b, data.a,
 	])
-	_count += 1
 
 
 func gather() -> MultiMesh:
+	return of(_mesh, _numbers)
+
+
+## From numbers that another crowd has gathered: all of them, or those of some copies.
+static func of(mesh: Mesh, numbers: PackedFloat32Array) -> MultiMesh:
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.use_custom_data = true
 	many.use_colors = true
-	many.mesh = _mesh
-	many.instance_count = _count
-	many.buffer = _numbers
+	many.mesh = mesh
+	many.instance_count = numbers.size() / NUMBERS_EACH
+	many.buffer = numbers
 	return many

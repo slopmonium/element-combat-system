@@ -28,7 +28,7 @@ static func turf() -> ShaderMaterial:
 
 static func cobble() -> ShaderMaterial:
 	return _keep(&"cobble", func() -> ShaderMaterial:
-		var material := WorldMaterial.of(COBBLE)
+		var material := WorldMaterial.ground_of(COBBLE)
 		material.set_shader_parameter(&"scan", WorldMaterial.ROCK)
 		material.set_shader_parameter(&"moss", TarryPaint.MOSS)
 		return material)

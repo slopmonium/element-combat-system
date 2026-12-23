@@ -73,6 +73,8 @@ Dependencies point downward only.
 - Grass in Tarry stands around the camera (`Pasture`) and asks `TarryGrowth` where it may grow. Mark new floors there, and a test looks for grass that comes through one.
 - `Wind.hold` stops the air in the middle of a gust, for a whole place (`StillAir`).
 - Many copies of one mesh go through `Crowd`, which always stores a colour: Compatibility reads one from every `MultiMesh`, and finds garbage where there is none.
+- A `MultiMesh` is drawn whole if any of it is in view. The court's grass is therefore planted in beds (`Meadow`), and those further away show plain tufts.
+- Anisotropic filtering is costly on floors. Only fine patterns get it, broad ones read `broad_noise` (`WorldMaterial.ground_of`).
 - Grass takes no ambient occlusion and casts no shadow. In Forward+ that needs `ALPHA`, so it is drawn among see-through things, and `WorldMaterial.grass()` puts it before them.
 - Everything the air moves asks the same breeze: `Wind` in scripts, `wind.gdshaderinc` in shaders. Keep their formulas equal.
 - What goes on during a freeze (`BattleClock.freeze`), such as camera shake, measures time with a `Stopwatch`. `delta / Engine.time_scale` is wrong on the frame a freeze begins.
