@@ -48,7 +48,7 @@ func _spawn(id: String, emblem: Emblem.Id, offset: Vector3) -> Actor:
 
 func test_attack_button_hurts_the_nearest_enemy() -> void:
 	await _begin()
-	var enemy := _spawn("heavy", E.ROAD, Vector3(0, 0, -2.5))
+	var enemy := _spawn("heavy", E.SWIFT, Vector3(0, 0, -2.5))
 	await _tap(&"attack")
 	await _pass_time(0.6)
 	check(enemy.combatant.health.ratio() < 1.0, "it was hit")
@@ -73,7 +73,7 @@ func test_moving_follows_the_camera() -> void:
 
 func test_fields_outlast_a_swap() -> void:
 	await _begin()
-	var enemy := _spawn("heavy", E.ROAD, Vector3(0, 0, -3))
+	var enemy := _spawn("heavy", E.SWIFT, Vector3(0, 0, -3))
 	await _tap(&"skill")
 	await _pass_time(0.9)
 	await _tap(&"swap_2")
@@ -86,7 +86,7 @@ func test_fields_outlast_a_swap() -> void:
 
 func test_swapping_during_the_gold_flash_parries() -> void:
 	await _begin()
-	var enemy := _spawn("grunt", E.ROAD, Vector3(0, 0, -2.5))
+	var enemy := _spawn("grunt", E.SWIFT, Vector3(0, 0, -2.5))
 	var attack := (enemy.definition as EnemyDefinition).attacks[0].ability
 	enemy.use(attack, Vector3.BACK, _sandbox.team.active.combatant)
 	await _pass_time(attack.parry_from + 0.05)
@@ -99,14 +99,14 @@ func test_swapping_during_the_gold_flash_parries() -> void:
 
 func test_a_late_swap_does_not_parry() -> void:
 	await _begin()
-	var enemy := _spawn("grunt", E.ROAD, Vector3(0, 0, -2.5))
+	var enemy := _spawn("grunt", E.SWIFT, Vector3(0, 0, -2.5))
 	await _tap(&"swap_2")
 	check(not enemy.is_helpless(), "no attack, no parry")
 
 
 func test_your_revolt_starts_a_chain_attack() -> void:
 	await _begin()
-	var enemy := _spawn("heavy", E.ROAD, Vector3(0, 0, -5))
+	var enemy := _spawn("heavy", E.SWIFT, Vector3(0, 0, -5))
 	var fielded := {}
 	_sandbox.team.swapped.connect(func(_from: Actor, to: Actor) -> void: fielded[to] = true)
 	var compass := _sandbox.battle.compass
@@ -123,8 +123,8 @@ func test_your_revolt_starts_a_chain_attack() -> void:
 
 func test_enemy_caused_changes_pay_nothing() -> void:
 	await _begin()
-	var enemy := _spawn("heavy", E.ROAD, Vector3(0, 0, -3))
-	_sandbox.battle.compass.push(E.ROAD, 0.8, Faction.Id.ENEMY)
+	var enemy := _spawn("heavy", E.SWIFT, Vector3(0, 0, -3))
+	_sandbox.battle.compass.push(E.SWIFT, 0.8, Faction.Id.ENEMY)
 	await _pass_time(0.3)
 	check_near(enemy.combatant.health.ratio(), 1.0, "no shockwave")
 
@@ -152,7 +152,7 @@ func test_menu_pauses_and_changes_the_team() -> void:
 	_sandbox.hud.menu.open()
 	check(tree.paused, "paused")
 	var others: Array[CharacterDefinition] = Roster.all().filter(func(character: CharacterDefinition) -> bool:
-		return character.emblem in [E.CRADLE, E.TORCH, E.ROAD])
+		return character.emblem in [E.CRADLE, E.TORCH, E.SWIFT])
 	_sandbox.hud.menu.team_page.team_chosen.emit(others)
 	check(not tree.paused, "resumed")
 	await _pass_time(0.2)

@@ -39,7 +39,7 @@ func inhabitants() -> Array[Inhabitant]:
 	const GRUNT := preload("res://data/enemies/grunt.tres")
 	const CASTER := preload("res://data/enemies/caster.tres")
 	return [
-		Inhabitant.new(GRUNT, Emblem.Id.TORCH, Vector3(-2.5, 0, -1.5)), Inhabitant.new(GRUNT, Emblem.Id.ROAD, Vector3(2.5, 0, -1.5)),
+		Inhabitant.new(GRUNT, Emblem.Id.TORCH, Vector3(-2.5, 0, -1.5)), Inhabitant.new(GRUNT, Emblem.Id.SWIFT, Vector3(2.5, 0, -1.5)),
 		Inhabitant.new(CASTER, Emblem.Id.CRADLE, Vector3(0, 0, -3)),
 	]
 

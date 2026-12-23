@@ -19,7 +19,7 @@ func test_every_ability_plays_through() -> void:
 	_begin()
 	for character in Roster.all():
 		var actor := _fixture.add_character(character.id, Vector3.ZERO)
-		var target := _fixture.add_enemy("heavy", E.ROAD, Vector3(0, 0, -2.4))
+		var target := _fixture.add_enemy("heavy", E.SWIFT, Vector3(0, 0, -2.4))
 		for ability: AbilityDefinition in character.combo + [character.charged, character.skill, character.ultimate, character.dodge, character.parry]:
 			var before := target.combatant.health.current
 			target.global_position = actor.global_position + Vector3(0, 0, -2.4)
@@ -40,7 +40,7 @@ func test_every_ability_plays_through() -> void:
 func test_dodging_avoids_damage() -> void:
 	var battle := _begin()
 	var player := _fixture.add_character("rusk", Vector3.ZERO)
-	var enemy := _fixture.add_enemy("grunt", E.ROAD, Vector3(0, 0, 2))
+	var enemy := _fixture.add_enemy("grunt", E.SWIFT, Vector3(0, 0, 2))
 	player.use((player.definition as CharacterDefinition).dodge, Vector3.FORWARD)
 	await _fixture.pass_time(0.1)
 	check(battle.hits.land(enemy.combatant, player.combatant, HitDefinition.new(), Vector3.ZERO) == null, "no damage")
@@ -49,7 +49,7 @@ func test_dodging_avoids_damage() -> void:
 func test_broken_poise_staggers_and_interrupts() -> void:
 	var battle := _begin()
 	var player := _fixture.add_character("verity", Vector3.ZERO)
-	var enemy := _fixture.add_enemy("grunt", E.ROAD, Vector3(0, 0, -2))
+	var enemy := _fixture.add_enemy("grunt", E.SWIFT, Vector3(0, 0, -2))
 	enemy.use((enemy.definition as EnemyDefinition).rally, Vector3.BACK)
 	await _fixture.pass_time(1.0)
 	var hit := HitDefinition.new()
@@ -62,15 +62,15 @@ func test_broken_poise_staggers_and_interrupts() -> void:
 
 func test_a_finished_rally_pushes_the_compass() -> void:
 	var battle := _begin()
-	var enemy := _fixture.add_enemy("caster", E.ROAD, Vector3.ZERO)
+	var enemy := _fixture.add_enemy("caster", E.SWIFT, Vector3.ZERO)
 	enemy.use((enemy.definition as EnemyDefinition).rally, Vector3.BACK)
 	await _fixture.pass_time(2.6)
-	check_equal(Emblem.nearest(battle.compass.position), E.ROAD, "toward its emblem")
+	check_equal(Emblem.nearest(battle.compass.position), E.SWIFT, "toward its emblem")
 
 
 func test_the_defeated_stay_on_the_floor() -> void:
 	_begin()
-	var enemy := _fixture.add_enemy("grunt", E.ROAD, Vector3.ZERO)
+	var enemy := _fixture.add_enemy("grunt", E.SWIFT, Vector3.ZERO)
 	await _fixture.pass_time(0.2)
 	enemy.combatant.health.take(99999.0)
 	await _fixture.pass_time(1.0)

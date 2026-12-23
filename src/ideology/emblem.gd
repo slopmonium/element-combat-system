@@ -1,10 +1,10 @@
 class_name Emblem
 ## The six ideologies and the geometry of the wheel they sit on.
 
-enum Id { NONE = -1, CROWN, CRADLE, FANG, TORCH, ROAD, VEIL }
+enum Id { NONE = -1, CROWN, CRADLE, FANG, TORCH, SWIFT, VEIL }
 
 const COUNT := 6
-const ALL: Array[Id] = [Id.CROWN, Id.CRADLE, Id.FANG, Id.TORCH, Id.ROAD, Id.VEIL]
+const ALL: Array[Id] = [Id.CROWN, Id.CRADLE, Id.FANG, Id.TORCH, Id.SWIFT, Id.VEIL]
 const OPPOSITE_DISTANCE := 3
 
 
