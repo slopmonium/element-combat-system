@@ -1,0 +1,57 @@
+"""Teeth and tongue, which are hidden until the mouth opens, and the small shades that say where
+nose and lower lip are when seen from the front."""
+import numpy as np
+
+from modelled_face import colors, lines
+from modelled_face.expression import CALM
+from modelled_face.part import Part, turned
+from modelled_face.ribbon import ribbon
+from modelled_face.surface import seen_at, soft_normals
+
+
+def mouth(face=CALM):
+    return [_teeth(face), _tongue(face), _under_nose(), _under_lip(face), _between_lips(face)]
+
+
+def _teeth(face):
+    """The upper row. It follows the upper lip and stays behind it."""
+    lip = lines.lips(face).upper
+    line = np.concatenate([lip[:0:-1] * (-1, 1), lip]) * (0.96, 1)
+    shown = 0.0019 * np.clip(face.open / 0.0040, 0, 1) - 0.0008 * (1 - np.clip(face.open / 0.0040, 0, 1))
+    low = line[:, 1] - shown * np.sqrt(np.clip(1 - (line[:, 0] / line[-1, 0]) ** 2, 0, 1)) + 0.0002
+    return _sheet(line[:, 0], line[:, 1] + 0.0022, low, 0.0046, colors.TEETH)
+
+
+def _tongue(face):
+    x = np.linspace(-0.0055, 0.0055, 9)
+    bottom = lines.lips(face).lower[0, 1]
+    high = bottom + min(face.open * 0.42, 0.0034) - 0.0008 - 45 * x ** 2
+    return _sheet(x, high, np.full(9, bottom - 0.004), 0.0052, colors.TONGUE)
+
+
+def _sheet(x, high, low, deep, color):
+    places = np.concatenate([np.stack([x, high], 1), np.stack([x, low], 1)])
+    points = seen_at(*places.T)
+    points[:, 2] = points[len(x) // 2, 2] + deep + 16 * places[:, 0] ** 2
+    count = len(x)
+    faces = [(i, i + 1, count + i + 1, count + i) for i in range(count - 1)]
+    normals = soft_normals(points)
+    return Part(points, turned(points, faces, normals), np.tile(color, (len(points), 1)), normals)
+
+
+def _under_nose():
+    x = np.linspace(-0.0019, 0.0019, 7)
+    return ribbon(np.stack([x, 0.0487 - 60 * x ** 2 + 0.0002], 1), [0.0, 0.0008, 0.0011, 0.0008, 0.0], 0.0002, colors.CREASE)
+
+
+def _under_lip(face):
+    x = np.linspace(-0.0030, 0.0030, 7)
+    height = lines.lips(face).lower[0, 1] - 0.0066 + 40 * x ** 2
+    return ribbon(np.stack([x, height], 1), [0.0, 0.0006, 0.0008, 0.0006, 0.0], 0.0002, colors.WARM)
+
+
+def _between_lips(face):
+    """A thin line at the edge of the upper lip, which keeps the mouth visible from far away."""
+    lip = lines.lips(face).upper
+    line = np.concatenate([lip[:0:-1] * (-1, 1), lip])
+    return ribbon(line, [0.0, 0.0004, 0.0005, 0.0004, 0.0], 0.0001, colors.LIP_LINE, ink=0.22)
