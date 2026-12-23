@@ -14,7 +14,9 @@ const DEPTH := 1.7
 const FORMING := 0.34
 ## In degrees, so that it is broad from behind her as well as from the side.
 const SWORD_TURN := -50.0
-const CRUMBLING := 0.55
+const CRUMBLING := 0.6
+## Seconds for which everything stands after the blow.
+const LINGERING := 0.5
 const SLABS := 2.1
 
 @export_group("Moments")
@@ -57,19 +59,19 @@ func _set_up() -> void:
 
 func _show_moment(seconds: float, strength: float) -> void:
 	var strike := performance.strike
-	var gone := maxf(ShowPiece.share(seconds, strike + 0.12, strike + 0.12 + CRUMBLING), 1.0 - strength)
+	var gone := maxf(ShowPiece.share(seconds, strike + LINGERING, strike + LINGERING + CRUMBLING), 1.0 - strength)
 	_pillars.show_moment(seconds - plant, _flash(seconds, strike), gone)
 	_show_seal(seconds, strength)
 	_show_sword(seconds, strike, gone)
 	_split.visible = seconds >= strike and strength > 0.0
-	_split.with(&"opened", ShowPiece.share(seconds, strike, strike + 0.16)).with(&"fading", ShowPiece.share(seconds, strike + 0.35, length))
+	_split.with(&"opened", ShowPiece.share(seconds, strike, strike + 0.16)).with(&"fading", ShowPiece.share(seconds, strike + LINGERING + 0.2, length))
 	_slabs.show_moment(seconds - strike)
 	_throw_effects(strike)
 
 
 func _show_seal(seconds: float, strength: float) -> void:
 	var opened := ShowPiece.share(seconds, plant, plant + 0.35)
-	var fading := ShowPiece.share(seconds, performance.strike + 0.1, performance.strike + 0.5)
+	var fading := ShowPiece.share(seconds, performance.strike + LINGERING, performance.strike + LINGERING + 0.4)
 	_seal.visible = opened > 0.0 and fading < 1.0
 	_seal.with(&"opened", 1.0 - pow(1.0 - opened, 3.0)).with(&"pulse", _flash(seconds, plant))
 	_seal.with(&"color", Color(GOLD, (1.0 - fading) * strength))
@@ -94,9 +96,9 @@ func _throw_effects(strike: float) -> void:
 	if _has_come(leap):
 		effects.ring(feet, 2.6, Color.WHITE, 0.4, 0.3)
 	if _has_come(strike):
-		effects.ring(_split_mouth(), performance.reach * 1.35, GOLD, 0.55, 0.22)
-		effects.pillar(_split_mouth(), 1.7, GOLD, Color.WHITE, 0.5)
-		effects.shards(_split_mouth() + Vector3.UP * 0.6, 6.5, GOLD, 0.75)
+		effects.ring(_split_mouth(), performance.reach * 1.35, GOLD, 0.9, 0.22)
+		effects.pillar(_split_mouth(), 1.7, GOLD, Color.WHITE, 1.0)
+		effects.shards(_split_mouth() + Vector3.UP * 0.6, 6.5, GOLD, 1.15)
 
 
 ## Bright right after a moment, and over soon.

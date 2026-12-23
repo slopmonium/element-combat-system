@@ -25,9 +25,11 @@ static func paint() -> ShaderMaterial:
 
 
 ## [param spread] is how far the paper covers the picture, and [param cleared] how far the
-## colours have come back after it, both from 0 to 1.
-func show_moment(spread: float, cleared: float) -> void:
+## colours have come back after it, both from 0 to 1. In the [param negative], ink is light and
+## paper dark.
+func show_moment(spread: float, cleared: float, negative := false) -> void:
 	_sheet.visible = spread > 0.0 and cleared < 1.0
 	var wash := _sheet.material as ShaderMaterial
 	wash.set_shader_parameter(&"spread", spread)
 	wash.set_shader_parameter(&"cleared", cleared)
+	wash.set_shader_parameter(&"negative", 1.0 if negative else 0.0)

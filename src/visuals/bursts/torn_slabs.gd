@@ -7,7 +7,7 @@ const COUNT := 10
 const GAP := 2.0
 const STONE := Color("d6c2b2")
 const RISING := 0.09
-const STANDING := 0.38
+const STANDING := 0.8
 const SINKING := 0.35
 
 static var _shape: ArrayMesh

@@ -45,15 +45,27 @@ sway = 0.6
 script = ExtResource("shot")
 resource_name = "verdict"
 from = 1.84
-until = 2.5
-blend = 0.28
+until = 2.62
 eye_start = Vector3(5, 0.42, -2.7)
-eye_end = Vector3(2.9, 1.7, 3.2)
+eye_end = Vector3(4.75, 0.55, -2.2)
 target_start = Vector3(0, 2.7, -1.75)
-target_end = Vector3(0, 1.7, -1.5)
+target_end = Vector3(0, 2.4, -1.75)
 width_start = 67.0
+width_end = 63.0
+blend = 0.28
+
+[sub_resource type="Resource" id="homeward"]
+script = ExtResource("shot")
+resource_name = "homeward"
+from = 2.62
+until = 3.0
+eye_start = Vector3(4.75, 0.55, -2.2)
+eye_end = Vector3(2.9, 1.7, 3.2)
+target_start = Vector3(0, 2.4, -1.75)
+target_end = Vector3(0, 1.7, -1.5)
+width_start = 63.0
 width_end = 60.0
-pace = 2.8
+pace = -1.6
 
 [sub_resource type="Resource" id="jolt_1"]
 script = ExtResource("jolt")
@@ -74,7 +86,7 @@ shove = Vector3(0, -1.5, 0)
 
 [sub_resource type="Resource" id="camera"]
 script = ExtResource("scene")
-shots = Array[ExtResource("shot")]([SubResource("drawing_near"), SubResource("leap"), SubResource("verdict")])
+shots = Array[ExtResource("shot")]([SubResource("drawing_near"), SubResource("leap"), SubResource("verdict"), SubResource("homeward")])
 jolts = Array[ExtResource("jolt")]([SubResource("jolt_1"), SubResource("jolt_2"), SubResource("jolt_3")])
 hand_back = 0.5
 

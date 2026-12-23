@@ -9,6 +9,8 @@ uniform sampler2D noise : repeat_enable, filter_linear;
 // come back after it.
 uniform float spread = 0.0;
 uniform float cleared = 0.0;
+// Light ink on dark paper, from 0 to 1.
+uniform float negative = 0.0;
 uniform vec4 paper : source_color = vec4(0.93, 0.86, 0.73, 1.0);
 uniform vec4 ink : source_color = vec4(0.08, 0.05, 0.11, 1.0);
 
@@ -37,6 +39,8 @@ void fragment() {
 	vec2 off = (at - 0.5) * 2.0;
 	tone = max(tone, smoothstep(0.62, 1.25, length(off * vec2(0.85, 1.0)) + (blots.r - 0.5) * 0.9) * 0.92);
 	vec3 drawn = mix(paper.rgb * (0.93 + 0.14 * fibre.a), ink.rgb, tone);
+
+	drawn = mix(drawn, mix(paper.rgb, ink.rgb, 1.0 - smoothstep(0.25, 0.60, tone)), negative);
 
 	// Violet stays: blue above red above green, and clearly so.
 	float strongest = max(max(seen.r, seen.g), seen.b);

@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/page_1.ogg" id="page_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/veil_1.ogg" id="veil_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/cast_1.ogg" id="cast_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/dodge_1.ogg" id="dodge_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_2.ogg" id="swing_heavy_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/stagger_1.ogg" id="stagger_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/close_1.ogg" id="close_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/schism_1.ogg" id="schism_1"]
@@ -56,57 +56,57 @@ cue = SubResource("quill")
 [sub_resource type="Resource" id="long_stroke"]
 script = ExtResource("cue")
 resource_name = "long stroke"
-variations = Array[AudioStream]([ExtResource("dodge_1")])
-volume = -3.0
-pitch = 0.55
+variations = Array[AudioStream]([ExtResource("swing_heavy_2")])
+volume = 2.0
+pitch = 0.7
 pitch_spread = 0.03
 carry = 14.0
 
 [sub_resource type="Resource" id="at_long_stroke"]
 script = ExtResource("timed")
-time = 1.13
+time = 1.34
 cue = SubResource("long_stroke")
 
 [sub_resource type="Resource" id="bars"]
 script = ExtResource("cue")
 resource_name = "bars"
 variations = Array[AudioStream]([ExtResource("stagger_1")])
-volume = -8.0
-pitch = 1.2
+volume = -4.0
+pitch = 0.8
 pitch_spread = 0.03
 carry = 14.0
 
 [sub_resource type="Resource" id="at_bars"]
 script = ExtResource("timed")
-time = 1.5
+time = 1.64
 cue = SubResource("bars")
 
 [sub_resource type="Resource" id="shut_book"]
 script = ExtResource("cue")
 resource_name = "shut book"
 variations = Array[AudioStream]([ExtResource("close_1")])
-volume = 2.0
-pitch = 0.7
+volume = 5.0
+pitch = 0.6
 pitch_spread = 0.03
 carry = 14.0
 
 [sub_resource type="Resource" id="at_shut_book"]
 script = ExtResource("timed")
-time = 1.95
+time = 2.29
 cue = SubResource("shut_book")
 
 [sub_resource type="Resource" id="struck_from_the_record"]
 script = ExtResource("cue")
 resource_name = "struck from the record"
 variations = Array[AudioStream]([ExtResource("schism_1")])
-volume = -3.0
-pitch = 1.15
+volume = 1.0
+pitch = 0.8
 pitch_spread = 0.03
 carry = 14.0
 
 [sub_resource type="Resource" id="at_struck_from_the_record"]
 script = ExtResource("timed")
-time = 1.96
+time = 2.3
 cue = SubResource("struck_from_the_record")
 
 [resource]

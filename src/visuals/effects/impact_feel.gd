@@ -7,6 +7,7 @@ extends Node
 const FREEZE_LIGHT := 0.045
 const FREEZE_HEAVY := 0.090
 const FREEZE_LAST := 0.130
+const FREEZE_BURST := 0.200
 const FREEZE_SCHISM := 0.110
 const FREEZE_PARRY := 0.120
 ## Light blows closer together than this freeze it only once, so that a flurry keeps its pace.
@@ -46,7 +47,10 @@ func _on_dealt(report: HitReport) -> void:
 
 
 func _deal(report: HitReport) -> void:
-	if report.defeated:
+	if _is_staged(report.attacker):
+		_freeze(FREEZE_BURST)
+		_shake(report, 1.0, 1.2)
+	elif report.defeated:
 		_freeze(FREEZE_LAST)
 		_shake(report, 0.75, 1.0)
 		camera.punch(0.05)
@@ -56,6 +60,12 @@ func _deal(report: HitReport) -> void:
 	else:
 		_freeze(FREEZE_LIGHT)
 		_shake(report, 0.16, 0.35)
+
+
+## Whether a fighter is in the middle of an ultimate with a scene of its own.
+func _is_staged(fighter: Combatant) -> bool:
+	var actor := fighter.body as Actor
+	return actor != null and actor.abilities.current != null and BurstCatalog.of(actor.abilities.current.ability) != null
 
 
 func _take(report: HitReport) -> void:

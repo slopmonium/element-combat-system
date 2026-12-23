@@ -234,7 +234,7 @@ knockback = 4.0
 [sub_resource type="Resource" id="Resource_o0rtd"]
 script = ExtResource("8_mavrh")
 hit = SubResource("Resource_pd8ax")
-time = 1.95
+time = 2.3
 
 [sub_resource type="Resource" id="Resource_j6gxh"]
 script = ExtResource("5_en6cc")
@@ -242,12 +242,12 @@ id = &"isolde_ultimate"
 display_name = "Redaction"
 description = "Strikes a whole passage of the battlefield out."
 animation = &"redaction"
-duration = 2.7
-cancel_time = 2.4
+duration = 3.1
+cancel_time = 2.8
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_o0rtd")])
 energy_cost = 100.0
 track_until = 0.0
-invulnerable_until = 2.7
+invulnerable_until = 3.1
 steadfast = true
 
 [resource]

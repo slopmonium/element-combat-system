@@ -7,7 +7,12 @@ const VIOLET := Color("7a3cf0")
 const DEEP := Color("1d0a45")
 const QUILL_HAND := &"hand_r"
 ## Seconds in which all colours come back.
-const CLEARING := 0.42
+const CLEARING := 0.24
+## Seconds for which a blow turns the picture into its negative.
+const NEGATIVE := 0.05
+## Seconds from crossing out one foe to the next, and for all of them at most.
+const BEAT := 0.11
+const ALL_CROSSED := 0.36
 
 @export_group("Moments")
 ## The paper begins to spread.
@@ -17,10 +22,10 @@ const CLEARING := 0.42
 ## The quill lights up as she draws it from her hair.
 @export var quill := 0.60
 ## The long stroke begins, and how long she takes for it.
-@export var stroke := 1.13
-@export var stroke_seconds := 0.34
-## The bars begin to cross out her foes.
-@export var bars := 1.50
+@export var stroke := 1.35
+@export var stroke_seconds := 0.12
+## The stroke breaks up, and bars begin to cross out her foes.
+@export var bars := 1.64
 
 var _wash := InkWash.new()
 var _coil := WrittenRibbon.new(Vector2(0.7, 2.5), Vector2(0.15, 1.5), 1.75, 1, 0.34)
@@ -54,10 +59,10 @@ func _set_up() -> void:
 func _show_moment(seconds: float, strength: float) -> void:
 	var strike := performance.strike
 	var torn := maxf(ShowPiece.share(seconds, strike, strike + 0.30), 1.0 - strength)
-	var cleared := maxf(ShowPiece.share(seconds, strike + 0.04, strike + 0.04 + CLEARING), 1.0 - strength)
-	_wash.show_moment(ShowPiece.share(seconds, ink, ink + 0.42), cleared)
+	var cleared := maxf(ShowPiece.share(seconds, strike + NEGATIVE, strike + NEGATIVE + CLEARING), 1.0 - strength)
+	_wash.show_moment(ShowPiece.share(seconds, ink, ink + 0.42), cleared, _is_struck(seconds, stroke + stroke_seconds * 0.5) or _is_struck(seconds, strike))
 	_show_writing(seconds, strike, 1.0 - strength)
-	_stroke.show_moment(ShowPiece.share(seconds, stroke, stroke + stroke_seconds), torn)
+	_stroke.show_moment(ShowPiece.share(seconds, stroke, stroke + stroke_seconds), maxf(torn, ShowPiece.share(seconds, bars, bars + 0.3)))
 	_show_quill(seconds, strike, strength)
 	_show_bars(seconds, torn)
 	_throw_effects(strike)
@@ -91,14 +96,19 @@ func _show_bars(seconds: float, torn: float) -> void:
 			add_child(crossed)
 			_crossed.append(crossed)
 	for index in _crossed.size():
-		_crossed[index].show_moment(seconds - bars - index * 0.04, torn)
+		_crossed[index].show_moment(seconds - bars - minf(index * BEAT, ALL_CROSSED), torn)
+
+
+## Whether a blow has only just landed.
+static func _is_struck(seconds: float, blow: float) -> bool:
+	return seconds >= blow and seconds < blow + NEGATIVE
 
 
 func _throw_effects(strike: float) -> void:
 	if not _has_come(strike):
 		return
-	effects.ring(performance.centre, performance.reach * 1.2, VIOLET, 0.6, 0.35)
-	effects.pillar(performance.centre, 1.6, VIOLET, DEEP, 0.55)
+	effects.ring(performance.centre, performance.reach * 1.2, VIOLET, 0.7, 0.35)
+	effects.pillar(performance.centre, 1.6, VIOLET, DEEP, 0.8)
 	for foe in performance.foes():
-		effects.shards(foe.position + Vector3.UP, 3.2, DEEP, 0.6)
-		effects.star(foe.position + Vector3.UP, 2.2, VIOLET, 0.35)
+		effects.shards(foe.position + Vector3.UP, 4.2, DEEP, 0.8)
+		effects.star(foe.position + Vector3.UP, 3.0, VIOLET, 0.4)
