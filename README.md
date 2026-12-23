@@ -107,7 +107,7 @@ What hangs loose is listed in `sway_plan.gd`, with its stiffness, weight and dra
 
 ### Characters from Blender
 
-Verity is modelled and animated in Blender, and the others will follow. `art/figures/verity.blend` is the source: her body, her skeleton, controls to pose her with, and one action for each move. Open it in Blender 4.0 or newer, and after changing something write it out for the game:
+Verity and Isolde are modelled and animated in Blender, and the others will follow. `art/figures/verity.blend` and `isolde.blend` are the sources: body, skeleton, controls to pose them with, and one action for each move. Open one in Blender 4.0 or newer, and after changing something write it out for the game:
 
 ```sh
 python3 tools/figures/figure.py export verity    # --help lists everything else it can do
@@ -115,9 +115,10 @@ godot --headless --path . --import
 ```
 
 - **Moves** are named after the `animation` of the ability that uses them, besides `ready`, `walk`, `run`, `fall`, `dazed`, `climb` and `defeat`. A marker named `blow` says when a blow lands. The game plays a move so that its blows fall on the ability's cues, and reads the trace of a blow from the weapon's path. A walk or run carries the ground it covers as its `stride`, so that feet do not slide.
-- **Cloth and hair** have joints in Blender, but nobody animates them: they swing by themselves in the game. How stiff or heavy they are, and what they cannot pass through, is set in `scenes/figures/verity.tscn`.
-- **Tools help with moves.** `figure.py touch` tells where parts go through each other, `untangle` moves them apart with the smallest change that works, and `roll` keeps the weapon from spinning in the hand and turns its edge into the blow. `look`, `sheet` and `film` make pictures. `characters/verity_moves.py` holds the moves that are described by key poses, and `pose` makes them.
-- **The body** is described by `tools/figures/characters/verity.py`. `remodel` builds it again from there and keeps the moves. Once someone has sculpted on the model by hand, only the `.blend` knows how it looks, and that command must not be used on it any more.
+- **Cloth and hair** have joints in Blender, but nobody animates them: they swing by themselves in the game. How stiff or heavy they are, and what they cannot pass through, is set in `scenes/figures/<name>.tscn`.
+- **Faces** are modelled too, with a shape for each expression, so that they stay sharp in a close-up and can blink.
+- **Tools help with moves.** `figure.py touch` tells where parts go through each other, `untangle` moves them apart with the smallest change that works, and `roll` keeps the weapon from spinning in the hand and turns its edge into the blow. `look`, `sheet` and `film` make pictures. `characters/<name>_moves.py` holds the moves that are described by key poses, and `pose` makes them.
+- **The body** is described by `tools/figures/characters/<name>.py`. `remodel` builds it again from there and keeps the moves. Once someone has sculpted on the model by hand, only the `.blend` knows how it looks, and that command must not be used on it any more.
 - **A built-in figure** becomes a Blender character in four steps:
 
 ```sh
