@@ -1,6 +1,6 @@
 class_name LegRoom
 extends SkeletonModifier3D
-## Lifts a skirt over the legs after it swung.
+## Keeps a skirt around the legs after it swung.
 ##
 ## Collisions push a joint to the nearest side of a leg, which is often past it, and the leg then
 ## comes through. Here each column of joints only ever moves straight away from the body. Goes on
@@ -8,7 +8,7 @@ extends SkeletonModifier3D
 
 const LEGS: Array[Array] = [[&"leg_l", &"shin_l", &"foot_l", &"toes_l"], [&"leg_r", &"shin_r", &"foot_r", &"toes_r"]]
 ## How thick a leg is at each of those joints, with room for the cloth, for a bulk of 1.
-const THICK: PackedFloat32Array = [0.115, 0.128, 0.100, 0.065]
+const THICK: PackedFloat32Array = [0.120, 0.135, 0.115, 0.080]
 ## A column also makes room for a leg that stands this far beside it, because the cloth between two
 ## columns has to pass it too.
 const ASIDE := 0.10
@@ -19,6 +19,14 @@ const ALONG: PackedFloat32Array = [0.35, 0.7, 1.0]
 ## A leg that is nearly level counts as no thicker than this many times its thickness.
 const SLANT := 1.8
 const NEAR := 0.03
+## The cloth is cut closer than a leg is thick, which is enough up to the first of these slants (as
+## a sine). From the second one on a leg gets all its room, as cloth pulls tight over a raised one.
+const STANDING := 0.25
+const LIFTED := 0.50
+## How far a column goes down for each metre that it swings away.
+const LEAST_DOWN := 0.45
+## How far it may slip sideways for each metre that it goes down.
+const MOST_ASIDE := 0.25
 
 var _bulk: float
 var _hips: int
@@ -71,12 +79,12 @@ func _lift(skeleton: Skeleton3D, column: Column, above: Transform3D, legs: Array
 		var bone := column.bones[row]
 		var joint := above * skeleton.get_bone_pose(bone)
 		var hanging := joint.basis * column.ends[row]
-		var free := hanging
+		var free := _on_its_side(hanging, column)
 		for round in ROUNDS:
 			var push := 0.0
 			for step in ALONG.size():
 				var place := joint.origin + free * ALONG[step]
-				var room := _reach_of(legs, place, column) - column.cut[row * ALONG.size() + step]
+				var room := _reach_of(legs, place, column, column.cut[row * ALONG.size() + step])
 				push = maxf(push, (room - place.dot(column.out)) / ALONG[step])
 			if push <= 0.0:
 				break
@@ -87,8 +95,17 @@ func _lift(skeleton: Skeleton3D, column: Column, above: Transform3D, legs: Array
 		above = joint
 
 
-## How far out the legs are at the height of a place.
-func _reach_of(legs: Array[PackedVector3Array], place: Vector3, column: Column) -> float:
+## Whoever lies down has the ground beside them, and their skirt would fall past the legs to there.
+## A column stays on its own side of them instead, and reaches down along them.
+static func _on_its_side(hanging: Vector3, column: Column) -> Vector3:
+	var out := maxf(hanging.dot(column.out), 0.0)
+	var down := maxf(-hanging.y, out * LEAST_DOWN)
+	var aside := clampf(hanging.dot(column.aside), -down * MOST_ASIDE, down * MOST_ASIDE)
+	return (column.out * out + column.aside * aside + Vector3.DOWN * down).normalized() * hanging.length()
+
+
+## How far out the legs are at the height of a place, less the room that is not there when standing.
+func _reach_of(legs: Array[PackedVector3Array], place: Vector3, column: Column, cut := 0.0) -> float:
 	var result := -INF
 	for leg in legs:
 		for part in leg.size() - 1:
@@ -99,13 +116,20 @@ func _reach_of(legs: Array[PackedVector3Array], place: Vector3, column: Column) 
 			var thick := lerpf(THICK[part], THICK[part + 1], share) * _bulk
 			var beside := absf((axis - place).dot(column.aside)) / (thick + ASIDE)
 			if beside < 1.0:
-				result = maxf(result, axis.dot(column.out) + thick * _slant(leg[part + 1] - leg[part], column.out) * sqrt(1.0 - beside * beside))
+				var way := leg[part + 1] - leg[part]
+				var reach := thick * _slant(way, column.out) * sqrt(1.0 - beside * beside)
+				result = maxf(result, axis.dot(column.out) + reach - cut * _standing(way, column.out))
 	return result
 
 
 ## How much thicker a slanted leg is when it is measured level.
 static func _slant(way: Vector3, out: Vector3) -> float:
 	return minf(sqrt(1.0 + pow(way.dot(out) / maxf(absf(way.y), 0.01), 2.0)), SLANT)
+
+
+## How much a leg is as it is when standing: 1, or less if it reaches out.
+static func _standing(way: Vector3, out: Vector3) -> float:
+	return 1.0 - smoothstep(STANDING, LIFTED, way.normalized().dot(out))
 
 
 ## Where between two heights a third one is, or -1.
