@@ -66,7 +66,7 @@ func place_in_skeleton(pose: JointPose, joint: StringName) -> Transform3D:
 	var place := Transform3D.IDENTITY
 	while number >= 0:
 		var parent := _parents[number]
-		place = Transform3D(Basis(pose.turns[number]), pose.hips if parent < 0 else _offsets[number]) * place
+		place = Transform3D(Basis(pose.turns[number]), pose.hips if parent < 0 else pose.away.get(number, _offsets[number])) * place
 		number = parent
 	return place
 

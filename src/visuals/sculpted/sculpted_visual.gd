@@ -24,6 +24,7 @@ var _bearing: SculptedBearing
 var _give: JointGive
 var _sway: SculptedSway
 var _look: FigureDefinition
+var _away: Array[int] = [] # joints that are not in their place now
 
 
 func configure(definition: ActorDefinition, tint: Color) -> void:
@@ -43,6 +44,9 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	add_child(_body)
 	_sway = SculptedSway.new(_skeleton, cloth, _look)
 	_skeleton.add_child(_sway)
+	for fabric in cloth:
+		if fabric.over_legs:
+			_skeleton.add_child(LegRoom.new(_skeleton, fabric.title, _look.bulk))
 
 
 func moves() -> SculptedMoves:
@@ -80,3 +84,9 @@ func _pose_skeleton(pose: JointPose) -> void:
 	_skeleton.set_bone_pose_position(joints.bones[joints.number_of(JointTree.HIPS)], pose.hips)
 	for joint in joints.bones.size():
 		_skeleton.set_bone_pose_rotation(joints.bones[joint], pose.turns[joint])
+	for joint in _away:
+		if not pose.away.has(joint):
+			_skeleton.set_bone_pose_position(joints.bones[joint], joints.offset_of(joints.names[joint]))
+	_away.assign(pose.away.keys())
+	for joint in _away:
+		_skeleton.set_bone_pose_position(joints.bones[joint], pose.away[joint])
