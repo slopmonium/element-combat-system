@@ -25,7 +25,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_planted_sword"]
 script = ExtResource("timed")
-time = 0.5
+time = 0.55
 cue = SubResource("planted_sword")
 
 [sub_resource type="Resource" id="rising_pillars"]
@@ -39,7 +39,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_rising_pillars"]
 script = ExtResource("timed")
-time = 0.54
+time = 0.59
 cue = SubResource("rising_pillars")
 
 [sub_resource type="Resource" id="court_in_session"]

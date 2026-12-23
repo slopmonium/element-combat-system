@@ -19,7 +19,7 @@ const SLABS := 2.1
 
 @export_group("Moments")
 ## Her sword meets the ground.
-@export var plant := 0.5
+@export var plant := 0.55
 ## She leaves the ground.
 @export var leap := 1.35
 ## The great sword begins to form.

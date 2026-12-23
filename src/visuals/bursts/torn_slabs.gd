@@ -2,7 +2,9 @@ class_name TornSlabs
 extends Node3D
 ## Pieces of ground that a blow throws up around it. They stand askew for a moment and sink.
 
-const COUNT := 11
+const COUNT := 10
+## Nothing rises within this angle toward +Z, so that whoever dealt the blow stays in sight.
+const GAP := 2.0
 const STONE := Color("d6c2b2")
 const RISING := 0.09
 const STANDING := 0.38
@@ -23,7 +25,7 @@ func lay_out(middle: Transform3D, radius: float) -> void:
 	var chance := RandomNumberGenerator.new()
 	chance.seed = 3
 	for index in COUNT:
-		var angle := (index + chance.randf_range(0.2, 0.8)) * TAU / COUNT
+		var angle := GAP / 2.0 + (index + chance.randf_range(0.2, 0.8)) * (TAU - GAP) / COUNT
 		var outward := middle.basis * Vector3(sin(angle), 0.0, cos(angle))
 		var spot := middle.origin + outward * radius * chance.randf_range(0.7, 1.35)
 		if not Ground.is_under(self, spot, 1.5, 3.0):
