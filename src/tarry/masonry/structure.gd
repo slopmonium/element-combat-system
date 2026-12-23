@@ -2,6 +2,10 @@ class_name Structure
 ## Fills a body with something built by [Masonry], or with what was built of it earlier.
 
 const LAYERS := Ground.SOLID | Ground.OPAQUE
+## How far away trifles are left out, in metres to their middle, and by how much that varies so
+## that they do not flicker.
+const TRIFLES_REACH := 55.0
+const TRIFLES_MARGIN := 2.0
 
 static var _shine: StandardMaterial3D
 
@@ -55,20 +59,31 @@ static func _once(raise: Callable) -> Callable:
 
 static func _show_all(node: Node3D, title: String, built: Callable, material: Material) -> void:
 	_show(node, ReadyMade.take(title, func() -> Mesh: return built.call().part.mesh()), material)
+	_show_trifles(node, ReadyMade.take(title + "_trifles", func() -> Mesh: return built.call().trifles.mesh()), material)
 	_show(node, ReadyMade.take(title + "_glow", func() -> Mesh: return built.call().glow.mesh()), shine())
 	_show_plants(node, ReadyMade.take(title + "_leaves", func() -> MultiMesh: return built.call().leaves.gather()), TarryMaterial.leaves())
 	_show_plants(node, ReadyMade.take(title + "_tufts", func() -> MultiMesh: return built.call().tufts.gather()), TarryMaterial.sod())
 
 
-static func _show(body: Node3D, mesh: Mesh, material: Material) -> void:
+static func _show_trifles(body: Node3D, mesh: Mesh, material: Material) -> void:
+	var seen := _show(body, mesh, material)
+	if seen:
+		seen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		seen.visibility_range_end = TRIFLES_REACH
+		seen.visibility_range_end_margin = TRIFLES_MARGIN
+
+
+## Nothing, if there is nothing to see.
+static func _show(body: Node3D, mesh: Mesh, material: Material) -> MeshInstance3D:
 	if mesh.get_surface_count() == 0:
-		return
+		return null
 	var seen := MeshInstance3D.new()
 	seen.mesh = mesh
 	seen.material_override = material
 	if material == _shine:
 		seen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	body.add_child(seen)
+	return seen
 
 
 static func _show_plants(body: Node3D, plants: MultiMesh, material: Material) -> void:
