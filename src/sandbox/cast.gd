@@ -16,3 +16,14 @@ static func figures() -> Array[FigureDefinition]:
 		if definition.figure and not definition.visual:
 			result.append(definition.figure)
 	return result
+
+
+## Gets everybody's looks ready, whichever way they are made.
+static func prepare() -> void:
+	for look in figures():
+		FigureBuilder.prepare(look)
+	for definition in everyone():
+		if definition.visual:
+			var visual: ActorVisual = definition.visual.instantiate()
+			visual.prepare()
+			visual.free()

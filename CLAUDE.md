@@ -82,6 +82,7 @@ Dependencies point downward only.
 - What goes on during a freeze (`BattleClock.freeze`), such as camera shake, measures time with a `Stopwatch`. `delta / Engine.time_scale` is wrong on the frame a freeze begins.
 - Emblem colours are never baked into figure meshes. Tinted parts hold a brightness and the shader applies the tint, so a mesh is built once per look.
 - Shaders that should react to the ruler read the globals `regime_color` and `regime_strength`, set by `RegimeMood`.
+- Figures throw the shadow of a simpler copy (`ShadowShape`), and faces throw none. Whatever takes long about a kind of body goes in `ActorVisual.prepare`, which `Cast.prepare` calls while loading.
 - Skin takes no shadows from its own figure, because they cut faces to pieces, and light falls on it from the side. A `SunProbe` tells it whether the sun reaches the figure, so the sun of every place is in the group `sun`.
 - Light and shade come from `toon()` in `assets/shaders/toon.gdshaderinc`. The arena is bright, so effects need saturated colour and a dark edge, not white glow.
 - Relief on stone, bark and turf comes from `surface.gdshaderinc` and the repainted scans in `assets/textures/surfaces`. It stays subtle, and shows only where `surface_detail` is on. Patterns on things that float follow the thing, not the world, or they slide.

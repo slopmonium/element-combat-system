@@ -90,13 +90,15 @@ func place_hips(at: Vector3, facing: Basis) -> void:
 	set_bone_pose_rotation(_bones[HIPS], facing.get_rotation_quaternion())
 
 
-func wear(mesh: Mesh, material: Material) -> void:
+## [param title] names the mesh, see [ShadowShape].
+func wear(mesh: Mesh, material: Material, title: String) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = material
 	add_child(instance)
 	instance.skin = create_skin_from_rest_transforms()
 	instance.skeleton = NodePath("..")
+	ShadowShape.stand_in(instance, title)
 
 
 func _joint(joint: StringName, parent: StringName, at: Vector3) -> void:

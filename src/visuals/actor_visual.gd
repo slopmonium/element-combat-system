@@ -18,6 +18,12 @@ static func of(actor: Node) -> ActorVisual:
 	return null
 
 
+## Does what takes long and is the same for all who look like this, so that nobody's arrival
+## costs a frame. Works on one that is neither configured nor in the tree.
+func prepare() -> void:
+	pass
+
+
 ## Called once, before anything else. [param tint] is the emblem's colour.
 func configure(_definition: ActorDefinition, _tint: Color) -> void:
 	pass

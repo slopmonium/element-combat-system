@@ -36,7 +36,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	place.watch(battle.compass)
 	place.welcome(team)
-	_prepare_figures()
+	Cast.prepare() # while loading, so that nobody's arrival costs a frame
 	team.setup(battle)
 	controller.setup(battle)
 	chain_attack.setup(battle)
@@ -61,12 +61,6 @@ func _ready() -> void:
 ## would otherwise prepare every shader at once.
 func preparations() -> Array[LoadingStep]:
 	return Unveiling.steps(self, Journey.destination().caption) + Rehearsal.steps(camera, EffectSamples.all(sparks.detail)) + Rehearsal.overlay_steps(self, EffectSamples.overlays()) + Rehearsal.mask_steps(self, func() -> Node: return ActorVisual.of(team.active)) + SamplePreparer.steps(sound.all_streams() + place.streams())
-
-
-## Builds every figure while loading, so that nobody's arrival costs a frame.
-func _prepare_figures() -> void:
-	for look in Cast.figures():
-		FigureBuilder.prepare(look)
 
 
 func _field_team(definitions: Array[CharacterDefinition]) -> void:
