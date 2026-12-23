@@ -1,0 +1,146 @@
+class_name Weave
+extends RefCounted
+## Cloth as a net of points: columns that hang from pinned places, side by side. It knows nothing
+## of skeletons. Points are numbered column by column, each from its pinned place down.
+
+const ROUNDS := 3
+## In one step no point gets faster than this.
+const FASTEST := 14.0
+## How much of a gap between two columns closes in a round.
+const YIELDING := 0.35
+## How much of a push from the body stays as speed. With all of it cloth would bounce off.
+const BOUNCE := 0.15
+
+var points: PackedVector3Array = []
+var columns: int
+var size: int ## points in a column
+## Which way is along the hem, for each column. Set these before a step.
+var sides: PackedVector3Array = []
+
+var _fabric: DrapeFabric
+var _closed: bool
+var _speeds: PackedVector3Array = []
+var _pushed: PackedVector3Array = [] # what the body moved in this step
+var _lengths: PackedFloat32Array = [] # up to the point above
+var _gaps: PackedFloat32Array = [] # over to the next column
+var _holds: PackedFloat32Array = [] # for each row
+
+
+## [param shape] are the points as modelled. A [param closed] one goes all around the body.
+func _init(fabric: DrapeFabric, shape: PackedVector3Array, in_columns: int, closed: bool) -> void:
+	_fabric = fabric
+	_closed = closed
+	columns = in_columns
+	size = shape.size() / columns
+	_lengths.resize(shape.size())
+	_gaps.resize(shape.size())
+	for point in shape.size():
+		_lengths[point] = shape[point].distance_to(shape[point - 1]) if point % size else 0.0
+		_gaps[point] = shape[point].distance_to(shape[_next_to(point)])
+	for row in size:
+		_holds.append(lerpf(fabric.hold_top, fabric.hold_hem, sqrt(float(maxi(row - 1, 0)) / maxi(size - 2, 1))))
+	settle(shape)
+
+
+## Puts it into a shape at once.
+func settle(shape: PackedVector3Array) -> void:
+	points = shape.duplicate()
+	_speeds.resize(points.size())
+	_speeds.fill(Vector3.ZERO)
+
+
+## [param shape] is where the points would be if it was stiff, the pinned ones among them.
+## [param shift] takes places from where the body was before to where they are for it now, and
+## [param push] is what pulls at it besides its shape, as an acceleration. [param up] is away from
+## the ground.
+func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vector3, up: Vector3, layers: Array[DrapeLayer]) -> void:
+	var before := _carried_along(shape, shift)
+	var keeping := exp(-_fabric.drag * delta)
+	for point in points.size():
+		if point % size == 0:
+			points[point] = shape[point]
+			continue
+		var speed := shift.basis * _speeds[point] * keeping + (push + (shape[point] - before[point]) * _holds[point % size]) * delta
+		points[point] = before[point] + speed.limit_length(FASTEST) * delta
+		var side := sides[point / size]
+		points[point] -= side * ((points[point] - shape[point]).dot(side) * _fabric.sewn)
+	_pushed.resize(points.size())
+	_pushed.fill(Vector3.ZERO)
+	for round in ROUNDS:
+		_keep_lengths(0.35, up)
+		if _fabric.widest > 0.0:
+			_keep_gaps()
+		_lie_on(layers)
+	_keep_lengths(0.0, up)
+	for point in points.size():
+		_speeds[point] = (points[point] - before[point] - _pushed[point] * (1.0 - BOUNCE)) / delta
+
+
+## Where the points are before anything pulls at them, as the body now sees them.
+func _carried_along(shape: PackedVector3Array, shift: Transform3D) -> PackedVector3Array:
+	var before := points.duplicate()
+	for point in points.size():
+		before[point] = (shift * points[point]).lerp(points[point], _fabric.carried) if point % size else shape[point]
+	return before
+
+
+## [param lifting] is how much the upper of two points gives way. The pinned ones never do.
+func _keep_lengths(lifting: float, up: Vector3) -> void:
+	for point in points.size():
+		var row := point % size
+		if row == 0:
+			continue
+		var way := points[point] - points[point - 1]
+		var hanging := way - up * maxf(way.dot(up) - _fabric.steepest * _lengths[point], 0.0)
+		var off := way - hanging * (_lengths[point] / maxf(hanging.length(), 0.0001))
+		var lifted := lifting if row > 1 else 0.0
+		points[point] -= off * (1.0 - lifted)
+		if lifted > 0.0:
+			points[point - 1] += off * lifted
+
+
+func _keep_gaps() -> void:
+	for point in points.size() if _closed else points.size() - size:
+		if point % size == 0:
+			continue
+		var other := _next_to(point)
+		var way := points[other] - points[point]
+		var gap := maxf(way.length(), 0.0001)
+		var wanted := clampf(gap, _gaps[point] * _fabric.closest, _gaps[point] * _fabric.widest)
+		if wanted != gap:
+			var off := way * ((1.0 - wanted / gap) * YIELDING)
+			points[point] += off
+			points[other] -= off
+
+
+## Looks at the points, and between them too, as a knee may be there.
+func _lie_on(layers: Array[DrapeLayer]) -> void:
+	var thickness := _fabric.thickness
+	var linked := _fabric.widest > 0.0
+	for point in points.size():
+		if point % size == 0:
+			continue
+		var column := point / size
+		var pinned := point % size == 1
+		for layer in layers:
+			_push(point, layer.way_out(points[point], column, thickness))
+			var off := layer.way_out((points[point] + points[point - 1]) * 0.5, column, thickness)
+			if off != Vector3.ZERO:
+				_push(point, off * (2.0 if pinned else 1.0))
+				if not pinned:
+					_push(point - 1, off)
+			if linked and (_closed or column < columns - 1):
+				var other := _next_to(point)
+				off = layer.way_out((points[point] + points[other]) * 0.5, column, thickness)
+				if off != Vector3.ZERO:
+					_push(point, off)
+					_push(other, off)
+
+
+func _push(point: int, off: Vector3) -> void:
+	points[point] += off
+	_pushed[point] += off
+
+
+func _next_to(point: int) -> int:
+	return (point + size) % (columns * size)

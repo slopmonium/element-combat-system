@@ -90,7 +90,7 @@ def pieces():
     belt.merge(trinkets.chain([(0.112, 0.070, -0.060), (0.150, 0.000, -0.070), (0.130, -0.050, -0.120), (0.055, 0.045, -0.112)]), trinkets.key((0.100, 0.055, -0.095), 0.13, (0.5, 0, -1)))
     return [
         *head.neck(), *_hair(), *hands.open_hands(B),
-        *legs.stockings(B, (-0.265, "stocking", "trim"), thigh=0.88), *legs.heels(B, stuff="under"),
+        *legs.stockings(B, (-0.265, "stocking", "trim"), thigh=0.5), *legs.heels(B, stuff="under"),
         *robes.worn(surface, pattern), Piece(bits, "torso", SPINE), *robes.collar(), *cloth.sash(B, "accent", out=0.009), Piece(belt, "hips", SPINE),
         *armour.sleeves(B), *robes.wide_sleeves(B, inside="pale"),
         *robes.gown(B, SKIRT, lambda d: _hem(d), start=180, end=540, band="accent", flare=FLARE, out=0.007),

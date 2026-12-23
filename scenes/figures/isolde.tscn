@@ -1,38 +1,47 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
 [ext_resource type="PackedScene" path="res://assets/figures/isolde.glb" id="2_model"]
-[ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="3_fabric"]
-
-[sub_resource type="Resource" id="cape"]
-script = ExtResource("3_fabric")
-title = &"mantle"
-stiffness = 0.5
-drag = 0.16
-gravity = 0.85
-thickness = 0.035
-blocked_by = Array[StringName]([&"torso"])
+[ext_resource type="Script" path="res://src/visuals/drape/drape_fabric.gd" id="3_fabric"]
 
 [sub_resource type="Resource" id="skirt"]
 script = ExtResource("3_fabric")
 title = &"skirt"
-stiffness = 0.5
-drag = 0.15
-gravity = 0.55
-over_legs = true
-thickness = 0.045
+hold_top = 170.0
+hold_hem = 130.0
+carried = 0.7
+drag = 4.0
+lies_on = Array[StringName]([&"thigh_l", &"thigh_r", &"calf_l", &"calf_r", &"knees", &"ankles"])
+spread = 0.07
+sewn = 0.25
+thickness = 0.022
+widest = 1.4
+gravity = 18.0
+steepest = -0.1
 
-[sub_resource type="Resource" id="ribbon"]
+[sub_resource type="Resource" id="mantle"]
+script = ExtResource("3_fabric")
+title = &"mantle"
+hold_top = 260.0
+hold_hem = 60.0
+lies_on = Array[StringName]([&"chest"])
+
+[sub_resource type="Resource" id="hair"]
 script = ExtResource("3_fabric")
 title = &"hair"
-stiffness = 0.35
-drag = 0.22
-gravity = 0.45
-thickness = 0.025
-blocked_by = Array[StringName]([&"torso"])
+hold_top = 120.0
+hold_hem = 14.0
+drag = 4.0
+carried = 0.6
+thickness = 0.02
+lies_on = Array[StringName]([&"seat"])
+deepest = 0.1
+spread = 0.0
+sewn = 0.03
+over = &"mantle"
+widest = 0.0
 
 [node name="Isolde" type="Node3D"]
 script = ExtResource("1_visual")
 model = ExtResource("2_model")
-cloth = Array[ExtResource("3_fabric")]([SubResource("cape"), SubResource("skirt"), SubResource("ribbon")])
-
+drapes = Array[ExtResource("3_fabric")]([SubResource("skirt"), SubResource("mantle"), SubResource("hair")])

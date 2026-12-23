@@ -14,6 +14,8 @@ const HEART := Vector3(0, 0.23, 0)
 
 @export var model: PackedScene
 @export var cloth: Array[SwayFabric] = []
+## What is simulated as cloth instead of swinging, from the innermost layer outward.
+@export var drapes: Array[DrapeFabric] = []
 ## Whether the weapon looks the same after half a turn about its length, as one with two edges does.
 @export var even_weapon := false
 
@@ -46,13 +48,27 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	add_child(_body)
 	_sway = SculptedSway.new(_skeleton, cloth, _look)
 	_skeleton.add_child(_sway)
-	for fabric in cloth:
-		if fabric.over_legs:
-			_skeleton.add_child(LegRoom.new(_skeleton, fabric.title, _look.bulk))
+	_drape_over(_skeleton)
 
 
 func moves() -> SculptedMoves:
-	return SculptedMoves.of(model, cloth, even_weapon)
+	return SculptedMoves.of(model, _swinging(), even_weapon)
+
+
+func _drape_over(skeleton: Skeleton3D) -> void:
+	var layers: Dictionary[StringName, SculptedDrape] = {}
+	for fabric in drapes:
+		layers[fabric.title] = SculptedDrape.new(skeleton, fabric, _look.bulk, layers.get(fabric.over))
+		skeleton.add_child(layers[fabric.title])
+
+
+## The titles of all whose joints move by themselves.
+func _swinging() -> PackedStringArray:
+	return PackedStringArray(cloth.map(_title_of) + drapes.map(_title_of))
+
+
+static func _title_of(fabric: Resource) -> StringName:
+	return fabric.get(&"title")
 
 
 func _find(animation: StringName) -> Clip:
