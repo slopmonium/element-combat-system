@@ -127,11 +127,13 @@ The whole story and the solution are in [NOT_YET_SPOILERS.md](NOT_YET_SPOILERS.m
 
 ## Bursts
 
-Verity's and Isolde's ultimates are staged as scenes of under three seconds. The others keep their emblem and one punch.
+Verity's and Isolde's ultimates are staged as scenes of three and a half seconds. The others keep their emblem and one punch.
 
 - The fight goes on at full speed meanwhile, and whoever performs cannot be hurt until the end. A well-timed ultimate is therefore also a dodge.
-- Verity's Verdict holds court: she plants her sword, pillars of light rise around her foes, and after a look into her eyes she leaps and falls together with a sword as tall as a house.
-- Isolde's Redaction strikes her foes from the record: the world turns to ink on paper, in which only her violet is left. She draws the quill from her hair, crosses everything out with one stroke, and snaps the book shut.
+- Verity's Verdict holds court: she plants her sword, pillars of light rise around her foes, and after a look into her eyes she leaps and falls together with a sword as tall as a house. While the light burns she gathers herself in one long rise.
+- Isolde's Redaction strikes her foes from the record: the world turns to ink on paper, in which only she keeps her colours. She draws the quill from her hair and draws one stroke, bars cross out her foes in silence, and then she slams the book shut.
+- Time never stops in them, unlike for other heavy blows. Weight comes from pauses in the motion, and from an impact that lasts.
+- Each has a single hard cut. Otherwise the camera travels.
 - The view is the player's again as soon as they can act. They look the same way as before, and cannot turn the view during the scene, because they would not see what they do.
 - The interface fades out meanwhile. Only the numbers of the damage stay.
 - Who does not want the camera to leave turns off "Burst camera" in the display settings. The effects stay.
