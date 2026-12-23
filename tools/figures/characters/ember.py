@@ -1,11 +1,16 @@
-"""Ember, second draft: a smith of barricades in a split leather apron, with one large shoulder guard."""
+"""Ember, the Agitator: a smith of barricades, solid and curvy, in a split leather apron with one large
+shoulder guard. Her hammer is a furnace. Hair, face, hammer and colours are in ember_parts.py."""
 from characters import ember_parts as ember
 from kit.body import standard
+from kit.body.body import Body
 from kit.body.build import Build
 from kit.body.skin import SPINE
 from kit.character import Character
 from kit.parts import cloth, figure, hammers, legs, robes, workwear
 from kit.shapes.piece import Piece
+
+BODY = Body(bulk=1.03, size=0.97, head=1.02, shoulders=1.02, hips=1.10, thigh=1.02, shin=1.02, hand=1.05)
+BUILD = Build(neck=1.0, chest=1.04, bust=1.6, waist=1.22, hips=1.18, seat=1.6, arms=1.10, forearms=1.05, thighs=1.22, calves=1.12)
 
 TAILS = [ # degrees at the top and at the hem, half its width, its end, how far out
     (180, 180, 22, -0.36, 0.000), (138, 145, 24, -0.66, 0.006), (222, 215, 24, -0.60, 0.006),
@@ -34,11 +39,6 @@ def _pieces(bulk, apron):
     ]
 
 
-def dressed(body, build=Build()):
-    """Her, with this body. What she wears goes along."""
-    apron = robes.gown_sheet(body.bulk, 0.92)
-    return Character(body=body, build=build, palette=ember.colours(cloth=ember.rgb("9c4c62"), under=ember.rgb("5f4f60")), pieces=lambda: _pieces(body.bulk, apron),
-                     modelled_face=ember.FACE, sheets=[ember.TAIL, apron], weapon=ember.WEAPON, open_hands="l")
-
-
-CHARACTER = dressed(ember.BODY)
+APRON = robes.gown_sheet(BODY.bulk, 0.92)
+CHARACTER = Character(body=BODY, build=BUILD, palette=ember.colours(cloth=ember.rgb("9c4c62"), under=ember.rgb("5f4f60")), pieces=lambda: _pieces(BODY.bulk, APRON),
+                      modelled_face=ember.FACE, sheets=[ember.TAIL, APRON], weapon=ember.WEAPON, open_hands="l")

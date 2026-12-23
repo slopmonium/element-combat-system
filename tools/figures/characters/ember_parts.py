@@ -1,7 +1,6 @@
-"""What both drafts of Ember share: her build, face, hair, hammer and colours."""
+"""Ember's hair, face, hammer and colours."""
 import numpy as np
 
-from kit.body.body import Body
 from kit.body.skin import HEAD, hanging
 from kit.body.weapon import Weapon
 from kit.face.look import BrowShape, EyeShape, FaceLook, FacePaint, MouthShape
@@ -11,7 +10,6 @@ from kit.shapes.paint import Stuff, palette, rgb
 from kit.shapes.piece import Piece
 from settings import TINTED
 
-BODY = Body(bulk=1.03, size=0.99, head=1.0, shoulders=1.03, thigh=1.03, shin=1.04, hand=1.06)
 WEAPON = Weapon(near=-0.31, reach=1.04, thick=0.03, edges=1, second=0.22)
 
 FIRE = Stuff(rgb("ff7a24"), glow=1.0)

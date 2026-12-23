@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
-[ext_resource type="PackedScene" path="res://assets/figures/ember_orator.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/figures/ember.glb" id="2_model"]
 [ext_resource type="Script" path="res://src/visuals/drape/drape_fabric.gd" id="3_fabric"]
 [ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="4_sway"]
 
@@ -13,12 +13,12 @@ hold_hem = 130.0
 carried = 0.7
 drag = 4.0
 lies_on = Array[StringName]([&"thigh_l", &"thigh_r", &"calf_l", &"calf_r", &"knees", &"ankles"])
-spread = 0.07
+spread = 0.16
 sewn = 0.25
 thickness = 0.022
 widest = 1.4
 gravity = 18.0
-steepest = -0.1
+steepest = 0.5
 
 [sub_resource type="Resource" id="hair"]
 script = ExtResource("4_sway")
