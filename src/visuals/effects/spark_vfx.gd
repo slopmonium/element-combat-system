@@ -32,7 +32,7 @@ func _on_joined(combatant: Combatant) -> void:
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
 		if use.ability.id == &"dodge":
 			_kick_up_dust(actor.global_position, 9, 3.0)
-		elif use.ability.energy_cost > 0.0:
+		elif use.ability.energy_cost > 0.0 and not BurstCatalog.of(use.ability):
 			_erupt(actor.global_position, EmblemCatalog.color_of(combatant.emblem), 1.5))
 
 

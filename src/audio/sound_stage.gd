@@ -28,6 +28,7 @@ var voice: PlaceVoice:
 @export var decks: Array[MusicDeck] = []
 @export var fanfare: TakeoverFanfare
 @export var combat: CombatSounds
+@export var bursts: BurstSounds
 @export var movement: MovementSounds
 @export var team_sounds: TeamSounds
 @export var menu_sounds: MenuSounds
@@ -39,7 +40,7 @@ var voice: PlaceVoice:
 func _enter_tree() -> void:
 	mixer.settings = volume
 	reading.attention = attention
-	for part: Node in [watch, fanfare, combat, movement]:
+	for part: Node in [watch, fanfare, combat, bursts, movement]:
 		part.set(&"battle", battle)
 	team_sounds.team = team
 	team_sounds.chain_attack = chain_attack
@@ -70,4 +71,6 @@ func all_streams() -> Array[AudioStream]:
 		for resource in ResourceFolder.load_all(folder):
 			if resource is SoundCue:
 				streams.append_array((resource as SoundCue).variations)
+	for score in BurstSounds.all():
+		streams.append_array(score.streams())
 	return streams

@@ -27,6 +27,7 @@
 [ext_resource type="Script" path="res://src/ui/use_prompt.gd" id="use"]
 [ext_resource type="Script" path="res://src/ui/words_panel.gd" id="words"]
 [ext_resource type="Script" path="res://src/ui/quiet_parts.gd" id="quiet"]
+[ext_resource type="Script" path="res://src/ui/scene_curtain.gd" id="curtain"]
 [ext_resource type="Script" path="res://src/combat/fight_watch.gd" id="watch"]
 [ext_resource type="Script" path="res://src/ui/sandbox/places_page.gd" id="places"]
 [ext_resource type="Script" path="res://src/ui/fitted_box.gd" id="fitted"]
@@ -40,7 +41,7 @@
 [sub_resource type="ShaderMaterial" id="starfield"]
 shader = ExtResource("stars")
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "sound_page", "frame_rate", "use_prompt", "words", "quiet", "wheel")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "sound_page", "frame_rate", "use_prompt", "words", "quiet", "wheel", "curtain")]
 process_mode = 3
 script = ExtResource("hud")
 menu = NodePath("Menu")
@@ -62,6 +63,7 @@ use_prompt = NodePath("Game/Frame/Use")
 words = NodePath("Game/Frame/Words")
 quiet = NodePath("Quiet")
 wheel = NodePath("Wheel")
+curtain = NodePath("Curtain")
 
 [node name="Game" type="Control" parent="."]
 process_mode = 1
@@ -408,6 +410,10 @@ menu_button = NodePath("../Game/Frame/MenuButton")
 menu_key = NodePath("../Game/Frame/MenuButton/Key")
 click_prompt = NodePath("../Game/Frame/ClickPrompt")
 side_feed = NodePath("../Game/Frame/Feed")
+
+[node name="Curtain" type="Node" parent="." node_paths=PackedStringArray("parts")]
+script = ExtResource("curtain")
+parts = [NodePath("../Game/Overhead"), NodePath("../Game/Frame")]
 
 [node name="Quiet" type="Node" parent="." node_paths=PackedStringArray("watch", "parts")]
 script = ExtResource("quiet")

@@ -62,6 +62,12 @@ func sweeps() -> Array[Sweep]:
 	return []
 
 
+## Where a joint of the body is in the world, such as "head". Bodies that do not know it give
+## the middle of the chest.
+func joint(_title: StringName) -> Transform3D:
+	return global_transform.translated_local(Vector3.UP * 1.2)
+
+
 ## Tints the whole body briefly.
 func flash(_color: Color, _seconds: float) -> void:
 	pass
