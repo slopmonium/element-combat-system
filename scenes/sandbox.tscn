@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://src/sandbox/reaction_log.gd" id="log"]
 [ext_resource type="Script" path="res://src/camera/orbit_camera.gd" id="camera"]
 [ext_resource type="Script" path="res://src/camera/near_hider.gd" id="near"]
+[ext_resource type="Script" path="res://src/camera/scene_camera.gd" id="scenes"]
+[ext_resource type="Script" path="res://src/visuals/bursts/burst_director.gd" id="bursts"]
 [ext_resource type="Script" path="res://src/time/battle_clock.gd" id="clock"]
 [ext_resource type="Script" path="res://src/input/player_input.gd" id="input"]
 [ext_resource type="Script" path="res://src/input/look_input.gd" id="look"]
@@ -116,6 +118,13 @@ overthrown = ExtResource("overthrown")
 script = ExtResource("log")
 battle = NodePath("../Battle")
 
+[node name="Bursts" type="Node3D" parent="." node_paths=PackedStringArray("battle", "effects", "scenes", "settings")]
+script = ExtResource("bursts")
+battle = NodePath("../Battle")
+effects = NodePath("../Effects")
+scenes = NodePath("../Camera/Scenes")
+settings = NodePath("../Graphics")
+
 [node name="Camera" type="Node3D" parent="." node_paths=PackedStringArray("look")]
 physics_interpolation_mode = 2
 script = ExtResource("camera")
@@ -127,10 +136,16 @@ far = 900.0
 near = 0.1
 current = true
 
-[node name="NearHider" type="Node" parent="Camera" node_paths=PackedStringArray("battle", "lens")]
+[node name="Scenes" type="Node" parent="Camera" node_paths=PackedStringArray("camera", "lens")]
+script = ExtResource("scenes")
+camera = NodePath("..")
+lens = NodePath("../Lens")
+
+[node name="NearHider" type="Node" parent="Camera" node_paths=PackedStringArray("battle", "lens", "scenes")]
 script = ExtResource("near")
 battle = NodePath("../../Battle")
 lens = NodePath("../Lens")
+scenes = NodePath("../Scenes")
 
 [node name="Effects" type="Node3D" parent="."]
 script = ExtResource("effects")

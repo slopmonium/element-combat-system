@@ -14,10 +14,13 @@ const BACK_OFF := 3.5
 @export var focus_height := 1.4
 
 var target: Node3D
+## Off while a scene shows something else, or the player would turn blindly.
+var turnable := true
+## What impacts do to the view. Whoever takes over the lens keeps it shaking.
+var shaking := CameraShake.new()
 
 var _yaw := 0.0
 var _pitch := -0.2
-var _shake := CameraShake.new()
 ## The view keeps shaking while a blow freezes the world.
 var _shake_time := Stopwatch.new()
 var _punch := 0.0
@@ -28,7 +31,9 @@ var _reach := 0.0
 
 
 func _process(delta: float) -> void:
-	var turn := look.take(delta)
+	var turn := look.take(delta) # also when it cannot turn, or it would all come at once later
+	if not turnable:
+		turn = Vector2.ZERO
 	_yaw = wrapf(_yaw - turn.x, -PI, PI)
 	_pitch = clampf(_pitch - turn.y, PITCH_LIMITS.x, PITCH_LIMITS.y)
 	if is_instance_valid(target):
@@ -46,12 +51,12 @@ func flat_direction(stick: Vector2) -> Vector3:
 
 ## Shakes the view. 1 is a heavy blow.
 func shake(strength: float) -> void:
-	_shake.rumble(strength)
+	shaking.rumble(strength)
 
 
 ## Knocks the view aside, the way a blow goes in the world.
 func shove(direction: Vector3, strength: float) -> void:
-	_shake.shove(direction, strength)
+	shaking.shove(direction, strength)
 
 
 ## Narrows the view for a moment, by a share of its width.
@@ -69,6 +74,6 @@ func _place_lens(delta: float) -> void:
 	global_basis = Basis.from_euler(Vector3(_pitch, _yaw, 0.0))
 	var free := ClearView.reach(self, global_position, global_basis.z, distance)
 	_reach = minf(free, lerpf(_reach, free, 1.0 - exp(-BACK_OFF * delta)))
-	_shake.advance(_shake_time.lap())
-	_lens.global_position = global_position + global_basis.z * _reach + _shake.offset
-	_lens.rotation_degrees = _shake.turn
+	shaking.advance(_shake_time.lap())
+	_lens.global_position = global_position + global_basis.z * _reach + shaking.offset
+	_lens.rotation_degrees = shaking.turn

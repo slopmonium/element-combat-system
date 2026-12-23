@@ -32,7 +32,7 @@ func _on_joined(combatant: Combatant) -> void:
 		return
 	if combatant.faction == Faction.Id.PLAYER:
 		actor.abilities.started.connect(func(use: AbilityUse) -> void:
-			if use.ability.energy_cost > 0.0:
+			if use.ability.energy_cost > 0.0 and not BurstCatalog.of(use.ability):
 				_flourish(combatant))
 		return
 	actor.abilities.parry_window_opened.connect(func() -> void: _glint(actor, GOLD))
@@ -41,7 +41,7 @@ func _on_joined(combatant: Combatant) -> void:
 			_glint(actor, DANGER))
 
 
-## Announces an ultimate.
+## Announces an ultimate that has no show of its own.
 func _flourish(combatant: Combatant) -> void:
 	var color := EmblemCatalog.color_of(combatant.emblem)
 	# Over the head, so that it does not hide what the character does.

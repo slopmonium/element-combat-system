@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="BurstDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/visuals/bursts/burst_definition.gd" id="burst"]
+[ext_resource type="Script" path="res://src/camera/camera_scene.gd" id="scene"]
+[ext_resource type="Script" path="res://src/camera/camera_shot.gd" id="shot"]
+[ext_resource type="Script" path="res://src/camera/camera_jolt.gd" id="jolt"]
+[ext_resource type="PackedScene" path="res://scenes/bursts/redaction.tscn" id="show"]
+
+[sub_resource type="Resource" id="opening"]
+script = ExtResource("shot")
+resource_name = "opening"
+from = 0.0
+until = 0.55
+eye_start = Vector3(-2.1, 1.15, -2.5)
+eye_end = Vector3(-0.9, 1.35, -2.75)
+target_start = Vector3(0, 1.2, 0)
+target_end = Vector3(0, 1.35, 0)
+width_start = 44.0
+width_end = 40.0
+pace = 0.7
+sway = 0.5
+alone = true
+
+[sub_resource type="Resource" id="quill"]
+script = ExtResource("shot")
+resource_name = "quill"
+from = 0.55
+until = 1.02
+eye_start = Vector3(0.35, 0.02, -0.95)
+eye_end = Vector3(0.2, 0.05, -0.85)
+target_start = Vector3(0.03, 0.07, 0)
+target_end = Vector3(0.03, 0.07, 0)
+width_start = 26.0
+width_end = 23.0
+eye_anchor = &"head"
+target_anchor = &"head"
+pace = 0.6
+sway = 0.7
+alone = true
+
+[sub_resource type="Resource" id="stroke"]
+script = ExtResource("shot")
+resource_name = "stroke"
+from = 1.02
+until = 1.52
+eye_start = Vector3(-1.3, 1.75, 3.4)
+eye_end = Vector3(-1, 1.7, 3.7)
+target_start = Vector3(0.2, 1.35, -3)
+target_end = Vector3(0.5, 1.35, -3)
+width_start = 50.0
+width_end = 54.0
+pace = 0.5
+alone = true
+
+[sub_resource type="Resource" id="crossed_out"]
+script = ExtResource("shot")
+resource_name = "crossed out"
+from = 1.52
+until = 1.8
+eye_start = Vector3(2.2, 1, -10.6)
+eye_end = Vector3(1.7, 1, -10.2)
+target_start = Vector3(0, 1.2, -2)
+target_end = Vector3(0, 1.2, -2)
+width_start = 40.0
+width_end = 38.0
+
+[sub_resource type="Resource" id="snap"]
+script = ExtResource("shot")
+resource_name = "snap"
+from = 1.8
+until = 2.0
+eye_start = Vector3(1.5, 1.35, -1.3)
+eye_end = Vector3(1.35, 1.3, -1.15)
+target_start = Vector3(0, 1.15, 0)
+target_end = Vector3(0, 1.15, 0)
+width_start = 30.0
+width_end = 27.0
+
+[sub_resource type="Resource" id="burst"]
+script = ExtResource("shot")
+resource_name = "burst"
+from = 2.0
+until = 2.4
+eye_start = Vector3(-3.2, 2.3, 4.4)
+eye_end = Vector3(-3.5, 2.4, 5)
+target_start = Vector3(0.4, 1, -3.4)
+target_end = Vector3(0.4, 1, -3.4)
+width_start = 52.0
+width_end = 56.0
+pace = 0.4
+
+[sub_resource type="Resource" id="jolt_1"]
+script = ExtResource("jolt")
+time = 1.02
+rumble = 0.2
+
+[sub_resource type="Resource" id="jolt_2"]
+script = ExtResource("jolt")
+time = 1.95
+rumble = 0.9
+
+[sub_resource type="Resource" id="jolt_3"]
+script = ExtResource("jolt")
+time = 2.0
+rumble = 1.2
+shove = Vector3(0, -0.8, 0.8)
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("scene")
+shots = Array[ExtResource("shot")]([SubResource("opening"), SubResource("quill"), SubResource("stroke"), SubResource("crossed_out"), SubResource("snap"), SubResource("burst")])
+jolts = Array[ExtResource("jolt")]([SubResource("jolt_1"), SubResource("jolt_2"), SubResource("jolt_3")])
+hand_back = 0.35
+
+[resource]
+script = ExtResource("burst")
+ability = &"isolde_ultimate"
+camera = SubResource("camera")
+show = ExtResource("show")
