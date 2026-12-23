@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="6_8vguk"]
 [ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="7_hchjg"]
 [ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="8_fs83j"]
+[ext_resource type="PackedScene" path="res://scenes/figures/grunt.tscn" id="9_grunt"]
 
 [sub_resource type="Resource" id="Resource_mrtxy"]
 script = ExtResource("3_isnk6")
@@ -113,4 +114,5 @@ max_poise = 42.0
 power = 62.0
 move_speed = 4.3
 stagger_duration = 1.3
+visual = ExtResource("9_grunt")
 figure = SubResource("Resource_kiea0")
