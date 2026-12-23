@@ -14,6 +14,9 @@ const LIMBS: Dictionary[StringName, Array] = {
 }
 ## The room between two joints, that cloth stays out of.
 const BETWEEN: Dictionary[StringName, Array] = {&"knees": [&"shin_l", &"shin_r", 0.050, 0.050], &"ankles": [&"foot_l", &"foot_r", 0.035, 0.035]}
+## What hangs down the back lies on this. The place between the shoulders, seen from the torso's joint.
+const BACK := &"back"
+const SHOULDERS := Vector3(0, 0.30, -0.06)
 ## A jump this far in one frame is a new place, not movement.
 const TELEPORT := 1.5
 const LONGEST_STEP := 1.0 / 30.0
@@ -32,6 +35,8 @@ var _outward: PackedVector3Array = [] # the same for each column's way out
 var _limbs: Array[LimbLayer] = []
 var _ends: Array[PackedInt32Array] = []
 var _layers: Array[DrapeLayer] = []
+var _back: BackLayer
+var _torso: int
 var _under: WeaveLayer
 var _under_parent: int
 var _last_place: Transform3D
@@ -46,11 +51,17 @@ func _init(skeleton: Skeleton3D, fabric: DrapeFabric, bulk: float, under: Sculpt
 	var columns := _read_shape(skeleton)
 	var modelled := PackedVector3Array(Array(_shape).map(func(place: Vector3) -> Vector3: return _to_parent.affine_inverse() * place))
 	weave = Weave.new(fabric, modelled, columns, _is_closed(columns))
+	_torso = skeleton.find_bone(JointTree.TORSO)
 	for title in fabric.lies_on:
+		if title == BACK:
+			_back = BackLayer.new()
+			continue
 		var limb: Array = LIMBS.get(title, BETWEEN.get(title))
 		_limbs.append(LimbLayer.new(limb[2] * bulk, limb[3] * bulk, fabric.deepest, fabric.spread, BETWEEN.has(title)))
 		_ends.append(PackedInt32Array([skeleton.find_bone(limb[0]), skeleton.find_bone(limb[1])]))
 	_layers.assign(_limbs)
+	if _back:
+		_layers.append(_back)
 	if under:
 		_under_parent = under._parent
 		_under = WeaveLayer.new(under.weave, _upright(skeleton.get_bone_global_rest(_under_parent), skeleton, _under_parent))
@@ -97,6 +108,8 @@ func _move_layers(skeleton: Skeleton3D, parent: Transform3D, up: Vector3) -> voi
 		outward[column] = (parent.basis * outward[column]).normalized()
 	for limb in _limbs.size():
 		_limbs[limb].move(skeleton.get_bone_global_pose(_ends[limb][0]).origin, skeleton.get_bone_global_pose(_ends[limb][1]).origin, outward, up)
+	if _back:
+		_back.move(_upright(skeleton.get_bone_global_pose(_torso), skeleton, _torso).translated_local(SHOULDERS), outward)
 	if _under:
 		_under.move(_upright(skeleton.get_bone_global_pose(_under_parent), skeleton, _under_parent))
 

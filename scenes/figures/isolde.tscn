@@ -34,10 +34,10 @@ hold_hem = 14.0
 drag = 4.0
 carried = 0.6
 thickness = 0.02
-lies_on = Array[StringName]([&"seat"])
-deepest = 0.1
-spread = 0.0
-sewn = 0.03
+lies_on = Array[StringName]([&"chest", &"seat", &"back"])
+deepest = 0.5
+spread = 0.1
+sewn = 0.12
 over = &"mantle"
 widest = 0.0
 
