@@ -186,7 +186,7 @@ def closing(part, first, last, by):
             for key in BREAKER.keys[part] if first <= key[0] <= last and key[1] is not REST]
 
 
-## Uprising: she sets the hammer down and kicks its furnace awake. One short blow as on an anvil, one that
+## Uprising: she sets the hammer down and kicks its furnace awake. One blow from overhead, one that
 ## goes around past her side, and then everything she has: she leans back until the hammer hangs down behind her.
 ## Her feet stay on the ground, and the hammer grows hotter and heavier each time.
 TURNED = ("pelvis", "chest", "head", "sole_l", "sole_r")
