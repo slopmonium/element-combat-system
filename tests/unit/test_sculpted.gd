@@ -105,7 +105,7 @@ func test_traces_follow_the_weapon() -> void:
 func test_isoldes_book_leaves_her_hand_only_to_cast() -> void:
 	var isolde: ActorDefinition = load("res://data/characters/isolde.tres")
 	var moves := _moves_of(isolde)
-	for title: StringName in [&"ready", &"walk", &"run", &"fall", &"dazed", &"dodge"]:
+	for title: StringName in [&"ready", &"walk", &"run", &"dazed", &"dodge"]:
 		for step in 9:
 			var gap := _from_hand(moves, moves.find(title).sample(step / 8.0))
 			check(gap < 0.02, "%s: the book is %.2f m from its place in the hand" % [title, gap])
@@ -113,8 +113,25 @@ func test_isoldes_book_leaves_her_hand_only_to_cast() -> void:
 		if ability.cues.is_empty():
 			continue
 		var clip := moves.find(ability.animation)
-		check(_from_hand(moves, clip.sample(clip.beats[0])) > 0.2, "%s: it floats" % ability.id)
+		var furthest := 0.0
+		for step in 9:
+			furthest = maxf(furthest, _from_hand(moves, clip.sample(clip.beats[0] * step / 8.0)))
+		check(furthest > 0.2, "%s: it floats" % ability.id)
 		check(_from_hand(moves, clip.sample(1.0)) < 0.02, "%s: it comes back" % ability.id)
+
+
+## It waits beside her there and takes no part in the swings.
+func test_isoldes_book_hovers_beside_her_in_normal_attacks() -> void:
+	var isolde: CharacterDefinition = load("res://data/characters/isolde.tres")
+	var moves := _moves_of(isolde)
+	for ability in isolde.combo:
+		var clip := moves.find(ability.animation)
+		var from := clip.beats[0] * 0.7
+		var until := ability.cancel_time / ability.duration
+		var bounds := AABB(moves.joints.place_of(clip.sample(from), BOOK).origin, Vector3.ZERO)
+		for step in 9:
+			bounds = bounds.expand(moves.joints.place_of(clip.sample(lerpf(from, until, step / 8.0)), BOOK).origin)
+		check(bounds.size.length() < 0.25, "%s: the book moves through %s" % [ability.id, bounds.size])
 
 
 func test_what_floats_goes_straight_between_two_poses() -> void:

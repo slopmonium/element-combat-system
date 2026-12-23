@@ -14,6 +14,7 @@ from kit.moves.poses import Keyed
 
 GROUND = 0.01
 HEEL = 0.11 ## how far the heel is behind the ball of the foot
+PULL = 0.4 ## how much of its speed a foot keeps when it leaves the ground. More would overstretch the leg
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,8 @@ class Gait:
     aside: float = 0.0
     ## The foot: how high it swings, toes up when landing, heel up when it leaves and right after that.
     lift: float = 0.05
+    ## When it is highest, as a share of its swing. Early in a run, where the shin folds up behind.
+    highest: float = 0.5
     toes: float = 16.0
     push: float = 42.0
     kick: float = 18.0
@@ -81,9 +84,9 @@ class Gait:
             return (sign * self.width, height, self.stride * share - self.reach), (landing - leaving, out, 0.0)
         swing = (share - self.stance) / (1 - self.stance)
         behind = self.stride * self.stance - self.reach
-        along = self.stride * (1 - self.stance) # as fast at both ends as the ground is
-        z = _between(behind, -self.reach, along, along, swing)
-        height = GROUND + self.lift * np.sin(np.pi * swing) + HEEL * np.sin(np.radians(self.toes)) * _smooth((swing - 0.5) / 0.5)
+        along = self.stride * (1 - self.stance) # as fast as the ground is
+        z = _between(behind, -self.reach, along * PULL, along, swing)
+        height = GROUND + self.lift * np.sin(np.pi * swing ** (np.log(0.5) / np.log(self.highest))) + HEEL * np.sin(np.radians(self.toes)) * _smooth((swing - 0.5) / 0.5)
         pitch = -self.push - self.kick * np.sin(np.pi * min(swing / 0.55, 1.0)) + (self.push + self.toes) * _smooth((swing - 0.08) / 0.85)
         return (sign * self.width, float(height), float(z)), (float(pitch), out, 0.0)
 
