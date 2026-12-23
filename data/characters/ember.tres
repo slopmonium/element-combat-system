@@ -24,20 +24,20 @@ knockback = 8.0
 [sub_resource type="Resource" id="Resource_ruojj"]
 script = ExtResource("3_cl5h3")
 hit = SubResource("Resource_1sr6s")
-time = 0.62
+time = 0.983
 
 [sub_resource type="Resource" id="Resource_k8kv0"]
 script = ExtResource("4_ju0ow")
 id = &"ember_charged"
 display_name = "Barricade Breaker"
 animation = &"breaker"
-duration = 1.73
-cancel_time = 0.95
+duration = 2.1
+cancel_time = 1.313
 cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_ruojj")])
 lunge_distance = 2.6
-lunge_start = 0.15
-lunge_end = 0.56
-track_until = 0.5
+lunge_start = 0.417
+lunge_end = 0.923
+track_until = 0.863
 steadfast = true
 
 [sub_resource type="Resource" id="Resource_quqd2"]
