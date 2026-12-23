@@ -29,8 +29,9 @@ def ribbon(line, widths, lift, color, ridge=0.0, lean=0.0, ink=0.0, grows=(1.0, 
     out = unit(raised(*(line + aside * 0.001).T, lift) - raised(*(line - aside * 0.001).T, lift))
     points = np.concatenate([points, left, right])
     back = turned(points, _strip(3 * count, 4 * count, count), np.concatenate([-normals, -normals[:2 * count]]))
+    full = np.clip(1.6 * half / half.max(), 0, 1) # pointed ends stay pointed
     directions = np.concatenate([normals, out, -out])
-    inks = np.concatenate([np.zeros(3 * count), np.full(count, ink * grows[0]), np.full(count, ink * grows[1])])
+    inks = np.concatenate([np.zeros(3 * count), full * ink * grows[0], full * ink * grows[1]])
     return Part(points, faces + back, np.concatenate([paint, paint[:2 * count]]), directions, inks)
 
 

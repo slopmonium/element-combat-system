@@ -6,8 +6,6 @@ render_mode unshaded, cull_front, shadows_disabled;
 
 #include "res://assets/shaders/toon.gdshaderinc"
 
-const float BEHIND = 0.0015;
-
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float width = 0.0011;
 
@@ -20,8 +18,7 @@ void vertex() {
 	float away = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	float fine = kind > 3.5 && kind < 4.5 ? 0.6 : (kind > 2.5 && kind < 3.5 ? 0.7 : 1.0);
 	float share = UV.x < -0.5 ? clamp(-UV.y, 0.0, 1.0) : 1.0;
-	// Without a line it hides behind the skin.
-	VERTEX += NORMAL * mix(-BEHIND, clamp(width * away, 0.0016, 0.007) * fine, share);
+	VERTEX += NORMAL * clamp(width * away, 0.0016, 0.007) * fine * share;
 }
 
 void fragment() {

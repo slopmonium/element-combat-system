@@ -9,11 +9,12 @@ from modelled_face import colors, lines
 from modelled_face.expression import CALM
 from modelled_face.part import Part, smooth, turned
 from modelled_face.surface import angle_at, on_head, soft_normals
+from modelled_face.untangle import Untangler
 
 ## Loops around the eye as a share of its size, and how far they go along with the lid.
 EYE_LOOPS = [(0.0, 1.0), (0.055, 0.96), (0.13, 0.84), (0.23, 0.62), (0.36, 0.32), (0.52, 0.08)]
 ## Loops around the mouth in metres, and how far they go along with the lips.
-LIP_LOOPS = [(0.0, 1.0), (0.0008, 0.97), (0.0017, 0.90), (0.0028, 0.76), (0.0042, 0.56), (0.0064, 0.28)]
+LIP_LOOPS = [(0.0, 1.0), (0.0008, 0.99), (0.0017, 0.97), (0.0028, 0.92), (0.0042, 0.84), (0.0064, 0.66)]
 NOSE_LOOPS = [(0.0015, 0.0014), (0.0030, 0.0031), (0.0048, 0.0053), (0.0074, 0.0086)]
 NOSE = np.array([0.0, 0.0520])
 FLAT = 0.0014 ## metres for a degree, so that the flat layout is about as wide as the head
@@ -28,6 +29,10 @@ class Skin:
     def __init__(self):
         self._eye, self._lip = _eye_loop(CALM), _lip_loop(CALM)
         self._layout, self._faces = self._laid_out()
+        eyes, lips = len(EYE_LOOPS) * len(self._eye), len(LIP_LOOPS) * len(self._lip)
+        held = np.abs(self._layout[:, 0]) < 1e-6 # the middle line, the lids and the lips
+        held[:len(self._eye)] = held[eyes:eyes + len(self._lip)] = held[eyes + lips:] = True
+        self._net = Untangler(self._layout, self._faces, held)
 
     def shaped(self, face=CALM):
         half = Part(self._points(face), self._faces, colors.skin(self._layout), ink=1.0)
@@ -44,6 +49,7 @@ class Skin:
         for _size, share in LIP_LOOPS:
             places[first:first + len(lip)] += lip * share
             first += len(lip)
+        places = self._net.smoothed(places)
         degrees = np.where(np.arange(len(places)) < first, angle_at(places[:, 0], places[:, 1]), self._degrees)
         points = on_head(degrees, places[:, 1])
         drop = face.open / 0.0075 * JAW * smooth(0.034, 0.012, self._layout[:, 1]) * smooth(95, 45, self._degrees)
