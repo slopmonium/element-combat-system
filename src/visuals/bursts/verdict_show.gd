@@ -16,7 +16,7 @@ const FORMING := 0.34
 const SWORD_TURN := -50.0
 const CRUMBLING := 0.6
 ## Seconds for which everything stands after the blow.
-const LINGERING := 0.5
+const LINGERING := 0.75
 const SLABS := 2.1
 
 @export_group("Moments")
@@ -96,9 +96,9 @@ func _throw_effects(strike: float) -> void:
 	if _has_come(leap):
 		effects.ring(feet, 2.6, Color.WHITE, 0.4, 0.3)
 	if _has_come(strike):
-		effects.ring(_split_mouth(), performance.reach * 1.35, GOLD, 0.9, 0.22)
-		effects.pillar(_split_mouth(), 1.7, GOLD, Color.WHITE, 1.0)
-		effects.shards(_split_mouth() + Vector3.UP * 0.6, 6.5, GOLD, 1.15)
+		effects.ring(_split_mouth(), performance.reach * 1.35, GOLD, 1.2, 0.22)
+		effects.pillar(_split_mouth(), 1.7, GOLD, Color.WHITE, 1.5)
+		effects.shards(_split_mouth() + Vector3.UP * 0.6, 6.5, GOLD, 1.5)
 
 
 ## Bright right after a moment, and over soon.

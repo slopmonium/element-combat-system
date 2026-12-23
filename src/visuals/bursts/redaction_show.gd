@@ -9,7 +9,7 @@ const QUILL_HAND := &"hand_r"
 ## Seconds in which all colours come back.
 const CLEARING := 0.24
 ## Seconds for which a blow turns the picture into its negative.
-const NEGATIVE := 0.05
+const NEGATIVE := 0.07
 ## Seconds from crossing out one foe to the next, and for all of them at most.
 const BEAT := 0.11
 const ALL_CROSSED := 0.36
@@ -107,8 +107,8 @@ static func _is_struck(seconds: float, blow: float) -> bool:
 func _throw_effects(strike: float) -> void:
 	if not _has_come(strike):
 		return
-	effects.ring(performance.centre, performance.reach * 1.2, VIOLET, 0.7, 0.35)
-	effects.pillar(performance.centre, 1.6, VIOLET, DEEP, 0.8)
+	effects.ring(performance.centre, performance.reach * 1.2, VIOLET, 1.2, 0.35)
+	effects.pillar(performance.centre, 1.6, VIOLET, DEEP, 1.4)
 	for foe in performance.foes():
-		effects.shards(foe.position + Vector3.UP, 4.2, DEEP, 0.8)
-		effects.star(foe.position + Vector3.UP, 3.0, VIOLET, 0.4)
+		effects.shards(foe.position + Vector3.UP, 4.2, DEEP, 1.3)
+		effects.star(foe.position + Vector3.UP, 3.0, VIOLET, 0.75)

@@ -242,12 +242,12 @@ id = &"isolde_ultimate"
 display_name = "Redaction"
 description = "Strikes a whole passage of the battlefield out."
 animation = &"redaction"
-duration = 3.1
-cancel_time = 2.8
+duration = 3.5
+cancel_time = 3.15
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_o0rtd")])
 energy_cost = 100.0
 track_until = 0.0
-invulnerable_until = 3.1
+invulnerable_until = 3.5
 steadfast = true
 
 [resource]

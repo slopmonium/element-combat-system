@@ -1,13 +1,13 @@
 class_name ImpactFeel
 extends Node
 ## Gives blows weight: the world freezes for a few frames and the camera takes the hit too.
-## Only blows that the player deals or takes count.
+## Only blows that the player deals or takes count. A staged ultimate never stops time: the owner
+## wants its blow to go on longer instead.
 
 ## Real seconds the world stands still.
 const FREEZE_LIGHT := 0.045
 const FREEZE_HEAVY := 0.090
 const FREEZE_LAST := 0.130
-const FREEZE_BURST := 0.200
 const FREEZE_SCHISM := 0.110
 const FREEZE_PARRY := 0.120
 ## Light blows closer together than this freeze it only once, so that a flurry keeps its pace.
@@ -48,7 +48,6 @@ func _on_dealt(report: HitReport) -> void:
 
 func _deal(report: HitReport) -> void:
 	if _is_staged(report.attacker):
-		_freeze(FREEZE_BURST)
 		_shake(report, 1.0, 1.2)
 	elif report.defeated:
 		_freeze(FREEZE_LAST)

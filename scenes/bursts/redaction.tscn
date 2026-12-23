@@ -4,4 +4,4 @@
 
 [node name="Redaction" type="Node3D"]
 script = ExtResource("show")
-length = 3.4
+length = 4.0

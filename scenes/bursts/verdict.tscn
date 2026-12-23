@@ -4,4 +4,4 @@
 
 [node name="Verdict" type="Node3D"]
 script = ExtResource("show")
-length = 3.7
+length = 4.1

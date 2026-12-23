@@ -217,12 +217,12 @@ id = &"verity_ultimate"
 display_name = "Verdict"
 description = "Leaps and brings the law down on everything around."
 animation = &"verdict"
-duration = 3.3
-cancel_time = 3.0
+duration = 3.5
+cancel_time = 3.15
 cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_50yhh")])
 energy_cost = 100.0
 track_until = 0.0
-invulnerable_until = 3.3
+invulnerable_until = 3.5
 steadfast = true
 
 [resource]
