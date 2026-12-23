@@ -1,0 +1,33 @@
+"""A part of a figure: a form, where it is measured from, and how it follows the joints."""
+from dataclasses import dataclass, field
+from typing import Callable
+
+from form import Form
+
+
+@dataclass
+class Piece:
+    form: Form
+    ## The place its coordinates start from. See measures.origins.
+    origin: str
+    ## A rule of skin.py.
+    follow: Callable
+    ## "soft", "plate" for flat faces that meet in smooth edges, "cut" for sharp ones.
+    finish: str = "soft"
+    ## The game lays the drawn face over it.
+    face: bool = False
+    ## Directions to shade it by instead of its own.
+    normals: object = field(default=None, repr=False)
+
+    def mirrored(self):
+        def other(name):
+            return name[:-1] + "l" if name.endswith("_r") else name
+
+        def follow(points):
+            return {other(joint): share for joint, share in self.follow(points * (-1, 1, 1)).items()}
+        return Piece(self.form.mirrored(), other(self.origin), follow, self.finish, self.face)
+
+
+def pair(*pieces):
+    """Pieces for the right side, and the same for the left."""
+    return [*pieces, *(piece.mirrored() for piece in pieces)]
