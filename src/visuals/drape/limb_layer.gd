@@ -8,9 +8,11 @@ extends DrapeLayer
 ## Cloth on a limb that is raised toward it lies on top.
 const ON_TOP := 0.6
 ## Cloth on the other side of a limb that points away from it hangs free. This is a cosine.
-const POINTS_AWAY := -0.5
+const POINTS_AWAY := -0.75
 ## The room between two limbs has a clear way out only for cloth that hangs beside it.
-const BESIDE := 0.6
+const BESIDE := 0.8
+## Over this much of a turn a limb stops to concern a piece of cloth. All at once it would jump.
+const FADING := 0.3
 
 var _deepest: float
 var _between: bool
@@ -21,6 +23,7 @@ var _length_squared := 1.0
 var _thick_from: float
 var _thick_to: float
 var _sides: PackedVector3Array = [] # which way is out, for each column, or zero
+var _shares: PackedFloat32Array = [] # and how much each is pushed there
 
 
 ## Whoever is further than [param deepest] on the wrong side has no business with the limb.
@@ -41,12 +44,14 @@ func move(from: Vector3, to: Vector3, outward: PackedVector3Array, up: Vector3) 
 	_length_squared = maxf(_way.length_squared(), 0.0001)
 	var along := _way.normalized()
 	_sides.resize(outward.size())
+	_shares.resize(outward.size())
 	for column in outward.size():
 		var out := outward[column]
 		var toward := out.dot(along)
-		var concerned := absf(toward) < BESIDE if _between else toward > POINTS_AWAY
+		var share := clampf((BESIDE - absf(toward) if _between else toward - POINTS_AWAY) / FADING, 0.0, 1.0)
+		_shares[column] = share
 		var rising := 0.0 if _between else ON_TOP * toward
-		_sides[column] = (out + up * rising).slide(along).normalized() if concerned else Vector3.ZERO
+		_sides[column] = (out + up * rising).slide(along).normalized() if share > 0.0 else Vector3.ZERO
 
 
 func concerns(column: int) -> bool:
@@ -59,7 +64,7 @@ func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
 		return side
 	var share := (place - _from).dot(_way) / _length_squared
 	if share < 0.0 or share > 1.0:
-		return _around_end(place, side, share, thickness)
+		return _around_end(place, side, share, thickness) * _shares[column]
 	var away := place - _from - _way * share
 	var out := away.dot(side)
 	var thick := lerpf(_thick_from, _thick_to, share) + thickness
@@ -67,7 +72,7 @@ func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
 	if room <= 0.0:
 		return Vector3.ZERO
 	var missing := thick * sqrt(room) - out
-	return side * missing if missing > 0.0 and missing < _deepest + thick else Vector3.ZERO
+	return side * missing * _shares[column] if missing > 0.0 and missing < _deepest + thick else Vector3.ZERO
 
 
 ## Limbs end in half a ball, so that a bent knee is round. Cloth slides off it to any side.

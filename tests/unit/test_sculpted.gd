@@ -164,6 +164,29 @@ func test_a_skirt_does_not_bulge_at_the_hips() -> void:
 	visual.free()
 
 
+## It would where two things pull it to different places, and that looks torn.
+func test_a_skirt_does_not_flutter() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	for frame in 40:
+		await tree.process_frame
+	var weave := _drape_of(visual, &"skirt").weave
+	visual.play_action(&"dodge", 0.45, [])
+	var before := weave.points.duplicate()
+	var now := before.duplicate()
+	var total := 0.0
+	for frame in 24:
+		await tree.process_frame
+		var jerk := 0.0
+		for point in now.size():
+			jerk = maxf(jerk, (weave.points[point] - 2.0 * now[point] + before[point]).length())
+		before = now
+		now = weave.points.duplicate()
+		total += jerk
+	check(total < 2.4, "it changes its way by %.2f m in one dodge" % total)
+	visual.free()
+
+
 func test_long_hair_stays_over_the_mantle() -> void:
 	var visual := _visual_of(load("res://data/characters/isolde.tres"))
 	tree.root.add_child(visual)

@@ -8,7 +8,8 @@ const ROUNDS := 2
 const FASTEST := 14.0
 ## How much of a gap between two columns closes in a round.
 const YIELDING := 0.35
-## How much of a push from the body stays as speed. With all of it cloth would bounce off.
+## How much stays as speed when a point is put somewhere, by the body, its neighbours or its seam.
+## With all of it cloth would bounce, and flutter where they disagree.
 const BOUNCE := 0.15
 
 var points: PackedVector3Array = []
@@ -20,7 +21,7 @@ var sides: PackedVector3Array = []
 var _fabric: DrapeFabric
 var _closed: bool
 var _speeds: PackedVector3Array = []
-var _pushed: PackedVector3Array = [] # what the body moved in this step
+var _pushed: PackedVector3Array = [] # how far each was put somewhere in this step
 var _lengths: PackedFloat32Array = [] # up to the point above
 var _gaps: PackedFloat32Array = [] # over to the next column
 var _holds: PackedFloat32Array = [] # for each row
@@ -56,6 +57,8 @@ func settle(shape: PackedVector3Array) -> void:
 func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vector3, up: Vector3, layers: Array[DrapeLayer]) -> void:
 	var before := _carried_along(shape, shift)
 	var keeping := exp(-_fabric.drag * delta)
+	_pushed.resize(points.size())
+	_pushed.fill(Vector3.ZERO)
 	for point in points.size():
 		if point % size == 0:
 			points[point] = shape[point]
@@ -63,9 +66,7 @@ func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vec
 		var speed := shift.basis * _speeds[point] * keeping + (push + (shape[point] - before[point]) * _holds[point % size]) * delta
 		points[point] = before[point] + speed.limit_length(FASTEST) * delta
 		var side := sides[point / size]
-		points[point] -= side * ((points[point] - shape[point]).dot(side) * _fabric.sewn)
-	_pushed.resize(points.size())
-	_pushed.fill(Vector3.ZERO)
+		_push(point, side * ((shape[point] - points[point]).dot(side) * _fabric.sewn))
 	for round in ROUNDS:
 		_keep_lengths(0.35, up)
 		if _fabric.widest > 0.0:
@@ -109,8 +110,8 @@ func _keep_gaps() -> void:
 		var wanted := clampf(gap, _gaps[point] * _fabric.closest, _gaps[point] * _fabric.widest)
 		if wanted != gap:
 			var off := way * ((1.0 - wanted / gap) * YIELDING)
-			points[point] += off
-			points[other] -= off
+			_push(point, off)
+			_push(other, -off)
 
 
 ## Looks at the points, and between them too, as a knee may be there. Not just below the pinned
