@@ -1,0 +1,151 @@
+[gd_resource type="Resource" script_class="BurstDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/visuals/bursts/burst_definition.gd" id="burst"]
+[ext_resource type="Script" path="res://src/camera/camera_scene.gd" id="scene"]
+[ext_resource type="Script" path="res://src/camera/camera_shot.gd" id="shot"]
+[ext_resource type="Script" path="res://src/camera/camera_jolt.gd" id="jolt"]
+[ext_resource type="PackedScene" path="res://scenes/bursts/uprising.tscn" id="show"]
+
+[sub_resource type="Resource" id="furnace"]
+script = ExtResource("shot")
+resource_name = "furnace"
+from = 0.0
+until = 0.68
+eye_start = Vector3(1.25, 0.62, -2.35)
+eye_end = Vector3(0.66, 0.24, -1.32)
+target_start = Vector3(0.05, 0.62, -0.4)
+target_end = Vector3(0.06, 0.2, -0.48)
+width_start = 48.0
+width_end = 40.0
+pace = -1.8
+sway = 0.5
+alone = true
+
+[sub_resource type="Resource" id="grin"]
+script = ExtResource("shot")
+resource_name = "grin"
+from = 0.68
+until = 1.02
+eye_start = Vector3(0.5, 1.22, -1.3)
+eye_end = Vector3(0.4, 1.3, -1.12)
+target_start = Vector3(0, -0.02, 0)
+target_end = Vector3(0, 0, 0)
+width_start = 34.0
+width_end = 30.0
+target_anchor = &"head"
+blend = 0.2
+sway = 0.5
+alone = true
+
+[sub_resource type="Resource" id="anvil"]
+script = ExtResource("shot")
+resource_name = "anvil"
+from = 1.02
+until = 1.5
+eye_start = Vector3(3, 0.55, 0.35)
+eye_end = Vector3(3.2, 0.62, 0.6)
+target_start = Vector3(0.2, 1.05, -1.5)
+target_end = Vector3(0.2, 1.05, -1.6)
+width_start = 56.0
+width_end = 57.0
+pace = 0.7
+
+[sub_resource type="Resource" id="around"]
+script = ExtResource("shot")
+resource_name = "around"
+from = 1.5
+until = 2.05
+eye_start = Vector3(3.2, 0.62, 0.6)
+eye_end = Vector3(3.7, 1, 1.3)
+target_start = Vector3(0.2, 1.05, -1.6)
+target_end = Vector3(0.2, 1.2, -1.8)
+width_start = 57.0
+width_end = 61.0
+pace = -1.6
+
+[sub_resource type="Resource" id="everything"]
+script = ExtResource("shot")
+resource_name = "everything"
+from = 2.05
+until = 2.55
+eye_start = Vector3(3.7, 1, 1.3)
+eye_end = Vector3(3.3, 0.75, 1.5)
+target_start = Vector3(0.2, 1.2, -1.8)
+target_end = Vector3(0.2, 1.6, -1.6)
+width_start = 61.0
+width_end = 60.0
+pace = -1.4
+
+[sub_resource type="Resource" id="eruption"]
+script = ExtResource("shot")
+resource_name = "eruption"
+from = 2.55
+until = 3.0
+eye_start = Vector3(3.5, 1.5, 2)
+eye_end = Vector3(3.6, 1.75, 2.4)
+target_start = Vector3(0.3, 1.35, -1.9)
+target_end = Vector3(0.3, 1.4, -2)
+width_start = 70.0
+width_end = 68.0
+blend = 0.16
+pace = 0.6
+
+[sub_resource type="Resource" id="homeward"]
+script = ExtResource("shot")
+resource_name = "homeward"
+from = 3.0
+until = 3.4
+eye_start = Vector3(3.6, 1.75, 2.4)
+eye_end = Vector3(1.2, 1.9, 3.6)
+target_start = Vector3(0.3, 1.4, -2)
+target_end = Vector3(0, 1.5, -1.5)
+width_start = 68.0
+width_end = 60.0
+pace = -1.6
+
+[sub_resource type="Resource" id="jolt_1"]
+script = ExtResource("jolt")
+time = 0.33
+rumble = 0.35
+shove = Vector3(0, -0.3, 0)
+
+[sub_resource type="Resource" id="jolt_2"]
+script = ExtResource("jolt")
+time = 0.6
+rumble = 0.3
+shove = Vector3(0, 0, 0.3)
+
+[sub_resource type="Resource" id="jolt_3"]
+script = ExtResource("jolt")
+time = 1.267
+rumble = 0.6
+shove = Vector3(0, -0.6, 0)
+
+[sub_resource type="Resource" id="jolt_4"]
+script = ExtResource("jolt")
+time = 1.817
+rumble = 0.95
+shove = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="jolt_5"]
+script = ExtResource("jolt")
+time = 2.567
+rumble = 1.9
+shove = Vector3(0, -1.8, 0.4)
+
+[sub_resource type="Resource" id="jolt_6"]
+script = ExtResource("jolt")
+time = 2.97
+rumble = 0.6
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("scene")
+shots = Array[ExtResource("shot")]([SubResource("furnace"), SubResource("grin"), SubResource("anvil"), SubResource("around"), SubResource("everything"), SubResource("eruption"), SubResource("homeward")])
+jolts = Array[ExtResource("jolt")]([SubResource("jolt_1"), SubResource("jolt_2"), SubResource("jolt_3"), SubResource("jolt_4"), SubResource("jolt_5"), SubResource("jolt_6")])
+hand_back = 0.5
+
+[resource]
+script = ExtResource("burst")
+ability = &"ember_ultimate"
+camera = SubResource("camera")
+show = ExtResource("show")

@@ -18,11 +18,17 @@ func _ultimate_of(id: StringName) -> AbilityDefinition:
 	return performer.ultimate if performer else null
 
 
-func _strike_of(ability: AbilityDefinition) -> float:
+func _strikes_of(ability: AbilityDefinition) -> Array[float]:
+	var times: Array[float] = []
 	for cue in ability.cues:
 		if cue is StrikeCue:
-			return cue.time
-	return -1.0
+			times.append(cue.time)
+	return times
+
+
+## The last blow, which is what a scene leads up to.
+func _strike_of(ability: AbilityDefinition) -> float:
+	return _strikes_of(ability).max()
 
 
 func test_every_burst_belongs_to_an_ultimate() -> void:
@@ -58,7 +64,8 @@ func test_the_blow_is_seen_and_felt() -> void:
 		var ability := _ultimate_of(burst.ability)
 		var strike := _strike_of(ability)
 		check(burst.camera.length() > strike + 0.2, "%s is still filmed when it lands" % burst.ability)
-		check(burst.camera.jolts.any(func(jolt: CameraJolt) -> bool: return absf(jolt.time - strike) < TOGETHER), "%s shakes the view as it lands" % burst.ability)
+		for blow in _strikes_of(ability):
+			check(burst.camera.jolts.any(func(jolt: CameraJolt) -> bool: return absf(jolt.time - blow) < TOGETHER), "%s shakes the view as it lands at %.2f" % [burst.ability, blow])
 
 
 ## Whoever can act again wants to see where they are.
@@ -81,7 +88,7 @@ func test_moments_of_a_show_come_before_its_blow() -> void:
 		check(show != null, "%s has a show" % burst.ability)
 		var strike := _strike_of(_ultimate_of(burst.ability))
 		check(show.length > strike, "%s goes on after its blow" % burst.ability)
-		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars"]:
+		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars", &"kick", &"grin"]:
 			if moment in show:
 				check(show.get(moment) < strike, "%s: %s" % [burst.ability, moment])
 		show.free()

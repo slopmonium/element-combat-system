@@ -20,7 +20,7 @@ OF_WEAPON = np.array([bone == "ctl_hand_r" for bone, _kind, axes, _step in KNOBS
 MARGIN = 0.009 ## how far apart parts should be, in metres
 NEAR = 0.025 ## points this close are watched while the controls are tried
 DEEP, STAY, STAY_IN_BLOW, EVEN, STEADY = (1.0e5, 1.5e6), 0.4, 4.0, 6.0, 0.6 ## contacts count more at the end
-NEVER = 1e6 ## for what must not change
+NEVER = 1e9 ## for what must not change
 ROUNDS, TRY, CLEAR = 14, 0.25, 0.0015
 DETOURS, WIDTH, FAR, TRIES = 3, 5.0, 4.0, 90 ## rounds of them, their length in frames, their size in steps, and how many to try
 

@@ -68,6 +68,16 @@ func joint(_title: StringName) -> Transform3D:
 	return global_transform.translated_local(Vector3.UP * 1.2)
 
 
+## What burns on the body, such as the tips of its hair or a furnace, glows this strongly. 1 is usual.
+func burn(_heat: float) -> void:
+	pass
+
+
+## A face for a scene to ask for, as [FaceShapes] knows them. Empty gives the face back.
+func pull_face(_expression: StringName) -> void:
+	pass
+
+
 ## Tints the whole body briefly.
 func flash(_color: Color, _seconds: float) -> void:
 	pass

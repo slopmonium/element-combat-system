@@ -35,6 +35,11 @@ func flash(color: Color, seconds: float) -> void:
 	set_shader_parameter(&"flash", color)
 
 
+## How strongly what burns in its own colour shines. 1 is usual.
+func burn(heat: float) -> void:
+	set_shader_parameter(&"heat", heat)
+
+
 ## Whether the sun shines on the figure, from 0 to 1.
 func light_up(sunlit: float) -> void:
 	set_shader_parameter(&"sunlit", sunlit)

@@ -202,12 +202,13 @@ energy = 0.0
 heavy = true
 reach = 4.0
 arc = 360.0
+forward_offset = 1.42
 knockback = 1.0
 
 [sub_resource type="Resource" id="Resource_8ym08"]
 script = ExtResource("3_cl5h3")
 hit = SubResource("Resource_n0mky")
-time = 0.7
+time = 1.267
 
 [sub_resource type="Resource" id="Resource_htelh"]
 script = ExtResource("2_kr3rs")
@@ -217,12 +218,13 @@ energy = 0.0
 heavy = true
 reach = 6.0
 arc = 360.0
+forward_offset = 1.42
 knockback = 1.0
 
 [sub_resource type="Resource" id="Resource_t1d6p"]
 script = ExtResource("3_cl5h3")
 hit = SubResource("Resource_htelh")
-time = 1.05
+time = 1.817
 
 [sub_resource type="Resource" id="Resource_ft2lb"]
 script = ExtResource("2_kr3rs")
@@ -233,12 +235,13 @@ energy = 0.0
 heavy = true
 reach = 8.5
 arc = 360.0
+forward_offset = 1.42
 knockback = 9.0
 
 [sub_resource type="Resource" id="Resource_5fc0r"]
 script = ExtResource("3_cl5h3")
 hit = SubResource("Resource_ft2lb")
-time = 1.4
+time = 2.567
 
 [sub_resource type="Resource" id="Resource_1gs0j"]
 script = ExtResource("4_ju0ow")
@@ -246,11 +249,12 @@ id = &"ember_ultimate"
 display_name = "Uprising"
 description = "Three blasts, each wider than the last."
 animation = &"uprising"
-duration = 2.0
-cancel_time = 1.7
+duration = 3.7
+track_until = 0.0
+cancel_time = 3.4
 cues = Array[ExtResource("1_peu5i")]([SubResource("Resource_8ym08"), SubResource("Resource_t1d6p"), SubResource("Resource_5fc0r")])
 energy_cost = 100.0
-invulnerable_until = 2.0
+invulnerable_until = 3.7
 steadfast = true
 
 [resource]

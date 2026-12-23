@@ -15,7 +15,7 @@ var _flown := 0.0
 func _init(projectile: Projectile) -> void:
 	var size := projectile.definition.size
 	_tail = size * LENGTH
-	mesh = _ribbon(size * 1.1, _tail)
+	mesh = ribbon(size * 1.1, _tail)
 	var material := ShaderMaterial.new()
 	material.shader = COMET
 	material.set_shader_parameter(&"color", EmblemCatalog.color_of(projectile.owner_combatant.emblem))
@@ -48,7 +48,7 @@ static func materials() -> Array[Material]:
 
 
 ## A strip along the path, from just ahead of the shot to its tail.
-static func _ribbon(half_width: float, length: float) -> ArrayMesh:
+static func ribbon(half_width: float, length: float) -> ArrayMesh:
 	const STEPS := 6
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
