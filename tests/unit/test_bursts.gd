@@ -6,11 +6,16 @@ const OVERLAYS := "res://assets/shaders/screen"
 const TOGETHER := 0.05
 
 
-func _ultimate_of(id: StringName) -> AbilityDefinition:
+func _performer_of(id: StringName) -> CharacterDefinition:
 	for character in Roster.all():
 		if character.ultimate.id == id:
-			return character.ultimate
+			return character
 	return null
+
+
+func _ultimate_of(id: StringName) -> AbilityDefinition:
+	var performer := _performer_of(id)
+	return performer.ultimate if performer else null
 
 
 func _strike_of(ability: AbilityDefinition) -> float:
@@ -34,6 +39,18 @@ func test_shots_follow_each_other_without_a_gap() -> void:
 			check_near(shot.from, end, "%s: %s begins when the one before ends" % [burst.ability, shot.resource_name])
 			check(shot.until > shot.from, "%s: %s lasts" % [burst.ability, shot.resource_name])
 			end = shot.until
+
+
+func test_shots_follow_joints_that_exist() -> void:
+	for burst in BurstCatalog.all():
+		var visual := _performer_of(burst.ability).visual.instantiate() as SculptedVisual
+		var body := visual.model.instantiate()
+		var skeleton := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+		for shot in burst.camera.shots:
+			for joint: StringName in [shot.eye_anchor, shot.target_anchor]:
+				check(joint.is_empty() or skeleton.find_bone(joint) >= 0, "%s: %s follows '%s'" % [burst.ability, shot.resource_name, joint])
+		body.free()
+		visual.free()
 
 
 func test_the_blow_is_seen_and_felt() -> void:

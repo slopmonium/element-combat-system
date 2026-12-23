@@ -53,20 +53,23 @@ pace = 1.4
 roll_start = 3.0
 roll_end = 7.0
 
-[sub_resource type="Resource" id="above"]
+[sub_resource type="Resource" id="aloft"]
 script = ExtResource("shot")
-resource_name = "above"
+resource_name = "aloft"
 from = 1.6
 until = 2.02
-eye_start = Vector3(1.75, 5.6, -3.7)
-eye_end = Vector3(1.6, 6.2, -3.9)
-target_start = Vector3(-0.45, 3.7, -0.5)
-target_end = Vector3(-0.45, 2.7, -0.7)
-width_start = 50.0
-width_end = 56.0
-pace = 1.6
-roll_start = 5.0
-roll_end = 10.0
+eye_start = Vector3(1.55, -0.75, -1.75)
+eye_end = Vector3(1.0, -0.3, -1.4)
+target_start = Vector3(0.1, 0.0, 0)
+target_end = Vector3(0.05, 0.3, 0)
+eye_anchor = &"torso"
+target_anchor = &"torso"
+width_start = 62.0
+width_end = 50.0
+pace = 0.5
+roll_start = -7.0
+roll_end = -13.0
+sway = 0.6
 
 [sub_resource type="Resource" id="verdict"]
 script = ExtResource("shot")
@@ -100,7 +103,7 @@ shove = Vector3(0, -1.5, 0)
 
 [sub_resource type="Resource" id="camera"]
 script = ExtResource("scene")
-shots = Array[ExtResource("shot")]([SubResource("planting"), SubResource("eyes"), SubResource("leap"), SubResource("above"), SubResource("verdict")])
+shots = Array[ExtResource("shot")]([SubResource("planting"), SubResource("eyes"), SubResource("leap"), SubResource("aloft"), SubResource("verdict")])
 jolts = Array[ExtResource("jolt")]([SubResource("jolt_1"), SubResource("jolt_2"), SubResource("jolt_3")])
 hand_back = 0.35
 
