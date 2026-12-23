@@ -95,13 +95,15 @@ func test_traces_follow_the_weapon() -> void:
 				var sweep := visual.sweeps()[0]
 				var beat := clip.beat_near(clip.progress(cue.time, _cues_of(ability), ability.duration))
 				var before := joints.place_of(clip.sample(beat - 0.012), JointTree.ITEM_R)
+				# A swing turns far in a few frames, so its path is compared with how the weapon lies half way.
+				var between := joints.place_of(clip.sample(beat - 0.006), JointTree.ITEM_R)
 				var after := joints.place_of(clip.sample(beat), JointTree.ITEM_R)
 				var way := (after * Vector3(0, reach, 0) - before * Vector3(0, reach, 0)).normalized()
 				if sweep.is_thrust():
 					check(not has_blade, "%s is swung" % ability.id)
 					continue
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
-				check(not has_blade or absf(way.dot(before.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(before.basis.x))])
+				check(not has_blade or absf(way.dot(between.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(between.basis.x))])
 		visual.free()
 
 
