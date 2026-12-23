@@ -35,7 +35,7 @@ def _helmet():
 
 def _tabard(b):
     def surface(across, along):
-        return around(across * 26, (0.146 + 0.110 * along) * b, (0.128 + 0.110 * along) * b, 0.055 - along * (0.52 + 0.10 * (1 - np.abs(across))))
+        return around(across * 26, (0.152 + 0.110 * along) * b, (0.142 + 0.112 * along) * b, 0.055 - along * (0.52 + 0.10 * (1 - np.abs(across))))
     form = wrap(Pattern(np.array([-1, 0, 1.0]), np.array([0, 0.45, 0.88, 1.0]), lambda _u, v: "trim" if v > 0.88 else "accent"), surface, 0.012, "lining")
     return Piece(form, "hips", hanging(SKIRT))
 

@@ -129,7 +129,7 @@ def skirt(b, sheet, rows, stuff, columns=10, ragged=0.0, inside="inner"):
 
 
 def cape_sheet(b, length=1.0):
-    rows = [(0.40, 0.150, 0.125, 0.02), (0.40 - 0.34 * length, 0.215, 0.180, 0.03), (0.40 - 0.68 * length, 0.255, 0.225, 0.05), (0.40 - 1.02 * length, 0.280, 0.250, 0.06)]
+    rows = [(0.40, 0.160, 0.160, 0.04), (0.40 - 0.34 * length, 0.215, 0.205, 0.05), (0.40 - 0.68 * length, 0.255, 0.230, 0.06), (0.40 - 1.02 * length, 0.280, 0.250, 0.06)]
     return Sheet("cape", "torso", [120.0, 180.0, 240.0], [(HIP_HEIGHT + 0.05 + h, w * b, d * b, back) for h, w, d, back in rows])
 
 
@@ -144,7 +144,7 @@ def cape(b, sheet, ragged=0.05, folds=6, stuff="accent", border="trim"):
         fold = np.where(np.round((degrees - 104) / 152 * folds) % 2 == 0, 1.0, -1.0)
         return around(degrees, width * (1 + 0.09 * fold * hang), depth * (1 + 0.09 * fold * hang), height - ragged * fold * hang ** 6, back)
     pattern = Pattern(np.linspace(104, 256, folds + 1), np.array([low, low + 0.06, low + (top - low) * 0.36, low + (top - low) * 0.70, top]), lambda _u, v: border if v < low + 0.06 else stuff)
-    return Piece(wrap(pattern, surface, 0.010, "lining"), "torso", hanging(sheet))
+    return Piece(wrap(pattern, surface, 0.020, "lining"), "torso", hanging(sheet))
 
 
 def _over_shoulders(points):
