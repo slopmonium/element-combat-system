@@ -107,7 +107,7 @@ What hangs loose is listed in `sway_plan.gd`, with its stiffness, weight and dra
 
 ### Characters from Blender
 
-Verity, Isolde, the Partisan and the Orator are modelled and animated in Blender, and the others will follow. `art/figures/<name>.blend` is the source of each: body, skeleton, controls to pose them with, and one action for each move. Open one in Blender 4.0 or newer, and after changing something write it out for the game:
+Verity, Isolde and the three enemies are modelled and animated in Blender, and the others will follow. `art/figures/<name>.blend` is the source of each: body, skeleton, controls to pose them with, and one action for each move. Open one in Blender 4.0 or newer, and after changing something write it out for the game:
 
 ```sh
 python3 tools/figures/figure.py export verity    # --help lists everything else it can do

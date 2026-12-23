@@ -71,5 +71,5 @@ def pieces():
 CHARACTER = Character(
     body=BODY,
     palette=palette(skin=rgb("d9a884"), hair=rgb("3a2a26"), cloth=rgb("54505f"), under=rgb("34303c"), metal=rgb("8a8794"), trim=rgb("c9a25a"), iron=rgb("5f5c69"), wood=rgb("6b4a3a"), inner=rgb("1d1a24"), **TINTED),
-    pieces=pieces, sheets=[CAPE, SKIRT], weapon=Weapon(near=-0.36, reach=1.12, thick=0.05, edges=2),
+    pieces=pieces, sheets=[CAPE, SKIRT], weapon=Weapon(near=0.0, reach=1.12, thick=0.05, edges=2), # the pommel may touch: kept clear, it tips the maul up in a blow
 )

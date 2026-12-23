@@ -165,7 +165,7 @@ Verity's and Isolde's ultimates are staged as scenes of three and a half seconds
 
 ## Characters from Blender
 
-- **All characters move to Blender, one at a time.** Verity, Isolde, the Partisan and the Orator are done, and the Enforcer is modelled but not yet in the game. The others stay built in code until it is their turn, and both kinds fight side by side.
+- **All characters move to Blender, one at a time.** Verity, Isolde and the three enemies are done. The others stay built in code until it is their turn, and both kinds fight side by side.
 - **The Blender file is the source.** Scripts only start it. Moves are carried over from the code to get a character running, and then every one gets key poses of its own.
 - **A body is one skin.** Neck, trunk, arms, hands and legs are one mesh without seams, for every character, and clothes are put on top. The owner asked for that after shoulders made of balls looked dislocated.
 - **Joints in Blender, live in the game.** Capes, skirts and hair are not animated. They swing with the wind and the body, as before.
