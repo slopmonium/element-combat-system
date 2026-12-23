@@ -6,83 +6,54 @@
 [ext_resource type="Script" path="res://src/camera/camera_jolt.gd" id="jolt"]
 [ext_resource type="PackedScene" path="res://scenes/bursts/verdict.tscn" id="show"]
 
-[sub_resource type="Resource" id="planting"]
+[sub_resource type="Resource" id="drawing_near"]
 script = ExtResource("shot")
-resource_name = "planting"
+resource_name = "drawing near"
 from = 0.0
-until = 0.72
-eye_start = Vector3(1.5, 0.4, -2.9)
-eye_end = Vector3(0.95, 0.36, -2.45)
-target_start = Vector3(-0.05, 1.25, 0)
-target_end = Vector3(-0.1, 1.35, 0)
-width_start = 50.0
-width_end = 47.0
-pace = 0.6
-sway = 0.6
-alone = true
-
-[sub_resource type="Resource" id="eyes"]
-script = ExtResource("shot")
-resource_name = "eyes"
-from = 0.72
 until = 1.06
-eye_start = Vector3(0.16, -0.02, -0.86)
-eye_end = Vector3(0.06, 0, -0.74)
-target_start = Vector3(0, 0.085, 0)
-target_end = Vector3(0, 0.095, 0)
-width_start = 25.0
-width_end = 22.0
+eye_start = Vector3(1.3, -0.95, -2.6)
+eye_end = Vector3(0.1, 0.0, -0.85)
+target_start = Vector3(-0.05, -0.25, 0)
+target_end = Vector3(0, 0.09, 0)
+width_start = 52.0
+width_end = 26.0
 eye_anchor = &"head"
 target_anchor = &"head"
-pace = 0.6
-sway = 0.8
+pace = -2.0
+sway = 0.6
 alone = true
 
 [sub_resource type="Resource" id="leap"]
 script = ExtResource("shot")
 resource_name = "leap"
 from = 1.06
-until = 1.6
-eye_start = Vector3(-1.5, 0.28, 3)
-eye_end = Vector3(-1.75, 0.28, 3.4)
-target_start = Vector3(0, 1.3, -1)
-target_end = Vector3(0.1, 4.6, -2.2)
-width_start = 54.0
-width_end = 72.0
-pace = 1.4
-roll_start = 3.0
-roll_end = 7.0
-
-[sub_resource type="Resource" id="aloft"]
-script = ExtResource("shot")
-resource_name = "aloft"
-from = 1.6
-until = 2.02
-eye_start = Vector3(1.55, -0.75, -1.75)
-eye_end = Vector3(1.0, -0.3, -1.4)
-target_start = Vector3(0.1, 0.0, 0)
-target_end = Vector3(0.05, 0.3, 0)
+until = 1.84
+eye_start = Vector3(2.1, -0.45, -2.5)
+eye_end = Vector3(1.35, -0.55, -1.65)
+target_start = Vector3(0, 0.1, 0)
+target_end = Vector3(0.05, 0.2, 0)
+width_start = 60.0
+width_end = 54.0
 eye_anchor = &"torso"
 target_anchor = &"torso"
-width_start = 62.0
-width_end = 50.0
-pace = 0.5
-roll_start = -7.0
-roll_end = -13.0
+pace = 0.8
+roll_start = -2.0
+roll_end = -10.0
 sway = 0.6
 
 [sub_resource type="Resource" id="verdict"]
 script = ExtResource("shot")
 resource_name = "verdict"
-from = 2.02
+from = 1.84
 until = 2.5
+blend = 0.28
 eye_start = Vector3(5, 0.42, -2.7)
-eye_end = Vector3(5.25, 0.5, -2.85)
+eye_end = Vector3(2.9, 1.7, 3.2)
 target_start = Vector3(0, 2.7, -1.75)
-target_end = Vector3(0, 2.4, -1.75)
+target_end = Vector3(0, 1.7, -1.5)
 width_start = 67.0
-width_end = 63.0
-pace = 0.4
+width_end = 60.0
+pace = 2.8
 
 [sub_resource type="Resource" id="jolt_1"]
 script = ExtResource("jolt")
@@ -103,9 +74,9 @@ shove = Vector3(0, -1.5, 0)
 
 [sub_resource type="Resource" id="camera"]
 script = ExtResource("scene")
-shots = Array[ExtResource("shot")]([SubResource("planting"), SubResource("eyes"), SubResource("leap"), SubResource("aloft"), SubResource("verdict")])
+shots = Array[ExtResource("shot")]([SubResource("drawing_near"), SubResource("leap"), SubResource("verdict")])
 jolts = Array[ExtResource("jolt")]([SubResource("jolt_1"), SubResource("jolt_2"), SubResource("jolt_3")])
-hand_back = 0.35
+hand_back = 0.5
 
 [resource]
 script = ExtResource("burst")
