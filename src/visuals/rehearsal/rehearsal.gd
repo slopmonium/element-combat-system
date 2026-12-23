@@ -35,6 +35,18 @@ static func overlay_steps(stage: Node, materials: Array[Material]) -> Array[Load
 	return result
 
 
+## The same for what a [FigureMask] draws, which goes without sun and haze. [param figure] is asked
+## for one when its turn comes.
+static func mask_steps(stage: Node, figure: Callable) -> Array[LoadingStep]:
+	var masks: Array[FigureMask] = []
+	return [
+		LoadingStep.new(CAPTION, func() -> void:
+			masks.append(FigureMask.new(figure.call() as Node))
+			stage.add_child(masks[0]), COST, true),
+		LoadingStep.new(CAPTION, func() -> void: masks[0].queue_free()),
+	]
+
+
 static func _lay_over(stage: Node, material: Material) -> CanvasLayer:
 	var dot := ColorRect.new()
 	dot.size = Vector2.ONE * 2.0
