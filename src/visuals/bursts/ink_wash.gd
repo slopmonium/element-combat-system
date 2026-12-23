@@ -12,12 +12,12 @@ func _init() -> void:
 	layer = 0
 	_sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sheet.material = material()
+	_sheet.material = paint()
 	_sheet.visible = false
 	add_child(_sheet)
 
 
-static func material() -> ShaderMaterial:
+static func paint() -> ShaderMaterial:
 	var wash := ShaderMaterial.new()
 	wash.shader = WASH
 	wash.set_shader_parameter(&"noise", ShowPiece.NOISE)

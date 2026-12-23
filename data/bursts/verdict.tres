@@ -58,15 +58,15 @@ script = ExtResource("shot")
 resource_name = "above"
 from = 1.6
 until = 2.02
-eye_start = Vector3(-1.7, 6.2, -4.3)
-eye_end = Vector3(-1.55, 6.9, -4.45)
-target_start = Vector3(0.75, 4.3, -0.5)
-target_end = Vector3(0.7, 3, -0.7)
+eye_start = Vector3(1.95, 6.2, -4.4)
+eye_end = Vector3(1.8, 6.9, -4.6)
+target_start = Vector3(-0.55, 4.3, -0.5)
+target_end = Vector3(-0.5, 3, -0.7)
 width_start = 50.0
 width_end = 56.0
 pace = 1.6
-roll_start = -5.0
-roll_end = -10.0
+roll_start = 5.0
+roll_end = 10.0
 
 [sub_resource type="Resource" id="verdict"]
 script = ExtResource("shot")

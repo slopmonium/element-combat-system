@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="BurstScore" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/burst_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_1.ogg" id="hit_heavy_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_2.ogg" id="hit_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/tension_1.ogg" id="tension_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/crown_1.ogg" id="crown_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_1.ogg" id="swing_heavy_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_2.ogg" id="swing_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/rally_1.ogg" id="rally_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_3.ogg" id="swing_heavy_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/schism_1.ogg" id="schism_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/burst_1.ogg" id="burst_1"]
+
+[sub_resource type="Resource" id="planted_sword"]
+script = ExtResource("cue")
+resource_name = "planted sword"
+variations = Array[AudioStream]([ExtResource("hit_heavy_1"), ExtResource("hit_heavy_2")])
+volume = -3.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_planted_sword"]
+script = ExtResource("timed")
+time = 0.5
+cue = SubResource("planted_sword")
+
+[sub_resource type="Resource" id="rising_pillars"]
+script = ExtResource("cue")
+resource_name = "rising pillars"
+variations = Array[AudioStream]([ExtResource("tension_1")])
+volume = -7.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_rising_pillars"]
+script = ExtResource("timed")
+time = 0.54
+cue = SubResource("rising_pillars")
+
+[sub_resource type="Resource" id="court_in_session"]
+script = ExtResource("cue")
+resource_name = "court in session"
+variations = Array[AudioStream]([ExtResource("crown_1")])
+volume = -9.0
+pitch = 1.0
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_court_in_session"]
+script = ExtResource("timed")
+time = 0.72
+cue = SubResource("court_in_session")
+
+[sub_resource type="Resource" id="leap"]
+script = ExtResource("cue")
+resource_name = "leap"
+variations = Array[AudioStream]([ExtResource("swing_heavy_1"), ExtResource("swing_heavy_2")])
+volume = -5.0
+pitch = 0.75
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_leap"]
+script = ExtResource("timed")
+time = 1.33
+cue = SubResource("leap")
+
+[sub_resource type="Resource" id="forming_sword"]
+script = ExtResource("cue")
+resource_name = "forming sword"
+variations = Array[AudioStream]([ExtResource("rally_1")])
+volume = -9.0
+pitch = 0.85
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_forming_sword"]
+script = ExtResource("timed")
+time = 1.4
+cue = SubResource("forming_sword")
+
+[sub_resource type="Resource" id="falling_sword"]
+script = ExtResource("cue")
+resource_name = "falling sword"
+variations = Array[AudioStream]([ExtResource("swing_heavy_3")])
+volume = -3.0
+pitch = 0.5
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_falling_sword"]
+script = ExtResource("timed")
+time = 1.95
+cue = SubResource("falling_sword")
+
+[sub_resource type="Resource" id="split_ground"]
+script = ExtResource("cue")
+resource_name = "split ground"
+variations = Array[AudioStream]([ExtResource("schism_1")])
+volume = 0.0
+pitch = 0.72
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_split_ground"]
+script = ExtResource("timed")
+time = 2.15
+cue = SubResource("split_ground")
+
+[sub_resource type="Resource" id="crumbling_pillars"]
+script = ExtResource("cue")
+resource_name = "crumbling pillars"
+variations = Array[AudioStream]([ExtResource("burst_1")])
+volume = -9.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_crumbling_pillars"]
+script = ExtResource("timed")
+time = 2.3
+cue = SubResource("crumbling_pillars")
+
+[resource]
+script = ExtResource("score")
+ability = &"verity_ultimate"
+moments = Array[ExtResource("timed")]([SubResource("at_planted_sword"), SubResource("at_rising_pillars"), SubResource("at_court_in_session"), SubResource("at_leap"), SubResource("at_forming_sword"), SubResource("at_falling_sword"), SubResource("at_split_ground"), SubResource("at_crumbling_pillars")])

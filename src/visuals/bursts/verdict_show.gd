@@ -34,6 +34,11 @@ var _slabs := TornSlabs.new()
 var _seal: ShowPiece
 
 
+## The materials of everything in it.
+static func materials() -> Array[Material]:
+	return EffectSamples.of_shaders([LightPillars.LIGHT, GroundSplit.CRACK])
+
+
 func _set_up() -> void:
 	var court := performance.ground
 	var mark := court.translated_local(Vector3.FORWARD * AHEAD)

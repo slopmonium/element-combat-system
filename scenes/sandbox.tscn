@@ -189,7 +189,8 @@ sparks = NodePath("../../Effects/SparkVfx")
 [node name="Volume" type="Node" parent="."]
 script = ExtResource("volume")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("graphics", "volume", "attention", "battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
+[node name="Hud" parent="." node_paths=PackedStringArray("scenes", "graphics", "volume", "attention", "battle", "team", "reaction_log", "devices", "look", "mouse", "player_input") instance=ExtResource("hud")]
+scenes = NodePath("../Camera/Scenes")
 graphics = NodePath("../Graphics")
 attention = NodePath("../Attention")
 volume = NodePath("../Volume")

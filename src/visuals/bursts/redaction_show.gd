@@ -30,6 +30,11 @@ var _quill := LightQuill.new(VIOLET.lightened(0.15), DEEP)
 var _crossed: Array[RedactionBars] = []
 
 
+## The materials of everything in the world. That of the paper is laid over the picture.
+static func materials() -> Array[Material]:
+	return EffectSamples.of_shaders([WrittenRibbon.WRITING, InkStroke.INK])
+
+
 func _set_up() -> void:
 	var reach := performance.reach
 	_rings = [ # They leave room at the height of the stroke.
@@ -93,6 +98,7 @@ func _throw_effects(strike: float) -> void:
 	if not _has_come(strike):
 		return
 	effects.ring(performance.centre, performance.reach * 1.2, VIOLET, 0.6, 0.35)
+	effects.pillar(performance.centre, 1.6, VIOLET, DEEP, 0.55)
 	for foe in performance.foes():
 		effects.shards(foe.position + Vector3.UP, 3.2, DEEP, 0.6)
 		effects.star(foe.position + Vector3.UP, 2.2, VIOLET, 0.35)
