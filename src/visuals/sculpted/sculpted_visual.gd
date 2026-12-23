@@ -27,6 +27,7 @@ var _give: JointGive
 var _sway: SculptedSway
 var _look: FigureDefinition
 var _face: FaceShapes # null for a face that is drawn
+var _asked: StringName # an expression somebody asked for
 var _away: Array[int] = [] # joints that are not in their place now
 
 
@@ -53,6 +54,10 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 
 func moves() -> SculptedMoves:
 	return SculptedMoves.of(model, _swinging(), even_weapon)
+
+
+func pull_face(expression: StringName) -> void:
+	_asked = expression
 
 
 func joint(title: StringName) -> Transform3D:
@@ -91,7 +96,9 @@ func _show(pose: Pose, offset: Vector3, delta: float) -> void:
 	_body.position = offset
 	_sway.advance(delta)
 	if _face:
-		_face.advance(delta, _expression(), _material.eyes_closed())
+		var expression := _expression()
+		var pulls_face := not expression.is_empty() and expression == _asked
+		_face.advance(delta, expression, _material.eyes_closed() and not pulls_face)
 
 
 func _expression() -> StringName:
@@ -99,6 +106,8 @@ func _expression() -> StringName:
 		return FaceShapes.CALM
 	if _carriage.reeling:
 		return FaceShapes.SURPRISED
+	if _asked:
+		return _asked
 	return FaceShapes.DETERMINED if _clip else FaceShapes.CALM
 
 

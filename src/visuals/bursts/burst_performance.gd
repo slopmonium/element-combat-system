@@ -11,7 +11,7 @@ var actor: Actor
 ## The middle of the area the blow covers, on the ground, and its size.
 var centre := Vector3.ZERO
 var reach := 5.0
-## When the blow lands.
+## When the blow lands, or the last one if there are several.
 var strike := 1.0
 ## Where the performer stood at the beginning, turned the way the blow goes. +X is right.
 var ground := Transform3D.IDENTITY
@@ -54,6 +54,13 @@ func advance(delta: float) -> void:
 func joint(title: StringName) -> Transform3D:
 	var visual := ActorVisual.of(actor) if is_instance_valid(actor) else null
 	return visual.joint(title) if visual else ground.translated_local(Vector3.UP)
+
+
+## Every blow of the ability, in order. The last one is what the scene is about.
+func blows() -> Array[StrikeCue]:
+	var result: Array[StrikeCue] = []
+	result.assign(_use.ability.cues.filter(func(cue: AbilityCue) -> bool: return cue is StrikeCue))
+	return result
 
 
 ## The foes in the area right now.

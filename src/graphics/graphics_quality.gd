@@ -26,3 +26,12 @@ enum Foliage { SPARSE, HALF, FULL, LUSH }
 @export var surface_detail := true
 @export var effects := Effects.SIMPLE
 @export var foliage := Foliage.FULL
+
+## Shadows get no larger and reach no further than at this level. Their splits and their filter
+## stay those of [member shadows]. Nobody chooses it: it is what [QualityRelief] gives up.
+var shadow_limit := Shadows.ULTRA
+
+
+## The level that says how large the map of the shadows is, and how far they reach.
+func shadow_extent() -> Shadows:
+	return mini(shadows, shadow_limit) as Shadows

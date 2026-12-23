@@ -26,6 +26,8 @@ func test_blows_land_when_the_ability_says() -> void:
 			if cues.is_empty():
 				continue
 			check(clip.beats.size() >= cues.size(), "%s: a beat for each of its %d blows" % [ability.id, cues.size()])
+			if clip.beats.is_empty():
+				continue
 			check_near(clip.progress(cues[0], cues, ability.duration), clip.beats[0], "%s: on the beat" % ability.id)
 
 
@@ -83,6 +85,8 @@ func test_traces_follow_the_weapon() -> void:
 		var reach: float = SweepFinder.LENGTHS.get(definition.figure.weapon, 0.0)
 		for ability in _abilities_of(definition):
 			var clip := _moves_of(definition).find(ability.animation)
+			if clip.beats.is_empty(): # as long as its move is missing, which another test says
+				continue
 			for cue in ability.cues:
 				if not cue is StrikeCue:
 					continue
@@ -91,13 +95,15 @@ func test_traces_follow_the_weapon() -> void:
 				var sweep := visual.sweeps()[0]
 				var beat := clip.beat_near(clip.progress(cue.time, _cues_of(ability), ability.duration))
 				var before := joints.place_of(clip.sample(beat - 0.012), JointTree.ITEM_R)
+				# A swing turns far in a few frames, so its path is compared with how the weapon lies half way.
+				var between := joints.place_of(clip.sample(beat - 0.006), JointTree.ITEM_R)
 				var after := joints.place_of(clip.sample(beat), JointTree.ITEM_R)
 				var way := (after * Vector3(0, reach, 0) - before * Vector3(0, reach, 0)).normalized()
 				if sweep.is_thrust():
 					check(not has_blade, "%s is swung" % ability.id)
 					continue
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
-				check(not has_blade or absf(way.dot(before.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(before.basis.x))])
+				check(not has_blade or absf(way.dot(between.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(between.basis.x))])
 		visual.free()
 
 
@@ -179,6 +185,29 @@ func test_a_skirt_does_not_bulge_at_the_hips() -> void:
 		var lower := weave.points[column * weave.size + 2] - hips
 		check(Vector2(upper.x, upper.z).length() < Vector2(lower.x, lower.z).length() + 0.015, "column %d gets wider from the waist down" % column)
 	visual.free()
+
+
+## Bent legs that hardly move are the hardest case: cloth that is held up at one place and let go right
+## beside it would jump between the two.
+func test_a_skirt_rests_on_bent_legs() -> void:
+	for id: String in ["isolde", "ember"]:
+		var visual := _visual_of(load("res://data/characters/%s.tres" % id))
+		tree.root.add_child(visual)
+		visual.set_helpless(true)
+		for frame in 60:
+			await tree.process_frame
+		var weave := _drape_of(visual, &"skirt").weave
+		var seen: Array[PackedVector3Array] = []
+		var worst := 0.0
+		for frame in 60:
+			await tree.process_frame
+			seen.append(weave.points.duplicate())
+			if frame < 2:
+				continue
+			for point in weave.points.size():
+				worst = maxf(worst, (seen[frame][point] - 2.0 * seen[frame - 1][point] + seen[frame - 2][point]).length())
+		check(worst < 0.012, "%s: a point of the skirt jumps by %.3f m" % [id, worst])
+		visual.free()
 
 
 ## It would where two things pull it to different places, and that looks torn.

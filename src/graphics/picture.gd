@@ -17,7 +17,7 @@ static func show_quality(viewport: Viewport, quality: GraphicsQuality) -> void:
 	# FSR 2 smooths over time by itself, and cannot be combined with TAA.
 	viewport.use_taa = quality.antialiasing == GraphicsQuality.Antialiasing.TAA and quality.upscaling != GraphicsQuality.Upscaling.FSR2
 	viewport.use_debanding = true
-	RenderingServer.directional_shadow_atlas_set_size(SHADOW_SIZES[quality.shadows], true)
+	RenderingServer.directional_shadow_atlas_set_size(SHADOW_SIZES[quality.shadow_extent()], true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(SHADOW_FILTERS[quality.shadows])
 
 
