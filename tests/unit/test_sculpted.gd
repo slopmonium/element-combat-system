@@ -142,6 +142,31 @@ func test_an_even_blade_does_not_spin() -> void:
 				check(absf(_roll(moves.joints.place_of(ready, JointTree.ITEM_R).basis, place)) < 60.0, "%s at %d of 8 follows on without a spin" % [title, step])
 
 
+func test_what_hangs_behind_stays_behind() -> void:
+	for definition in _sculpted():
+		var visual := _visual_of(definition)
+		tree.root.add_child(visual)
+		var skeleton := visual._skeleton
+		if skeleton.find_bone("cape_2_1") < 0:
+			visual.free()
+			continue
+		var farthest := [INF]
+		visual._sway.modification_processed.connect(func() -> void:
+			# Who leans forward has the shoulders before the hips, so being behind one of them is enough.
+			for row in range(1, 4):
+				var place := skeleton.get_bone_global_pose(skeleton.find_bone("cape_2_%d" % row)).origin
+				var behind := [&"torso", &"hips"].map(func(part: StringName) -> float: return -(skeleton.get_bone_global_pose(skeleton.find_bone(part)).affine_inverse() * place).z)
+				farthest[0] = minf(farthest[0], behind.max()))
+		for ability in _abilities_of(definition):
+			farthest[0] = INF
+			visual.play_action(ability.animation, ability.duration, _cues_of(ability))
+			for frame in roundi(ability.duration * 60.0):
+				await tree.process_frame
+			visual.stop_action()
+			check(farthest[0] < INF and farthest[0] > -0.04, "%s: the cape comes %.2f m before the body" % [ability.id, -farthest[0]])
+		visual.free()
+
+
 func test_they_walk_on_the_ground_they_cover() -> void:
 	for definition in _sculpted():
 		var carriage := Carriage.new()
