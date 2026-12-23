@@ -125,6 +125,18 @@ The whole story and the solution are in [NOT_YET_SPOILERS.md](NOT_YET_SPOILERS.m
 - Hair, capes, coats and banners are simulated and share one breeze with the grass and the trees. Heavy blows and reactions push the air.
 - An ultimate's emblem appears over the head, so that it never hides the attack.
 
+## Bursts
+
+Verity's and Isolde's ultimates are staged as scenes of under three seconds. The others keep their emblem and one punch.
+
+- The fight goes on at full speed meanwhile, and whoever performs cannot be hurt until the end. A well-timed ultimate is therefore also a dodge.
+- Verity's Verdict holds court: she plants her sword, pillars of light rise around her foes, and after a look into her eyes she leaps and falls together with a sword as tall as a house.
+- Isolde's Redaction strikes her foes from the record: the world turns to ink on paper, in which only her violet is left. She draws the quill from her hair, crosses everything out with one stroke, and snaps the book shut.
+- The view is the player's again as soon as they can act. They look the same way as before, and cannot turn the view during the scene, because they would not see what they do.
+- The interface fades out meanwhile. Only the numbers of the damage stay.
+- Who does not want the camera to leave turns off "Burst camera" in the display settings. The effects stay.
+- The one who performs does not turn after a target once it has begun, so that the blow lands where the scene shows it.
+
 ## Graphics
 
 - **Two renderers.** The browser can only run Compatibility, so SDFGI and the like exist only in the Windows and Linux builds, which use Forward+. Browser players see Ultra greyed out, with a link to the download.

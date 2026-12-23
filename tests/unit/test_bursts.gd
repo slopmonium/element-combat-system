@@ -52,6 +52,12 @@ func test_the_view_is_back_when_the_player_can_act() -> void:
 		check(ability.invulnerable_from <= 0.0 and ability.invulnerable_until >= ability.duration, "%s protects until its end" % burst.ability)
 
 
+## The scene is laid out as it begins, and the blow has to land there.
+func test_nobody_turns_after_the_scene_was_laid_out() -> void:
+	for burst in BurstCatalog.all():
+		check_equal(_ultimate_of(burst.ability).track_until, 0.0, burst.ability)
+
+
 func test_moments_of_a_show_come_before_its_blow() -> void:
 	for burst in BurstCatalog.all():
 		var show := burst.show.instantiate() as BurstShow

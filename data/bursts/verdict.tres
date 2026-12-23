@@ -73,12 +73,12 @@ script = ExtResource("shot")
 resource_name = "verdict"
 from = 2.02
 until = 2.5
-eye_start = Vector3(6, 0.4, -3.45)
-eye_end = Vector3(6.3, 0.5, -3.65)
-target_start = Vector3(0, 2.8, -1.9)
-target_end = Vector3(0, 2.5, -1.9)
-width_start = 62.0
-width_end = 58.0
+eye_start = Vector3(5.2, 0.42, -3.3)
+eye_end = Vector3(5.45, 0.5, -3.45)
+target_start = Vector3(0, 2.8, -1.8)
+target_end = Vector3(0, 2.5, -1.8)
+width_start = 67.0
+width_end = 63.0
 pace = 0.4
 
 [sub_resource type="Resource" id="jolt_1"]

@@ -246,6 +246,7 @@ duration = 2.7
 cancel_time = 2.4
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_o0rtd")])
 energy_cost = 100.0
+track_until = 0.0
 invulnerable_until = 2.7
 steadfast = true
 
