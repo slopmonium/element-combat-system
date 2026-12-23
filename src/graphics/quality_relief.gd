@@ -1,5 +1,7 @@
 class_name QualityRelief
-## What to give up, and in which order, when a machine cannot keep up.
+## What to give up, and in which order, when a machine cannot keep up. Whatever makes a browser
+## prepare the shaders of the world again would stall a fight for seconds. So shadows keep their
+## splits and their filter, which cost little, and only get smaller.
 
 const Q := preload("res://src/graphics/graphics_quality.gd")
 const STEPS := 4
@@ -22,14 +24,14 @@ static func eased(quality: GraphicsQuality, step: int) -> GraphicsQuality:
 		result.light_shafts = false
 	if step >= 3:
 		result.global_light = Q.GlobalLight.SIMPLE
-		result.shadows = mini(quality.shadows, Q.Shadows.MEDIUM) as Q.Shadows
+		result.shadow_limit = Q.Shadows.MEDIUM
 		result.foliage = mini(quality.foliage, Q.Foliage.HALF) as Q.Foliage
 		result.effects = mini(quality.effects, Q.Effects.SPARKS) as Q.Effects
 		result.glow = false
 	if step >= 4:
 		result.antialiasing = Q.Antialiasing.OFF
 		result.reflections = Q.Reflections.OFF
-		result.shadows = Q.Shadows.LOW
+		result.shadow_limit = Q.Shadows.LOW
 		result.foliage = Q.Foliage.SPARSE
 		result.effects = Q.Effects.SIMPLE
 		result.surface_detail = false
