@@ -167,6 +167,7 @@ Verity's and Isolde's ultimates are staged as scenes of three and a half seconds
 
 - **All characters move to Blender, one at a time.** Verity and Isolde are done. The others stay built in code until it is their turn, and both kinds fight side by side.
 - **The Blender file is the source.** Scripts only start it. Moves are carried over from the code to get a character running, and then every one gets key poses of its own.
+- **A body is one skin.** Neck, trunk, arms, hands and legs are one mesh without seams, for every character, and clothes are put on top. The owner asked for that after shoulders made of balls looked dislocated.
 - **Joints in Blender, live in the game.** Capes, skirts and hair are not animated. They swing with the wind and the body, as before.
 - **Light on faces is drawn, not simulated.** Skin is lit in one clean shape, as in the games this one looks up to: no shadows from bangs or shoulders, and it falls from the side. This goes for all characters. Hair catches the light as one round shape instead of lock by lock, and ink lines are fine, more so around skin and hair.
 - **Verity keeps her darker skin.** Of three looks side by side, the owner took the middle one: a head a little smaller, a nose and lips that show from the side, smaller shoulder plates and lighter hair, but not its paler skin. Larger eyes and calmer metal were not chosen.
