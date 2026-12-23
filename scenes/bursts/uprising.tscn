@@ -4,4 +4,4 @@
 
 [node name="Uprising" type="Node3D"]
 script = ExtResource("show")
-length = 4.2
+length = 5.2

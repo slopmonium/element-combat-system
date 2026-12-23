@@ -84,7 +84,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_first_swing"]
 script = ExtResource("timed")
-time = 1.17
+time = 1.75
 cue = SubResource("first_swing")
 
 [sub_resource type="Resource" id="first_blow"]
@@ -98,7 +98,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_first_blow"]
 script = ExtResource("timed")
-time = 1.267
+time = 1.85
 cue = SubResource("first_blow")
 
 [sub_resource type="Resource" id="second_swing"]
@@ -112,7 +112,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_second_swing"]
 script = ExtResource("timed")
-time = 1.68
+time = 2.26
 cue = SubResource("second_swing")
 
 [sub_resource type="Resource" id="second_blow"]
@@ -126,21 +126,21 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_second_blow"]
 script = ExtResource("timed")
-time = 1.817
+time = 2.4
 cue = SubResource("second_blow")
 
 [sub_resource type="Resource" id="rising_heat"]
 script = ExtResource("cue")
 resource_name = "rising heat"
 variations = Array[AudioStream]([ExtResource("tension_1")])
-volume = -7.0
-pitch = 0.9
+volume = -6.0
+pitch = 0.8
 pitch_spread = 0.03
 carry = 14.0
 
 [sub_resource type="Resource" id="at_rising_heat"]
 script = ExtResource("timed")
-time = 2.0
+time = 2.65
 cue = SubResource("rising_heat")
 
 [sub_resource type="Resource" id="last_swing"]
@@ -154,7 +154,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_last_swing"]
 script = ExtResource("timed")
-time = 2.42
+time = 3.41
 cue = SubResource("last_swing")
 
 [sub_resource type="Resource" id="split_ground"]
@@ -168,7 +168,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_split_ground"]
 script = ExtResource("timed")
-time = 2.567
+time = 3.55
 cue = SubResource("split_ground")
 
 [sub_resource type="Resource" id="first_eruption"]
@@ -182,7 +182,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_first_eruption"]
 script = ExtResource("timed")
-time = 2.6
+time = 3.583
 cue = SubResource("first_eruption")
 
 [sub_resource type="Resource" id="last_eruption"]
@@ -196,7 +196,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_last_eruption"]
 script = ExtResource("timed")
-time = 2.95
+time = 3.93
 cue = SubResource("last_eruption")
 
 [sub_resource type="Resource" id="shut_furnace"]
@@ -210,7 +210,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_shut_furnace"]
 script = ExtResource("timed")
-time = 3.0
+time = 3.98
 cue = SubResource("shut_furnace")
 
 [resource]

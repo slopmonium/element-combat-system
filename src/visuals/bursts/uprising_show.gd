@@ -34,10 +34,10 @@ const WEAKER := 0.8
 ## Her boot meets the furnace.
 @export var kick := 0.6
 ## The furnace falls shut.
-@export var shut := 3.0
+@export var shut := 3.98
 ## She grins at her foes, and minds her work again.
-@export var grin := 0.68
-@export var sober := 2.5
+@export var grin := 1.02
+@export var sober := 3.5
 
 @export_group("Heat")
 ## How hot the hammer is after the kick, after each blow, and before the last one.
