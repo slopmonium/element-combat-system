@@ -91,6 +91,7 @@ Dependencies point downward only.
 - A texture used in the world needs `mipmaps/generate=true` in its `.import` file. Headless imports leave it off, and the surface then flickers.
 - A new graphics setting is a property of `GraphicsQuality`, a line in `GraphicsCatalog`, a value in each `data/graphics/*.tres`, and whoever draws it reading the quality it is handed. `GraphicsDirector` does the handing. Mark a choice that needs Forward+ as `advanced`.
 - The renderers add light differently, so `Atmosphere` holds separate values for each, and shaders can ask `CURRENT_RENDERER`. Look at both after changing light or surfaces.
+- Compatibility takes `ALBEDO`, `EMISSION` and `source_color` uniforms for sRGB, Forward+ for linear. In figure shaders `chosen()` and `deepened()` from `figure/paint.gdshaderinc` make up for it. Without them Forward+ shows pale skin.
 - In `light()`, `return` is not allowed. A uniform must not share a name with a local of `toon.gdshaderinc`, or Forward+ fails to compile it.
 - The web engine lacks some classes, such as `RenderingDevice`. Naming one in a script breaks the web build while every test passes.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
