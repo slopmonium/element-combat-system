@@ -50,7 +50,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_quill"]
 script = ExtResource("timed")
-time = 0.55
+time = 0.6
 cue = SubResource("quill")
 
 [sub_resource type="Resource" id="long_stroke"]
@@ -64,7 +64,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_long_stroke"]
 script = ExtResource("timed")
-time = 1.02
+time = 1.13
 cue = SubResource("long_stroke")
 
 [sub_resource type="Resource" id="bars"]
@@ -78,7 +78,7 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_bars"]
 script = ExtResource("timed")
-time = 1.38
+time = 1.5
 cue = SubResource("bars")
 
 [sub_resource type="Resource" id="shut_book"]

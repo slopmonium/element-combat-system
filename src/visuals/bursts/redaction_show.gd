@@ -14,13 +14,13 @@ const CLEARING := 0.42
 @export var ink := 0.10
 ## The writing begins.
 @export var writing := 0.12
-## The quill forms in her hand.
-@export var quill := 0.52
+## The quill lights up as she draws it from her hair.
+@export var quill := 0.60
 ## The long stroke begins, and how long she takes for it.
-@export var stroke := 1.02
-@export var stroke_seconds := 0.40
+@export var stroke := 1.13
+@export var stroke_seconds := 0.34
 ## The bars begin to cross out her foes.
-@export var bars := 1.36
+@export var bars := 1.50
 
 var _wash := InkWash.new()
 var _coil := WrittenRibbon.new(Vector2(0.7, 2.5), Vector2(0.15, 1.5), 1.75, 1, 0.34)
