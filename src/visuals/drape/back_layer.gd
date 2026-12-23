@@ -7,6 +7,9 @@ extends DrapeLayer
 const BEHIND := 0.2
 ## Below the shoulders it takes this far until everything is held back.
 const EASING := 0.10
+## And this far below them the back ends. In somebody who bends down the hips are elsewhere, and
+## hair falls over them.
+const LENGTH := Vector2(0.22, 0.42)
 
 var _shoulders: Vector3
 var _back: Vector3
@@ -33,5 +36,6 @@ func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
 	if not _concerned[column]:
 		return Vector3.ZERO
 	var from := place - _shoulders
-	var below := clampf(-from.dot(_up) / EASING, 0.0, 1.0)
-	return _back * (maxf(thickness - from.dot(_back), 0.0) * below)
+	var down := -from.dot(_up)
+	var held := clampf(down / EASING, 0.0, 1.0) * (1.0 - smoothstep(LENGTH.x, LENGTH.y, down))
+	return _back * (maxf(thickness - from.dot(_back), 0.0) * held)
