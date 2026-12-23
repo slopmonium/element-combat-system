@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/actors/character_definition.gd" id="7_x30bh"]
 [ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="8_dkm8q"]
 [ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="9_a7gu8"]
+[ext_resource type="PackedScene" path="res://scenes/figures/verity.tscn" id="10_verity"]
 
 [sub_resource type="Resource" id="Resource_eoox3"]
 script = ExtResource("2_q6mjv")
@@ -188,7 +189,7 @@ id = &"verity_skill"
 display_name = "Edict"
 description = "Plants a banner for 12 seconds. It keeps marking foes around it with Crown."
 animation = &"plant"
-duration = 0.9
+duration = 1.667
 cancel_time = 0.62
 cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_a8nbv")])
 cooldown = 14.0
@@ -240,4 +241,5 @@ max_health = 1250.0
 max_poise = 60.0
 power = 120.0
 move_speed = 5.4
+visual = ExtResource("10_verity")
 figure = SubResource("Resource_qdvr7")

@@ -59,7 +59,7 @@ script = ExtResource("mood")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." groups=["sun"]]
 transform = Transform3D(-0.492, 0.4535, -0.743, 0, 0.8535, 0.521, 0.8705, 0.2563, -0.42, 0, 20, 0)
 light_color = Color(1, 0.945, 0.85, 1)
 light_energy = 1.0

@@ -99,7 +99,7 @@ def gorget():
     return [Piece(form, "torso", TORSO, "plate")]
 
 
-def pauldrons():
+def pauldrons(size=0.88):
     """Three plates over each shoulder, every one coming out from under the one above."""
     form = Form()
 
@@ -125,7 +125,7 @@ def pauldrons():
         path = curve([places[0], (places[0] + places[1]) / 2 + (0.003, 0.003, 0), places[1]], 5) + (0.002, 0.001, 0)
         crest.merge(sweep(path, [0.004, 0.0085, 0.0075, 0.0045, 0.001], "trim", (1, 0.6, 0), 0.55, [(1, 0), (0, 1), (-1, 0), (0, -1)]))
     crest.merge(ball(0.0085, "glow", dome(np.array([0.0]), np.array([0.80]))[0] + (0.001, 0, 0), (0.6, 1.1, 1), 8, 4, 0.85))
-    return pair(Piece(form, "arm_r", PAULDRON, "plate"), Piece(crest, "arm_r", PAULDRON))
+    return pair(Piece(form.moved(scale=size), "arm_r", PAULDRON, "plate"), Piece(crest.moved(scale=size), "arm_r", PAULDRON))
 
 
 def sleeves(bulk):

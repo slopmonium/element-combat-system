@@ -18,6 +18,9 @@ class Piece:
     face: bool = False
     ## Directions to shade it by instead of its own.
     normals: object = field(default=None, repr=False)
+    ## A rule that gives rounder directions for points, which the piece's own lean toward. Many
+    ## small parts then catch the light as one shape.
+    rounded: Callable = None
 
     def mirrored(self):
         def other(name):

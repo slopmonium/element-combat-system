@@ -11,8 +11,6 @@ const LENGTHS: Dictionary[int, float] = {
 ## The part of the path that counts, before and after the beat, as a share of the clip.
 const AROUND := 0.05
 const STEPS := 6
-## A weapon is thrust and not swung if this share of its way leads away from the chest.
-const PUSHED := 0.28
 ## Hands this close to the foremost one strike together with it. Metres.
 const TOGETHER := 0.3
 
@@ -37,32 +35,7 @@ static func _path_of(hand: int, clip: PoseClip, beat: float, weapon: FigureDefin
 	for step in STEPS * 2 + 1:
 		var pose := clip.sample(beat + AROUND * (float(step) / STEPS - 1.0))
 		tips.append(_tip(pose, hand, weapon) - _placed(pose, P.HEART))
-	if _outward(tips.slice(0, STEPS + 1)) > PUSHED:
-		return Sweep.new(Vector3.ZERO, tips[STEPS].normalized())
-	var axis := Vector3.ZERO
-	var turn := 0.0
-	for index in range(1, tips.size()):
-		axis += tips[index - 1].normalized().cross(tips[index].normalized())
-		turn += tips[index - 1].angle_to(tips[index])
-	return Sweep.new(axis.normalized(), _halfway(tips, turn), rad_to_deg(turn))
-
-
-## The share of a path that leads away from the chest.
-static func _outward(path: PackedVector3Array) -> float:
-	var length := 0.0
-	for index in range(1, path.size()):
-		length += path[index - 1].distance_to(path[index])
-	return (path[-1].length() - path[0].length()) / maxf(length, 0.01)
-
-
-## The direction that has as much of the turn before it as after it.
-static func _halfway(path: PackedVector3Array, turn: float) -> Vector3:
-	var passed := 0.0
-	for index in range(1, path.size()):
-		passed += path[index - 1].angle_to(path[index])
-		if passed >= turn / 2.0:
-			return path[index].normalized()
-	return path[-1].normalized()
+	return SweepPath.read(tips)
 
 
 static func _tip(pose: FigurePose, hand: int, weapon: FigureDefinition.Weapon) -> Vector3:

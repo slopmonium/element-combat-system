@@ -1,0 +1,214 @@
+extends TestCase
+## Characters from Blender: their moves fit their abilities, and their bodies hold together.
+
+const W := FigureDefinition.Weapon
+const HAND := &"hand_r"
+const FEET: Array[StringName] = [&"foot_l", &"foot_r"]
+const STEPS := 40
+const IN_BLOW := 0.06 ## seconds around a beat
+
+
+func test_there_is_a_move_for_everything_they_do() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		for title: StringName in [&"ready", &"walk", &"run", &"fall", &"dazed", &"climb", &"defeat"]:
+			check(moves.has(title), "%s has %s" % [definition.id, title])
+		for ability in _abilities_of(definition):
+			check(moves.has(ability.animation), "%s has %s" % [definition.id, ability.animation])
+
+
+func test_blows_land_when_the_ability_says() -> void:
+	for definition in _sculpted():
+		for ability in _abilities_of(definition):
+			var clip := _moves_of(definition).find(ability.animation)
+			var cues := _cues_of(ability)
+			if cues.is_empty():
+				continue
+			check(clip.beats.size() >= cues.size(), "%s: a beat for each of its %d blows" % [ability.id, cues.size()])
+			check_near(clip.progress(cues[0], cues, ability.duration), clip.beats[0], "%s: on the beat" % ability.id)
+
+
+func test_steps_cover_ground_and_everything_else_does_not() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		for title in moves.titles():
+			check((moves.find(title).stride > 0.0) == (title in [&"walk", &"run"]), "%s of %s" % [title, definition.id])
+
+
+func test_rounds_end_where_they_begin() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		for title in moves.titles():
+			if moves.find(title).loops:
+				check(_farthest(moves, moves.find(title).sample(0.0), moves.find(title).sample(1.0)) < 0.01, "%s of %s" % [title, definition.id])
+
+
+func test_attacks_end_ready() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		for ability in _abilities_of(definition):
+			if ability.cues.is_empty():
+				continue
+			var gap := _farthest(moves, moves.find(ability.animation).sample(1.0), moves.find(&"ready").sample(0.0))
+			check(gap < 0.03, "%s ends %.3f m from ready" % [ability.animation, gap])
+
+
+func test_feet_stay_out_of_the_ground() -> void:
+	_each_moment(func(moves: SculptedMoves, pose: JointPose, moment: String) -> void:
+		for foot in FEET:
+			var height := moves.joints.place_of(pose, foot).origin.y
+			check(height > 0.0, "%s: ankle at %.2f m" % [moment, height]))
+
+
+func test_only_blows_are_too_fast_to_follow() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		for title in moves.titles():
+			var clip := moves.find(title)
+			var pictures := maxi(int(clip.length * 60.0), 1)
+			for picture in pictures:
+				var way := _farthest(moves, clip.sample(float(picture) / pictures), clip.sample(float(picture + 1) / pictures))
+				var place := (picture + 1.0) / pictures
+				if Array(clip.beats).any(func(beat: float) -> bool: return place <= beat + 0.001 and beat - place < 0.09):
+					continue
+				check(way < 0.42, "%s of %s moves %.2f m at once at %d" % [title, definition.id, way, picture])
+
+
+func test_traces_follow_the_weapon() -> void:
+	for definition in _sculpted():
+		var visual := _visual_of(definition)
+		var joints := _moves_of(definition).joints
+		var reach: float = SweepFinder.LENGTHS[definition.figure.weapon]
+		for ability in _abilities_of(definition):
+			var clip := _moves_of(definition).find(ability.animation)
+			for cue in ability.cues:
+				if not cue is StrikeCue:
+					continue
+				visual.play_action(ability.animation, ability.duration, _cues_of(ability))
+				visual._elapsed = cue.time
+				var sweep := visual.sweeps()[0]
+				var beat := clip.beat_near(clip.progress(cue.time, _cues_of(ability), ability.duration))
+				var before := joints.place_of(clip.sample(beat - 0.012), JointTree.ITEM_R)
+				var after := joints.place_of(clip.sample(beat), JointTree.ITEM_R)
+				var way := (after * Vector3(0, reach, 0) - before * Vector3(0, reach, 0)).normalized()
+				check(not sweep.is_thrust(), "%s is swung" % ability.id)
+				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
+				check(absf(way.dot(before.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(before.basis.x))])
+		visual.free()
+
+
+func test_feet_stay_planted_when_the_body_gives_way() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		var give := JointGive.new(moves.joints)
+		var inertia := Inertia.new()
+		inertia.observe(Transform3D.IDENTITY, 1.0 / 60.0)
+		inertia.take_blow(Vector3(0.3, 0, 1.2))
+		for picture in 4:
+			inertia.observe(Transform3D.IDENTITY, 1.0 / 60.0)
+		var pose := moves.find(&"ready").sample(0.0)
+		var struck := give.applied(pose, inertia)
+		check(moves.joints.place_of(struck, JointTree.HEAD).origin.distance_to(moves.joints.place_of(pose, JointTree.HEAD).origin) > 0.05, "the head is thrown back")
+		check(moves.joints.place_of(struck, JointTree.HEAD).origin.z > moves.joints.place_of(pose, JointTree.HEAD).origin.z, "with the blow")
+		for foot in FEET:
+			var gap := moves.joints.place_of(struck, foot).origin.distance_to(moves.joints.place_of(pose, foot).origin)
+			check(gap < 0.02, "%s moves %.3f m" % [foot, gap])
+
+
+## As seen from outside, whatever the hand does meanwhile.
+func test_an_even_blade_does_not_spin() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		if moves.joints.even_items.is_empty():
+			continue
+		var ready := moves.find(&"ready").sample(0.0)
+		for title in moves.titles():
+			var clip := moves.find(title)
+			var most := 0.0
+			var most_in_blow := 0.0
+			var before := moves.joints.place_of(clip.sample(0.0), JointTree.ITEM_R).basis
+			for picture in maxi(int(clip.length * 60.0), 1):
+				var after := moves.joints.place_of(clip.sample((picture + 1.0) / maxf(clip.length * 60.0, 1.0)), JointTree.ITEM_R).basis
+				# The wrist may turn over in the middle of a blow, too fast to be seen.
+				if Array(clip.beats).any(func(beat: float) -> bool: return absf(beat * clip.length - picture / 60.0) < IN_BLOW):
+					most_in_blow = maxf(most_in_blow, absf(_roll(before, after)))
+				else:
+					most = maxf(most, absf(_roll(before, after)))
+				before = after
+			check(most < 14.0, "%s rolls it %.0f degrees at once" % [title, most])
+			check(most_in_blow < 32.0, "%s rolls it %.0f degrees at once in a blow" % [title, most_in_blow])
+			for step in 9:
+				var place := moves.joints.place_of(ready.blended(clip.sample(step / 8.0), 0.5), JointTree.ITEM_R).basis
+				check(absf(_roll(moves.joints.place_of(ready, JointTree.ITEM_R).basis, place)) < 60.0, "%s at %d of 8 follows on without a spin" % [title, step])
+
+
+func test_they_walk_on_the_ground_they_cover() -> void:
+	for definition in _sculpted():
+		var carriage := Carriage.new()
+		var bearing := SculptedBearing.new(_moves_of(definition), carriage)
+		var steps := [0]
+		bearing.stepped.connect(func() -> void: steps[0] += 1)
+		carriage.is_walking = true
+		for picture in 120:
+			carriage.advance(1.0 / 60.0)
+			bearing.pose(5.4, 1.0 / 60.0)
+		check(absi(steps[0] - roundi(2.0 * 2.0 * 5.4 / _moves_of(definition).find(&"run").stride)) <= 1, "%d steps in two seconds" % steps[0])
+
+
+## Calls [param look] with the moves, a pose and a name, all through everything they do.
+func _each_moment(look: Callable) -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		for title in moves.titles():
+			for step in STEPS + 1:
+				look.call(moves, moves.find(title).sample(float(step) / STEPS), "%s of %s at %.2f" % [title, definition.id, float(step) / STEPS])
+
+
+## How far something turns about its own length, in degrees, on the short way between two places.
+func _roll(from: Basis, to: Basis) -> float:
+	var kept := Quaternion(from.y.normalized(), to.y.normalized()) * from.x
+	return rad_to_deg(kept.signed_angle_to(to.x, to.y))
+
+
+## How far apart the hands, feet, head and weapon are in two poses, at most.
+func _farthest(moves: SculptedMoves, a: JointPose, b: JointPose) -> float:
+	var result := 0.0
+	for joint: StringName in [JointTree.HEAD, &"hand_l", HAND, &"foot_l", &"foot_r"]:
+		result = maxf(result, moves.joints.place_of(a, joint).origin.distance_to(moves.joints.place_of(b, joint).origin))
+	return result
+
+
+func _sculpted() -> Array[ActorDefinition]:
+	return Cast.everyone().filter(func(definition: ActorDefinition) -> bool: return definition.visual != null)
+
+
+func _moves_of(definition: ActorDefinition) -> SculptedMoves:
+	var visual: SculptedVisual = definition.visual.instantiate()
+	var moves := visual.moves()
+	visual.free()
+	return moves
+
+
+func _visual_of(definition: ActorDefinition) -> SculptedVisual:
+	var visual: SculptedVisual = definition.visual.instantiate()
+	visual.configure(definition, Color.WHITE)
+	return visual
+
+
+func _cues_of(ability: AbilityDefinition) -> PackedFloat32Array:
+	var times: PackedFloat32Array = []
+	for cue in ability.cues:
+		if not times.has(cue.time):
+			times.append(cue.time)
+	times.sort()
+	return times
+
+
+func _abilities_of(definition: ActorDefinition) -> Array[AbilityDefinition]:
+	var result: Array[AbilityDefinition] = []
+	for property in definition.get_property_list():
+		var value: Variant = definition.get(property.name)
+		for item: Variant in value if value is Array else [value]:
+			if item is AbilityDefinition:
+				result.append(item)
+	return result

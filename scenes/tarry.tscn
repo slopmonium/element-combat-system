@@ -136,7 +136,7 @@ arrival = Vector3(0, 10.3, 78)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
 
-[node name="Light" type="DirectionalLight3D" parent="."]
+[node name="Light" type="DirectionalLight3D" parent="." groups=["sun"]]
 light_color = Color(1, 0.80, 0.50, 1)
 light_energy = 1.25
 shadow_enabled = true

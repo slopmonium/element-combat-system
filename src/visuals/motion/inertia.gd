@@ -3,7 +3,6 @@ extends RefCounted
 ## What a body does because of how it is moved: leaning into starts and turns, sinking when
 ## it lands, and buckling under blows.
 
-const P := preload("res://src/visuals/figure/posing/figure_pose.gd")
 const LARGEST_LEAN := 15.0
 const FALLING := 4.0
 
@@ -43,16 +42,29 @@ func take_blow(push: Vector3) -> void:
 	_blow.speed = (_blow.speed + push * 24.0).limit_length(46.0)
 
 
-func applied(pose: FigurePose) -> FigurePose:
-	var at := pose.parts
-	var lean := _lean.value
+## How far the hips are moved. The feet stay where they are.
+func hips_shift() -> Vector3:
 	var blow := _blow.value
-	var bend := Vector3(blow.z, 0.0, -blow.x)
-	return pose.with({
-		P.HIPS: at[P.HIPS] + Vector3(blow.x * 0.11, clampf(_sink.value.y, -0.3, 0.05) - absf(blow.length()) * 0.05, blow.z * 0.11),
-		P.PELVIS: at[P.PELVIS] + lean * 0.5 + bend * 8.0,
-		P.CHEST: at[P.CHEST] + lean + bend * 30.0 + Vector3(clampf(_sink.value.y, -0.3, 0.0) * 60.0, blow.x * 18.0, 0),
-		P.HEAD: at[P.HEAD] + lean * 0.3 + bend * 12.0,
-		P.HAND_L: at[P.HAND_L] + blow * 0.10 + Vector3(0, _sink.value.y * 0.5, 0),
-		P.HAND_R: at[P.HAND_R] + blow * 0.10 + Vector3(0, _sink.value.y * 0.5, 0),
-	})
+	return Vector3(blow.x * 0.11, clampf(_sink.value.y, -0.3, 0.05) - absf(blow.length()) * 0.05, blow.z * 0.11)
+
+
+func hands_shift() -> Vector3:
+	return _blow.value * 0.10 + Vector3(0, _sink.value.y * 0.5, 0)
+
+
+## How far the hips turn. This and the next two are in degrees, and none of them adds to another.
+func hips_tilt() -> Vector3:
+	return _lean.value * 0.5 + _bend() * 8.0
+
+
+func chest_tilt() -> Vector3:
+	return _lean.value + _bend() * 30.0 + Vector3(clampf(_sink.value.y, -0.3, 0.0) * 60.0, _blow.value.x * 18.0, 0)
+
+
+func head_tilt() -> Vector3:
+	return _lean.value * 0.3 + _bend() * 12.0
+
+
+## Which way a blow bends the body.
+func _bend() -> Vector3:
+	return Vector3(_blow.value.z, 0.0, -_blow.value.x)

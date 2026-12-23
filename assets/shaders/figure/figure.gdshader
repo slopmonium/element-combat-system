@@ -15,6 +15,8 @@ uniform float gaze = 0.0;
 uniform float closed = 0.0;
 uniform vec4 eyes : source_color = vec4(0.4, 0.3, 0.2, 1.0);
 uniform vec4 flash : source_color = vec4(0.0);
+// Whether the sun reaches the figure at all. Only skin asks, see light().
+uniform float sunlit = 1.0;
 
 varying flat float kind;
 varying vec3 paint;
@@ -26,10 +28,12 @@ void vertex() {
 
 vec3 with_face(vec3 skin, vec2 at) {
 	float blush = smoothstep(0.17, 0.0, distance(vec2(abs(at.x - 0.5), at.y * 1.3), vec2(0.27, 0.82)));
-	skin = mix(skin, skin * vec3(1.0, 0.62, 0.58), blush * 0.5);
+	skin = mix(skin, skin * vec3(1.0, 0.62, 0.58), blush * 0.25);
 	vec3 face = texture(faces, vec2((clamp(at.x, 0.01, 0.99) + gaze) / 5.0, (at.y + closed) * 0.5)).rgb;
 	vec3 iris = eyes.rgb * mix(0.45, 1.7, smoothstep(0.40, 0.60, at.y));
-	return skin * (1.0 - min(face.r + face.g + face.b, 1.0)) + iris * face.r + vec3(0.97, 0.95, 0.96) * face.g + INK * face.b;
+	// The eyelid shades the white below it.
+	vec3 white = vec3(0.97, 0.95, 0.96) * mix(vec3(0.62, 0.60, 0.74), vec3(1.0), smoothstep(0.44, 0.52, at.y));
+	return skin * (1.0 - min(face.r + face.g + face.b, 1.0)) + iris * face.r + white * face.g + INK * face.b;
 }
 
 void fragment() {
@@ -41,8 +45,8 @@ void fragment() {
 		}
 	} else if (kind > 2.5 && kind < 3.5) {
 		// The halo of light on glossy hair.
-		float band = abs(light_up - 0.46 + sin(NORMAL.x * 26.0) * 0.035);
-		color += (color * 1.1 + 0.05) * smoothstep(0.13, 0.07, band) * step(0.0, NORMAL.z);
+		float band = abs(light_up - 0.50 + NORMAL.x * NORMAL.x * 0.35) + 0.05 * abs(sin(NORMAL.x * 14.0));
+		color += (color * 1.1 + 0.05) * smoothstep(0.11, 0.07, band) * smoothstep(0.25, 0.45, NORMAL.z);
 	} else if (kind > 1.5 && kind < 2.5) {
 		// Polished metal reflects a bright sky, a dark horizon and the warm floor.
 		float bounce = NORMAL.y * 0.8 + NORMAL.x * 0.35;
@@ -55,11 +59,23 @@ void fragment() {
 	EMISSION = (kind < 0.5 ? color * 1.5 : vec3(0.0)) + (color * 0.8 + 0.25) * flash.rgb * flash.a;
 }
 
+vec3 level(vec3 way, vec3 above) {
+	return normalize(way - above * dot(way, above) * 0.85);
+}
+
 void light() {
 	float facing = dot(NORMAL, LIGHT) * 0.5 + 0.5;
 	if (LIGHT_IS_DIRECTIONAL) {
 		bool is_skin = kind > 3.5 && kind < 4.5;
-		float lit = smoothstep(0.46, 0.54, facing) * smoothstep(0.15, 0.65, ATTENUATION);
+		float reached = smoothstep(0.15, 0.65, ATTENUATION);
+		if (is_skin) {
+			// Skin is lit in one clean shape: from the side rather than from above, and without
+			// the shadows of hair and shoulders.
+			vec3 above = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+			facing = dot(level(NORMAL, above), level(LIGHT, above)) * 0.5 + 0.5;
+			reached = sunlit;
+		}
+		float lit = smoothstep(0.46, 0.54, facing) * reached;
 		DIFFUSE_LIGHT += LIGHT_COLOR / PI * mix((is_skin ? skin_shade.rgb : SHADE) * mix(shade_fill, 1.0, 0.5), vec3(1.0), lit) * 1.08;
 		// A rim of sunlight along the edge.
 		float rim = smoothstep(0.60, 0.72, 1.0 - max(dot(NORMAL, VIEW), 0.0)) * smoothstep(0.40, 0.75, facing);

@@ -59,10 +59,12 @@ func test_blows_from_above_come_from_above() -> void:
 				check(SweepFinder.find(clip, beat, weapon)[0].axis.x < -0.9, "%s of weapon %d at %.2f goes over the head" % [animation, weapon, beat])
 
 
-## Calls [param look] for every blow that anyone in the game strikes.
+## Calls [param look] for every blow struck by those who are built in code.
 func _each_blow(look: Callable) -> void:
 	var rig := FigureRig.new(FigureDefinition.new())
 	for definition in Cast.everyone():
+		if definition.visual:
+			continue
 		var weapon := definition.figure.weapon
 		var solver := PoseSolver.new(rig, PoseLibrary.stance_for(weapon).fit)
 		for ability in _abilities_of(definition):

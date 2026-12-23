@@ -9,10 +9,10 @@ static func everyone() -> Array[ActorDefinition]:
 	return result
 
 
-## The looks of all who use the built-in figure.
+## The looks of all who are built in code.
 static func figures() -> Array[FigureDefinition]:
 	var result: Array[FigureDefinition] = []
 	for definition in everyone():
-		if definition.figure:
+		if definition.figure and not definition.visual:
 			result.append(definition.figure)
 	return result

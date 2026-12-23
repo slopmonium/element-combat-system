@@ -8,6 +8,8 @@ import numpy as np
 from form import Profile
 
 HIP_HEIGHT, THIGH, SHIN, UPPER_ARM, FOREARM, PALM = 0.92, 0.45, 0.40, 0.28, 0.26, 0.03
+## How large the head is drawn, about the chin, and where that is, seen from the head's joint.
+HEAD_SIZE, CHIN = 1.10, np.array([0.0, 0.045, -0.012])
 ## Elbows and knees are this far out of line, which tells Blender the way they fold.
 BENT = 0.006
 SIDES = ((-1, "l"), (1, "r"))

@@ -1,0 +1,51 @@
+class_name SculptedBearing
+extends RefCounted
+## What a sculpted body does when it is not acting: breathing, walking, falling, reeling.
+
+## A foot came down on the ground.
+signal stepped
+
+var _moves: SculptedMoves
+var _carriage: Carriage
+var _seconds := randf() * 10.0
+## Where in its steps it is, from 0 to 1. The left foot lands at 0 and the right at 0.5.
+var _phase := randf()
+
+
+func _init(moves: SculptedMoves, carriage: Carriage) -> void:
+	_moves = moves
+	_carriage = carriage
+
+
+## [param speed] is over the ground, as if the body were of ordinary size.
+func pose(speed: float, delta: float) -> JointPose:
+	_seconds += delta
+	var result := _round(&"ready")
+	if _carriage.walking > 0.0:
+		result = result.blended(_stride(speed, delta), _carriage.walking)
+	if _carriage.falling > 0.0:
+		result = result.blended(_round(&"fall"), _carriage.falling)
+	if _carriage.reeled > 0.0:
+		result = result.blended(_round(&"dazed"), _carriage.reeled)
+	return result
+
+
+## Steps are timed by the ground covered, so feet do not slide.
+func _stride(speed: float, delta: float) -> JointPose:
+	var walk := _moves.find(&"walk")
+	var run := _moves.find(&"run")
+	var running := smoothstep(Gait.WALK, Gait.RUN, speed)
+	var before := _phase
+	_phase = fposmod(_phase + delta * speed / lerpf(walk.stride, run.stride, running), 1.0)
+	if _carriage.treads() and (_phase < before or (before < 0.5 and _phase >= 0.5)):
+		stepped.emit()
+	if running <= 0.0:
+		return walk.sample(_phase)
+	if running >= 1.0:
+		return run.sample(_phase)
+	return walk.sample(_phase).blended(run.sample(_phase), running)
+
+
+func _round(title: StringName) -> JointPose:
+	var clip := _moves.find(title)
+	return clip.sample(fposmod(_seconds / clip.length, 1.0))

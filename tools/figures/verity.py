@@ -15,7 +15,7 @@ from piece import Piece
 from skin import HEAD, hanging
 
 BULK = 1.05
-PALETTE = palette(rgb("e8b594"), rgb("4a3558"), rgb("4c5690"), rgb("3a3a5c"), rgb("e4e6f0"), rgb("d9ac55"))
+PALETTE = palette(rgb("e8b594"), rgb("5c4c74"), rgb("4c5690"), rgb("3a3a5c"), rgb("e4e6f0"), rgb("d9ac55"))
 SHEETS = cloth.sheets(BULK)
 ## The second slash of the combo starts where the first can be cut short.
 FOLLOW_UPS = {"slash_left": ("slash_right", 29)}
@@ -55,7 +55,7 @@ def _hair():
         form.merge(hair.lock([(72 * side, 0.188, 0.004), (82 * side, 0.130, 0.014), (80 * side, 0.070, 0.012), (74 * side, 0.022, 0.012)], 0.0120, shade=0.92, steps=8, full=0.45))
         form.merge(hair.lock([(150 * side, 0.040, 0.002), (156 * side, 0.010, 0.010), (150 * side, -0.026, 0.004)], 0.0090, shade=0.95, steps=6)) # loose at the neck
     form.merge(hair.lock([(170, 0.228, 0.000), (176, 0.262, 0.022), (190, 0.268, 0.052)], 0.0075, shade=1.05, steps=6))
-    form.merge(hair.braided_knot(KNOT, (0, 0.45, 0.89)))
+    bun = hair.braided_knot(KNOT, (0, 0.45, 0.89))
 
     knot = np.array(KNOT)
     dress = Form()
@@ -74,4 +74,4 @@ def _hair():
     for side in (-1, 1):
         path = [(0.008 * side, 0.158, 0.142), (0.030 * side, 0.090, 0.170), (0.046 * side, 0.000, 0.176), (0.040 * side, -0.100, 0.166), (0.050 * side, -0.185 - 0.035 * (side > 0), 0.158)]
         tails.merge(hair.ribbon(path, 0.0155, "tint", (0.25 * side, 0, 1), 0.92, 12, 0.10))
-    return [Piece(face.placed(form), "head", HEAD), Piece(face.placed(dress), "head", HEAD), Piece(face.placed(tails), "head", hanging(SHEETS["hair"]))]
+    return [Piece(face.placed(form), "head", HEAD, rounded=lambda points: hair.as_one(face.unplaced(points))), Piece(face.placed(bun), "head", HEAD), Piece(face.placed(dress), "head", HEAD), Piece(face.placed(tails), "head", hanging(SHEETS["hair"]))]

@@ -4,3 +4,4 @@ export/*
 *.tmp
 tools/textures/scans/
 tools/audio/recordings/
+__pycache__/

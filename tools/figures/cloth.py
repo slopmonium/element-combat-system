@@ -3,7 +3,7 @@ import numpy as np
 
 from form import Form, Profile, around, ball, bump, curve, sweep
 from patch import Pattern, lines, wrap
-from measures import Sheet
+from measures import CHIN, HEAD_SIZE, Sheet
 from piece import Piece
 from skin import SPINE, TORSO, hanging
 
@@ -26,7 +26,8 @@ def sheets(bulk):
             (-0.36, 0.250 * b, 0.222 * b, 0.048), (-0.60, 0.270 * b, 0.240 * b, 0.060)], 0.97)),
         "skirt": Sheet("skirt", "hips", [0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0], raised([
             (0.03, 0.130 * b, 0.108 * b, 0.0), (-0.20, 0.180 * b, 0.160 * b, 0.0), (-0.44, 0.215 * b, 0.200 * b, 0.0), (-0.66, 0.240 * b, 0.230 * b, 0.0)], 0.92), True),
-        "hair": Sheet("hair", "head", [160.0, 200.0], raised([(0.22, 0.05, 0.03, 0.12), (0.10, 0.08, 0.03, 0.15), (-0.02, 0.08, 0.03, 0.15), (-0.12, 0.08, 0.03, 0.14)], 1.44)),
+        "hair": Sheet("hair", "head", [160.0, 200.0], raised([(CHIN[1] + up * HEAD_SIZE, width * HEAD_SIZE, 0.025 * HEAD_SIZE, CHIN[2] + back * HEAD_SIZE)
+                                                              for up, width, back in ((0.146, 0.042, 0.110), (0.046, 0.067, 0.135), (-0.054, 0.067, 0.135), (-0.137, 0.067, 0.127))], 1.44)),
     }
 
 
@@ -75,8 +76,6 @@ def cape(bulk, sheet):
     for side in (-1, 1):
         at = np.array([0.112 * b * side, 0.416, -0.056])
         clasps.merge(ball(0.021, "trim", at, (1, 1, 0.5), 10, 4), ball(0.012, "glow", at + (0, 0, -0.007), (1, 1, 0.6), 8, 4, 0.85))
-    chain = curve([(0.108 * b, 0.408, -0.066), (0.058 * b, 0.386, -0.108), (0.0, 0.378, -0.128), (-0.058 * b, 0.386, -0.108), (-0.108 * b, 0.408, -0.066)], 21)
-    clasps.merge(sweep(chain, np.where(np.arange(21) % 2 == 0, 0.0062, 0.0034), "trim", (0, 0, -1), 0.8, [(1, 0), (0, 1), (-1, 0), (0, -1)]))
     return [Piece(form, "torso", hanging(sheet)), Piece(roll, "torso", TORSO), Piece(clasps, "torso", TORSO)]
 
 

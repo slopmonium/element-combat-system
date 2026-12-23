@@ -1,5 +1,5 @@
 class_name FigurePose
-extends RefCounted
+extends Pose
 ## Where a figure's body, hands, feet and weapon should be. [PoseSolver] finds the joints.
 ##
 ## Metres and degrees, for a figure of ordinary size facing -Z, with +X to its right and the
@@ -52,15 +52,16 @@ func with(changes: Dictionary) -> FigurePose:
 	return result
 
 
-func blended(to: FigurePose, weight: float) -> FigurePose:
+func blended(to: Pose, weight: float) -> FigurePose:
 	var result := FigurePose.new()
-	var hips := parts[HIPS].lerp(to.parts[HIPS], weight)
+	var others := (to as FigurePose).parts
+	var hips := parts[HIPS].lerp(others[HIPS], weight)
 	for part in COUNT:
 		var a := parts[part]
-		var b := to.parts[part]
+		var b := others[part]
 		if part == HAND_L or part == HAND_R:
 			var from := a - HEART - parts[HIPS]
-			result.parts[part] = HEART + hips + from.slerp(b - HEART - to.parts[HIPS], weight)
+			result.parts[part] = HEART + hips + from.slerp(b - HEART - others[HIPS], weight)
 		elif part >= ELBOW_L and part <= FLAT_R:
 			result.parts[part] = a.slerp(b, weight)
 		else:
@@ -68,7 +69,15 @@ func blended(to: FigurePose, weight: float) -> FigurePose:
 	return result
 
 
-## Forgets whole turns, so that a finished spin does not unwind.
+## The same pose, giving way to how the figure is moved and struck.
+func yielding(inertia: Inertia) -> FigurePose:
+	return with({
+		HIPS: parts[HIPS] + inertia.hips_shift(), PELVIS: parts[PELVIS] + inertia.hips_tilt(),
+		CHEST: parts[CHEST] + inertia.chest_tilt(), HEAD: parts[HEAD] + inertia.head_tilt(),
+		HAND_L: parts[HAND_L] + inertia.hands_shift(), HAND_R: parts[HAND_R] + inertia.hands_shift(),
+	})
+
+
 func unwound() -> FigurePose:
 	var turn := parts[BODY]
 	return with({ BODY: Vector3(wrapf(turn.x, -180.0, 180.0), wrapf(turn.y, -180.0, 180.0), wrapf(turn.z, -180.0, 180.0)) })

@@ -1,0 +1,82 @@
+class_name SculptedVisual
+extends PosedVisual
+## A character modelled and animated in Blender. The .blend files are in art/figures, and
+## tools/figures/export.py writes the [member model]. Cloth and hair have joints in there
+## but swing by themselves here.
+##
+## The figure in the actor's definition still says which weapon it holds, its eyes and size.
+
+const STEPS := 6
+## How much of a weapon's path around a blow counts, in seconds either way.
+const AROUND := 0.04
+## From the chest's joint to the middle of the chest.
+const HEART := Vector3(0, 0.23, 0)
+
+@export var model: PackedScene
+@export var cloth: Array[SwayFabric] = []
+## Whether the weapon looks the same after half a turn about its length, as one with two edges does.
+@export var even_weapon := false
+
+var _moves: SculptedMoves
+var _body: Node3D
+var _skeleton: Skeleton3D
+var _bearing: SculptedBearing
+var _give: JointGive
+var _sway: SculptedSway
+var _look: FigureDefinition
+
+
+func configure(definition: ActorDefinition, tint: Color) -> void:
+	_look = definition.figure if definition.figure else FigureDefinition.new()
+	_moves = moves()
+	_give = JointGive.new(_moves.joints)
+	_bearing = SculptedBearing.new(_moves, _carriage)
+	_bearing.stepped.connect(stepped.emit)
+	_material = FigureMaterial.new(_look, tint)
+	_body = model.instantiate()
+	_body.scale = Vector3.ONE * _look.size
+	_skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
+	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
+		shape.material_override = _material
+	_shown = _moves.find(SculptedMoves.READY).sample(0.0)
+	_pose_skeleton(_shown as JointPose)
+	add_child(_body)
+	_sway = SculptedSway.new(_skeleton, cloth, _look)
+	_skeleton.add_child(_sway)
+
+
+func moves() -> SculptedMoves:
+	return SculptedMoves.of(model, cloth, even_weapon)
+
+
+func _find(animation: StringName) -> Clip:
+	return _moves.find(animation)
+
+
+func _idle(delta: float) -> Pose:
+	var velocity := _inertia.velocity / _look.size
+	return _bearing.pose(Vector2(velocity.x, velocity.z).length(), delta)
+
+
+func _show(pose: Pose, offset: Vector3, delta: float) -> void:
+	_pose_skeleton(_give.applied(pose as JointPose, _inertia))
+	_body.position = offset
+	_sway.advance(delta)
+
+
+func _sweeps_at(clip: Clip, beat: float) -> Array[Sweep]:
+	var reach: float = SweepFinder.LENGTHS.get(_look.weapon, 0.0)
+	var around := AROUND / (clip as SculptedClip).length
+	var tips: PackedVector3Array = [] # seen from the chest
+	for step in STEPS * 2 + 1:
+		var pose := clip.sample(beat + around * (float(step) / STEPS - 1.0)) as JointPose
+		var tip := _moves.joints.place_of(pose, JointTree.ITEM_R) * Vector3(0, reach, 0)
+		tips.append(tip - _moves.joints.place_of(pose, JointTree.TORSO) * HEART)
+	return [SweepPath.read(tips)]
+
+
+func _pose_skeleton(pose: JointPose) -> void:
+	var joints := _moves.joints
+	_skeleton.set_bone_pose_position(joints.bones[joints.number_of(JointTree.HIPS)], pose.hips)
+	for joint in joints.bones.size():
+		_skeleton.set_bone_pose_rotation(joints.bones[joint], pose.turns[joint])

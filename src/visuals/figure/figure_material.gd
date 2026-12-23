@@ -34,6 +34,11 @@ func flash(color: Color, seconds: float) -> void:
 	set_shader_parameter(&"flash", color)
 
 
+## Whether the sun shines on the figure, from 0 to 1.
+func light_up(sunlit: float) -> void:
+	set_shader_parameter(&"sunlit", sunlit)
+
+
 ## [param asleep] keeps the eyes shut.
 func advance(delta: float, asleep: bool) -> void:
 	_until_blink -= delta

@@ -1,21 +1,12 @@
 class_name SwaySheet
-extends RefCounted
+extends SwayFabric
 ## Cloth or hair that swings: columns of joints hanging side by side from one joint of the
 ## body. Each point of its mesh follows the joints nearest to it.
 
 ## The joint it hangs from. Places are given in its coordinates.
 var root: StringName
-var title: StringName
 ## Goes all the way around, so the last column is next to the first.
 var closed := false
-## How strongly it returns to its shape, how much the air holds it back, how heavy it is,
-## and how thick it is where it touches the body.
-var stiffness := 0.4
-var drag := 0.25
-var gravity := 0.8
-var thickness := 0.02
-## The parts of the body it cannot pass through.
-var blocked_by: Array[StringName] = []
 
 ## Degrees around from the front.
 var _columns: PackedFloat32Array = []

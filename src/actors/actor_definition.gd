@@ -15,7 +15,7 @@ extends Resource
 ## Seconds of helplessness when its poise breaks.
 @export var stagger_duration := 0.5
 @export_group("Looks")
-## A scene whose root extends ActorVisual. This is where a real model goes.
+## A scene whose root extends ActorVisual, for whoever is not built in code.
 @export var visual: PackedScene
-## Settings for the built-in figure, ignored by other visuals.
+## How the built-in figure looks. Other visuals and the sounds read the weapon from it, among others.
 @export var figure: FigureDefinition

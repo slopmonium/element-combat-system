@@ -21,17 +21,28 @@ import model
 
 def start(name, moves):
     character = importlib.import_module(name)
-    scene = bpy.context.scene
-    scene.render.fps, scene.render.fps_base = 60, 1.0
+    rig, _figure = body(name)
+    carry.carry(rig, character.BULK, moves, character.FOLLOW_UPS)
+    ready(rig)
+
+
+def body(name):
+    """The model, its skeleton and the controls, as the character's script describes them."""
+    character = importlib.import_module(name)
     figure = model.build(name.capitalize(), character.pieces(), measures.origins(character.BULK), character.PALETTE)
     joints = measures.skeleton(character.BULK, list(character.SHEETS.values()))
     rig = armature.build("Rig", joints, figure)
     controls.add(rig, character.BULK)
-    carry.carry(rig, character.BULK, moves, character.FOLLOW_UPS)
     rig.show_in_front = True
+    return rig, figure
+
+
+def ready(rig):
+    """How the file opens."""
+    scene = bpy.context.scene
+    scene.render.fps, scene.render.fps_base = 60, 1.0
     rig.animation_data.action = bpy.data.actions.get("ready")
     scene.frame_start, scene.frame_end = 0, 60
-    return rig, figure
 
 
 if __name__ == "__main__" and "--" in sys.argv:

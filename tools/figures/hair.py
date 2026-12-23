@@ -22,6 +22,14 @@ def away(point):
     return unit((point - MIDDLE) * (1, 0.8, 1))
 
 
+def as_one(points):
+    """Directions of the whole head of hair at some places, as if it had no locks. What hangs
+    below hardly looks down."""
+    way = (points - MIDDLE) / ROUND**2
+    way[way[:, 1] < 0, 1] *= 0.35
+    return unit(way)
+
+
 def lock(places, width, stuff="hair", depth=0.42, steps=8, shade=1.0, start=0.55, full=0.35, sharp=0.75):
     """One lock through places on the head: degrees, height, distance. It is widest [full] of
     the way along."""

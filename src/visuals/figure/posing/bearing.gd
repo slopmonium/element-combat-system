@@ -6,45 +6,35 @@ extends RefCounted
 signal stepped
 
 const P := preload("res://src/visuals/figure/posing/figure_pose.gd")
-## How long it takes to raise or lower the weapon when setting off or stopping, in seconds.
-const CHANGE := 0.18
-
-var airborne := false
-var reeling := false
-var is_walking := false
 
 var _stance: Stance
+var _carriage: Carriage
 var _gait := Gait.new()
-var _moving := 0.0
-var _falling := 0.0
-var _reeled := 0.0
 var _breath := randf() * TAU
 
 
-func _init(stance: Stance) -> void:
+func _init(stance: Stance, carriage: Carriage) -> void:
 	_stance = stance
+	_carriage = carriage
 	_gait.stepped.connect(_on_stepped)
 
 
 ## [param velocity] is relative to the figure, as if it were of ordinary size.
 func pose(velocity: Vector3, delta: float) -> FigurePose:
 	_breath = fmod(_breath + delta * 2.1, TAU * 20.0)
-	_moving = move_toward(_moving, 1.0 if is_walking and not airborne else 0.0, delta / CHANGE)
-	_falling = move_toward(_falling, 1.0 if airborne else 0.0, delta / 0.12)
-	_reeled = move_toward(_reeled, 1.0 if reeling else 0.0, delta / 0.14)
 	var result := _breathing(_stance.ready)
-	if _moving > 0.0:
+	if _carriage.walking > 0.0:
 		var stepping := _gait.stride(_stance.running, velocity, _stance.arm_swing, delta)
-		result = result.blended(stepping, smoothstep(0.0, 1.0, _moving))
-	if _falling > 0.0:
-		result = result.blended(_stance.falling, smoothstep(0.0, 1.0, _falling))
-	if _reeled > 0.0:
-		result = result.blended(_dazed(), smoothstep(0.0, 1.0, _reeled))
+		result = result.blended(stepping, _carriage.walking)
+	if _carriage.falling > 0.0:
+		result = result.blended(_stance.falling, _carriage.falling)
+	if _carriage.reeled > 0.0:
+		result = result.blended(_dazed(), _carriage.reeled)
 	return result
 
 
 func _on_stepped() -> void:
-	if is_walking and not airborne:
+	if _carriage.treads():
 		stepped.emit()
 
 

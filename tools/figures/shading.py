@@ -35,6 +35,14 @@ def corner_normals(form, finish, given=None):
     return np.concatenate([smooth[list(face)] for face in form.faces])
 
 
+def leaning(form, normals, rounded, share=0.6):
+    """[rounded] gives other directions for points, and corners turn toward them by a share."""
+    if rounded is None:
+        return normals
+    corners = np.concatenate([np.array(face) for face in form.faces])
+    return unit(normals * (1 - share) + rounded(form.points)[corners] * share)
+
+
 def _with_sharp_edges(form, faces):
     flat, limit = unit(faces), np.cos(np.radians(SHARP))
     around = {}

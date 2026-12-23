@@ -64,6 +64,8 @@ func test_every_character_can_mark() -> void:
 
 func test_every_animation_exists_in_the_built_in_figure() -> void:
 	for character in Roster.all():
+		if character.visual:
+			continue
 		for ability: AbilityDefinition in character.combo + [character.charged, character.skill, character.ultimate, character.dodge, character.parry]:
 			check(PoseLibrary.has(ability.animation), "animation %s" % ability.animation)
 	for enemy in EnemySpawner.archetypes():

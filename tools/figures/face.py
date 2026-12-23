@@ -3,12 +3,10 @@ brows and mouth over it."""
 import numpy as np
 
 from form import Form, Profile, around, bump, sweep, unit
+from measures import CHIN, HEAD_SIZE
 from patch import Pattern, lines, wrap
 from piece import Piece
 from skin import HEAD, NECK
-
-SIZE = 1.2
-CHIN = np.array([0.0, 0.045, -0.012])
 
 SKULL = Profile([
     (0.0, 0.013, 0.012, -0.063), (0.008, 0.029, 0.027, -0.052), (0.03, 0.052, 0.058, -0.026), (0.06, 0.071, 0.080, -0.008),
@@ -19,7 +17,12 @@ SKULL = Profile([
 
 def placed(form):
     """From chin coordinates to the head joint's."""
-    return form.moved(by=CHIN, scale=SIZE)
+    return form.moved(by=CHIN, scale=HEAD_SIZE)
+
+
+def unplaced(points):
+    """And back."""
+    return (points - CHIN) / HEAD_SIZE
 
 
 def head():
@@ -37,12 +40,16 @@ def _features(degrees, height):
     width, depth, back = SKULL(height)
     at = around(degrees, width, depth, height, back)
     x, front = at[:, 0], np.abs(degrees) < 80
+    # From the side, the nose and lips stand out from a face that falls back at the eyes and
+    # under the lower lip.
     nose = bump(x, 0.0, 0.0062) * np.interp(height, [0.044, 0.049, 0.054, 0.066, 0.092], [0.0, 0.008, 0.0125, 0.006, 0.0])
-    sockets = bump(np.abs(x), 0.034, 0.017) * bump(height, 0.090, 0.014) * 0.0036
+    nose = nose + bump(x, 0.0, 0.0075) * np.interp(height, [0.044, 0.049, 0.054, 0.066, 0.084], [0.0, 0.0027, 0.0045, 0.0025, 0.0])
+    sockets = bump(np.abs(x), 0.034, 0.017) * bump(height, 0.090, 0.014) * 0.0061 + bump(x, 0.0, 0.030) * bump(height, 0.084, 0.015) * 0.0045
     cheeks = bump(np.abs(x), 0.044, 0.018) * bump(height, 0.054, 0.016) * 0.0022
-    lips = bump(x, 0.0, 0.013) * (bump(height, 0.0335, 0.0035) + bump(height, 0.026, 0.0035)) * 0.0016
-    chin = bump(x, 0.0, 0.014) * bump(height, 0.010, 0.008) * 0.0030
-    at[:, 2] -= front * (nose - sockets + cheeks + lips + chin)
+    lips = bump(x, 0.0, 0.015) * (bump(height, 0.0342, 0.0042) + 0.85 * bump(height, 0.0257, 0.0039)) * 0.0042
+    under = bump(x, 0.0, 0.018) * bump(height, 0.0175, 0.0045) * 0.0020
+    chin = bump(x, 0.0, 0.014) * bump(height, 0.0085, 0.0075) * 0.0042
+    at[:, 2] -= front * (nose - sockets + cheeks + lips - under + chin)
     return at
 
 

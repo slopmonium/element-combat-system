@@ -3,10 +3,11 @@ directions and a vertex group for each joint."""
 import bpy
 import numpy as np
 
-from shading import corner_normals, creases
+from measures import CHIN, HEAD_SIZE
+from shading import corner_normals, creases, leaning
 
-## The side of the square on the face that the drawn face covers, and where the chin is.
-FACE, CHIN_HEIGHT, HEAD_SIZE = 0.17, 0.045, 1.2
+## The side of the square on the face that the drawn face covers.
+FACE = 0.17
 NO_FACE = (-1.0, 2.0)
 SHADE = "shade"
 
@@ -26,7 +27,7 @@ def build(title, pieces, origins, palette):
         faces += [tuple(first + i for i in face) for face in form.faces]
         stuff += form.stuff
         shade.append(form.shade)
-        normals.append(corner_normals(form, piece.finish, piece.normals))
+        normals.append(leaning(form, corner_normals(form, piece.finish, piece.normals), piece.rounded))
         face_points.append(form.points if piece.face else np.full((len(form.points), 3), np.nan))
         for joint, share in piece.follow(placed).items():
             groups.setdefault(joint, []).append((first, share))
@@ -65,8 +66,7 @@ def build(title, pieces, origins, palette):
 def _lay_face(mesh, face_points, corners):
     """Seen from the front, like HeadBuilder in the game. Behind the ears it runs on past the edge."""
     layer = mesh.uv_layers.new(name="face")
-    x = face_points[:, 0] / HEAD_SIZE
-    y, z = (face_points[:, 1] - CHIN_HEIGHT) / HEAD_SIZE, (face_points[:, 2] + 0.012) / HEAD_SIZE
+    x, y, z = ((face_points - CHIN) / HEAD_SIZE).T
     across = np.where(z > 0, np.sign(x + 0.0001) * (1.08 - np.abs(x / FACE)), x / FACE)
     at = np.stack([0.5 + across, y / FACE], axis=-1)
     at[np.isnan(face_points[:, 0])] = NO_FACE
