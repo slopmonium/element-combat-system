@@ -12,3 +12,5 @@ extends Resource
 @export var thickness := 0.02
 ## The parts of the body it cannot pass through.
 @export var blocked_by: Array[StringName] = []
+## A skirt or a dress: the legs lift it after it swung.
+@export var over_legs := false

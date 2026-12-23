@@ -43,6 +43,9 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	add_child(_body)
 	_sway = SculptedSway.new(_skeleton, cloth, _look)
 	_skeleton.add_child(_sway)
+	for fabric in cloth:
+		if fabric.over_legs:
+			_skeleton.add_child(LegRoom.new(_skeleton, fabric.title, _look.bulk))
 
 
 func moves() -> SculptedMoves:
