@@ -73,10 +73,9 @@ static func _build() -> void:
 		PackedVector2Array([Vector2(0.06, -0.98), Vector2(0.2, -0.62), Vector2(0.46, -0.36), Vector2(0.44, -0.02), Vector2(0.22, 0.18), Vector2(-0.22, 0.18), Vector2(-0.44, -0.04), Vector2(-0.4, -0.38), Vector2(-0.2, -0.5), Vector2(-0.1, -0.74)]),
 		PackedVector2Array([Vector2(-0.34, 0.28), Vector2(0.34, 0.28), Vector2(0.12, 0.52), Vector2(0.08, 0.96), Vector2(-0.08, 0.96), Vector2(-0.12, 0.52)]),
 	]
-	var lane := PackedVector2Array([Vector2(-0.24, -0.82), Vector2(-0.07, -0.82), Vector2(-0.18, 0.84), Vector2(-0.86, 0.84)])
-	_polygons[Emblem.Id.ROAD] = [
-		lane, _mirrored(lane),
-		_rect(-0.03, -0.62, 0.03, -0.34), _rect(-0.05, -0.14, 0.05, 0.18), _rect(-0.08, 0.42, 0.08, 0.84),
+	# A swallow seen from below, its tail forked.
+	_polygons[Emblem.Id.SWIFT] = [
+		PackedVector2Array([Vector2(0, -0.72), Vector2(0.13, -0.56), Vector2(0.14, -0.3), Vector2(0.4, -0.3), Vector2(0.72, -0.14), Vector2(0.98, 0.34), Vector2(0.6, 0.08), Vector2(0.14, 0.1), Vector2(0.12, 0.34), Vector2(0.38, 0.94), Vector2(0, 0.52), Vector2(-0.38, 0.94), Vector2(-0.12, 0.34), Vector2(-0.14, 0.1), Vector2(-0.6, 0.08), Vector2(-0.98, 0.34), Vector2(-0.72, -0.14), Vector2(-0.4, -0.3), Vector2(-0.14, -0.3), Vector2(-0.13, -0.56)]),
 	]
 	_polygons[Emblem.Id.VEIL] = [
 		_lid(-1.0), _lid(1.0), _disc(Vector2(0, -0.1), 0.24),

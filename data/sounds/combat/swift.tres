@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SoundCue" format=3]
 
 [ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_odlp3"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/road_1.ogg" id="2_q0jag"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swift_1.ogg" id="2_q0jag"]
 
 [resource]
 script = ExtResource("1_odlp3")

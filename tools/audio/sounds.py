@@ -116,7 +116,7 @@ EFFECTS = {
     'cradle': [[layer('buffs', '02_Heal')]],
     'fang': [[layer('spells', 'creature_roar_03'), layer('swords', 'sword.7', -12, 0.8)]],
     'torch': [[layer('magic', '04_Fire', length=1.4), layer('spells', 'spell_fire_06', -4)]],
-    'road': [[layer('magic', '25_Wind'), layer('swishes', 'swish-7', -4, 0.5)]],
+    'swift': [[layer('magic', '25_Wind'), layer('swishes', 'swish-7', -4, 0.5)]],
     'veil': [[layer('buffs', '39_Absorb', length=1.6)]],
     'ultimate': [[layer('magic', '45_Charge', length=1.3), layer('gongs', 'gong_02', -8, 0.75)]],
     'rally': [[layer('buffs', '16_Atk_buff', length=1.5, speed=0.8)]],

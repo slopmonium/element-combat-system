@@ -10,7 +10,7 @@ A third-person action RPG combat sandbox for the web, made with Godot 4.8. Teams
 
 ## How it plays
 
-Six emblems sit in a circle: **Crown, Cradle, Fang, Torch, Road, Veil**.
+Six emblems sit in a circle: **Crown, Cradle, Fang, Torch, Swift, Veil**.
 
 1. **Mark, then react.** Skills and some attacks leave an emblem's mark. A different emblem landing on a marked target causes a reaction. Neighbours help your side (Accord), emblems two apart twist the victim (Tension), and opposites do heavy damage (Schism). There are 15 reactions, one for each pair.
 2. **Fight over the arena.** Every reaction pushes the compass toward the emblem that triggered it. An emblem pushed far enough rules, and its law benefits everyone who follows it, enemies included.

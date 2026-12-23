@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_mi642")
 emblem = 4
-display_name = "Rule of the Open Way"
+display_name = "Rule of the Open Sky"
 description = "faster movement, and your first hit after a dodge or swap is stronger."
 modifiers = Dictionary[int, float]({
 3: 0.25,
