@@ -128,3 +128,24 @@ func test_a_shot_moves_from_its_beginning_to_its_end() -> void:
 	check_equal(shot.eye(0.5), Vector3.ZERO, "waits")
 	check_near(shot.eye(1.5).x, 0.5, "half way")
 	check_equal(shot.eye(3.0), Vector3.RIGHT, "stays")
+
+
+func test_a_swing_leaves_a_trail_until_the_weapon_rests() -> void:
+	const PICTURE := 1.0 / 30.0
+	const HEAD := Vector3(0, 0.8, 0)
+	var trail := SwingTrail.new()
+	tree.root.add_child(trail)
+	var swing := func(angle: float) -> void:
+		trail.follow(Transform3D(Basis(Vector3.RIGHT, angle), Vector3.UP), HEAD, PICTURE, 1.0, Color.WHITE, 1.0)
+	for picture in 5:
+		swing.call(0.0)
+	check(not trail.visible, "none while it rests")
+	for picture in 9:
+		swing.call(picture * 0.6)
+	check(trail.visible, "seen in a swing")
+	check(trail.get_current_length() > 1.5, "%.2f m long" % trail.get_current_length())
+	check(trail.global_position.is_equal_approx(Vector3.UP + Basis(Vector3.RIGHT, 4.8) * HEAD), "begins at the head")
+	for picture in 20:
+		swing.call(4.8)
+	check(not trail.visible, "burnt out")
+	trail.free()

@@ -48,6 +48,7 @@ var _blows: Array[StrikeCue] = []
 var _cracks: Array[GroundSplit] = []
 var _slabs := TornSlabs.new()
 var _flame := FurnaceFlame.new()
+var _trail := SwingTrail.new()
 var _fire := FireTongues.new()
 var _anvil: Transform3D
 var _shown_at := 0.0
@@ -55,7 +56,7 @@ var _shown_at := 0.0
 
 ## The materials of everything in it.
 static func materials() -> Array[Material]:
-	return EffectSamples.of_shaders([ProjectileLook.COMET, GroundSplit.CRACK])
+	return EffectSamples.of_shaders([ProjectileLook.COMET, GroundSplit.CRACK]) + SwingTrail.materials()
 
 
 func _set_up() -> void:
@@ -70,6 +71,7 @@ func _set_up() -> void:
 	add_child(_slabs)
 	_slabs.lay_out(_anvil, SLABS)
 	add_child(_flame)
+	add_child(_trail)
 	add_child(_fire)
 	_lay_fire()
 
@@ -119,9 +121,12 @@ func _show_flame(seconds: float, heat: float, strength: float) -> void:
 	var smoking := ShowPiece.share(seconds, shut - 0.12, shut + 0.05)
 	var size := (0.35 + heat * 0.17) * ShowPiece.share(seconds, kick, kick + 0.08)
 	size = lerpf(size, 1.3 * (1.0 - ShowPiece.share(seconds, shut, length - 0.1)), smoking)
-	var color := MAGMA.lerp(BLAZE, clampf((heat - 1.0) / 6.0, 0.0, 1.0)).lerp(SMOKE, smoking)
+	var hotness := clampf((heat - 1.0) / (white_hot - 1.0), 0.0, 1.0)
+	var color := MAGMA.lerp(BLAZE, hotness).lerp(SMOKE, smoking)
 	color.a = lerpf(1.0, 0.75, smoking) * strength
-	_flame.follow(performance.joint(&"item_r") * HAMMER_HEAD, delta, size, color)
+	var hammer := performance.joint(&"item_r")
+	_flame.follow(hammer * HAMMER_HEAD, delta, size, color)
+	_trail.follow(hammer, HAMMER_HEAD, delta, size * lerpf(0.45, 1.15, hotness) * (1.0 - smoking), color, hotness)
 
 
 func _show_cracks(blow: int, seconds: float, strength: float) -> void:
