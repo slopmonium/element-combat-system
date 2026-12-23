@@ -17,7 +17,7 @@ LIP_LINE, MOUTH, MOUTH_DEEP = np.array(rgb("7c3b3a")), np.array(rgb("8c3a40")), 
 TEETH, TONGUE = np.array(rgb("f4ecec")), np.array(rgb("d0686a"))
 WHITE, WHITE_SHADE = np.array(rgb("f7f2f5")), np.array(rgb("c4bdd4"))
 PUPIL = np.array(rgb("2e1512"))
-IRIS_TOP, IRIS, IRIS_LOW, IRIS_RIM = np.array(rgb("7a5a22")), np.array(rgb("dcae48")), np.array(rgb("fbe291")), np.array(rgb("55391a"))
+IRIS_TOP, IRIS, IRIS_LOW, IRIS_RIM = np.array(rgb("94742a")), np.array(rgb("e4c650")), np.array(rgb("fbe291")), np.array(rgb("664a22"))
 GLINT = np.array(rgb("ffffff"))
 
 

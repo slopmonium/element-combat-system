@@ -26,7 +26,7 @@ def _tongue(face):
     x = np.linspace(-0.0055, 0.0055, 9)
     bottom = lines.lips(face).lower[0, 1]
     high = bottom + min(face.open * 0.42, 0.0034) - 0.0008 - 45 * x ** 2
-    return _sheet(x, high, np.full(9, bottom - 0.004), 0.0052, colors.TONGUE)
+    return _sheet(x, high, np.full(9, bottom - 0.0018), 0.0052, colors.TONGUE)
 
 
 def _sheet(x, high, low, deep, color):

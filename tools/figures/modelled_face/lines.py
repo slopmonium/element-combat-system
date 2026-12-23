@@ -44,7 +44,7 @@ def lids(face=CALM):
 
 def brow(face=CALM, count=15):
     """From the inner end outward."""
-    line = np.array([(-19.5, 24.2), (-9.0, 26.6), (4.0, 29.0), (15.0, 29.4), (25.0, 26.4)]) * MM
+    line = np.array([(-19.5, 25.6), (-9.0, 27.4), (4.0, 29.0), (15.0, 29.4), (25.0, 26.4)]) * MM
     share = np.linspace(0, 1, len(line))
     line[:, 1] += face.brow_in * (1 - share) ** 1.3 + face.brow_out * share
     line[:, 0] -= face.knit * (1 - share)

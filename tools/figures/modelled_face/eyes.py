@@ -77,7 +77,7 @@ def _iris(face, side):
     def paint(offsets, reach, ring):
         up = offsets[:, 1]
         color = mix(colors.IRIS_TOP, colors.IRIS, smooth(0.75, -0.05, up))
-        color = mix(color, colors.IRIS_LOW, smooth(-0.05, -0.72, up) * smooth(0.36, 0.60, reach))
+        color = mix(color, colors.IRIS_LOW, smooth(0.12, -0.60, up) * smooth(0.36, 0.60, reach))
         color = mix(color, colors.IRIS_TOP * 0.62, smooth(0.45, 0.85, up) * 0.8)
         rim = mix(colors.IRIS_RIM, colors.IRIS, 0.35 * smooth(-0.4, -1.0, up))
         color = np.where((reach > 0.87)[:, None], rim, color)
