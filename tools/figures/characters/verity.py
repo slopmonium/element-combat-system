@@ -7,7 +7,7 @@ from kit.body.skin import HEAD, hanging
 from kit.body.weapon import Weapon
 from kit.character import Character
 from kit.face.look import FaceLook, FacePaint
-from kit.parts import armour, cloth, hair, hands, head, legs, weapons
+from kit.parts import armour, cloth, figure, hair, hands, head, legs, weapons
 from kit.shapes.form import RIBBON, Form, ball, curve, sweep
 from kit.shapes.paint import palette, rgb
 from kit.shapes.piece import Piece
@@ -23,12 +23,23 @@ CROWN = [
 ]
 
 
+def _worn(place):
+    """What the body is dressed in, or None where nobody sees it."""
+    if place.part == "leg":
+        return "under"
+    if place.part == "trunk":
+        return "under" if place.along < 0 else None
+    if place.part == "arm":
+        return "leather" if place.along < -0.42 else None
+    return "leather" if place.part == "hand" else "skin"
+
+
 def pieces():
     outline = standard.trunk(BULK)
     return [
-        *head.neck(), *_hair(), *hands.gauntlets(BULK),
+        *_hair(), *figure.body(BULK, _worn, ease=legs.creased()), *hands.gauntlets(BULK),
         *armour.breastplate(outline), *armour.gorget(), *armour.pauldrons(crest=True), *armour.sleeves(BULK), *armour.elbows(BULK), *armour.bracers(BULK),
-        *legs.trousers(BULK), *legs.leg_plates(BULK), *legs.sabatons(BULK),
+        *legs.leg_plates(BULK), *legs.sabatons(BULK),
         *cloth.shirt(outline), *cloth.belt(BULK), *cloth.skirt(BULK, SKIRT), *cloth.tassets(BULK, SKIRT), *cloth.tabard(BULK, SKIRT, CROWN),
         *cloth.cape(BULK, CAPE, CROWN), *weapons.greatsword(),
     ]

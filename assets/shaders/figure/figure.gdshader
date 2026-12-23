@@ -1,7 +1,8 @@
 shader_type spatial;
 render_mode specular_disabled;
 // Cel-shaded characters. The vertex colour's alpha is the kind of surface, as FigurePaint
-// writes it: 0 glow, 1 tinted cloth, 2 metal, 3 hair, 4 skin, 5 cloth.
+// writes it: 0 glow, 1 tinted cloth, 2 metal, 3 hair, 4 skin, 5 cloth. What is above that, up to
+// 0.08, says how much the surface shines in its own colour, like the tips of burning hair.
 
 #include "res://assets/shaders/toon.gdshaderinc"
 
@@ -17,13 +18,18 @@ uniform vec4 eyes : source_color = vec4(0.4, 0.3, 0.2, 1.0);
 uniform vec4 flash : source_color = vec4(0.0);
 // Whether the sun reaches the figure at all. Only skin asks, see light().
 uniform float sunlit = 1.0;
+// How strongly what burns in its own colour shines.
+uniform float heat = 1.0;
 
 varying flat float kind;
 varying vec3 paint;
+varying float burning;
 
 void vertex() {
 	kind = floor(COLOR.a * 5.0 + 0.5);
-	paint = kind < 1.5 ? painted(COLOR.rgb) * tint.rgb : painted(COLOR.rgb);
+	burning = clamp((COLOR.a - kind * 0.2) / 0.08, 0.0, 1.0);
+	burning *= step(0.05, burning);
+	paint = painted(COLOR.rgb) * (kind < 1.5 ? mix(tint.rgb, vec3(1.0), burning) : vec3(1.0));
 }
 
 vec3 with_face(vec3 skin, vec2 at) {
@@ -56,7 +62,7 @@ void fragment() {
 	ALBEDO = color;
 	SPECULAR = 0.0;
 	// A flash lights the figure up without hiding its drawing.
-	EMISSION = (kind < 0.5 ? color * 1.5 : vec3(0.0)) + (color * 0.8 + 0.25) * flash.rgb * flash.a;
+	EMISSION = color * mix(kind < 0.5 ? 1.5 : 0.0, heat, burning) + (color * 0.8 + 0.25) * flash.rgb * flash.a;
 }
 
 vec3 level(vec3 way, vec3 above) {

@@ -13,7 +13,8 @@ varying vec3 ink;
 
 void vertex() {
 	float kind = floor(COLOR.a * 5.0 + 0.5);
-	vec3 color = painted(COLOR.rgb) * (kind < 1.5 ? tint.rgb : vec3(1.0));
+	float burning = smoothstep(0.004, 0.08, COLOR.a - kind * 0.2);
+	vec3 color = painted(COLOR.rgb) * (kind < 1.5 ? mix(tint.rgb, vec3(1.0), burning) : vec3(1.0));
 	ink = kind < 0.5 ? color * 0.6 : color * color * 0.35 + vec3(0.008, 0.004, 0.012);
 	float away = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	float fine = kind > 3.5 && kind < 4.5 ? 0.6 : (kind > 2.5 && kind < 3.5 ? 0.7 : 1.0);
