@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="BurstScore" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/burst_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/page_1.ogg" id="page_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/veil_1.ogg" id="veil_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cast_1.ogg" id="cast_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_2.ogg" id="swing_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/stagger_1.ogg" id="stagger_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/close_1.ogg" id="close_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/schism_1.ogg" id="schism_1"]
+
+[sub_resource type="Resource" id="opened_book"]
+script = ExtResource("cue")
+resource_name = "opened book"
+variations = Array[AudioStream]([ExtResource("page_1")])
+volume = -6.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_opened_book"]
+script = ExtResource("timed")
+time = 0.08
+cue = SubResource("opened_book")
+
+[sub_resource type="Resource" id="spreading_ink"]
+script = ExtResource("cue")
+resource_name = "spreading ink"
+variations = Array[AudioStream]([ExtResource("veil_1")])
+volume = -9.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_spreading_ink"]
+script = ExtResource("timed")
+time = 0.16
+cue = SubResource("spreading_ink")
+
+[sub_resource type="Resource" id="quill"]
+script = ExtResource("cue")
+resource_name = "quill"
+variations = Array[AudioStream]([ExtResource("cast_1")])
+volume = -11.0
+pitch = 1.3
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_quill"]
+script = ExtResource("timed")
+time = 0.6
+cue = SubResource("quill")
+
+[sub_resource type="Resource" id="long_stroke"]
+script = ExtResource("cue")
+resource_name = "long stroke"
+variations = Array[AudioStream]([ExtResource("swing_heavy_2")])
+volume = 2.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_long_stroke"]
+script = ExtResource("timed")
+time = 1.34
+cue = SubResource("long_stroke")
+
+[sub_resource type="Resource" id="bars"]
+script = ExtResource("cue")
+resource_name = "bars"
+variations = Array[AudioStream]([ExtResource("stagger_1")])
+volume = -4.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_bars"]
+script = ExtResource("timed")
+time = 1.64
+cue = SubResource("bars")
+
+[sub_resource type="Resource" id="shut_book"]
+script = ExtResource("cue")
+resource_name = "shut book"
+variations = Array[AudioStream]([ExtResource("close_1")])
+volume = 5.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_shut_book"]
+script = ExtResource("timed")
+time = 2.29
+cue = SubResource("shut_book")
+
+[sub_resource type="Resource" id="struck_from_the_record"]
+script = ExtResource("cue")
+resource_name = "struck from the record"
+variations = Array[AudioStream]([ExtResource("schism_1")])
+volume = 1.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_struck_from_the_record"]
+script = ExtResource("timed")
+time = 2.3
+cue = SubResource("struck_from_the_record")
+
+[resource]
+script = ExtResource("score")
+ability = &"isolde_ultimate"
+moments = Array[ExtResource("timed")]([SubResource("at_opened_book"), SubResource("at_spreading_ink"), SubResource("at_quill"), SubResource("at_long_stroke"), SubResource("at_bars"), SubResource("at_shut_book"), SubResource("at_struck_from_the_record")])

@@ -4,6 +4,7 @@ extends TestCase
 const W := FigureDefinition.Weapon
 const HAND := &"hand_r"
 const FEET: Array[StringName] = [&"foot_l", &"foot_r"]
+const BOOK := &"item_l"
 const STEPS := 40
 const IN_BLOW := 0.06 ## seconds around a beat
 
@@ -78,7 +79,8 @@ func test_traces_follow_the_weapon() -> void:
 	for definition in _sculpted():
 		var visual := _visual_of(definition)
 		var joints := _moves_of(definition).joints
-		var reach: float = SweepFinder.LENGTHS[definition.figure.weapon]
+		var has_blade := SweepFinder.LENGTHS.has(definition.figure.weapon)
+		var reach: float = SweepFinder.LENGTHS.get(definition.figure.weapon, 0.0)
 		for ability in _abilities_of(definition):
 			var clip := _moves_of(definition).find(ability.animation)
 			for cue in ability.cues:
@@ -91,10 +93,144 @@ func test_traces_follow_the_weapon() -> void:
 				var before := joints.place_of(clip.sample(beat - 0.012), JointTree.ITEM_R)
 				var after := joints.place_of(clip.sample(beat), JointTree.ITEM_R)
 				var way := (after * Vector3(0, reach, 0) - before * Vector3(0, reach, 0)).normalized()
-				check(not sweep.is_thrust(), "%s is swung" % ability.id)
+				if sweep.is_thrust():
+					check(not has_blade, "%s is swung" % ability.id)
+					continue
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
-				check(absf(way.dot(before.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(before.basis.x))])
+				check(not has_blade or absf(way.dot(before.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(before.basis.x))])
 		visual.free()
+
+
+## A book that floats beside its reader goes its own way, and is back in the hand when nothing happens.
+func test_isoldes_book_leaves_her_hand_only_to_cast() -> void:
+	var isolde: ActorDefinition = load("res://data/characters/isolde.tres")
+	var moves := _moves_of(isolde)
+	for title: StringName in [&"ready", &"walk", &"run", &"dazed", &"dodge"]:
+		for step in 9:
+			var gap := _from_hand(moves, moves.find(title).sample(step / 8.0))
+			check(gap < 0.02, "%s: the book is %.2f m from its place in the hand" % [title, gap])
+	for ability in _abilities_of(isolde):
+		if ability.cues.is_empty():
+			continue
+		var clip := moves.find(ability.animation)
+		var furthest := 0.0
+		for step in 9:
+			furthest = maxf(furthest, _from_hand(moves, clip.sample(clip.beats[0] * step / 8.0)))
+		check(furthest > 0.2, "%s: it floats" % ability.id)
+		check(_from_hand(moves, clip.sample(1.0)) < 0.02, "%s: it comes back" % ability.id)
+
+
+## It waits beside her there and takes no part in the swings.
+func test_isoldes_book_hovers_beside_her_in_normal_attacks() -> void:
+	var isolde: CharacterDefinition = load("res://data/characters/isolde.tres")
+	var moves := _moves_of(isolde)
+	for ability in isolde.combo:
+		var clip := moves.find(ability.animation)
+		var from := clip.beats[0] * 0.7
+		var until := ability.cancel_time / ability.duration
+		var bounds := AABB(moves.joints.place_of(clip.sample(from), BOOK).origin, Vector3.ZERO)
+		for step in 9:
+			bounds = bounds.expand(moves.joints.place_of(clip.sample(lerpf(from, until, step / 8.0)), BOOK).origin)
+		check(bounds.size.length() < 0.25, "%s: the book moves through %s" % [ability.id, bounds.size])
+
+
+func test_what_floats_goes_straight_between_two_poses() -> void:
+	var moves := _moves_of(load("res://data/characters/isolde.tres"))
+	var held := moves.find(&"ready").sample(0.0)
+	var clip := moves.find(&"citation")
+	var floating := clip.sample(clip.beats[0])
+	var halfway := moves.joints.place_of(held.blended(floating, 0.5), BOOK).origin
+	var expected := moves.joints.place_of(held, BOOK).origin.lerp(moves.joints.place_of(floating, BOOK).origin, 0.5)
+	check(halfway.distance_to(expected) < 0.01, "%.3f m off the straight way" % halfway.distance_to(expected))
+	check(held.away.is_empty(), "blending changes neither pose")
+
+
+## A knee inside the skirt has cloth further out than itself, wherever a column hangs beside it.
+func test_a_skirt_falls_over_the_knees() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	var skeleton := visual._skeleton
+	var skirt := _drape_of(visual, &"skirt")
+	var deepest := [0.0]
+	skirt.modification_processed.connect(func() -> void:
+		var hips := skeleton.get_bone_global_pose(skeleton.find_bone(JointTree.HIPS)).origin
+		for joint in ["shin_l", "shin_r"]:
+			var knee := skeleton.get_bone_global_pose(skeleton.find_bone(joint)).origin
+			var out := ((knee - hips) * Vector3(1, 0, 1)).normalized()
+			for point in skirt.weave.points:
+				var gap := point - knee
+				if gap.dot(out) > -0.15 and gap.slide(out).length() < 0.06:
+					deepest[0] = maxf(deepest[0], -gap.dot(out)))
+	for title: StringName in [&"citation", &"appendix", &"revelation", &"redaction", &"book_parry"]:
+		await _play(visual, title)
+	check(deepest[0] < 0.02, "a knee is %.2f m outside the skirt" % deepest[0])
+	visual.free()
+
+
+func test_a_skirt_does_not_bulge_at_the_hips() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	for frame in 90:
+		await tree.process_frame
+	var weave := _drape_of(visual, &"skirt").weave
+	var hips := visual._skeleton.get_bone_global_pose(visual._skeleton.find_bone(JointTree.HIPS)).origin
+	for column in weave.columns:
+		var upper := weave.points[column * weave.size + 1] - hips
+		var lower := weave.points[column * weave.size + 2] - hips
+		check(Vector2(upper.x, upper.z).length() < Vector2(lower.x, lower.z).length() + 0.015, "column %d gets wider from the waist down" % column)
+	visual.free()
+
+
+## It would where two things pull it to different places, and that looks torn.
+func test_a_skirt_does_not_flutter() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	for frame in 40:
+		await tree.process_frame
+	var weave := _drape_of(visual, &"skirt").weave
+	visual.play_action(&"dodge", 0.45, [])
+	var before := weave.points.duplicate()
+	var now := before.duplicate()
+	var total := 0.0
+	for frame in 24:
+		await tree.process_frame
+		var jerk := 0.0
+		for point in now.size():
+			jerk = maxf(jerk, (weave.points[point] - 2.0 * now[point] + before[point]).length())
+		before = now
+		now = weave.points.duplicate()
+		total += jerk
+	check(total < 2.4, "it changes its way by %.2f m in one dodge" % total)
+	visual.free()
+
+
+func test_long_hair_stays_over_the_mantle() -> void:
+	var visual := _visual_of(load("res://data/characters/isolde.tres"))
+	tree.root.add_child(visual)
+	var hair := _drape_of(visual, &"hair")
+	var worst := [0.0]
+	hair.modification_processed.connect(func() -> void:
+		for point in hair.weave.points.size():
+			if point % hair.weave.size:
+				worst[0] = maxf(worst[0], hair._under.way_out(hair.weave.points[point], point / hair.weave.size, 0.0).length()))
+	for title: StringName in [&"citation", &"footnote", &"appendix", &"dodge"]:
+		await _play(visual, title)
+	check(worst[0] < 0.03, "hair is %.2f m inside the mantle" % worst[0])
+	visual.free()
+
+
+func _drape_of(visual: SculptedVisual, title: StringName) -> SculptedDrape:
+	for drape: SculptedDrape in visual._skeleton.find_children("*", "SculptedDrape", true, false):
+		if drape._fabric.title == title:
+			return drape
+	return null
+
+
+func _play(visual: SculptedVisual, title: StringName) -> void:
+	visual.play_action(title, 1.0, [0.4])
+	for frame in 60:
+		await tree.process_frame
+	visual.stop_action()
 
 
 func test_feet_stay_planted_when_the_body_gives_way() -> void:
@@ -201,6 +337,12 @@ func _farthest(moves: SculptedMoves, a: JointPose, b: JointPose) -> float:
 	for joint: StringName in [JointTree.HEAD, &"hand_l", HAND, &"foot_l", &"foot_r"]:
 		result = maxf(result, moves.joints.place_of(a, joint).origin.distance_to(moves.joints.place_of(b, joint).origin))
 	return result
+
+
+## How far the book is from where it lies in the hand.
+func _from_hand(moves: SculptedMoves, pose: JointPose) -> float:
+	var hand := moves.joints.place_in_skeleton(pose, &"hand_l")
+	return (hand * moves.joints.offset_of(BOOK)).distance_to(moves.joints.place_in_skeleton(pose, BOOK).origin)
 
 
 func _sculpted() -> Array[ActorDefinition]:

@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world"]
 [ext_resource type="Script" path="res://src/audio/effects/plain_sounds.gd" id="plain"]
 [ext_resource type="Script" path="res://src/audio/effects/combat_sounds.gd" id="combat"]
+[ext_resource type="Script" path="res://src/audio/effects/burst_sounds.gd" id="bursts"]
 [ext_resource type="Script" path="res://src/audio/effects/movement_sounds.gd" id="movement"]
 [ext_resource type="Script" path="res://src/audio/effects/team_sounds.gd" id="team"]
 [ext_resource type="Script" path="res://src/audio/effects/menu_sounds.gd" id="menu"]
@@ -33,7 +34,7 @@
 [ext_resource type="Resource" path="res://data/sounds/press.tres" id="cue_press"]
 [ext_resource type="Resource" path="res://data/sounds/focus.tres" id="cue_focus"]
 
-[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "movement", "team_sounds", "menu_sounds", "wind", "reading")]
+[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "bursts", "movement", "team_sounds", "menu_sounds", "wind", "reading")]
 script = ExtResource("stage")
 mixer = NodePath("Mixer")
 watch = NodePath("Music/FightWatch")
@@ -41,6 +42,7 @@ score = NodePath("Music/ScoreLevel")
 decks = [NodePath("Music/Peace"), NodePath("Music/Fight")]
 fanfare = NodePath("Music/Fanfare")
 combat = NodePath("Effects/Combat")
+bursts = NodePath("Effects/Bursts")
 movement = NodePath("Effects/Movement")
 team_sounds = NodePath("Effects/Team")
 menu_sounds = NodePath("Effects/Menu")
@@ -91,6 +93,10 @@ script = ExtResource("plain")
 script = ExtResource("combat")
 world = NodePath("../World")
 sounds = ExtResource("combat_set")
+
+[node name="Bursts" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("bursts")
+world = NodePath("../World")
 
 [node name="Movement" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
 script = ExtResource("movement")

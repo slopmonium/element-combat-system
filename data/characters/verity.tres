@@ -145,19 +145,19 @@ knockback = 6.0
 [sub_resource type="Resource" id="Resource_inpyj"]
 script = ExtResource("3_es2p8")
 hit = SubResource("Resource_ullxw")
-time = 0.16
+time = 0.25
 
 [sub_resource type="Resource" id="Resource_7pj2f"]
 script = ExtResource("4_6y10o")
 id = &"parry"
 display_name = "Parry"
-animation = &"slash_right"
+animation = &"parry"
 duration = 0.75
 cancel_time = 0.5
 cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_inpyj")])
 lunge_distance = 4.5
-lunge_end = 0.14
-track_until = 0.16
+lunge_end = 0.2
+track_until = 0.25
 invulnerable_until = 0.7
 steadfast = true
 
@@ -209,19 +209,20 @@ knockback = 9.0
 [sub_resource type="Resource" id="Resource_50yhh"]
 script = ExtResource("3_es2p8")
 hit = SubResource("Resource_3sosd")
-time = 0.8
+time = 2.15
 
 [sub_resource type="Resource" id="Resource_ycn8b"]
 script = ExtResource("4_6y10o")
 id = &"verity_ultimate"
 display_name = "Verdict"
 description = "Leaps and brings the law down on everything around."
-animation = &"slam"
-duration = 1.7
-cancel_time = 1.4449999999999998
+animation = &"verdict"
+duration = 3.5
+cancel_time = 3.15
 cues = Array[ExtResource("1_dmvej")]([SubResource("Resource_50yhh")])
 energy_cost = 100.0
-invulnerable_until = 1.7
+track_until = 0.0
+invulnerable_until = 3.5
 steadfast = true
 
 [resource]

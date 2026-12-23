@@ -32,7 +32,7 @@ func _on_joined(combatant: Combatant) -> void:
 		return
 	if combatant.faction == Faction.Id.PLAYER:
 		actor.abilities.started.connect(func(use: AbilityUse) -> void:
-			if use.ability.energy_cost > 0.0:
+			if use.ability.energy_cost > 0.0 and not BurstCatalog.of(use.ability):
 				_flourish(combatant))
 		return
 	actor.abilities.parry_window_opened.connect(func() -> void: _glint(actor, GOLD))
@@ -41,7 +41,7 @@ func _on_joined(combatant: Combatant) -> void:
 			_glint(actor, DANGER))
 
 
-## Announces an ultimate.
+## Announces an ultimate that has no show of its own.
 func _flourish(combatant: Combatant) -> void:
 	var color := EmblemCatalog.color_of(combatant.emblem)
 	# Over the head, so that it does not hide what the character does.
@@ -59,8 +59,7 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 	var color := EmblemCatalog.color_of(attacker.emblem) if hit.marks else EmblemCatalog.NEUTRAL
 	color.a = 0.9 if attacker.faction == Faction.Id.PLAYER else 0.65
 	var centre := origin + forward * hit.forward_offset
-	var visual := ActorVisual.of(attacker.body)
-	var sweeps := visual.sweeps() if visual else [] as Array[Sweep]
+	var sweeps := _sweeps_of(attacker)
 	if hit.arc >= 360.0:
 		effects.ring(centre, hit.reach, color, 0.5, 0.34)
 	elif sweeps.is_empty():
@@ -68,6 +67,16 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 	var facing := Basis.looking_at(forward)
 	for sweep in sweeps:
 		_trace(origin + CHEST, facing, sweep, hit, color)
+
+
+## How the weapons travel right now. A staged ultimate may have better things to show.
+static func _sweeps_of(attacker: Combatant) -> Array[Sweep]:
+	var use := (attacker.body as Actor).abilities.current
+	var burst := BurstCatalog.of(use.ability) if use else null
+	var visual := ActorVisual.of(attacker.body)
+	if visual == null or (burst and not burst.traces_weapon):
+		return []
+	return visual.sweeps()
 
 
 ## The path of the weapon. A level cut covers what the hit covers, which is measured on the

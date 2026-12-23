@@ -1,7 +1,8 @@
 class_name ImpactFeel
 extends Node
 ## Gives blows weight: the world freezes for a few frames and the camera takes the hit too.
-## Only blows that the player deals or takes count.
+## Only blows that the player deals or takes count. A staged ultimate never stops time: the owner
+## wants its blow to go on longer instead.
 
 ## Real seconds the world stands still.
 const FREEZE_LIGHT := 0.045
@@ -32,7 +33,7 @@ func _on_joined(combatant: Combatant) -> void:
 	if actor == null or combatant.faction != Faction.Id.PLAYER:
 		return
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
-		if use.ability.energy_cost > 0.0:
+		if use.ability.energy_cost > 0.0 and not BurstCatalog.of(use.ability):
 			camera.punch(0.22))
 
 
@@ -46,7 +47,9 @@ func _on_dealt(report: HitReport) -> void:
 
 
 func _deal(report: HitReport) -> void:
-	if report.defeated:
+	if _is_staged(report.attacker):
+		_shake(report, 1.0, 1.2)
+	elif report.defeated:
 		_freeze(FREEZE_LAST)
 		_shake(report, 0.75, 1.0)
 		camera.punch(0.05)
@@ -56,6 +59,12 @@ func _deal(report: HitReport) -> void:
 	else:
 		_freeze(FREEZE_LIGHT)
 		_shake(report, 0.16, 0.35)
+
+
+## Whether a fighter is in the middle of an ultimate with a scene of its own.
+func _is_staged(fighter: Combatant) -> bool:
+	var actor := fighter.body as Actor
+	return actor != null and actor.abilities.current != null and BurstCatalog.of(actor.abilities.current.ability) != null
 
 
 func _take(report: HitReport) -> void:

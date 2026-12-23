@@ -1,7 +1,8 @@
 shader_type spatial;
 render_mode unshaded, cull_front, shadows_disabled;
 // An ink line in a dark shade of whatever it surrounds, about as wide at any distance. It is
-// finer around skin and hair.
+// finer around skin and hair. Lids and lips of a modelled face would get lines of their own, so
+// that says for each point how wide its line is: where UV.x is -1, as -UV.y.
 
 #include "res://assets/shaders/toon.gdshaderinc"
 
@@ -16,7 +17,8 @@ void vertex() {
 	ink = kind < 0.5 ? color * 0.6 : color * color * 0.35 + vec3(0.008, 0.004, 0.012);
 	float away = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	float fine = kind > 3.5 && kind < 4.5 ? 0.6 : (kind > 2.5 && kind < 3.5 ? 0.7 : 1.0);
-	VERTEX += NORMAL * clamp(width * away, 0.0016, 0.007) * fine;
+	float share = UV.x < -0.5 ? clamp(-UV.y, 0.0, 1.0) : 1.0;
+	VERTEX += NORMAL * clamp(width * away, 0.0016, 0.007) * fine * share;
 }
 
 void fragment() {

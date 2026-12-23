@@ -14,6 +14,8 @@ const HEART := Vector3(0, 0.23, 0)
 
 @export var model: PackedScene
 @export var cloth: Array[SwayFabric] = []
+## What is simulated as cloth instead of swinging, from the innermost layer outward.
+@export var drapes: Array[DrapeFabric] = []
 ## Whether the weapon looks the same after half a turn about its length, as one with two edges does.
 @export var even_weapon := false
 
@@ -24,6 +26,8 @@ var _bearing: SculptedBearing
 var _give: JointGive
 var _sway: SculptedSway
 var _look: FigureDefinition
+var _face: FaceShapes # null for a face that is drawn
+var _away: Array[int] = [] # joints that are not in their place now
 
 
 func configure(definition: ActorDefinition, tint: Color) -> void:
@@ -38,15 +42,39 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
 	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		shape.material_override = _material
+	_face = FaceShapes.found_in(_body)
 	_shown = _moves.find(SculptedMoves.READY).sample(0.0)
 	_pose_skeleton(_shown as JointPose)
 	add_child(_body)
 	_sway = SculptedSway.new(_skeleton, cloth, _look)
 	_skeleton.add_child(_sway)
+	_drape_over(_skeleton)
 
 
 func moves() -> SculptedMoves:
-	return SculptedMoves.of(model, cloth, even_weapon)
+	return SculptedMoves.of(model, _swinging(), even_weapon)
+
+
+func joint(title: StringName) -> Transform3D:
+	if not _moves.joints.names.has(title):
+		return super(title)
+	return global_transform * _body.transform * _moves.joints.place_of(_shown as JointPose, title)
+
+
+func _drape_over(skeleton: Skeleton3D) -> void:
+	var layers: Dictionary[StringName, SculptedDrape] = {}
+	for fabric in drapes:
+		layers[fabric.title] = SculptedDrape.new(skeleton, fabric, _look.bulk, layers.get(fabric.over))
+		skeleton.add_child(layers[fabric.title])
+
+
+## The titles of all whose joints move by themselves.
+func _swinging() -> PackedStringArray:
+	return PackedStringArray(cloth.map(_title_of) + drapes.map(_title_of))
+
+
+static func _title_of(fabric: Resource) -> StringName:
+	return fabric.get(&"title")
 
 
 func _find(animation: StringName) -> Clip:
@@ -62,6 +90,16 @@ func _show(pose: Pose, offset: Vector3, delta: float) -> void:
 	_pose_skeleton(_give.applied(pose as JointPose, _inertia))
 	_body.position = offset
 	_sway.advance(delta)
+	if _face:
+		_face.advance(delta, _expression(), _material.eyes_closed())
+
+
+func _expression() -> StringName:
+	if _defeated:
+		return FaceShapes.CALM
+	if _carriage.reeling:
+		return FaceShapes.SURPRISED
+	return FaceShapes.DETERMINED if _clip else FaceShapes.CALM
 
 
 func _sweeps_at(clip: Clip, beat: float) -> Array[Sweep]:
@@ -80,3 +118,9 @@ func _pose_skeleton(pose: JointPose) -> void:
 	_skeleton.set_bone_pose_position(joints.bones[joints.number_of(JointTree.HIPS)], pose.hips)
 	for joint in joints.bones.size():
 		_skeleton.set_bone_pose_rotation(joints.bones[joint], pose.turns[joint])
+	for joint in _away:
+		if not pose.away.has(joint):
+			_skeleton.set_bone_pose_position(joints.bones[joint], joints.offset_of(joints.names[joint]))
+	_away.assign(pose.away.keys())
+	for joint in _away:
+		_skeleton.set_bone_pose_position(joints.bones[joint], pose.away[joint])

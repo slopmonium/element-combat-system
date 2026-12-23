@@ -4,13 +4,18 @@ extends MeshInstance3D
 
 const COMET := preload("res://assets/shaders/effects/comet.gdshader")
 const LENGTH := 6.5
+## How long it is when it leaves the hand, compared to its full length.
+const SHORTEST := 0.12
 
 var _last_place: Vector3
+var _tail: float
+var _flown := 0.0
 
 
 func _init(projectile: Projectile) -> void:
 	var size := projectile.definition.size
-	mesh = _ribbon(size * 1.1, size * LENGTH)
+	_tail = size * LENGTH
+	mesh = _ribbon(size * 1.1, _tail)
 	var material := ShaderMaterial.new()
 	material.shader = COMET
 	material.set_shader_parameter(&"color", EmblemCatalog.color_of(projectile.owner_combatant.emblem))
@@ -21,13 +26,21 @@ func _init(projectile: Projectile) -> void:
 
 func _ready() -> void:
 	_last_place = global_position
+	_grow()
 
 
 func _process(_delta: float) -> void:
 	var moved := global_position - _last_place
 	if moved.length() > 0.01 and absf(moved.normalized().y) < 0.99:
 		look_at(global_position + moved)
+	_flown += moved.length()
+	_grow()
 	_last_place = global_position
+
+
+## The tail reaches back to where the shot came from, never through whoever sent it.
+func _grow() -> void:
+	scale = Vector3(1.0, 1.0, clampf(_flown / _tail, SHORTEST, 1.0))
 
 
 static func materials() -> Array[Material]:

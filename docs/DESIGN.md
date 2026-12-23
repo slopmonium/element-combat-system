@@ -125,6 +125,20 @@ The whole story and the solution are in [NOT_YET_SPOILERS.md](NOT_YET_SPOILERS.m
 - Hair, capes, coats and banners are simulated and share one breeze with the grass and the trees. Heavy blows and reactions push the air.
 - An ultimate's emblem appears over the head, so that it never hides the attack.
 
+## Bursts
+
+Verity's and Isolde's ultimates are staged as scenes of three and a half seconds. The others keep their emblem and one punch.
+
+- The fight goes on at full speed meanwhile, and whoever performs cannot be hurt until the end. A well-timed ultimate is therefore also a dodge.
+- Verity's Verdict holds court: she plants her sword, pillars of light rise around her foes, and after a look into her eyes she leaps and falls together with a sword as tall as a house. While the light burns she gathers herself in one long rise.
+- Isolde's Redaction strikes her foes from the record: the world turns to ink on paper, in which only she keeps her colours. She draws the quill from her hair and draws one stroke, bars cross out her foes in silence, and then she slams the book shut.
+- Time never stops in them, unlike for other heavy blows. Weight comes from pauses in the motion, and from an impact that lasts.
+- Each has a single hard cut. Otherwise the camera travels.
+- The view is the player's again as soon as they can act. They look the same way as before, and cannot turn the view during the scene, because they would not see what they do.
+- The interface fades out meanwhile. Only the numbers of the damage stay.
+- Who does not want the camera to leave turns off "Burst camera" in the display settings. The effects stay.
+- The one who performs does not turn after a target once it has begun, so that the blow lands where the scene shows it.
+
 ## Graphics
 
 - **Two renderers.** The browser can only run Compatibility, so SDFGI and the like exist only in the Windows and Linux builds, which use Forward+. Browser players see Ultra greyed out, with a link to the download.
@@ -151,12 +165,15 @@ The whole story and the solution are in [NOT_YET_SPOILERS.md](NOT_YET_SPOILERS.m
 
 ## Characters from Blender
 
-- **All characters move to Blender, one at a time.** Verity is first. The others stay built in code until it is their turn, and both kinds fight side by side.
-- **The Blender file is the source.** Scripts only start it. Moves were carried over from the code, with every blow at the same moment, and then polished.
+- **All characters move to Blender, one at a time.** Verity and Isolde are done. The others stay built in code until it is their turn, and both kinds fight side by side.
+- **The Blender file is the source.** Scripts only start it. Moves are carried over from the code to get a character running, and then every one gets key poses of its own.
 - **Joints in Blender, live in the game.** Capes, skirts and hair are not animated. They swing with the wind and the body, as before.
 - **Light on faces is drawn, not simulated.** Skin is lit in one clean shape, as in the games this one looks up to: no shadows from bangs or shoulders, and it falls from the side. This goes for all characters. Hair catches the light as one round shape instead of lock by lock, and ink lines are fine, more so around skin and hair.
 - **Verity keeps her darker skin.** Of three looks side by side, the owner took the middle one: a head a little smaller, a nose and lips that show from the side, smaller shoulder plates and lighter hair, but not its paler skin. Larger eyes and calmer metal were not chosen.
-- **Weight over speed for her skill.** Verity plants her sword with a hop and a plunge, leans on it, strains and stumbles back as it comes free. That takes 1.7 seconds, but one can walk, dodge or strike after 0.6.
+- **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
+- **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
+- **Modelled faces** instead of painted ones, for both.
+- **Weight over speed for Verity's skill.** She plants her sword with a hop and a plunge, leans on it, strains and stumbles back as it comes free. That takes 1.7 seconds, but one can walk, dodge or strike after 0.6.
 
 ## Decided for later
 

@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://src/actors/character_definition.gd" id="9_0g14o"]
 [ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="10_0txbf"]
 [ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="11_4qxbo"]
+[ext_resource type="PackedScene" path="res://scenes/figures/isolde.tscn" id="12_isold"]
 
 [sub_resource type="Resource" id="Resource_buawq"]
 script = ExtResource("2_r8s68")
@@ -41,7 +42,7 @@ time = 0.42
 script = ExtResource("5_en6cc")
 id = &"isolde_charged"
 display_name = "Revelation"
-animation = &"cast_big"
+animation = &"revelation"
 duration = 1.0
 cancel_time = 0.72
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_t15m5")])
@@ -50,8 +51,8 @@ steadfast = true
 
 [sub_resource type="Resource" id="Resource_kablj"]
 script = ExtResource("2_r8s68")
-damage = 0.75
-poise_damage = 8.0
+damage = 0.95
+poise_damage = 10.0
 reach = 0.0
 arc = 360.0
 knockback = 1.0
@@ -66,22 +67,22 @@ homing = 260.0
 [sub_resource type="Resource" id="Resource_cfwd8"]
 script = ExtResource("4_8p1qk")
 projectile = SubResource("Resource_cd1e6")
-time = 0.18
+time = 0.25
 
 [sub_resource type="Resource" id="Resource_r4fxa"]
 script = ExtResource("5_en6cc")
 id = &"isolde_1"
 display_name = "Citation"
-animation = &"cast"
-duration = 0.52
-cancel_time = 0.32
+animation = &"citation"
+duration = 0.7
+cancel_time = 0.44
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_cfwd8")])
-track_until = 0.18
+track_until = 0.25
 
 [sub_resource type="Resource" id="Resource_fo2o1"]
 script = ExtResource("2_r8s68")
-damage = 0.75
-poise_damage = 8.0
+damage = 0.95
+poise_damage = 10.0
 reach = 0.0
 arc = 360.0
 knockback = 1.0
@@ -96,22 +97,22 @@ homing = 260.0
 [sub_resource type="Resource" id="Resource_np7hf"]
 script = ExtResource("4_8p1qk")
 projectile = SubResource("Resource_qwrw8")
-time = 0.18
+time = 0.25
 
 [sub_resource type="Resource" id="Resource_e1a5p"]
 script = ExtResource("5_en6cc")
 id = &"isolde_2"
 display_name = "Footnote"
-animation = &"cast"
-duration = 0.52
-cancel_time = 0.32
+animation = &"footnote"
+duration = 0.7
+cancel_time = 0.44
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_np7hf")])
-track_until = 0.18
+track_until = 0.25
 
 [sub_resource type="Resource" id="Resource_divgf"]
 script = ExtResource("2_r8s68")
-damage = 0.6
-poise_damage = 9.0
+damage = 0.8
+poise_damage = 12.0
 reach = 0.0
 arc = 360.0
 
@@ -127,17 +128,17 @@ script = ExtResource("4_8p1qk")
 projectile = SubResource("Resource_s572g")
 count = 3
 spread = 16.0
-time = 0.34
+time = 0.43
 
 [sub_resource type="Resource" id="Resource_t1yru"]
 script = ExtResource("5_en6cc")
 id = &"isolde_3"
 display_name = "Appendix"
-animation = &"cast_big"
-duration = 0.85
-cancel_time = 0.56
+animation = &"appendix"
+duration = 1.05
+cancel_time = 0.72
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_3r5vp")])
-track_until = 0.32
+track_until = 0.41
 
 [sub_resource type="Resource" id="Resource_mscio"]
 script = ExtResource("7_ywttv")
@@ -174,7 +175,7 @@ time = 0.16
 script = ExtResource("5_en6cc")
 id = &"parry"
 display_name = "Parry"
-animation = &"cast"
+animation = &"book_parry"
 duration = 0.75
 cancel_time = 0.5
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_ojcdf")])
@@ -212,7 +213,7 @@ script = ExtResource("5_en6cc")
 id = &"isolde_skill"
 display_name = "Marginalia"
 description = "Pages orbit whoever is on the field for 12 seconds and mark foes with Veil."
-animation = &"cast_big"
+animation = &"marginalia"
 duration = 0.8
 cancel_time = 0.54
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_hc630")])
@@ -233,19 +234,20 @@ knockback = 4.0
 [sub_resource type="Resource" id="Resource_o0rtd"]
 script = ExtResource("8_mavrh")
 hit = SubResource("Resource_pd8ax")
-time = 0.75
+time = 2.3
 
 [sub_resource type="Resource" id="Resource_j6gxh"]
 script = ExtResource("5_en6cc")
 id = &"isolde_ultimate"
 display_name = "Redaction"
 description = "Strikes a whole passage of the battlefield out."
-animation = &"cast_big"
-duration = 1.6
-cancel_time = 1.36
+animation = &"redaction"
+duration = 3.5
+cancel_time = 3.15
 cues = Array[ExtResource("1_guj0h")]([SubResource("Resource_o0rtd")])
 energy_cost = 100.0
-invulnerable_until = 1.6
+track_until = 0.0
+invulnerable_until = 3.5
 steadfast = true
 
 [resource]
@@ -266,3 +268,4 @@ max_poise = 30.0
 power = 95.0
 move_speed = 5.3
 figure = SubResource("Resource_mscio")
+visual = ExtResource("12_isold")

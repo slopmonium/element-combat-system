@@ -9,6 +9,7 @@ const BLINK := 0.13
 
 var _until_blink := randf_range(0.5, 4.0)
 var _flash_left := 0.0
+var _shut := false
 
 
 func _init(look: FigureDefinition, tint: Color) -> void:
@@ -39,10 +40,16 @@ func light_up(sunlit: float) -> void:
 	set_shader_parameter(&"sunlit", sunlit)
 
 
+## For faces that are modelled instead of drawn.
+func eyes_closed() -> bool:
+	return _shut
+
+
 ## [param asleep] keeps the eyes shut.
 func advance(delta: float, asleep: bool) -> void:
 	_until_blink -= delta
-	set_shader_parameter(&"closed", 1.0 if asleep or _until_blink < BLINK else 0.0)
+	_shut = asleep or _until_blink < BLINK
+	set_shader_parameter(&"closed", float(_shut))
 	if _until_blink <= 0.0:
 		_until_blink = randf_range(1.6, 5.0)
 	if _flash_left > 0.0:

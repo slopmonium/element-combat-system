@@ -6,6 +6,7 @@ from kit.body.body import Body
 from kit.body.skin import HEAD, hanging
 from kit.body.weapon import Weapon
 from kit.character import Character
+from kit.face.look import FaceLook, FacePaint
 from kit.parts import armour, cloth, hair, hands, head, legs, weapons
 from kit.shapes.form import RIBBON, Form, ball, curve, sweep
 from kit.shapes.paint import palette, rgb
@@ -25,7 +26,7 @@ CROWN = [
 def pieces():
     outline = standard.trunk(BULK)
     return [
-        *head.head(), *head.neck(), *_hair(), *hands.gauntlets(BULK),
+        *head.neck(), *_hair(), *hands.gauntlets(BULK),
         *armour.breastplate(outline), *armour.gorget(), *armour.pauldrons(crest=True), *armour.sleeves(BULK), *armour.elbows(BULK), *armour.bracers(BULK),
         *legs.trousers(BULK), *legs.leg_plates(BULK), *legs.sabatons(BULK),
         *cloth.shirt(outline), *cloth.belt(BULK), *cloth.skirt(BULK, SKIRT), *cloth.tassets(BULK, SKIRT), *cloth.tabard(BULK, SKIRT, CROWN),
@@ -81,6 +82,7 @@ CHARACTER = Character(
     body=Body(bulk=BULK),
     palette=palette(skin=rgb("e8b594"), hair=rgb("5c4c74"), cloth=rgb("4c5690"), under=rgb("3a3a5c"), metal=rgb("e4e6f0"), trim=rgb("d9ac55"), **TINTED),
     pieces=pieces,
+    modelled_face=FaceLook(FacePaint(skin=rgb("e8b594"), eyes=rgb("c98a2e"))),
     sheets=[CAPE, SKIRT, RIBBONS],
     weapon=Weapon(near=0.20, reach=1.38, thick=0.03, edges=2),
     # The second slash of the combo starts where the first can be cut short.
