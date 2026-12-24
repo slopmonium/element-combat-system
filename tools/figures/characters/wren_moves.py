@@ -27,24 +27,25 @@ def still(pose):
     return {part: [(0, value)] for part, value in pose.items()}
 
 
-## A spring in every step. He carries the spear level at his side, as a runner carries a javelin.
-WALK = Gait(stride=1.42, stance=0.54, reach=0.37, width=0.050, height=0.898, bounce=0.020, sway=0.016, twist=8, turn=10, drop=3.0, bend=2.5,
-            hips_lean=0, lean=-2, head=1, nod=1.6, follow=0.25, lift=0.060, toes=18, push=64, kick=22, toe_out=5).keyed({
+## A spring in every step, and nothing held: both arms hang almost straight and swing from the shoulder, the free one
+## further, and the spear comes along low at his side. Bent elbows made him look tense, which he never is.
+WALK = Gait(stride=1.42, stance=0.54, reach=0.37, width=0.050, height=0.898, bounce=0.020, sway=0.016, twist=9, turn=13, drop=4.0, bend=3.0,
+            hips_lean=0, lean=0, head=1, nod=1.8, follow=0.25, lift=0.060, toes=18, push=64, kick=22, toe_out=5).keyed({
     "hold": [(0, 0)],
-    "hand": pendulum(32, behind=(0.315, 0.885, 0.105), low=(0.330, 0.850, -0.040), ahead=(0.310, 0.900, -0.190), late=1.5, begin=0.5),
+    "hand": pendulum(32, behind=(0.285, 0.805, 0.110), low=(0.295, 0.822, -0.030), ahead=(0.275, 0.815, -0.190), late=1.5, begin=0.5),
     "aim": pendulum(32, behind=(0.05, 0.05, -1.0), low=(0.05, 0.13, -0.99), ahead=(0.02, 0.22, -0.97), late=3.5, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))], "elbow_r": [(0, (0.45, 0.0, 0.90))],
-    "left": pendulum(32, behind=(-0.290, 0.880, 0.170), low=(-0.300, 0.845, -0.030), ahead=(-0.250, 0.910, -0.240), late=1.5),
+    "left": pendulum(32, behind=(-0.275, 0.820, 0.210), low=(-0.275, 0.818, -0.010), ahead=(-0.225, 0.835, -0.280), late=1.5),
     "left_aim": pendulum(32, behind=(0.10, -0.30, -0.95), low=(0.18, 0.02, -0.98), ahead=(0.28, 0.34, -0.90), late=3.5), "left_flat": [(0, (1.0, 0.1, 0.1))],
-    "elbow_l": [(0, (-0.30, 0.0, 0.95))], "left_curl": [(0, 0.5)],
+    "elbow_l": [(0, (-0.30, 0.0, 0.95))], "left_curl": [(0, 0.35)],
 })
 
 ## What he is made for: long, low leaps, the chest ahead of the feet and the arms close at his sides.
 RUN = Gait(stride=3.25, stance=0.245, reach=0.31, width=0.045, height=0.830, bounce=0.042, lowest=0.13, sway=0.014, forward=-0.03, twist=13, turn=12, drop=4, bend=3.0,
            hips_lean=-12, lean=-25, head=2, nod=3.0, follow=0.25, aside=0, lift=0.27, highest=0.36, toes=6, push=60, kick=38, toe_out=4).keyed({
     "hold": [(0, 0)],
-    "hand": pendulum(32, behind=(0.265, 0.935, 0.130), low=(0.275, 0.885, -0.060), ahead=(0.235, 0.970, -0.270), late=1.5, begin=0.5),
+    "hand": pendulum(32, behind=(0.270, 0.860, 0.130), low=(0.280, 0.815, -0.060), ahead=(0.245, 0.880, -0.270), late=1.5, begin=0.5),
     "aim": pendulum(32, behind=(0.06, -0.02, -1.0), low=(0.05, 0.08, -0.99), ahead=(0.02, 0.18, -0.98), late=3.5, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))], "elbow_r": [(0, (0.22, 0.10, 0.97))],
-    "left": pendulum(32, behind=(-0.285, 0.965, 0.230), low=(-0.290, 0.880, -0.020), ahead=(-0.165, 1.090, -0.370), late=1.5),
+    "left": pendulum(32, behind=(-0.290, 0.900, 0.250), low=(-0.290, 0.815, -0.030), ahead=(-0.185, 0.985, -0.390), late=1.5),
     "left_aim": pendulum(32, behind=(-0.10, -0.55, -0.83), low=(0.15, -0.05, -0.98), ahead=(0.35, 0.65, -0.68), late=3.5), "left_flat": [(0, (1.0, 0.1, 0.1))],
     "elbow_l": [(0, (-0.20, 0.10, 0.97))], "left_curl": [(0, 0.40)],
 })
