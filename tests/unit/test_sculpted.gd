@@ -31,11 +31,12 @@ func test_blows_land_when_the_ability_says() -> void:
 			check_near(clip.progress(cues[0], cues, ability.duration), clip.beats[0], "%s: on the beat" % ability.id)
 
 
+## Rusk keeps a run on all fours that nothing plays yet.
 func test_steps_cover_ground_and_everything_else_does_not() -> void:
 	for definition in _sculpted():
 		var moves := _moves_of(definition)
 		for title in moves.titles():
-			check((moves.find(title).stride > 0.0) == (title in [&"walk", &"run"]), "%s of %s" % [title, definition.id])
+			check((moves.find(title).stride > 0.0) == (title in [&"walk", &"run", &"run_on_all_fours"]), "%s of %s" % [title, definition.id])
 
 
 func test_rounds_end_where_they_begin() -> void:
