@@ -79,6 +79,12 @@ func burn(_heat: float) -> void:
 	pass
 
 
+## Loose clothes stream up as in a fall, as far as [param freed] says, and a cape that can opens
+## like wings, as far as [param opened] says. Both from 0, as usual, to 1.
+func ride_wind(_opened: float, _freed: float) -> void:
+	pass
+
+
 ## A face for a scene to ask for, as [FaceShapes] knows them. Empty gives the face back.
 func pull_face(_expression: StringName) -> void:
 	pass

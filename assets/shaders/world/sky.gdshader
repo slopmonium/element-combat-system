@@ -3,6 +3,8 @@ shader_type sky;
 
 global uniform vec4 regime_color : source_color;
 global uniform float regime_strength;
+// How far from overhead clouds have been swept away, and from 0 to 1 how much of that shows. See SkySweep.
+global uniform vec2 sky_sweep;
 
 uniform vec4 zenith : source_color = vec4(0.23, 0.36, 0.66, 1.0);
 uniform vec4 middle : source_color = vec4(0.56, 0.63, 0.83, 1.0);
@@ -24,6 +26,10 @@ void sky() {
 	vec2 plane = direction.xz / max(height + 0.12, 0.12);
 	float streaks = texture(noise, plane * vec2(0.05, 0.16)).r * 0.65 + texture(noise, plane * vec2(0.13, 0.42)).a * 0.35;
 	streaks = smoothstep(0.52, 0.78, streaks) * smoothstep(0.06, 0.3, height) * smoothstep(1.0, 0.45, height);
+	float from_middle = length(plane);
+	float rim = smoothstep(1.6, 0.0, abs(from_middle - sky_sweep.x)) * smoothstep(0.06, 0.25, height);
+	float swept = max(streaks * smoothstep(-1.2, 0.0, from_middle - sky_sweep.x), rim * 0.8);
+	streaks = mix(streaks, swept, sky_sweep.y);
 	color = mix(color, mix(vec3(1.0, 0.93, 0.88), sunlight.rgb, toward), streaks * 0.5);
 
 	color += sunlight.rgb * (pow(toward, 6.0) * 0.16 + pow(toward, 60.0) * 0.32);
