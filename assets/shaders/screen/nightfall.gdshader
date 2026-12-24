@@ -1,5 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded;
+#include "line_of_sight.gdshaderinc"
 // Turns the picture into night with one lantern in it. Every point of the picture is seen
 // along a line from the lens: where that meets the ground says how much light falls there, and
 // how close it passes the lantern says how much of its glow hangs in the air before it.
@@ -9,15 +10,9 @@ uniform sampler2D noise : repeat_enable, filter_linear;
 // The figure that holds the lantern, wherever this is not clear.
 uniform sampler2D kept : hint_default_transparent, repeat_disable, filter_linear;
 
-uniform vec3 eye;
-uniform vec3 rightward = vec3(1.0, 0.0, 0.0);
-uniform vec3 upward = vec3(0.0, 1.0, 0.0);
-uniform vec3 onward = vec3(0.0, 0.0, -1.0);
-
 uniform vec3 lantern;
-// How far its light reaches, in metres, and the height of the ground.
+// How far its light reaches, in metres.
 uniform float glow = 1.0;
-uniform float ground = 0.0;
 // From 0 to 1: how dark it is.
 uniform float dark = 0.0;
 // Where the wave of light began, and how many metres it has come. It leaves the day behind it.
@@ -26,7 +21,6 @@ uniform float wave = 0.0;
 uniform vec4 night : source_color = vec4(0.13, 0.17, 0.42, 1.0);
 uniform vec4 warmth : source_color = vec4(1.0, 0.66, 0.30, 1.0);
 
-const float FAR = 60.0;
 // Waves that follow the first, metres between them, and how strong each is against the last.
 const int WAVES = 3;
 const float BETWEEN = 5.2;
@@ -34,11 +28,8 @@ const float WEAKER = 0.62;
 
 void fragment() {
 	vec3 seen = texture(picture, SCREEN_UV).rgb;
-	vec2 at = vec2(SCREEN_UV.x, 1.0 - SCREEN_UV.y) * 2.0 - 1.0;
-	vec3 way = normalize(onward + rightward * at.x + upward * at.y);
-
-	float down = way.y < -0.002 && eye.y > ground ? (ground - eye.y) / way.y : FAR;
-	vec3 floor_spot = eye + way * min(down, FAR);
+	vec3 way = way_through(SCREEN_UV);
+	vec3 floor_spot = ground_along(way);
 	float lit_floor = glow / (glow + 0.9 * distance(floor_spot, lantern) * distance(floor_spot, lantern));
 	float passing = max(dot(lantern - eye, way), 0.0);
 	float beside = distance(eye + way * passing, lantern);

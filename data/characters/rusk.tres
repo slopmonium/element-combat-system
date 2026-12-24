@@ -242,14 +242,15 @@ damage = 1.1
 marks = true
 poise_damage = 12.0
 energy = 0.0
-reach = 4.2
+reach = 4.4
+forward_offset = 1.5
 arc = 360.0
 knockback = 0.0
 
 [sub_resource type="Resource" id="Resource_4n6n7"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_wu4ok")
-time = 0.35
+time = 1.6
 
 [sub_resource type="Resource" id="Resource_5n0a1"]
 script = ExtResource("2_pxx4w")
@@ -257,14 +258,15 @@ damage = 1.1
 marks = true
 poise_damage = 12.0
 energy = 0.0
-reach = 4.2
+reach = 4.4
+forward_offset = 1.5
 arc = 360.0
 knockback = 0.0
 
 [sub_resource type="Resource" id="Resource_hpknw"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_5n0a1")
-time = 0.55
+time = 1.9
 
 [sub_resource type="Resource" id="Resource_xhw7m"]
 script = ExtResource("2_pxx4w")
@@ -272,14 +274,15 @@ damage = 1.1
 marks = true
 poise_damage = 12.0
 energy = 0.0
-reach = 4.2
+reach = 4.4
+forward_offset = 1.5
 arc = 360.0
 knockback = 0.0
 
 [sub_resource type="Resource" id="Resource_v5akp"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_xhw7m")
-time = 0.75
+time = 2.2
 
 [sub_resource type="Resource" id="Resource_pavuy"]
 script = ExtResource("2_pxx4w")
@@ -289,30 +292,36 @@ poise_damage = 80.0
 energy = 0.0
 heavy = true
 reach = 4.8
+forward_offset = 0.8
 arc = 360.0
 knockback = 8.0
 
 [sub_resource type="Resource" id="Resource_vtard"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_pavuy")
-time = 1.05
+time = 2.667
 
 [sub_resource type="Resource" id="Resource_0fqib"]
 script = ExtResource("8_drw6l")
 status = ExtResource("9_rdcfy")
-time = 1.05
+time = 2.667
 
 [sub_resource type="Resource" id="Resource_6pf80"]
 script = ExtResource("4_j6u67")
 id = &"rusk_ultimate"
 display_name = "Feeding Time"
-description = "A flurry of claws, then Rusk attacks faster for a while."
+description = "Rusk howls, and a pack of shadows leaps out of her pelt and hunts with her. Then she attacks faster for a while."
 animation = &"feeding_time"
-duration = 1.77
-cancel_time = 1.42
+duration = 3.8
+cancel_time = 3.5
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_4n6n7"), SubResource("Resource_hpknw"), SubResource("Resource_v5akp"), SubResource("Resource_vtard"), SubResource("Resource_0fqib")])
 energy_cost = 100.0
-invulnerable_until = 1.6
+lunge_distance = 2.6
+lunge_start = 1.3
+lunge_end = 2.633
+lunge_stops_at_target = false
+track_until = 0.0
+invulnerable_until = 3.8
 steadfast = true
 
 [resource]

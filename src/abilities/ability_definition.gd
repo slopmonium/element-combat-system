@@ -35,5 +35,10 @@ extends Resource
 @export var parry_until := 0.0
 
 
+## How many metres of its lunge are behind the user at a moment, if nothing stops it.
+func lunged_by(seconds: float) -> float:
+	return lunge_distance * clampf(inverse_lerp(lunge_start, lunge_end, seconds), 0.0, 1.0)
+
+
 func can_be_parried() -> bool:
 	return parry_until > parry_from

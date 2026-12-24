@@ -38,6 +38,8 @@ SOURCES = {
     'gongs': ART + '100-CC0-SFX_0.zip',
     'magic': ART + '8_rpg_battle_magic_sfx_free_samples.zip',
     'buffs': ART + '8_rpg_heals_buffs_sfx_samples.zip',
+    'creatures': ART + '80-CC0-creature-SFX_0.zip',
+    'dog': ART + 'dog_0.7z',
     'moves': ART + 'player_movement_samples.zip',
     'interface': ART + 'kenney_interfaceSounds.zip',
     'things': ART + 'RPGsounds_Kenney.zip',
@@ -120,6 +122,13 @@ EFFECTS = {
     'veil': [[layer('buffs', '39_Absorb', length=1.6)]],
     'ultimate': [[layer('magic', '45_Charge', length=1.3), layer('gongs', 'gong_02', -8, 0.75)]],
     'rally': [[layer('buffs', '16_Atk_buff', length=1.5, speed=0.8)]],
+    # Rusk's pack
+    'howl': [[layer('creatures', 'howl', speed=0.46), layer('creatures', 'howl', -7, 0.58, 0.32), layer('creatures', 'howl', -10, 0.52, 0.55)]],
+    'snarl': [
+        [layer('dog', 'dog-snarl', speed=0.8), layer('swishes', 'swish-7', -6, 0.5)],
+        [layer('dog', 'dog-growl', speed=0.85), layer('swishes', 'swish-8', -6, 0.5)],
+        [layer('dog', 'dog-grumble', speed=0.9), layer('creatures', 'barking_01', -5, 0.6, 0.1), layer('swishes', 'swish-1', -6, 0.5)],
+    ],
     # Bodies moving
     'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),
     'jump': [[layer('moves', '30_Jump'), layer('rpg', 'cloth.', -8)]],

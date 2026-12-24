@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/visuals/bursts/feeding_time_show.gd" id="show"]
+
+[node name="FeedingTime" type="Node3D"]
+script = ExtResource("show")
+length = 3.75

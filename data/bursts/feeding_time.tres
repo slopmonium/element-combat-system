@@ -1,0 +1,167 @@
+[gd_resource type="Resource" script_class="BurstDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/visuals/bursts/burst_definition.gd" id="burst"]
+[ext_resource type="Script" path="res://src/camera/camera_scene.gd" id="scene"]
+[ext_resource type="Script" path="res://src/camera/camera_shot.gd" id="shot"]
+[ext_resource type="Script" path="res://src/camera/camera_jolt.gd" id="jolt"]
+[ext_resource type="PackedScene" path="res://scenes/bursts/feeding_time.tscn" id="show"]
+
+[sub_resource type="Resource" id="drop"]
+script = ExtResource("shot")
+resource_name = "drop"
+from = 0.0
+until = 0.55
+eye_start = Vector3(2, 0.1, -2.7)
+eye_end = Vector3(0.8, -0.1, -1.4)
+target_start = Vector3(0, -0.2, 0.1)
+target_end = Vector3(0, -0.03, 0)
+width_start = 48.0
+width_end = 38.0
+eye_anchor = &"head"
+target_anchor = &"head"
+pace = -1.6
+sway = 0.3
+alone = true
+
+[sub_resource type="Resource" id="howl"]
+script = ExtResource("shot")
+resource_name = "howl"
+from = 0.55
+until = 1.12
+eye_start = Vector3(0.8, -0.1, -1.4)
+eye_end = Vector3(1.15, -0.5, -1.75)
+target_start = Vector3(0, -0.03, 0)
+target_end = Vector3(0, -0.02, 0.05)
+width_start = 38.0
+width_end = 44.0
+eye_anchor = &"head"
+target_anchor = &"head"
+pace = 0.8
+sway = 0.4
+alone = true
+
+[sub_resource type="Resource" id="pack"]
+script = ExtResource("shot")
+resource_name = "pack"
+from = 1.12
+until = 1.5
+eye_start = Vector3(1.2, 0.45, 1)
+eye_end = Vector3(1.7, 0.5, -0.7)
+target_start = Vector3(0, 0.95, 2.8)
+target_end = Vector3(0.1, 0.65, 2)
+width_start = 46.0
+width_end = 58.0
+blend = 0.14
+pace = 0.8
+sway = 0.4
+alone = true
+
+[sub_resource type="Resource" id="hunt"]
+script = ExtResource("shot")
+resource_name = "hunt"
+from = 1.5
+until = 2.3
+eye_start = Vector3(3.5, 0.55, 1)
+eye_end = Vector3(3.3, 0.65, -0.1)
+target_start = Vector3(0, 0.55, 2.1)
+target_end = Vector3(0, 0.75, 0.2)
+width_start = 52.0
+width_end = 54.0
+blend = 0.26
+alone = true
+
+[sub_resource type="Resource" id="leap"]
+script = ExtResource("shot")
+resource_name = "leap"
+from = 2.3
+until = 2.667
+eye_start = Vector3(2.9, 0.5, 2.3)
+eye_end = Vector3(2.7, 0.5, 2.5)
+target_start = Vector3(0.1, 0.9, -0.4)
+target_end = Vector3(0.1, 1.15, -1.2)
+width_start = 56.0
+width_end = 62.0
+blend = 0.24
+roll_start = -2.0
+roll_end = -5.0
+alone = true
+
+[sub_resource type="Resource" id="feast"]
+script = ExtResource("shot")
+resource_name = "feast"
+from = 2.667
+until = 3.12
+eye_start = Vector3(2.7, 0.5, 2.5)
+eye_end = Vector3(3.3, 1.35, 3.1)
+target_start = Vector3(0.1, 1, -1.2)
+target_end = Vector3(0.1, 0.95, -1.2)
+width_start = 62.0
+width_end = 64.0
+blend = 0.06
+pace = 0.8
+roll_start = -4.0
+roll_end = -1.5
+alone = true
+
+[sub_resource type="Resource" id="homeward"]
+script = ExtResource("shot")
+resource_name = "homeward"
+from = 3.12
+until = 3.5
+eye_start = Vector3(3.3, 1.35, 3.1)
+eye_end = Vector3(1.2, 1.9, 3.6)
+target_start = Vector3(0.1, 0.95, -1.2)
+target_end = Vector3(0, 1.5, -1.5)
+width_start = 64.0
+width_end = 60.0
+pace = -1.6
+roll_start = -1.5
+alone = true
+
+[sub_resource type="Resource" id="jolt_1"]
+script = ExtResource("jolt")
+time = 0.22
+rumble = 0.25
+shove = Vector3(0, -0.4, 0)
+
+[sub_resource type="Resource" id="jolt_2"]
+script = ExtResource("jolt")
+time = 0.72
+rumble = 0.3
+
+[sub_resource type="Resource" id="jolt_3"]
+script = ExtResource("jolt")
+time = 1.6
+rumble = 0.6
+shove = Vector3(0.3, 0, 0)
+
+[sub_resource type="Resource" id="jolt_4"]
+script = ExtResource("jolt")
+time = 1.9
+rumble = 0.7
+shove = Vector3(-0.3, 0, 0)
+
+[sub_resource type="Resource" id="jolt_5"]
+script = ExtResource("jolt")
+time = 2.2
+rumble = 0.8
+shove = Vector3(0.3, 0, 0)
+
+[sub_resource type="Resource" id="jolt_6"]
+script = ExtResource("jolt")
+time = 2.667
+rumble = 1.7
+shove = Vector3(0, -1.6, 0.5)
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("scene")
+shots = Array[ExtResource("shot")]([SubResource("drop"), SubResource("howl"), SubResource("pack"), SubResource("hunt"), SubResource("leap"), SubResource("feast"), SubResource("homeward")])
+jolts = Array[ExtResource("jolt")]([SubResource("jolt_1"), SubResource("jolt_2"), SubResource("jolt_3"), SubResource("jolt_4"), SubResource("jolt_5"), SubResource("jolt_6")])
+hand_back = 0.45
+
+[resource]
+script = ExtResource("burst")
+ability = &"rusk_ultimate"
+camera = SubResource("camera")
+show = ExtResource("show")
+traces_weapon = true
