@@ -29,7 +29,7 @@ def _pieces():
     outline = standard.trunk(BULK)
     surface, pattern = robes.bodice(outline, "navy", out=0.006)
     return [
-        wren.windswept(), *goggles.goggles(0.204, 0.150, 19.0, 0.050, 0.029), *figure.body(BULK, _worn, ("fist", "fist"), ease=legs.loose()),
+        wren.windswept(), *goggles.goggles(0.204, 0.150, 19.0, 0.036, 0.029), *figure.body(BULK, _worn, ("fist", "fist"), ease=legs.loose()),
         *robes.worn(BULK, surface, pattern), *jackets.cropped(outline, BULK), *cloth.belt(BULK * 1.02),
         *wings.wings(BULK, CAPE), *scarves.streaming(SCARF), *hands.cuffs(BULK, "hide"),
         *legs.boots(BULK, 0.25, stuff="hide", cuff="trim"), *legs.boot_straps(BULK, heights=(-0.21, -0.30)), *wren.spear(RIBBON),

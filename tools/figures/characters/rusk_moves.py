@@ -62,10 +62,10 @@ def still(pose):
     return {part: [(0, value)] for part, value in pose.items()}
 
 
-def swung(side, behind, low, ahead):
+def swung(side, behind, low, ahead, late=2.5):
     """An arm that hangs and swings with her steps, claws down."""
-    place = pendulum(32, behind=behind, low=low, ahead=ahead, late=2.5, begin=0.5 if side > 0 else 0.0)
-    points = dict(pendulum(32, behind=(-0.05 * side, -0.85, 0.35), low=(-0.05 * side, -1.0, -0.05), ahead=(-0.10 * side, -0.80, -0.60), late=5.0, begin=0.5 if side > 0 else 0.0))
+    place = pendulum(32, behind=behind, low=low, ahead=ahead, late=late, begin=0.5 if side > 0 else 0.0)
+    points = dict(pendulum(32, behind=(-0.05 * side, -0.85, 0.35), low=(-0.05 * side, -1.0, -0.05), ahead=(-0.10 * side, -0.80, -0.60), late=late * 2, begin=0.5 if side > 0 else 0.0))
     return [(frame, at, points[frame], (0.85 * side, 0.0, -0.45)) for frame, at in place]
 
 
@@ -75,6 +75,15 @@ WALK = Gait(stride=1.58, stance=0.56, reach=0.40, width=0.040, height=0.930, bou
     "hold": [(0, 0)],
     **right(*swung(1, (0.290, 0.810, 0.060), (0.300, 0.770, -0.170), (0.265, 0.840, -0.400))), "elbow_r": [(0, (0.45, 0.0, 0.90))], "curl": [(0, 0.2)],
     **left(*swung(-1, (-0.290, 0.810, 0.060), (-0.300, 0.770, -0.170), (-0.265, 0.840, -0.400))), "elbow_l": [(0, (-0.45, 0.0, 0.90))], "left_curl": [(0, 0.2)],
+})
+
+## She runs like something that has seen its meal: long low bounds on two legs, the back nearly level, the
+## head up, and claws that swing ahead of her as if to catch the ground.
+RUN = Gait(stride=3.30, stance=0.25, reach=0.33, width=0.050, height=0.850, bounce=0.040, lowest=0.13, sway=0.018, forward=0.02, twist=14, turn=14, drop=5, bend=4.0,
+           hips_lean=-20, lean=-42, head=6, nod=3.5, follow=0.2, lift=0.27, highest=0.36, toes=6, push=60, kick=38, toe_out=4).keyed({
+    "hold": [(0, 0)],
+    **right(*swung(1, (0.330, 0.900, 0.100), (0.310, 0.780, -0.260), (0.210, 0.980, -0.680), 1.5)), "elbow_r": [(0, (0.35, 0.25, 0.90))], "curl": [(0, 0.25)],
+    **left(*swung(-1, (-0.330, 0.900, 0.100), (-0.310, 0.780, -0.260), (-0.210, 0.980, -0.680), 1.5)), "elbow_l": [(0, (-0.35, 0.25, 0.90))], "left_curl": [(0, 0.25)],
 })
 
 SPEED = 3.30 / 32 ## metres in a frame of her run
@@ -106,7 +115,9 @@ def hind(side, late):
 
 
 ## On all fours, in bounds: the hands strike, the back rounds and the feet come through between them.
-RUN = Keyed(32, loop=True, stride=3.30, main=list(range(0, 33, 4)), keys={
+## Kept for later, nothing plays it: the owner loves it, but it did not go together with her walk. She fell onto her
+## hands within a tenth of a second, and half knelt at the paces in between. It needs moves that lead into and out of it.
+RUN_ON_ALL_FOURS = Keyed(32, loop=True, stride=3.30, main=list(range(0, 33, 4)), keys={
     "hips": [(0, (0.0, 0.710, 0.0)), (6, (0.0, 0.735, -0.02)), (13, (0.0, 0.715, 0.0)), (17, (0.0, 0.700, 0.02)), (24, (0.0, 0.790, 0.0))],
     "pelvis": [(0, (-72, -3, 0)), (6, (-62, 0, 0)), (13, (-50, 3, 0)), (20, (-62, 2, 0)), (26, (-74, -2, 0))],
     "chest": [(0, (-94, -5, 0)), (5, (-98, 0, 0)), (12, (-84, 5, 0)), (19, (-62, 3, 0)), (25, (-68, -3, 0))],
@@ -358,6 +369,6 @@ FEEDING_TIME = Keyed(106, blows=[21, 33, 45, 63], keys={
 })
 
 MOVES = {
-    "ready": [READY, breathing(300)], "walk": WALK, "run": RUN, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,
+    "ready": [READY, breathing(300)], "walk": WALK, "run": RUN, "run_on_all_fours": RUN_ON_ALL_FOURS, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,
     "scratch": SCRATCH, "tear": TEAR, "worry": WORRY, "gut": GUT, "circle_the_prey": CIRCLE, "pounce": POUNCE, "claw_parry": PARRY, "feeding_time": FEEDING_TIME,
 }

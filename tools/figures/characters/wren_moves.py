@@ -38,15 +38,15 @@ WALK = Gait(stride=1.42, stance=0.54, reach=0.37, width=0.050, height=0.898, bou
     "elbow_l": [(0, (-0.30, 0.0, 0.95))], "left_curl": [(0, 0.5)],
 })
 
-## What he is made for: long, low leaps, the chest ahead of the feet and the free arm in the wind.
+## What he is made for: long, low leaps, the chest ahead of the feet and the arms close at his sides.
 RUN = Gait(stride=3.25, stance=0.245, reach=0.31, width=0.045, height=0.830, bounce=0.042, lowest=0.13, sway=0.014, forward=-0.03, twist=13, turn=12, drop=4, bend=3.0,
            hips_lean=-12, lean=-25, head=2, nod=3.0, follow=0.25, aside=0, lift=0.27, highest=0.36, toes=6, push=60, kick=38, toe_out=4).keyed({
     "hold": [(0, 0)],
-    "hand": pendulum(32, behind=(0.350, 0.940, 0.130), low=(0.350, 0.900, -0.060), ahead=(0.325, 0.980, -0.260), late=1.5, begin=0.5),
-    "aim": pendulum(32, behind=(0.06, -0.02, -1.0), low=(0.05, 0.08, -0.99), ahead=(0.02, 0.18, -0.98), late=3.5, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))], "elbow_r": [(0, (0.55, 0.15, 0.82))],
-    "left": pendulum(32, behind=(-0.400, 0.985, 0.260), low=(-0.370, 0.900, -0.020), ahead=(-0.245, 1.080, -0.380), late=1.5),
+    "hand": pendulum(32, behind=(0.265, 0.935, 0.130), low=(0.275, 0.885, -0.060), ahead=(0.235, 0.970, -0.270), late=1.5, begin=0.5),
+    "aim": pendulum(32, behind=(0.06, -0.02, -1.0), low=(0.05, 0.08, -0.99), ahead=(0.02, 0.18, -0.98), late=3.5, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))], "elbow_r": [(0, (0.22, 0.10, 0.97))],
+    "left": pendulum(32, behind=(-0.285, 0.965, 0.230), low=(-0.290, 0.880, -0.020), ahead=(-0.165, 1.090, -0.370), late=1.5),
     "left_aim": pendulum(32, behind=(-0.10, -0.55, -0.83), low=(0.15, -0.05, -0.98), ahead=(0.35, 0.65, -0.68), late=3.5), "left_flat": [(0, (1.0, 0.1, 0.1))],
-    "elbow_l": [(0, (-0.55, 0.20, 0.80))], "left_curl": [(0, 0.25)],
+    "elbow_l": [(0, (-0.20, 0.10, 0.97))], "left_curl": [(0, 0.40)],
 })
 
 ## Where the first three blows of the combo end. The next one begins there, when one is cut short.

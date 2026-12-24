@@ -23,6 +23,10 @@ def colours(**more):
 
 HAIRLINE = [(0, 0.172), (25, 0.170), (45, 0.158), (58, 0.134), (66, 0.108), (74, 0.082), (84, 0.092), (97, 0.108), (112, 0.090), (126, 0.056), (145, 0.040), (180, 0.034)]
 
+## How much of their distance locks keep, and from which height on they rise less as well. With all of it the hair
+## looked like a cap that floats, and the owner wanted it closer to the head.
+CLOSE, TOP = 0.55, 0.212
+
 ## The wind comes from his right: everything in front sweeps over to his left and lifts at the tip.
 FRINGE = [ # degrees, height and distance from the head from the root to the tip, then width and shade
     ([(34, 0.206, 0.010), (20, 0.188, 0.030), (-2, 0.158, 0.032), (-24, 0.136, 0.030), (-38, 0.140, 0.046)], 0.0270, 1.02),
@@ -46,6 +50,11 @@ CROWN = [
 ]
 
 
+def _lock(places, *rest, **more):
+    """A lock of his, pressed closer to the head than its places say."""
+    return hair.lock([(degrees, TOP + (high - TOP) * CLOSE if high > TOP else high, off * CLOSE) for degrees, high, off in places], *rest, **more)
+
+
 def windswept():
     """Short, in tufts that all lean the way the wind blows them."""
     form = hair.short(HAIRLINE)
@@ -61,15 +70,15 @@ def windswept():
             way = 1 if degrees > 0 else -1
             lean = way * 24 * np.interp(turned, [50, 120, 180], [1.0, 0.6, 0.0]) - 20 + chance.uniform(-12, 12) # to the back, and with the wind
             lift, root, long = chance.uniform(0.6, 1.5), high + chance.uniform(-0.012, 0.012), fall * chance.uniform(0.85, 1.2)
-            form.merge(hair.lock([(degrees, root, 0.004), (degrees + lean * 0.3, root - long * 0.26, off * 0.75), (degrees + lean * 0.8, root - long * 0.68, off * 0.95), (degrees + lean * 1.5, root - long * (1.08 - 0.16 * lift), off * 1.35 * lift)],
+            form.merge(_lock([(degrees, root, 0.004), (degrees + lean * 0.3, root - long * 0.26, off * 0.75), (degrees + lean * 0.8, root - long * 0.68, off * 0.95), (degrees + lean * 1.5, root - long * (1.08 - 0.16 * lift), off * 1.35 * lift)],
                                  width * chance.uniform(0.8, 1.15), shade=chance.uniform(0.92, 1.07), steps=9, sharp=0.85, full=0.30))
     for places, width, shade in CROWN:
-        form.merge(hair.lock(places, width, shade=shade, steps=10, sharp=0.85, full=0.40, depth=0.36))
+        form.merge(_lock(places, width, shade=shade, steps=10, sharp=0.85, full=0.40, depth=0.36))
     for places, width, shade in FRINGE:
-        form.merge(hair.lock(places, width, shade=shade, steps=10, sharp=0.55, full=0.38, depth=0.36))
+        form.merge(_lock(places, width, shade=shade, steps=10, sharp=0.55, full=0.38, depth=0.36))
     for side in (-1, 1): # in front of the ears
         for places, width, shade in (([(66, 0.176, 0.006), (75, 0.140, 0.018), (77, 0.098, 0.014), (72, 0.062, 0.016)], 0.0165, 1.02), ([(80, 0.170, 0.006), (90, 0.134, 0.020), (96, 0.102, 0.018), (104, 0.078, 0.030)], 0.0190, 0.96)):
-            form.merge(hair.lock([(degrees * side, *rest) for degrees, *rest in places], width, shade=shade, steps=9, sharp=0.6))
+            form.merge(_lock([(degrees * side, *rest) for degrees, *rest in places], width, shade=shade, steps=9, sharp=0.6))
     return Piece(head.placed(form), "head", HEAD, rounded=lambda points: hair.as_one(head.unplaced(points)))
 
 
