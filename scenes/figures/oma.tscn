@@ -31,8 +31,8 @@ lies_on = Array[StringName]([&"chest"])
 [sub_resource type="Resource" id="cape"]
 script = ExtResource("4_sway")
 title = &"cape"
-stiffness = 0.35
-drag = 0.22
+stiffness = 0.6
+drag = 0.32
 gravity = 1.6
 thickness = 0.012
 blocked_by = Array[StringName]([&"shoulders", &"back", &"seat", &"thigh_l", &"thigh_r"])
