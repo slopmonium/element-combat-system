@@ -22,8 +22,10 @@ def colours(**more):
 
 
 HAIRLINE = [(0, 0.166), (25, 0.164), (45, 0.152), (58, 0.130), (66, 0.105), (74, 0.075), (84, 0.090), (97, 0.112), (112, 0.095), (126, 0.055), (145, 0.036), (180, 0.026)]
-NAPE = (0.0, 0.122, 0.116)
-BRAID = tresses.sheet(0.72, columns=(180.0,), rows=5) ## one chain: two would cross, and turn it inside out
+GATHERED = (0.0, 0.122, 0.116) ## where her hair is combed to, below the wreath
+## The braid's way from the nape over the hood and down her back, in heads' measures.
+DOWN_HER_BACK = [(0, 0.062, 0.098), (0, 0.005, 0.134), (0, -0.070, 0.188), (0, -0.170, 0.222), (0, -0.280, 0.228), (0, -0.390, 0.222), (0, -0.490, 0.212)]
+BRAID = tresses.tail_sheet(DOWN_HER_BACK)
 
 ## One smooth sweep from a parting on her left, whose tips flick out past the temple. It lies close to the head.
 FRINGE = [ # degrees, height and distance from the head from the root to the tip, then width and shade
@@ -40,7 +42,8 @@ FRINGE = [ # degrees, height and distance from the head from the root to the tip
 
 def crown():
     """Combed back to the nape, a fringe, and long pieces in front of the ears."""
-    form = hair.scalp(HAIRLINE, NAPE)
+    form = hair.scalp(HAIRLINE, GATHERED)
+    form.merge(ball(0.020, "hair", np.array(GATHERED) - (0, 0.004, 0.006), (1.1, 1, 0.6), 10, 6, 0.96))
     for places, width, shade in FRINGE:
         form.merge(hair.lock(places, width, shade=shade, steps=10, sharp=0.55, depth=0.30))
     for side in (-1, 1):
@@ -63,11 +66,10 @@ def wreath():
     return Piece(head.placed(form), "head", HEAD, rounded=lambda points: hair.as_one(head.unplaced(points)))
 
 
-def braid(off=0.0):
-    """A thick one down her back, tied with a ribbon. It hangs [off] metres further out for what she
-    wears below it."""
-    path = [hair.on_head(180, 0.128, -0.002), hair.on_head(180, 0.060, 0.026), hair.on_head(180, -0.040, 0.056 + off * 0.8), hair.on_head(180, -0.180, 0.088 + off), hair.on_head(180, -0.350, 0.092 + off * 0.9), hair.on_head(180, -0.520, 0.086 + off * 0.8)]
-    form = braids.braid(path, lambda _p: (0, 0.1, 1), 0.052, 13, taper=lambda share: np.interp(share, [0, 0.10, 0.45, 1], [0.55, 0.92, 1.0, 0.58]), steps=9)
+def braid():
+    """A thick one down her back, tied with a ribbon."""
+    path = [np.array(place, float) for place in DOWN_HER_BACK]
+    form = braids.braid(path, lambda _p: (0, 0.1, 1), 0.052, 12, taper=lambda share: np.interp(share, [0, 0.10, 0.45, 1], [0.62, 0.92, 1.0, 0.58]), steps=9)
     form.merge(ball(0.034, "hair", path[0] + (0, 0.004, -0.004), (1, 1, 0.6), 10, 6, 0.92)) # where it begins
     end = path[-1]
     for aside, back, long, width, shade in ((0.000, 0.004, 0.140, 0.026, 1.0), (0.022, 0.000, 0.115, 0.019, 0.94), (-0.022, 0.002, 0.120, 0.019, 1.05), (0.010, 0.016, 0.100, 0.015, 1.08), (-0.010, -0.012, 0.105, 0.017, 0.92)):
@@ -79,8 +81,8 @@ def braid(off=0.0):
     return [tresses.falling(form, BRAID), Piece(head.placed(tie), "head", tresses.hanging(BRAID))]
 
 
-def hair_and_braids(off=0.0):
-    return [crown(), wreath(), *braid(off)]
+def hair_and_braids():
+    return [crown(), wreath(), *braid()]
 
 
 ## Warm and unhurried: round lids that sink toward the outer corner, soft brows, and a mouth about to smile.

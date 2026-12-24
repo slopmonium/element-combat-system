@@ -260,6 +260,27 @@ func test_long_hair_stays_over_the_mantle() -> void:
 	visual.free()
 
 
+func test_a_braid_hangs_down_and_bends_softly() -> void:
+	var visual := _visual_of(load("res://data/characters/oma.tres"))
+	tree.root.add_child(visual)
+	var braid := _drape_of(visual, &"hair")
+	var worst := {bend = 0.0, rise = -1.0, inside = 0.0}
+	braid.modification_processed.connect(func() -> void:
+		var points := braid.weave.points
+		for row in range(2, points.size()):
+			var before := points[row - 2].direction_to(points[row - 1])
+			var after := points[row - 1].direction_to(points[row])
+			worst.bend = maxf(worst.bend, rad_to_deg(before.angle_to(after)))
+			worst.rise = maxf(worst.rise, after.y)
+			worst.inside = maxf(worst.inside, braid._under.way_out(points[row], 0, 0.0).length()))
+	for title: StringName in [&"ready", &"walk", &"knock", &"threshold", &"hearthstone", &"dodge"]:
+		await _play(visual, title)
+	check(worst.bend < braid._fabric.most_bent + 1.0, "it bends by %.0f degrees at one joint" % worst.bend)
+	check(worst.rise < 0.2, "it points up by %.2f" % worst.rise)
+	check(worst.inside < 0.03, "it is %.2f m inside the mantle" % worst.inside)
+	visual.free()
+
+
 func _drape_of(visual: SculptedVisual, title: StringName) -> SculptedDrape:
 	for drape: SculptedDrape in visual._skeleton.find_children("*", "SculptedDrape", true, false):
 		if drape._fabric.title == title:

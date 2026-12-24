@@ -73,8 +73,10 @@ func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vec
 		_keep_lengths(0.35, up)
 		if _fabric.widest > 0.0:
 			_keep_gaps()
+		_keep_round(shape)
 		_lie_on(layers)
 	_keep_lengths(0.0, up)
+	_keep_round(shape)
 	for point in points.size():
 		_speeds[point] = (points[point] - before[point] - _pushed[point] * (1.0 - BOUNCE)) / delta
 
@@ -100,6 +102,24 @@ func _keep_lengths(lifting: float, up: Vector3) -> void:
 		points[point] -= off * (1.0 - lifted)
 		if lifted > 0.0:
 			points[point - 1] += off * lifted
+
+
+## Spreads a sharp bend over several joints. What hangs from a pinned point leaves it about as modelled.
+func _keep_round(shape: PackedVector3Array) -> void:
+	if _fabric.most_bent <= 0.0:
+		return
+	var most := deg_to_rad(_fabric.most_bent)
+	for point in points.size():
+		var row := point % size
+		if row == 0:
+			continue
+		var straight := shape[point] - shape[point - 1] if row == 1 else points[point - 1] - points[point - 2]
+		var way := points[point] - points[point - 1]
+		var bend := straight.angle_to(way)
+		if bend > most:
+			var axis := straight.cross(way)
+			if axis.length_squared() > 1e-10:
+				_push(point, way.rotated(axis.normalized(), most - bend) - way)
 
 
 func _keep_gaps() -> void:

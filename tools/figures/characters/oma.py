@@ -47,14 +47,14 @@ def _pieces():
     for side in (-1, 1):
         toggles.merge(ball(0.0250, "wood", (0.062 * side, 0.432, -0.112), (1.5, 0.62, 0.6), 8, 5), ball(0.012, "trim", (0.062 * side, 0.432, -0.126), (1, 1, 0.6), 6, 4))
     return [
-        *oma.hair_and_braids(0.060), *figure.body(BULK, _worn, ("fist", "fist"), ease=legs.creased()),
-        *robes.worn(BULK, surface, pattern), *armour.sleeves(BULK, "pale", shoulder=0.72), *armour.bracers(BULK), *robes.collar(),
+        *oma.hair_and_braids(), *figure.body(BULK, _worn, ("fist", "fist"), ease=legs.creased()),
+        *robes.worn(BULK, surface, pattern), *armour.sleeves(BULK, "pale", shoulder=0.52), *armour.bracers(BULK), *robes.collar(),
         *robes.gown(BULK, SKIRT, _hem, start=180, end=540, folds=13, flare=1.10, out=0.012, emblem=weaves.diamonds(26), emblem_at=(0.5, 0.875), emblem_size=(0.5, 0.035), emblem_stuff="accent"),
         *robes.gown(BULK, SKIRT, lambda d: _hem(d) - 0.10, start=180, end=540, stuff="pale", inside="pale", border="accent", folds=13, flare=1.10, out=-0.016),
         *cloth.sash(BULK, "accent", out=0.013), *cloth.belt(BULK * 1.17),
         *cloth.cape(BULK, CAPE, None, 0.80, stuff="wool", band="accent", inside="lining", collar="wool"),
         *robes.mantle(BULK, MANTLE, lambda d: 0.215 - 0.05 * (0.5 - 0.5 * np.cos(np.radians(d))), start=lambda v: 10 + 24 * v**1.3, end=lambda v: 350 - 24 * v**1.3, stuff="wool", inside="wool", out=0.012, emblem=[[(x, y * 0.20) for x, y in polygon] for polygon in weaves.diamonds(26, reach=7.0)], emblem_at=(180, 0.86)),
-        *hoods.lowered(BULK, "wool", "accent"), Piece(toggles, "torso", figure.on_trunk(BULK)),
+        *hoods.lowered(BULK, "wool", "accent", full=0.45), Piece(toggles, "torso", figure.on_trunk(BULK)),
         *legs.boots(BULK, 0.10, cuff="leather"), *legs.leg_wraps(BULK),
         *shields.kite(shields.cradle), *lanterns.lantern_mace(butt=0.105),
     ]

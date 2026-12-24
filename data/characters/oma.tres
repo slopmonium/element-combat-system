@@ -57,43 +57,46 @@ arc = 130.0
 [sub_resource type="Resource" id="Resource_f2hso"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_vn2e4")
-time = 0.217
+time = 0.25
 
 [sub_resource type="Resource" id="Resource_mb10d"]
 script = ExtResource("5_maf5v")
 id = &"oma_1"
 display_name = "Knock"
 animation = &"knock"
-duration = 0.87
-cancel_time = 0.42
+duration = 0.933
+cancel_time = 0.45
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_f2hso")])
 lunge_distance = 1.3
-lunge_end = 0.19
-track_until = 0.19
+lunge_start = 0.13
+lunge_end = 0.25
+track_until = 0.2
 
 [sub_resource type="Resource" id="Resource_ha5ug"]
 script = ExtResource("2_50lms")
 damage = 0.85
 poise_damage = 20.0
+heavy = true
 arc = 110.0
 knockback = 4.0
 
 [sub_resource type="Resource" id="Resource_8s2p4"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_ha5ug")
-time = 0.267
+time = 0.317
 
 [sub_resource type="Resource" id="Resource_8cmt1"]
 script = ExtResource("5_maf5v")
 id = &"oma_2"
 display_name = "Threshold"
 animation = &"threshold"
-duration = 1.0
-cancel_time = 0.48
+duration = 1.1
+cancel_time = 0.52
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_8s2p4")])
-lunge_distance = 1.6
-lunge_end = 0.25
-track_until = 0.25
+lunge_distance = 1.7
+lunge_start = 0.2
+lunge_end = 0.317
+track_until = 0.27
 
 [sub_resource type="Resource" id="Resource_bmbq1"]
 script = ExtResource("2_50lms")
@@ -107,19 +110,20 @@ knockback = 5.0
 [sub_resource type="Resource" id="Resource_7ftb6"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_bmbq1")
-time = 0.433
+time = 0.5
 
 [sub_resource type="Resource" id="Resource_halkm"]
 script = ExtResource("5_maf5v")
 id = &"oma_3"
 display_name = "Hearthstone"
 animation = &"hearthstone"
-duration = 1.3
-cancel_time = 0.75
+duration = 1.433
+cancel_time = 0.85
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_7ftb6")])
-lunge_distance = 1.4
-lunge_end = 0.4
-track_until = 0.4
+lunge_distance = 1.6
+lunge_start = 0.23
+lunge_end = 0.49
+track_until = 0.45
 
 [sub_resource type="Resource" id="Resource_fhcw2"]
 script = ExtResource("7_rvauk")
