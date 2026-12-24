@@ -107,7 +107,7 @@ What hangs loose is listed in `sway_plan.gd`, with its stiffness, weight and dra
 
 ### Characters from Blender
 
-Verity, Isolde, Ember, Oma and the three enemies are modelled and animated in Blender, and Rusk and Wren will follow. The files in `art/figures`, such as `verity.blend`, are the sources: body, skeleton, controls to pose them with, and one action for each move. Open one in Blender 4.0 or newer, and after changing something write it out for the game:
+Verity, Isolde, Ember, Oma, Rusk and the three enemies are modelled and animated in Blender, and Wren will follow. The files in `art/figures`, such as `verity.blend`, are the sources: body, skeleton, controls to pose them with, and one action for each move. Open one in Blender 4.0 or newer, and after changing something write it out for the game:
 
 ```sh
 python3 tools/figures/figure.py export verity    # --help lists everything else it can do

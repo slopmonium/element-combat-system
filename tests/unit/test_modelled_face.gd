@@ -44,6 +44,7 @@ func test_a_face_shows_what_happens() -> void:
 	visual.configure(definition, Color.WHITE)
 	tree.root.add_child(visual)
 	var face := _face_of(visual)
+	visual._material._until_blink = 60.0 # one that has begun would still be ending in the middle of the test
 	visual.play_action(&"slam", 1.0, [0.5])
 	await _pictures(30)
 	check(_weight(face, FaceShapes.DETERMINED) > 0.9, "Determined in an action")
