@@ -22,6 +22,9 @@ const HEART := Vector3(0, 0.23, 0)
 ## What it strikes with if it holds nothing: joints, and how far along each the part that hits is, in metres.
 @export var strikers: Dictionary[StringName, float] = {}
 @export var on_all_fours := false
+## Where the lips meet while the mouth is shut, on the body as it was modelled. Its lower half belongs to
+## the joint "jaw".
+@export var lips := Vector3.ZERO
 
 var _moves: SculptedMoves
 var _body: Node3D
@@ -78,6 +81,18 @@ func joint(title: StringName) -> Transform3D:
 	if not _moves.joints.names.has(title):
 		return super(title)
 	return global_transform * _body.transform * _moves.joints.place_of(_shown as JointPose, title)
+
+
+## The middle between the jaws, however far they are open.
+func mouth() -> Vector3:
+	if lips == Vector3.ZERO:
+		return super()
+	return (_carried_by(JointTree.HEAD, lips) + _carried_by(JointTree.JAW, lips)) / 2.0
+
+
+## Where a point of the modelled body is now that moves along with a joint.
+func _carried_by(title: StringName, at: Vector3) -> Vector3:
+	return joint(title) * (_moves.joints.place_of(_moves.joints.rest(), title).affine_inverse() * at)
 
 
 ## Faces throw none: they are inside the shadow of the hair, and have many triangles.

@@ -53,5 +53,19 @@ func test_weapons_point_where_the_move_wants_at_a_blow() -> void:
 		visual.free()
 
 
+func test_the_behemoth_breathes_through_its_open_mouth() -> void:
+	var definition: EnemyDefinition = load("res://data/enemies/behemoth.tres")
+	var visual: SculptedVisual = definition.visual.instantiate()
+	tree.root.add_child(visual)
+	visual.configure(definition, Color.WHITE)
+	var clip := visual.moves().find(&"breath")
+	visual._shown = clip.sample(clip.beats[0])
+	var upper := visual._carried_by(JointTree.HEAD, visual.lips)
+	var lower := visual._carried_by(JointTree.JAW, visual.lips)
+	check(upper.y - lower.y > 0.2, "the mouth is open (%.2f m)" % (upper.y - lower.y))
+	check(visual.mouth().y < upper.y - 0.1 and visual.mouth().y > lower.y + 0.1, "breath comes out between the jaws")
+	visual.free()
+
+
 func _enemies() -> Array[ActorDefinition]:
 	return Cast.everyone().filter(func(definition: ActorDefinition) -> bool: return definition is EnemyDefinition and definition.visual != null)
