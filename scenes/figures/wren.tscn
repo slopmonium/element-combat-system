@@ -3,24 +3,40 @@
 [ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
 [ext_resource type="PackedScene" path="res://assets/figures/wren.glb" id="2_model"]
 [ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="3_fabric"]
+[ext_resource type="Script" path="res://src/visuals/drape/drape_fabric.gd" id="4_drape"]
 
 [sub_resource type="Resource" id="cape"]
-script = ExtResource("3_fabric")
+script = ExtResource("4_drape")
 title = &"cape"
-stiffness = 0.1
-drag = 0.16
-gravity = 0.6
+hold_top = 60.0
+hold_hem = 8.0
+steepest = 0.1
+drag = 6.0
+gravity = 9.0
+carried = 0.6
 thickness = 0.03
-blocked_by = Array[StringName]([&"shoulders", &"back", &"seat", &"thigh_l", &"thigh_r", &"calf_l", &"calf_r"])
+lies_on = Array[StringName]([&"chest", &"seat", &"back", &"thigh_l", &"thigh_r"])
+deepest = 0.5
+spread = 0.1
+sewn = 0.3
+closest = 0.7
 
 [sub_resource type="Resource" id="scarf"]
-script = ExtResource("3_fabric")
+script = ExtResource("4_drape")
 title = &"scarf"
-stiffness = 0.04
-drag = 0.12
-gravity = 0.4
-thickness = 0.065
-blocked_by = Array[StringName]([&"shoulders", &"back", &"seat", &"thigh_l", &"thigh_r", &"calf_l", &"calf_r"])
+hold_top = 40.0
+hold_hem = 4.0
+steepest = 0.2
+drag = 6.0
+gravity = 7.0
+carried = 0.55
+thickness = 0.05
+lies_on = Array[StringName]([&"chest", &"seat", &"back"])
+deepest = 0.5
+spread = 0.1
+sewn = 0.06
+widest = 0.0
+over = &"cape"
 
 [sub_resource type="Resource" id="ribbon"]
 script = ExtResource("3_fabric")
@@ -33,5 +49,6 @@ thickness = 0.01
 [node name="Wren" type="Node3D"]
 script = ExtResource("1_visual")
 model = ExtResource("2_model")
-cloth = Array[ExtResource("3_fabric")]([SubResource("cape"), SubResource("scarf"), SubResource("ribbon")])
+cloth = Array[ExtResource("3_fabric")]([SubResource("ribbon")])
+drapes = Array[ExtResource("4_drape")]([SubResource("cape"), SubResource("scarf")])
 even_weapon = true
