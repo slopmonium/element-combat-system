@@ -110,6 +110,11 @@ Dependencies point downward only.
 - The web engine lacks some classes, such as `RenderingDevice`. Naming one in a script breaks the web build while every test passes.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
 - Never use `relative` of a touch drag: on the web it is wrong while several fingers are down. A control that follows a finger holds a `TouchGrip`.
+- The menu's team page is made of pieces that know nothing of each other: `TeamPlan` (rules, no nodes), `TeamWheel`, `ReactionCard`, `MemberPlate`, `TeamStrip` and, in the world, `Lineup`. `TeamPage` holds the plan, and a `TeamLayout` arranges the pieces: `RoomyTeamLayout`, or `CompactTeamLayout` on small screens. Sizes on the wheel come from `WheelMeasures`, and a test checks both sets for names that cover something.
+- The faces on the wheel are pictures. After changing how a character looks, set the face's place in `tools/portraits.gd`, run it with their id, look at the picture, and look at the team page too: weapons must not hide a face there (`CharacterDefinition.turn`).
+- `UiRoom.is_tight` decides between the ordinary and the small layout, by room and never by device. What can be pressed on a small screen is at least 62 units wide and high, which is 44 pixels of a phone (`test_small_screen`).
+- Godot 4.8 binds no controller button to `ui_accept` and `ui_cancel`. `project.godot` adds A and B.
+- The training panel must never take the focus, or the stick would steer it instead of the fighter.
 - Widgets belong in a `SafeFrame`, which keeps clear of notches. Only what should reach the screen's edges or is placed by world position stays outside of it.
 - A widget that paints itself asks a `Repainter` in `_process`, with everything its painting depends on, instead of painting in every picture. Only what moves all the time calls `queue_redraw` there.
 - A sound effect is a `SoundCue` in `data/sounds`, played by a listener in `src/audio/effects` through `WorldSounds` (at a place) or `PlainSounds` (without one). Combat, figures and widgets never play sounds. Its loudness is set in the cue: `tools/audio/sounds.py` brings all recordings to one level.

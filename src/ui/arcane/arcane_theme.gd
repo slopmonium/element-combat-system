@@ -146,6 +146,28 @@ static func _add_tabs(theme: Theme) -> void:
 	theme.set_color(&"icon_selected_color", &"TabContainer", Arcane.PRIMARY)
 	theme.set_color(&"icon_hovered_color", &"TabContainer", Arcane.MUTED_FOREGROUND)
 	theme.set_color(&"icon_unselected_color", &"TabContainer", Arcane.MUTED_FOREGROUND)
+	_add_page_tabs(theme)
+
+
+## The menu's own tabs, which have the whole width of the screen under them.
+static func _add_page_tabs(theme: Theme) -> void:
+	const NAME := &"PageTabs"
+	theme.set_type_variation(NAME, &"TabContainer")
+	theme.set_stylebox(&"tabbar_background", NAME, StyleBoxEmpty.new())
+	theme.set_stylebox(&"panel", NAME, surface(Color.TRANSPARENT, Color.TRANSPARENT, 0, 0, Vector2(0, 8)))
+	theme.set_constant(&"side_margin", NAME, 18)
+	_add_touch_tabs(theme, NAME)
+
+
+## The same for fingers on a small screen.
+static func _add_touch_tabs(theme: Theme, base: StringName) -> void:
+	const NAME := &"TouchTabs"
+	var margin := Vector2(17, 18)
+	theme.set_type_variation(NAME, base)
+	theme.set_stylebox(&"tab_selected", NAME, surface(Arcane.MUTED.lerp(Arcane.INPUT, 0.55), Arcane.INPUT.lightened(0.06), Arcane.RADIUS_MEDIUM, 1, margin))
+	theme.set_stylebox(&"tab_unselected", NAME, surface(Color.TRANSPARENT, Color.TRANSPARENT, Arcane.RADIUS_MEDIUM, 0, margin))
+	theme.set_stylebox(&"tab_hovered", NAME, surface(Color.TRANSPARENT, Color.TRANSPARENT, Arcane.RADIUS_MEDIUM, 0, margin))
+	theme.set_font_size(&"font_size", NAME, 20)
 
 
 static func _add_scrolling(theme: Theme) -> void:

@@ -31,13 +31,15 @@
 [ext_resource type="Script" path="res://src/visuals/effects/impact_feel.gd" id="feel"]
 [ext_resource type="Script" path="res://src/visuals/effects/air_push.gd" id="air"]
 [ext_resource type="Script" path="res://src/ui/ui_scale.gd" id="ui_scale"]
+[ext_resource type="Script" path="res://src/visuals/lineup/lineup.gd" id="lineup"]
+[ext_resource type="PackedScene" path="res://scenes/figure_visual.tscn" id="figure"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
 [ext_resource type="Script" path="res://src/volume/volume_settings.gd" id="volume"]
 [ext_resource type="PackedScene" path="res://scenes/sound_stage.tscn" id="sound"]
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
-[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "sound", "sparks", "graphics", "footing")]
+[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "sound", "sparks", "graphics", "footing", "lineup")]
 script = ExtResource("sandbox")
 battle = NodePath("Battle")
 team = NodePath("Team")
@@ -51,6 +53,7 @@ sound = NodePath("Sound")
 sparks = NodePath("Effects/SparkVfx")
 graphics = NodePath("Graphics/Director")
 footing = NodePath("SafeFooting")
+lineup = NodePath("Lineup")
 
 [node name="Input" type="Node" parent="."]
 process_mode = 3
@@ -173,6 +176,11 @@ camera = NodePath("../../Camera")
 [node name="AirPush" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
 script = ExtResource("air")
 battle = NodePath("../../Battle")
+
+[node name="Lineup" type="Node3D" parent="." node_paths=PackedStringArray("others")]
+script = ExtResource("lineup")
+others = [NodePath("../Battle"), NodePath("../Team"), NodePath("../Enemies"), NodePath("../Bursts"), NodePath("../Effects")]
+fallback_visual = ExtResource("figure")
 
 [node name="Graphics" type="Node" parent="."]
 script = ExtResource("graphics")

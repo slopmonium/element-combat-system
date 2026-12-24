@@ -147,19 +147,6 @@ func test_tapping_a_portrait_swaps() -> void:
 	check_equal(_sandbox.team.active, _sandbox.team.members[1], "the second member is out")
 
 
-func test_menu_pauses_and_changes_the_team() -> void:
-	await _begin()
-	_sandbox.hud.menu.open()
-	check(tree.paused, "paused")
-	var others: Array[CharacterDefinition] = Roster.all().filter(func(character: CharacterDefinition) -> bool:
-		return character.emblem in [E.CRADLE, E.TORCH, E.SWIFT])
-	_sandbox.hud.menu.team_page.team_chosen.emit(others)
-	check(not tree.paused, "resumed")
-	await _pass_time(0.2)
-	check_equal(_sandbox.team.members.size(), 3, "three members")
-	check_equal(_sandbox.team.active.combatant.emblem, E.CRADLE, "new leader")
-
-
 func test_team_gets_back_up_after_a_wipe() -> void:
 	await _begin()
 	for member in _sandbox.team.members:

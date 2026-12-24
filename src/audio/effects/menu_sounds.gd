@@ -1,9 +1,10 @@
 class_name MenuSounds
 extends Node
-## Gives the menu its sounds. It finds the controls by itself, also those that a page adds
+## Gives the menu and the training panel their sounds. It finds the controls by itself, also those that a page adds
 ## later, so that no widget has to think of sound.
 
 @export var menu: SandboxMenu
+@export var training: TrainingPanel
 @export var plain: PlainSounds
 
 @export_group("Cues")
@@ -19,23 +20,27 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	menu.opened.connect(func() -> void: plain.play(opening))
-	menu.closed.connect(func() -> void: plain.play(closing))
-	menu.tabs.tab_changed.connect(func(_tab: int) -> void: plain.play(page))
-	for control in menu.find_children("*", "Control", true, false):
-		_attend(control)
+	for change: Signal in [menu.opened, training.opened]:
+		change.connect(func() -> void: plain.play(opening))
+	for change: Signal in [menu.closed, training.closed]:
+		change.connect(func() -> void: plain.play(closing))
+	for root: Control in [menu, training]:
+		for control in root.find_children("*", "Control", true, false):
+			_attend(control)
 	get_tree().node_added.connect(_on_node_added)
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 
 
 func _on_node_added(node: Node) -> void:
-	if node is Control and menu.is_ancestor_of(node):
+	if node is Control and (menu.is_ancestor_of(node) or training.is_ancestor_of(node)):
 		_attend(node)
 
 
 func _attend(control: Control) -> void:
 	if control is BaseButton:
 		(control as BaseButton).pressed.connect(plain.play.bind(press))
+	elif control is TabContainer:
+		(control as TabContainer).tab_changed.connect(func(_tab: int) -> void: plain.play(page))
 	elif control is ChoiceRow:
 		(control as ChoiceRow).chosen.connect(func(_index: int) -> void: plain.play(press))
 	elif control is Slider:

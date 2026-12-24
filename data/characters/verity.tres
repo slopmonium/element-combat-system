@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterDefinition" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/verity.png" id="portrait"]
 [ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_dmvej"]
 [ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_q6mjv"]
 [ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_es2p8"]
@@ -227,6 +228,7 @@ steadfast = true
 
 [resource]
 script = ExtResource("7_x30bh")
+portrait = ExtResource("portrait")
 title = "the Magistrate"
 summary = "Plants a banner that keeps marking foes, even after swapping out."
 combo = Array[ExtResource("4_6y10o")]([SubResource("Resource_w6dp8"), SubResource("Resource_n181c"), SubResource("Resource_0lun3")])

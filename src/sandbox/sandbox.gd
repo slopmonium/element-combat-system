@@ -16,8 +16,12 @@ const REVIVE_DELAY := 1.5
 @export var sparks: SparkVfx
 @export var graphics: GraphicsDirector
 @export var footing: SafeFooting
+@export var lineup: Lineup
 
 var place: Place
+
+## Whoever is on the way to another place, for which a new sandbox opens.
+static var _travellers: Array[CharacterDefinition] = []
 
 
 ## Entering the tree comes before the parts' own _ready, some of which need the place.
@@ -29,6 +33,9 @@ func _enter_tree() -> void:
 	footing.lowest = place.lowest
 	place.left.connect(_leave)
 	hud.set_political(Journey.destination().political)
+	hud.set_training(Journey.destination().training)
+	lineup.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(place.gathering_yaw)), place.gathering)
+	lineup.understudies = Roster.all()
 	sound.voice = PlaceVoice.of(Journey.destination().id)
 	place.hushed.connect(sound.hush)
 
@@ -46,12 +53,15 @@ func _ready() -> void:
 	team.swapped.connect(func(_from: Actor, _to: Actor) -> void: _follow_active())
 	team.wiped.connect(_on_team_wiped)
 	hud.menu.team_chosen.connect(_field_team)
-	hud.menu.spawn_requested.connect(_spawn)
-	hud.menu.clear_requested.connect(spawner.clear)
-	hud.menu.restore_requested.connect(team.restore)
 	hud.menu.travel_requested.connect(_travel)
-	spawner.count_changed.connect(hud.menu.show_enemy_count)
-	_field_team(Roster.starting_team())
+	hud.menu.team_page.presented.connect(lineup.present)
+	hud.menu.team_page.withdrawn.connect(lineup.dismiss)
+	hud.training.spawn_requested.connect(_spawn)
+	hud.training.clear_requested.connect(spawner.clear)
+	hud.training.restore_requested.connect(team.restore)
+	spawner.count_changed.connect(hud.training.show_count)
+	_field_team(_travellers if _travellers else Roster.starting_team())
+	_travellers = []
 	camera.snap_to(team.active.global_position, deg_to_rad(place.arrival_yaw))
 	spawner.settle(place.inhabitants())
 	place.settled()
@@ -69,12 +79,12 @@ func _field_team(definitions: Array[CharacterDefinition]) -> void:
 	team.assemble(definitions, at)
 
 
-func _spawn(definition: EnemyDefinition, emblem: Emblem.Id, count: int) -> void:
-	for index in count:
-		spawner.spawn(definition, emblem, team.active.global_position)
+func _spawn(definition: EnemyDefinition, emblem: Emblem.Id) -> void:
+	spawner.spawn(definition, emblem, team.active.global_position)
 
 
 func _travel(to: PlaceDefinition) -> void:
+	_travellers = team.definitions()
 	Journey.travel(get_tree(), to)
 
 
@@ -90,7 +100,4 @@ func _follow_active() -> void:
 ## Nobody loses in the sandbox. The team simply gets back up.
 func _on_team_wiped() -> void:
 	await get_tree().create_timer(REVIVE_DELAY, false).timeout
-	var definitions: Array[CharacterDefinition] = []
-	for member in team.members:
-		definitions.append(member.definition as CharacterDefinition)
-	_field_team(definitions)
+	_field_team(team.definitions())

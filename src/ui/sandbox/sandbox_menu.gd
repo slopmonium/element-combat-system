@@ -1,40 +1,39 @@
 class_name SandboxMenu
 extends Control
-## The sandbox's menu. The fight pauses while it is open.
+## The menu: the team, places, the codex and settings. The fight pauses while it is open.
 
 signal team_chosen(definitions: Array[CharacterDefinition])
-signal spawn_requested(definition: EnemyDefinition, emblem: Emblem.Id, count: int)
-signal clear_requested
-signal restore_requested
 signal travel_requested(place: PlaceDefinition)
 signal opened
 signal closed
 
-## In the order of the tabs.
-const TAB_ICONS: Array[Texture2D] = [Icons.PLACES, Icons.ENEMIES, Icons.TEAM, Icons.LOG, Icons.CODEX, Icons.CONTROLS, Icons.GRAPHICS, Icons.SOUND, Icons.CREDITS]
-
 @export var tabs: TabContainer
-@export var places_page: PlacesPage
-@export var enemy_page: EnemyPage
 @export var team_page: TeamPage
+@export var places_page: PlacesPage
+@export var backdrop: MenuBackdrop
 @export var resume_button: Button
+@export var page_keys: PageKeys
 
 var _opened_at := 0
 
 
 func _ready() -> void:
 	hide()
-	for page in TAB_ICONS.size():
-		tabs.set_tab_icon(page, TAB_ICONS[page])
-	places_page.travel_requested.connect(func(place: PlaceDefinition) -> void: travel_requested.emit(place))
-	enemy_page.spawn_requested.connect(func(definition: EnemyDefinition, emblem: Emblem.Id, count: int) -> void:
-		spawn_requested.emit(definition, emblem, count))
-	enemy_page.clear_requested.connect(func() -> void: clear_requested.emit())
-	team_page.team_chosen.connect(func(definitions: Array[CharacterDefinition]) -> void:
-		team_chosen.emit(definitions)
-		close())
-	team_page.restore_requested.connect(func() -> void: restore_requested.emit())
+	places_page.travel_requested.connect(_travel)
+	team_page.team_chosen.connect(team_chosen.emit)
 	resume_button.pressed.connect(close)
+	tabs.tab_changed.connect(func(_tab: int) -> void: _show_ground())
+	backdrop.side = team_page.ground
+	_show_ground()
+
+
+func _process(_delta: float) -> void:
+	if not visible:
+		return
+	if Input.is_action_just_pressed(&"menu_next"):
+		_turn_page(1)
+	elif Input.is_action_just_pressed(&"menu_previous"):
+		_turn_page(-1)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,20 +64,41 @@ func toggle() -> void:
 func open() -> void:
 	if visible:
 		return
+	team_page.begin()
 	show()
 	_opened_at = Time.get_ticks_msec()
 	get_tree().paused = true
-	resume_button.grab_focus()
+	_take_focus()
 	opened.emit()
 
 
+## What was changed about the team counts from here on.
 func close() -> void:
 	if not visible:
 		return
 	hide()
 	get_tree().paused = false
+	team_page.finish()
 	closed.emit()
 
 
-func show_enemy_count(count: int) -> void:
-	enemy_page.show_count(count)
+func _travel(place: PlaceDefinition) -> void:
+	team_page.finish()
+	travel_requested.emit(place)
+
+
+func _turn_page(step: int) -> void:
+	tabs.current_tab = posmod(tabs.current_tab + step, tabs.get_tab_count())
+	_take_focus()
+
+
+func _take_focus() -> void:
+	if team_page.is_visible_in_tree():
+		team_page.take_focus()
+	else:
+		tabs.get_tab_bar().grab_focus()
+
+
+## The team stands in the world, so that page leaves the view of it open.
+func _show_ground() -> void:
+	backdrop.is_open = tabs.get_current_tab_control() == team_page

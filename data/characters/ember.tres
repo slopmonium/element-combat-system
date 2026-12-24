@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterDefinition" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/ember.png" id="portrait"]
 [ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_peu5i"]
 [ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_kr3rs"]
 [ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_cl5h3"]
@@ -259,6 +260,7 @@ steadfast = true
 
 [resource]
 script = ExtResource("7_oqxad")
+portrait = ExtResource("portrait")
 title = "the Agitator"
 summary = "Slow and enormous. Sets off what others have prepared."
 combo = Array[ExtResource("4_ju0ow")]([SubResource("Resource_b4q81"), SubResource("Resource_8hp65"), SubResource("Resource_ejdri")])

@@ -4,6 +4,11 @@ extends ActorDefinition
 
 @export var title: String = ""
 @export_multiline var summary: String = ""
+## The face, for the interface. tools/portraits.gd takes it.
+@export var portrait: Texture2D
+## How far they turn from someone who looks at them, in degrees, so that neither an arm nor a
+## shield hides the face.
+@export var turn := 24.0
 @export_group("Kit")
 @export var combo: Array[AbilityDefinition] = []
 @export var charged: AbilityDefinition

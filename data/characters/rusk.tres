@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterDefinition" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/rusk.png" id="portrait"]
 [ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_dlh3q"]
 [ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_pxx4w"]
 [ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_hebcw"]
@@ -326,6 +327,7 @@ steadfast = true
 
 [resource]
 script = ExtResource("7_464un")
+portrait = ExtResource("portrait")
 title = "the Hunter"
 summary = "Marks with every single hit. Fast, close and hungry."
 combo = Array[ExtResource("4_j6u67")]([SubResource("Resource_8b5hv"), SubResource("Resource_qkyd1"), SubResource("Resource_w480t"), SubResource("Resource_w2wgp")])

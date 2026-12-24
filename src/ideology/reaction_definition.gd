@@ -10,6 +10,12 @@ enum Family { NONE, ACCORD, TENSION, SCHISM }
 @export var second: Emblem.Id = Emblem.Id.NONE
 
 
+
+## The description without what it does when foes cause it.
+func effect_on_foes() -> String:
+	return description.get_slice(" On you:", 0)
+
+
 func family() -> Family:
 	return family_of(first, second)
 

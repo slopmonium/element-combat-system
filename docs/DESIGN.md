@@ -108,6 +108,31 @@ A star was about to fall on the town of Tarry, and stopped in the air above its 
 
 The whole story and the solution are in [NOT_YET_SPOILERS.md](NOT_YET_SPOILERS.md), away from everything else on purpose.
 
+## The menu
+
+Four pages: Team, Places, Codex and Settings. What is only for trying things out is not among them, but in the training panel.
+
+**The team page shows the decision, not a list.** Which three to take is a question of which reactions they cause, so everybody stands on the wheel in their emblem's place, and the team is a triangle on it. Its sides are the three reactions, drawn wider the farther apart the emblems are.
+
+- One place is always chosen, and whoever is picked takes it. The team is never incomplete, so there is nothing to confirm. Undo takes back every step.
+- Pointing at somebody tries them out: they step in, and the new reactions are marked.
+- The team stands in the place where one is. A place says where (`gathering`).
+- Changes count when the menu closes, and only if the team is another one. Opening the menu never heals.
+- The team comes along to another place.
+- There are no saved teams: six characters make only twenty.
+
+**The training panel** lies over the fight, which goes on. It exists only in places that are for trying things out (`training`). With a mouse the cursor is free while it is open, so one cannot attack until it is closed or one clicks into the world. On a controller the directional pad works it, and everything else keeps fighting.
+
+**What the interface goes by** are two separate questions. Which keys it names depends on the device used last (`DeviceMonitor`). How it is laid out depends on how much room there is (`UiScale` and the page's own size), never on what kind of device it is. A tablet therefore gets the same page as a computer.
+
+**Where there is little height** (`UiRoom`: the ordinary layout would shrink below 85 %, as on a phone) the same pieces are arranged for two thumbs:
+
+- The wheel takes the whole height on the right. Undo and Resume lie in the corners beside its top.
+- A finger cannot point without pressing, so nobody is tried out: a tap swaps, the new reactions light up, and Undo takes it back.
+- One strip explains whatever was touched last, the chosen member or a reaction, whose name on the wheel can be pressed.
+- The training panel is a sheet over the left side. It covers the stick and part of the health bar, which the owner chose over moving them. The attack buttons stay free.
+- Everything that can be pressed on these two is at least 44 pixels of the phone wide and high.
+
 ## Look
 
 - **Setting:** a ruined council court on a floating island at golden hour, above a sea of clouds. The arena is bright so that the dark interface stands out. Whoever rules tints the sky, clouds and floor.
@@ -154,7 +179,7 @@ The ultimates of Verity, Isolde, Oma and Rusk are staged as scenes of three and 
 - **Warnings can be heard.** The gold flash rings high, the red one low, so a parry can be timed by ear.
 - **Every emblem has its own sound,** and so does each kind of reaction.
 - **Every place has its own calm track and its own wind,** and may ask for silence. Fights sound the same everywhere.
-- **Free licences only,** and every author is named on the menu's Credits page and in the README, including those who do not ask for it.
+- **Free licences only,** and every author is named in the menu's Credits and in the README, including those who do not ask for it.
 
 ## Loading
 

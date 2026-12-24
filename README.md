@@ -43,14 +43,25 @@ What happened in Tarry is written down in [docs/NOT_YET_SPOILERS.md](docs/NOT_YE
 | Use what is close by | F | LT | the button that appears |
 | Swap, and parry on a gold flash | 1 2 3 | LB, RB | tap a portrait |
 | Menu | Tab | Start | menu button |
+| Training panel, in the court | T | View, then the directional pad | training button |
 
-The menu spawns enemies, changes the team, and holds the reaction log and a codex of every emblem.
+The menu pauses the fight. Its Team page lines the team up where you are and shows everybody on the wheel of emblems, with the reactions your three can cause between them. Choose a place, then whoever should take it. The team changes once you resume.
+
+| In the menu | Keyboard | Controller | Touch |
+|---|---|---|---|
+| Choose a place in the team | 1 2 3, or click | LB, RB | tap |
+| Choose a character | arrows and Enter, or click | left stick or directional pad, then A | tap |
+| Reorder | R, or drag | X | drag one onto another |
+| Undo | Z | Y | button |
+| Turn the page | Q, E | LT, RT | tap |
+
+The training panel calls up enemies, heals the team and lists past reactions while the fight goes on. The menu's Codex explains every emblem, and Settings holds graphics, sound, controls and credits.
 
 The full design and the reasons behind it are in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Graphics
 
-The menu's Graphics page has four presets, and every part can be set on its own. Without a choice of yours, the game picks a preset for your machine, and gives up detail if frames run slow.
+The menu's Graphics settings have four presets, and every part can be set on its own. Without a choice of yours, the game picks a preset for your machine, and gives up detail if frames run slow.
 
 | | Browser | Desktop |
 |---|---|---|
@@ -64,7 +75,7 @@ Godot's browser builds can only use its Compatibility renderer. The desktop buil
 
 ## Sound
 
-The calm track gives way to the battle track when an enemy comes near, and returns a few seconds after the last one falls. A battle track that is interrupted for less than a minute and a half goes on where it stopped. When an ideology takes over, the music steps back for a flourish. Tarry has a calm track of its own. The menu's Sound page sets the volume.
+The calm track gives way to the battle track when an enemy comes near, and returns a few seconds after the last one falls. A battle track that is interrupted for less than a minute and a half goes on where it stopped. When an ideology takes over, the music steps back for a flourish. Tarry has a calm track of its own. The volume is set in the menu, under Settings.
 
 ## Running it
 
@@ -85,19 +96,19 @@ cp web/* assets/fonts/{Cinzel,Geist}-Variable.woff2 export/web/
 python3 -m http.server -d export/web
 ```
 
-On a phone, add the page to the home screen to play it as an app. It then covers the whole screen, and the interface stays clear of the notch and the home bar.
+On a phone, add the page to the home screen to play it as an app. It then covers the whole screen, and the interface stays clear of the notch and the home bar. The team page and the training panel have a layout of their own there, made for two thumbs.
 
 ## Extending it
 
 Content is data. Files placed in these folders are picked up without code changes.
 
-- **A character:** duplicate a file in `data/characters/`, then change its `id`, `emblem`, abilities and figure. It appears in the menu's Team page.
+- **A character:** duplicate a file in `data/characters/`, then change its `id`, `emblem`, abilities and figure. It appears in the menu's Team page. Each emblem has one character, who stands in its place on the wheel. Their face there comes from `tools/portraits.gd`.
 - **An enemy type:** the same in `data/enemies/`. Any emblem can be given to it when it is spawned.
 - **An ability:** a list of timed cues (strike, shoot, leave a field, mend, empower, rally) plus its duration, movement and cost. For something new, extend `AbilityCue`.
 - **A reaction:** each file in `data/reactions/` is a list of effects. Reorder them, retune them, or extend `ReactionEffect`.
 - **Balance of the arena:** `data/tuning/compass.tres`.
 
-- **A place:** a scene with a script that extends `Place` on its root, and a file in `data/places/` that names it. It appears in the menu's Places page. It also needs a file with the same `id` in `data/sounds/places/`, for its music and wind.
+- **A place:** a scene with a script that extends `Place` on its root, and a file in `data/places/` that names it. It appears in the menu's Places page. Its `gathering` is where the team lines up while the menu is open: level ground, with about seven metres of room behind it for the camera. It also needs a file with the same `id` in `data/sounds/places/`, for its music and wind.
 
 ### Animating the built-in figures
 
@@ -161,7 +172,7 @@ Pushing a version tag such as `v1.0.0` builds the Windows and Linux versions and
 
 The code is under the [MIT licence](LICENSE). The interface follows [Arcane UI](https://github.com/slopmonium/arcane-ui) (MIT). The texts of the font and icon licences are next to the files.
 
-The game also uses the work below, which keeps its own licence. The menu's Credits page shows the same list, from `data/credits`.
+The game also uses the work below, which keeps its own licence. The Credits, in the menu's Settings, show the same list, from `data/credits`.
 
 | Work | By | Licence | Changes |
 |---|---|---|---|

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterDefinition" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/oma.png" id="portrait"]
 [ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_t7l82"]
 [ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_50lms"]
 [ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_poypj"]
@@ -244,6 +245,7 @@ steadfast = true
 
 [resource]
 script = ExtResource("8_7h2ki")
+portrait = ExtResource("portrait")
 title = "the Warden"
 summary = "Raises a dome that heals whoever stands inside and marks foes."
 combo = Array[ExtResource("5_maf5v")]([SubResource("Resource_mb10d"), SubResource("Resource_8cmt1"), SubResource("Resource_halkm")])

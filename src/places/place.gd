@@ -13,6 +13,11 @@ signal hushed(is_quiet: bool)
 @export var arrival := Vector3(0, 0, 6)
 ## Which way the camera looks then, in degrees. 0 is north.
 @export var arrival_yaw := 0.0
+## Where the team lines up while the player puts it together: level ground, with a few metres
+## of room on the side of the camera.
+@export var gathering := Vector3.ZERO
+## Which way the camera looks then, in degrees.
+@export var gathering_yaw := 0.0
 ## Whoever falls below this height is brought back.
 @export var lowest := -30.0
 

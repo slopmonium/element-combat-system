@@ -10,5 +10,7 @@ extends Resource
 @export_file("*.tscn") var scene := ""
 ## Whether the wheel of ideologies matters here even when nobody fights.
 @export var political := true
+## Whether foes can be called up here, to try things out.
+@export var training := false
 ## Its position in the list.
 @export var order := 0

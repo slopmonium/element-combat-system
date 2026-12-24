@@ -18,7 +18,16 @@ Swap characters as an enemy flashes gold to parry. A red flash cannot be parried
 [cell]Climb[/cell][cell]jump at a ledge[/cell][cell]jump at a ledge[/cell][cell]jump at a ledge[/cell]
 [cell]Use what is close by[/cell][cell][code]F[/code][/cell][cell][code]LT[/code][/cell][cell]tap the offer[/cell]
 [cell]Swap[/cell][cell][code]1 2 3[/code][/cell][cell][code]LB and RB[/code][/cell][cell]tap a portrait[/cell]
-[cell]This menu[/cell][cell][code]Tab[/code][/cell][cell][code]Start[/code][/cell][cell]menu button[/cell][/table]"""
+[cell]This menu[/cell][cell][code]Tab[/code][/cell][cell][code]Start[/code][/cell][cell]menu button[/cell]
+[cell]Training panel, in the court[/cell][cell][code]T[/code][/cell][cell][code]View[/code], directional pad[/cell][cell]training button[/cell][/table]
+
+[font_size=19][i]Putting a team together[/i][/font_size]
+[table=4][cell][b]Action[/b][/cell][cell][b]Keyboard[/b][/cell][cell][b]Controller[/b][/cell][cell][b]Touch[/b][/cell]
+[cell]Choose a place[/cell][cell][code]1 2 3[/code] or click[/cell][cell][code]LB and RB[/code][/cell][cell]tap[/cell]
+[cell]Choose a character[/cell][cell]arrows and [code]Enter[/code], or click[/cell][cell][code]left stick[/code], then [code]A[/code][/cell][cell]tap[/cell]
+[cell]Reorder[/cell][cell][code]R[/code] or drag[/cell][cell][code]X[/code][/cell][cell]drag one onto another[/cell]
+[cell]Undo[/cell][cell][code]Z[/code][/cell][cell][code]Y[/code][/cell][cell]undo button[/cell]
+[cell]Turn the page[/cell][cell][code]Q[/code] and [code]E[/code][/cell][cell][code]LT and RT[/code][/cell][cell]tap[/cell][/table]"""
 
 
 func _ready() -> void:
