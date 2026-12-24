@@ -5,7 +5,6 @@
 [ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/burst_1.ogg" id="burst_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/glint_1.ogg" id="glint_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_blade_2.ogg" id="hit_blade_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_2.ogg" id="hit_heavy_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/swift_1.ogg" id="swift_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_1.ogg" id="swing_heavy_1"]
@@ -14,47 +13,47 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/swing_light_3.ogg" id="swing_light_3"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/veil_1.ogg" id="veil_1"]
 
-[sub_resource type="Resource" id="leap"]
+[sub_resource type="Resource" id="crouches"]
 script = ExtResource("cue")
-resource_name = "leap"
+resource_name = "crouches"
+variations = Array[AudioStream]([ExtResource("swing_light_3")])
+volume = -13.0
+pitch = 0.62
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_crouches"]
+script = ExtResource("timed")
+time = 0.06
+cue = SubResource("crouches")
+
+[sub_resource type="Resource" id="leaps"]
+script = ExtResource("cue")
+resource_name = "leaps"
 variations = Array[AudioStream]([ExtResource("swing_heavy_1")])
-volume = -8.0
-pitch = 1.2
+volume = -3.0
+pitch = 0.8
 pitch_spread = 0.03
 carry = 14.0
 
-[sub_resource type="Resource" id="at_leap"]
+[sub_resource type="Resource" id="at_leaps"]
 script = ExtResource("timed")
-time = 0.1
-cue = SubResource("leap")
+time = 0.75
+cue = SubResource("leaps")
 
-[sub_resource type="Resource" id="planted"]
+[sub_resource type="Resource" id="wind_gathers"]
 script = ExtResource("cue")
-resource_name = "planted"
-variations = Array[AudioStream]([ExtResource("hit_blade_2")])
-volume = -5.0
-pitch = 0.72
-pitch_spread = 0.03
-carry = 14.0
-
-[sub_resource type="Resource" id="at_planted"]
-script = ExtResource("timed")
-time = 0.25
-cue = SubResource("planted")
-
-[sub_resource type="Resource" id="wind_rises"]
-script = ExtResource("cue")
-resource_name = "wind rises"
+resource_name = "wind gathers"
 variations = Array[AudioStream]([ExtResource("swift_1")])
 volume = -7.0
 pitch = 0.62
 pitch_spread = 0.03
 carry = 14.0
 
-[sub_resource type="Resource" id="at_wind_rises"]
+[sub_resource type="Resource" id="at_wind_gathers"]
 script = ExtResource("timed")
-time = 0.31
-cue = SubResource("wind_rises")
+time = 0.18
+cue = SubResource("wind_gathers")
 
 [sub_resource type="Resource" id="wings_open"]
 script = ExtResource("cue")
@@ -67,21 +66,21 @@ carry = 14.0
 
 [sub_resource type="Resource" id="at_wings_open"]
 script = ExtResource("timed")
-time = 0.47
+time = 0.66
 cue = SubResource("wings_open")
 
 [sub_resource type="Resource" id="lifted"]
 script = ExtResource("cue")
 resource_name = "lifted"
 variations = Array[AudioStream]([ExtResource("swift_1")])
-volume = -4.0
+volume = -3.0
 pitch = 0.85
 pitch_spread = 0.03
 carry = 14.0
 
 [sub_resource type="Resource" id="at_lifted"]
 script = ExtResource("timed")
-time = 0.86
+time = 0.8
 cue = SubResource("lifted")
 
 [sub_resource type="Resource" id="first_round"]
@@ -227,4 +226,4 @@ cue = SubResource("dies_down")
 [resource]
 script = ExtResource("score")
 ability = &"wren_ultimate"
-moments = Array[ExtResource("timed")]([SubResource("at_leap"), SubResource("at_planted"), SubResource("at_wind_rises"), SubResource("at_wings_open"), SubResource("at_lifted"), SubResource("at_first_round"), SubResource("at_second_round"), SubResource("at_third_round"), SubResource("at_sun"), SubResource("at_tips_over"), SubResource("at_falls"), SubResource("at_strikes"), SubResource("at_bursts"), SubResource("at_sweeps_out"), SubResource("at_dies_down")])
+moments = Array[ExtResource("timed")]([SubResource("at_crouches"), SubResource("at_wind_gathers"), SubResource("at_wings_open"), SubResource("at_leaps"), SubResource("at_lifted"), SubResource("at_first_round"), SubResource("at_second_round"), SubResource("at_third_round"), SubResource("at_sun"), SubResource("at_tips_over"), SubResource("at_falls"), SubResource("at_strikes"), SubResource("at_bursts"), SubResource("at_sweeps_out"), SubResource("at_dies_down")])

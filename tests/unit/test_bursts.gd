@@ -88,7 +88,7 @@ func test_moments_of_a_show_come_before_its_blow() -> void:
 		check(show != null, "%s has a show" % burst.ability)
 		var strike := _strike_of(_ultimate_of(burst.ability))
 		check(show.length > strike, "%s goes on after its blow" % burst.ability)
-		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars", &"kick", &"grin", &"dusk", &"breath", &"flare", &"smile", &"resolve", &"howl", &"hunt", &"catches", &"lift", &"hang", &"tip"]:
+		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars", &"kick", &"grin", &"dusk", &"breath", &"flare", &"smile", &"resolve", &"howl", &"hunt", &"gather", &"catches", &"lift", &"hang", &"tip"]:
 			if moment in show:
 				check(show.get(moment) < strike, "%s: %s" % [burst.ability, moment])
 		show.free()

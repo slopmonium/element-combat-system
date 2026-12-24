@@ -1,9 +1,9 @@
 class_name NoFixedAddressShow
 extends BurstShow
-## Wren's ultimate is a ride on a storm. He plants his spear, the wind rises around it and opens
-## his cape like wings. He rides the whirlwind up until he is a small shape in front of the sun,
-## falls out of it head first, and where his spear strikes the storm bursts apart over the ground
-## and sweeps the clouds away.
+## Wren's ultimate is a ride on a storm. He crouches low while the wind gathers around him, and
+## leaps with all his strength. His cape opens like wings, and he rides the whirlwind up until he
+## is a small shape in front of the sun. He falls out of it head first, and where his spear strikes
+## the storm bursts apart over the ground and sweeps the clouds away.
 
 const GLARE := preload("res://assets/shaders/effects/sun_glare.gdshader")
 const AIR := Color("9fd0ff")
@@ -14,18 +14,20 @@ const SUN_SIZE := 34.0
 ## How strongly the air is pushed about by the storm and by the spear.
 const GALE := 0.5
 const SLAM := 1.6
+## How far the air spreads over the ground when he leaps, in metres.
+const LEAP_RING := 3.4
 ## Seconds between two pushes while it turns.
 const BETWEEN_GUSTS := 0.22
 ## Seconds until the clouds are gone.
 const CLOUDS_SWEPT := 0.7
 
 @export_group("Moments")
-## The spear is in the ground, and the wind begins to turn around it.
-@export var plant := 0.25
+## The wind begins to turn around him while he crouches.
+@export var gather := 0.15
 ## His cape catches the wind.
-@export var catches := 0.45
-## His feet leave the ground.
-@export var lift := 0.87
+@export var catches := 0.58
+## He leaps.
+@export var lift := 0.77
 ## He is up there, in front of the sun, and it is behind him until he falls.
 @export var hang := 1.55
 ## He tips over and folds his wings.
@@ -68,6 +70,9 @@ func _show_moment(seconds: float, strength: float) -> void:
 	_place_sun(seconds, strength)
 	_push_air(seconds)
 	_sky.show_moment(ShowPiece.share(seconds, strike, strike + CLOUDS_SWEPT), strength * ShowPiece.share(seconds, strike, strike + 0.08))
+	if _has_come(lift):
+		effects.ring(performance.centre, LEAP_RING, AIR, 0.45, 0.16)
+		Wind.blast(performance.centre, SLAM)
 	if _has_come(strike):
 		effects.star(performance.centre + Vector3.UP * 0.5, 2.0, AIR, 0.18)
 		effects.ring(performance.centre, performance.reach * 1.15, AIR, 0.6, 0.22)
@@ -75,12 +80,12 @@ func _show_moment(seconds: float, strength: float) -> void:
 
 
 func _turn_storm(seconds: float, strength: float) -> void:
-	var rising := 0.22 * smoothstep(0.0, 1.0, ShowPiece.share(seconds, plant, lift)) + 0.78 * smoothstep(0.0, 1.0, ShowPiece.share(seconds, lift - 0.1, hang + 0.1))
+	var rising := 0.22 * smoothstep(0.0, 1.0, ShowPiece.share(seconds, gather, lift)) + 0.78 * smoothstep(0.0, 1.0, ShowPiece.share(seconds, lift - 0.1, hang + 0.1))
 	var burst := 1.0 - pow(1.0 - ShowPiece.share(seconds, performance.strike, performance.strike + 0.75), 2.6)
 	_storm.leave_visible(performance.joint(&"torso").origin)
-	var begun := strength * ShowPiece.share(seconds, plant, plant + 0.2)
+	var begun := strength * ShowPiece.share(seconds, gather, gather + 0.2)
 	var air := begun * (1.0 - ShowPiece.share(seconds, performance.strike + 0.35, performance.strike + 0.85))
-	_storm.show_moment(maxf(seconds - plant, 0.0), rising, burst, air, begun * (1.0 - ShowPiece.share(seconds, performance.strike + 0.5, length)))
+	_storm.show_moment(maxf(seconds - gather, 0.0), rising, burst, air, begun * (1.0 - ShowPiece.share(seconds, performance.strike + 0.5, length)))
 
 
 ## Behind him, whoever looks up at him from where.
@@ -101,7 +106,7 @@ func _place_sun(seconds: float, strength: float) -> void:
 func _push_air(seconds: float) -> void:
 	if _has_come(performance.strike):
 		Wind.blast(performance.centre, SLAM)
-	elif seconds >= plant + _gusts * BETWEEN_GUSTS and seconds < performance.strike:
+	elif seconds >= gather + _gusts * BETWEEN_GUSTS and seconds < performance.strike:
 		_gusts += 1
 		Wind.blast(performance.centre, GALE)
 
