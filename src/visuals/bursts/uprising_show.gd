@@ -56,7 +56,7 @@ var _shown_at := 0.0
 
 ## The materials of everything in it.
 static func materials() -> Array[Material]:
-	return EffectSamples.of_shaders([ProjectileLook.COMET, GroundSplit.CRACK]) + SwingTrail.materials()
+	return EffectSamples.of_shaders([GroundSplit.CRACK]) + FurnaceFlame.materials() + SwingTrail.materials()
 
 
 func _set_up() -> void:

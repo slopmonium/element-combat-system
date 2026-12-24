@@ -81,7 +81,7 @@ func test_the_defeated_stay_on_the_floor() -> void:
 func test_a_model_scene_can_replace_the_figure() -> void:
 	_begin()
 	var definition: CharacterDefinition = load("res://data/characters/rusk.tres").duplicate()
-	definition.visual = _model_scene()
+	definition.visual = _model_scene(definition.combo[0].animation)
 	var actor := _fixture._add(definition, Faction.Id.PLAYER, E.FANG, Vector3.ZERO)
 	var visual := actor.find_children("*", "ModelVisual", true, false)[0] as ModelVisual
 	actor.use(definition.combo[0], Vector3.FORWARD)
@@ -90,7 +90,7 @@ func test_a_model_scene_can_replace_the_figure() -> void:
 	check_equal(visual.animation_player.current_animation, "idle", "returns to idle")
 
 
-func _model_scene() -> PackedScene:
+func _model_scene(attack: StringName) -> PackedScene:
 	var library := AnimationLibrary.new()
 	for clip: String in ["Attack_A", "idle", "run"]:
 		var animation := Animation.new()
@@ -103,7 +103,7 @@ func _model_scene() -> PackedScene:
 	root.add_child(player)
 	player.owner = root
 	root.animation_player = player
-	root.action_clips = { &"claw_right": &"Attack_A" }
+	root.action_clips = { attack: &"Attack_A" }
 	var scene := PackedScene.new()
 	scene.pack(root)
 	root.free()

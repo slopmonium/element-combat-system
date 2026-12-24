@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://src/actors/character_definition.gd" id="8_7h2ki"]
 [ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="9_a1xlc"]
 [ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="10_lmumi"]
+[ext_resource type="PackedScene" path="res://scenes/figures/oma.tscn" id="11_oma"]
 
 [sub_resource type="Resource" id="Resource_qdj8w"]
 script = ExtResource("2_50lms")
@@ -26,25 +27,25 @@ knockback = 9.0
 [sub_resource type="Resource" id="Resource_mggug"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_qdj8w")
-time = 0.42
+time = 0.55
 
 [sub_resource type="Resource" id="Resource_c8gme"]
 script = ExtResource("4_hh3u0")
 shield = 0.06
-time = 0.42
+time = 0.55
 
 [sub_resource type="Resource" id="Resource_irucb"]
 script = ExtResource("5_maf5v")
 id = &"oma_charged"
 display_name = "Stand Together"
-animation = &"bash"
-duration = 1.0
-cancel_time = 0.7
+animation = &"together"
+duration = 1.6
+cancel_time = 0.98
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_mggug"), SubResource("Resource_c8gme")])
 lunge_distance = 3.6
-lunge_start = 0.2
-lunge_end = 0.42
-track_until = 0.4
+lunge_start = 0.25
+lunge_end = 0.53
+track_until = 0.5
 steadfast = true
 
 [sub_resource type="Resource" id="Resource_vn2e4"]
@@ -57,43 +58,46 @@ arc = 130.0
 [sub_resource type="Resource" id="Resource_f2hso"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_vn2e4")
-time = 0.2
+time = 0.25
 
 [sub_resource type="Resource" id="Resource_mb10d"]
 script = ExtResource("5_maf5v")
 id = &"oma_1"
 display_name = "Knock"
-animation = &"slash_right"
-duration = 0.62
-cancel_time = 0.38
+animation = &"knock"
+duration = 0.933
+cancel_time = 0.45
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_f2hso")])
 lunge_distance = 1.3
-lunge_end = 0.18
-track_until = 0.18
+lunge_start = 0.13
+lunge_end = 0.25
+track_until = 0.2
 
 [sub_resource type="Resource" id="Resource_ha5ug"]
 script = ExtResource("2_50lms")
 damage = 0.85
 poise_damage = 20.0
+heavy = true
 arc = 110.0
 knockback = 4.0
 
 [sub_resource type="Resource" id="Resource_8s2p4"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_ha5ug")
-time = 0.22
+time = 0.317
 
 [sub_resource type="Resource" id="Resource_8cmt1"]
 script = ExtResource("5_maf5v")
 id = &"oma_2"
 display_name = "Threshold"
-animation = &"bash"
-duration = 0.66
-cancel_time = 0.42
+animation = &"threshold"
+duration = 1.1
+cancel_time = 0.52
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_8s2p4")])
-lunge_distance = 1.6
-lunge_end = 0.2
-track_until = 0.2
+lunge_distance = 1.7
+lunge_start = 0.2
+lunge_end = 0.317
+track_until = 0.27
 
 [sub_resource type="Resource" id="Resource_bmbq1"]
 script = ExtResource("2_50lms")
@@ -107,19 +111,20 @@ knockback = 5.0
 [sub_resource type="Resource" id="Resource_7ftb6"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_bmbq1")
-time = 0.36
+time = 0.5
 
 [sub_resource type="Resource" id="Resource_halkm"]
 script = ExtResource("5_maf5v")
 id = &"oma_3"
 display_name = "Hearthstone"
-animation = &"overhead"
-duration = 0.9
-cancel_time = 0.62
+animation = &"hearthstone"
+duration = 1.433
+cancel_time = 0.85
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_7ftb6")])
-lunge_distance = 1.4
-lunge_end = 0.32
-track_until = 0.32
+lunge_distance = 1.6
+lunge_start = 0.23
+lunge_end = 0.49
+track_until = 0.45
 
 [sub_resource type="Resource" id="Resource_fhcw2"]
 script = ExtResource("7_rvauk")
@@ -130,12 +135,12 @@ bulk = 1.15
 gaze = 2
 collar = 2
 eyes = Color(0.6588, 0.3765, 0.1647, 1)
-hair_color = Color(0.8667, 0.8392, 0.8471, 1)
+hair_color = Color(0.8392, 0.7882, 0.8275, 1)
 metal = Color(0.8471, 0.7961, 0.7216, 1)
 trim = Color(0.8471, 0.6627, 0.3608, 1)
 cloth = Color(0.6902, 0.4157, 0.3451, 1)
 under = Color(0.3608, 0.2667, 0.3137, 1)
-skin = Color(0.6118, 0.4157, 0.3137, 1)
+skin = Color(0.7098, 0.5412, 0.4706, 1)
 
 [sub_resource type="Resource" id="Resource_pvory"]
 script = ExtResource("2_50lms")
@@ -157,8 +162,8 @@ time = 0.16
 script = ExtResource("5_maf5v")
 id = &"parry"
 display_name = "Parry"
-animation = &"bash"
-duration = 0.75
+animation = &"shield_parry"
+duration = 0.93
 cancel_time = 0.5
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_gyeee")])
 lunge_distance = 4.5
@@ -187,16 +192,16 @@ heal = 0.03
 [sub_resource type="Resource" id="Resource_g7c1b"]
 script = ExtResource("10_lmumi")
 field = SubResource("Resource_8qf72")
-time = 0.42
+time = 0.45
 
 [sub_resource type="Resource" id="Resource_88gmm"]
 script = ExtResource("5_maf5v")
 id = &"oma_skill"
 display_name = "Shelter"
 description = "A dome for 10 seconds. It heals the character inside and marks foes with Cradle."
-animation = &"cast_big"
-duration = 0.9
-cancel_time = 0.62
+animation = &"shelter"
+duration = 1.667
+cancel_time = 0.9
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_g7c1b")])
 cooldown = 16.0
 steadfast = true
@@ -205,7 +210,7 @@ steadfast = true
 script = ExtResource("4_hh3u0")
 heal = 0.3
 shield = 0.2
-time = 0.68
+time = 2.1
 
 [sub_resource type="Resource" id="Resource_7iagl"]
 script = ExtResource("2_50lms")
@@ -216,30 +221,31 @@ energy = 0.0
 heavy = true
 reach = 7.0
 arc = 360.0
+forward_offset = 0.8
 knockback = 12.0
 
 [sub_resource type="Resource" id="Resource_utc6y"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_7iagl")
-time = 0.7
+time = 2.1
 
 [sub_resource type="Resource" id="Resource_jmnvu"]
 script = ExtResource("5_maf5v")
 id = &"oma_ultimate"
 display_name = "Homecoming"
 description = "Heals and shields the whole team, and drives foes out."
-animation = &"cast_big"
-duration = 1.5
-cancel_time = 1.275
+animation = &"homecoming"
+track_until = 0.0
+duration = 3.5
+cancel_time = 3.1
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_re1mg"), SubResource("Resource_utc6y")])
 energy_cost = 100.0
-invulnerable_until = 1.5
+invulnerable_until = 3.5
 steadfast = true
 
 [resource]
 script = ExtResource("8_7h2ki")
 portrait = ExtResource("portrait")
-turn = 42.0
 title = "the Warden"
 summary = "Raises a dome that heals whoever stands inside and marks foes."
 combo = Array[ExtResource("5_maf5v")]([SubResource("Resource_mb10d"), SubResource("Resource_8cmt1"), SubResource("Resource_halkm")])
@@ -255,4 +261,5 @@ max_health = 1500.0
 max_poise = 75.0
 power = 90.0
 move_speed = 5.2
+visual = ExtResource("11_oma")
 figure = SubResource("Resource_fhcw2")

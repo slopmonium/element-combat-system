@@ -25,6 +25,8 @@ var _pushed: PackedVector3Array = [] # how far each was put somewhere in this st
 var _lengths: PackedFloat32Array = [] # up to the point above
 var _gaps: PackedFloat32Array = [] # over to the next column
 var _holds: PackedFloat32Array = [] # for each row
+var _thickness: PackedFloat32Array = [] # the same
+var _thickest := -INF
 
 
 ## [param shape] are the points as modelled. A [param closed] one goes all around the body.
@@ -40,6 +42,8 @@ func _init(fabric: DrapeFabric, shape: PackedVector3Array, in_columns: int, clos
 		_gaps[point] = shape[point].distance_to(shape[_next_to(point)])
 	for row in size:
 		_holds.append(lerpf(fabric.hold_top, fabric.hold_hem, sqrt(float(maxi(row - 1, 0)) / maxi(size - 2, 1))))
+		_thickness.append(fabric.thickness + fabric.flared * sqrt(float(maxi(row - 1, 0)) / maxi(size - 2, 1)))
+		_thickest = maxf(_thickest, _thickness[row])
 	settle(shape)
 
 
@@ -72,8 +76,10 @@ func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vec
 		_keep_lengths(0.35, up)
 		if _fabric.widest > 0.0:
 			_keep_gaps()
+		_keep_round(shape)
 		_lie_on(layers, edges)
 	_keep_lengths(0.0, up)
+	_keep_round(shape)
 	for point in points.size():
 		_speeds[point] = (points[point] - before[point] - _pushed[point] * (1.0 - BOUNCE)) / delta
 
@@ -101,6 +107,24 @@ func _keep_lengths(lifting: float, up: Vector3) -> void:
 			points[point - 1] += off * lifted
 
 
+## Spreads a sharp bend over several joints. What hangs from a pinned point leaves it about as modelled.
+func _keep_round(shape: PackedVector3Array) -> void:
+	if _fabric.most_bent <= 0.0:
+		return
+	var most := deg_to_rad(_fabric.most_bent)
+	for point in points.size():
+		var row := point % size
+		if row == 0:
+			continue
+		var straight := shape[point] - shape[point - 1] if row == 1 else points[point - 1] - points[point - 2]
+		var way := points[point] - points[point - 1]
+		var bend := straight.angle_to(way)
+		if bend > most:
+			var axis := straight.cross(way)
+			if axis.length_squared() > 1e-10:
+				_push(point, way.rotated(axis.normalized(), most - bend) - way)
+
+
 func _keep_gaps() -> void:
 	for point in points.size() if _closed else points.size() - size:
 		if point % size == 0:
@@ -120,14 +144,13 @@ func _edges_of(layers: Array[DrapeLayer]) -> Array[Plane]:
 	var edges: Array[Plane] = []
 	for layer in layers:
 		for column in columns:
-			edges.append(layer.edge(column, _fabric.thickness))
+			edges.append(layer.edge(column, _thickest))
 	return edges
 
 
 ## Looks at the points, and between them too, as a knee may be there. Not just below the pinned
 ## ones: those are inside the body, and cloth would stand out in a bulge to keep clear of it.
 func _lie_on(layers: Array[DrapeLayer], edges: Array[Plane]) -> void:
-	var thickness := _fabric.thickness
 	var linked := _fabric.widest > 0.0
 	for column in columns:
 		var first := column * size
@@ -141,20 +164,20 @@ func _lie_on(layers: Array[DrapeLayer], edges: Array[Plane]) -> void:
 			for point in range(first + 1, first + size):
 				var place := points[point]
 				if not edge.is_point_over(place):
-					var off := layer.way_out(place, column, thickness)
+					var off := layer.way_out(place, column, _thickness[point % size])
 					if off:
 						_push(point, off)
 				if point > first + 1:
 					place = (points[point] + points[point - 1]) * 0.5
 					if not edge.is_point_over(place):
-						var off := layer.way_out(place, column, thickness)
+						var off := layer.way_out(place, column, _thickness[point % size])
 						if off:
 							_push(point, off)
 							_push(point - 1, off)
 				if has_other:
 					place = (points[point] + points[point + other]) * 0.5
 					if not edge.is_point_over(place):
-						var off := layer.way_out(place, column, thickness)
+						var off := layer.way_out(place, column, _thickness[point % size])
 						if off:
 							_push(point, off)
 							_push(point + other, off)

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
+[ext_resource type="PackedScene" path="res://assets/figures/oma.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/visuals/drape/drape_fabric.gd" id="3_fabric"]
+
+[sub_resource type="Resource" id="skirt"]
+script = ExtResource("3_fabric")
+title = &"skirt"
+hold_top = 170.0
+hold_hem = 130.0
+carried = 0.7
+drag = 4.0
+lies_on = Array[StringName]([&"thigh_l", &"thigh_r", &"calf_l", &"calf_r", &"ankles"])
+spread = 0.12
+sewn = 0.85
+thickness = -0.004
+flared = 0.015
+widest = 1.25
+gravity = 18.0
+steepest = 0.05
+
+[sub_resource type="Resource" id="mantle"]
+script = ExtResource("3_fabric")
+title = &"mantle"
+hold_top = 260.0
+hold_hem = 60.0
+thickness = 0.022
+lies_on = Array[StringName]([&"chest"])
+over = &"cape"
+
+[sub_resource type="Resource" id="cape"]
+script = ExtResource("3_fabric")
+title = &"cape"
+hold_top = 90.0
+hold_hem = 24.0
+steepest = -0.25
+drag = 4.0
+gravity = 14.0
+carried = 0.75
+thickness = 0.04
+lies_on = Array[StringName]([&"chest", &"seat", &"back", &"thigh_l", &"thigh_r"])
+deepest = 0.5
+spread = 0.1
+sewn = 0.3
+over = &"skirt"
+closest = 0.7
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("3_fabric")
+title = &"hair"
+hold_top = 40.0
+hold_hem = 4.0
+steepest = -0.35
+most_bent = 32.0
+drag = 5.0
+gravity = 20.0
+carried = 0.92
+thickness = 0.06
+lies_on = Array[StringName]([&"seat", &"back"])
+deepest = 0.5
+spread = 0.1
+sewn = 0.06
+hood = 0.12
+over = &"mantle"
+widest = 0.0
+
+[node name="Oma" type="Node3D"]
+script = ExtResource("1_visual")
+model = ExtResource("2_model")
+drapes = Array[ExtResource("3_fabric")]([SubResource("skirt"), SubResource("cape"), SubResource("mantle"), SubResource("hair")])
