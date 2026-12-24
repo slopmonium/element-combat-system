@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
+[ext_resource type="PackedScene" path="res://assets/figures/wren.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="3_fabric"]
+
+[sub_resource type="Resource" id="cape"]
+script = ExtResource("3_fabric")
+title = &"cape"
+stiffness = 0.1
+drag = 0.16
+gravity = 0.6
+thickness = 0.03
+blocked_by = Array[StringName]([&"shoulders", &"back", &"seat", &"thigh_l", &"thigh_r", &"calf_l", &"calf_r"])
+
+[sub_resource type="Resource" id="scarf"]
+script = ExtResource("3_fabric")
+title = &"scarf"
+stiffness = 0.04
+drag = 0.12
+gravity = 0.4
+thickness = 0.065
+blocked_by = Array[StringName]([&"shoulders", &"back", &"seat", &"thigh_l", &"thigh_r", &"calf_l", &"calf_r"])
+
+[sub_resource type="Resource" id="ribbon"]
+script = ExtResource("3_fabric")
+title = &"ribbon"
+stiffness = 0.02
+drag = 0.1
+gravity = 0.45
+thickness = 0.01
+
+[node name="Wren" type="Node3D"]
+script = ExtResource("1_visual")
+model = ExtResource("2_model")
+cloth = Array[ExtResource("3_fabric")]([SubResource("cape"), SubResource("scarf"), SubResource("ribbon")])
+even_weapon = true

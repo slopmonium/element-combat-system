@@ -209,7 +209,7 @@ steadfast = true
 script = ExtResource("4_hh3u0")
 heal = 0.3
 shield = 0.2
-time = 0.68
+time = 2.12
 
 [sub_resource type="Resource" id="Resource_7iagl"]
 script = ExtResource("2_50lms")
@@ -220,24 +220,26 @@ energy = 0.0
 heavy = true
 reach = 7.0
 arc = 360.0
+forward_offset = 0.8
 knockback = 12.0
 
 [sub_resource type="Resource" id="Resource_utc6y"]
 script = ExtResource("3_poypj")
 hit = SubResource("Resource_7iagl")
-time = 0.7
+time = 2.1
 
 [sub_resource type="Resource" id="Resource_jmnvu"]
 script = ExtResource("5_maf5v")
 id = &"oma_ultimate"
 display_name = "Homecoming"
 description = "Heals and shields the whole team, and drives foes out."
-animation = &"shelter"
-duration = 1.5
-cancel_time = 1.275
+animation = &"homecoming"
+track_until = 0.0
+duration = 3.5
+cancel_time = 3.1
 cues = Array[ExtResource("1_t7l82")]([SubResource("Resource_re1mg"), SubResource("Resource_utc6y")])
 energy_cost = 100.0
-invulnerable_until = 1.5
+invulnerable_until = 3.5
 steadfast = true
 
 [resource]

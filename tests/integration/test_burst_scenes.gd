@@ -1,7 +1,7 @@
 extends TestCase
 ## Ultimates on stage: the camera films them and comes back, and nothing is left over.
 
-const BURSTS: PackedStringArray = ["verity", "isolde", "ember"]
+const BURSTS: PackedStringArray = ["verity", "isolde", "ember", "oma"]
 
 var _sandbox: Sandbox
 var _fixture: BattleFixture

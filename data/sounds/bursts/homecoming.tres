@@ -1,0 +1,205 @@
+[gd_resource type="Resource" script_class="BurstScore" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/burst_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/burst_1.ogg" id="burst_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/burst_2.ogg" id="burst_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cradle_1.ogg" id="cradle_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_1.ogg" id="hit_heavy_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/rally_1.ogg" id="rally_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/schism_1.ogg" id="schism_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_1.ogg" id="swing_heavy_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_2.ogg" id="swing_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_3.ogg" id="swing_heavy_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_light_1.ogg" id="swing_light_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/tension_1.ogg" id="tension_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/torch_1.ogg" id="torch_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/veil_1.ogg" id="veil_1"]
+
+[sub_resource type="Resource" id="raised_lantern"]
+script = ExtResource("cue")
+resource_name = "raised lantern"
+variations = Array[AudioStream]([ExtResource("swing_heavy_1")])
+volume = -12.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_raised_lantern"]
+script = ExtResource("timed")
+time = 0.06
+cue = SubResource("raised_lantern")
+
+[sub_resource type="Resource" id="falling_night"]
+script = ExtResource("cue")
+resource_name = "falling night"
+variations = Array[AudioStream]([ExtResource("veil_1")])
+volume = -9.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_falling_night"]
+script = ExtResource("timed")
+time = 0.12
+cue = SubResource("falling_night")
+
+[sub_resource type="Resource" id="drawn_breath"]
+script = ExtResource("cue")
+resource_name = "drawn breath"
+variations = Array[AudioStream]([ExtResource("swing_light_1")])
+volume = -16.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_drawn_breath"]
+script = ExtResource("timed")
+time = 0.45
+cue = SubResource("drawn_breath")
+
+[sub_resource type="Resource" id="waking_flame"]
+script = ExtResource("cue")
+resource_name = "waking flame"
+variations = Array[AudioStream]([ExtResource("torch_1")])
+volume = -3.0
+pitch = 0.9
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_waking_flame"]
+script = ExtResource("timed")
+time = 0.8
+cue = SubResource("waking_flame")
+
+[sub_resource type="Resource" id="answering_flame"]
+script = ExtResource("cue")
+resource_name = "answering flame"
+variations = Array[AudioStream]([ExtResource("cradle_1")])
+volume = -8.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_answering_flame"]
+script = ExtResource("timed")
+time = 0.9
+cue = SubResource("answering_flame")
+
+[sub_resource type="Resource" id="gathered_weight"]
+script = ExtResource("cue")
+resource_name = "gathered weight"
+variations = Array[AudioStream]([ExtResource("tension_1")])
+volume = -8.0
+pitch = 0.75
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_gathered_weight"]
+script = ExtResource("timed")
+time = 1.42
+cue = SubResource("gathered_weight")
+
+[sub_resource type="Resource" id="leap"]
+script = ExtResource("cue")
+resource_name = "leap"
+variations = Array[AudioStream]([ExtResource("swing_heavy_2")])
+volume = -4.0
+pitch = 0.65
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_leap"]
+script = ExtResource("timed")
+time = 1.7
+cue = SubResource("leap")
+
+[sub_resource type="Resource" id="falling_shield"]
+script = ExtResource("cue")
+resource_name = "falling shield"
+variations = Array[AudioStream]([ExtResource("swing_heavy_3")])
+volume = -2.0
+pitch = 0.55
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_falling_shield"]
+script = ExtResource("timed")
+time = 2.0
+cue = SubResource("falling_shield")
+
+[sub_resource type="Resource" id="planted_shield"]
+script = ExtResource("cue")
+resource_name = "planted shield"
+variations = Array[AudioStream]([ExtResource("hit_heavy_1")])
+volume = 1.0
+pitch = 0.55
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_planted_shield"]
+script = ExtResource("timed")
+time = 2.09
+cue = SubResource("planted_shield")
+
+[sub_resource type="Resource" id="shaken_ground"]
+script = ExtResource("cue")
+resource_name = "shaken ground"
+variations = Array[AudioStream]([ExtResource("schism_1")])
+volume = -1.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_shaken_ground"]
+script = ExtResource("timed")
+time = 2.1
+cue = SubResource("shaken_ground")
+
+[sub_resource type="Resource" id="rolling_light"]
+script = ExtResource("cue")
+resource_name = "rolling light"
+variations = Array[AudioStream]([ExtResource("burst_1")])
+volume = -4.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_rolling_light"]
+script = ExtResource("timed")
+time = 2.13
+cue = SubResource("rolling_light")
+
+[sub_resource type="Resource" id="second_wave"]
+script = ExtResource("cue")
+resource_name = "second wave"
+variations = Array[AudioStream]([ExtResource("burst_2")])
+volume = -9.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_second_wave"]
+script = ExtResource("timed")
+time = 2.34
+cue = SubResource("second_wave")
+
+[sub_resource type="Resource" id="homecoming"]
+script = ExtResource("cue")
+resource_name = "homecoming"
+variations = Array[AudioStream]([ExtResource("rally_1")])
+volume = -6.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_homecoming"]
+script = ExtResource("timed")
+time = 2.42
+cue = SubResource("homecoming")
+
+[resource]
+script = ExtResource("score")
+ability = &"oma_ultimate"
+moments = Array[ExtResource("timed")]([SubResource("at_raised_lantern"), SubResource("at_falling_night"), SubResource("at_drawn_breath"), SubResource("at_waking_flame"), SubResource("at_answering_flame"), SubResource("at_gathered_weight"), SubResource("at_leap"), SubResource("at_falling_shield"), SubResource("at_planted_shield"), SubResource("at_shaken_ground"), SubResource("at_rolling_light"), SubResource("at_second_wave"), SubResource("at_homecoming")])
