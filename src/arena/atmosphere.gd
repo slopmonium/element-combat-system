@@ -42,7 +42,7 @@ func show_quality(quality: GraphicsQuality, advanced: bool) -> void:
 	_air.glow_enabled = quality.glow
 	RenderingServer.global_shader_parameter_set(&"shade_fill", shade)
 	sun.directional_shadow_mode = SPLITS[quality.shadows]
-	sun.directional_shadow_max_distance = REACH[quality.shadows]
+	sun.directional_shadow_max_distance = REACH[quality.shadow_extent()]
 	_show_occlusion(quality.occlusion, advanced)
 	_show_reflections(quality.reflections)
 	if advanced:

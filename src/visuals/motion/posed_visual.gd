@@ -64,6 +64,10 @@ func flash(color: Color, seconds: float) -> void:
 	_material.flash(color, seconds)
 
 
+func burn(heat: float) -> void:
+	_material.burn(heat)
+
+
 func sweeps() -> Array[Sweep]:
 	if _clip == null or _clip.beats.is_empty():
 		return []

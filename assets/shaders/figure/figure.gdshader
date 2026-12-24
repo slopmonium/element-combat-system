@@ -4,7 +4,7 @@ render_mode specular_disabled;
 // writes it: 0 glow, 1 tinted cloth, 2 metal, 3 hair, 4 skin, 5 cloth. What is above that, up to
 // 0.08, says how much the surface shines in its own colour, like the tips of burning hair.
 
-#include "res://assets/shaders/toon.gdshaderinc"
+#include "res://assets/shaders/figure/paint.gdshaderinc"
 
 // What is left on skin in the shade. A place with a coloured light has its own.
 global uniform vec4 skin_shade;
@@ -29,14 +29,14 @@ void vertex() {
 	kind = floor(COLOR.a * 5.0 + 0.5);
 	burning = clamp((COLOR.a - kind * 0.2) / 0.08, 0.0, 1.0);
 	burning *= step(0.05, burning);
-	paint = painted(COLOR.rgb) * (kind < 1.5 ? mix(tint.rgb, vec3(1.0), burning) : vec3(1.0));
+	paint = painted(COLOR.rgb) * (kind < 1.5 ? mix(chosen(tint.rgb), vec3(1.0), burning) : vec3(1.0));
 }
 
 vec3 with_face(vec3 skin, vec2 at) {
 	float blush = smoothstep(0.17, 0.0, distance(vec2(abs(at.x - 0.5), at.y * 1.3), vec2(0.27, 0.82)));
 	skin = mix(skin, skin * vec3(1.0, 0.62, 0.58), blush * 0.25);
 	vec3 face = texture(faces, vec2((clamp(at.x, 0.01, 0.99) + gaze) / 5.0, (at.y + closed) * 0.5)).rgb;
-	vec3 iris = eyes.rgb * mix(0.45, 1.7, smoothstep(0.40, 0.60, at.y));
+	vec3 iris = chosen(eyes.rgb) * mix(0.45, 1.7, smoothstep(0.40, 0.60, at.y));
 	// The eyelid shades the white below it.
 	vec3 white = vec3(0.97, 0.95, 0.96) * mix(vec3(0.62, 0.60, 0.74), vec3(1.0), smoothstep(0.44, 0.52, at.y));
 	return skin * (1.0 - min(face.r + face.g + face.b, 1.0)) + iris * face.r + white * face.g + INK * face.b;
@@ -59,10 +59,10 @@ void fragment() {
 		color *= 0.50 + 0.62 * smoothstep(0.02, 0.16, bounce) + 0.25 * smoothstep(-0.25, -0.7, bounce);
 		color += vec3(0.55, 0.52, 0.46) * smoothstep(0.62, 0.70, bounce) * smoothstep(0.94, 0.86, bounce);
 	}
-	ALBEDO = color;
+	ALBEDO = deepened(color);
 	SPECULAR = 0.0;
 	// A flash lights the figure up without hiding its drawing.
-	EMISSION = color * mix(kind < 0.5 ? 1.5 : 0.0, heat, burning) + (color * 0.8 + 0.25) * flash.rgb * flash.a;
+	EMISSION = deepened(color * mix(kind < 0.5 ? 1.5 : 0.0, heat, burning) + (color * 0.8 + 0.25) * chosen(flash.rgb) * flash.a);
 }
 
 vec3 level(vec3 way, vec3 above) {

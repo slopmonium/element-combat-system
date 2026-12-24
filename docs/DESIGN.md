@@ -165,7 +165,7 @@ Verity's and Isolde's ultimates are staged as scenes of three and a half seconds
 
 ## Characters from Blender
 
-- **All characters move to Blender, one at a time.** Verity, Isolde and the three enemies are done. The others stay built in code until it is their turn, and both kinds fight side by side.
+- **All characters move to Blender, one at a time.** Verity, Isolde, Ember and the three enemies are done. The others stay built in code until it is their turn, and both kinds fight side by side.
 - **The Blender file is the source.** Scripts only start it. Moves are carried over from the code to get a character running, and then every one gets key poses of its own.
 - **A body is one skin.** Neck, trunk, arms, hands and legs are one mesh without seams, for every character, and clothes are put on top. The owner asked for that after shoulders made of balls looked dislocated.
 - **Joints in Blender, live in the game.** Capes, skirts and hair are not animated. They swing with the wind and the body, as before.
@@ -174,7 +174,11 @@ Verity's and Isolde's ultimates are staged as scenes of three and a half seconds
 - **Enemies are light and bold:** at most 1,500 triangles each, a sixth of before, because eight of them are on screen at once and mostly far away. They keep their roles and what they hold, but hoods, masks, horns and weapons are larger, so that each is known by its outline. Up close they look angular, which was accepted. Their limbs are separate from the trunk, unlike other bodies, because one skin takes more triangles than that. Caps, plates and skirts cover the joints. Their moves are those they had, so blows land at the same moments.
 - **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
 - **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
-- **Modelled faces** instead of painted ones, for both.
+- **Ember is a smith of barricades.** She was redesigned more boldly too: a split leather apron, one large shoulder guard, and hair with tips like embers. Her body is one piece like the others', solid and curvy, with a wider waist.
+- **Her hammer is a furnace,** with fire behind the grates of its head. It is too heavy to be steered: she sets it going and goes where it goes, and each blow feeds the next.
+- **The hammer leads in Ember's great blow.** It hits the ground first, with her arms stretched, and she lands a few frames after it. The owner asked for that, because it gives the blow more weight. Verity's charged attack does the same since then.
+- **Ember's ultimate is a forge.** She plants the hammer, kicks its furnace open and grins. The camera rests on the hammer, whips up to her face, stays there for a moment and swings out to her side with the first blow, without a cut. Three blows follow, each larger than the one before: one from overhead, one swung all the way around, and one for which she leans back until the hammer hangs down behind her. The owner set the pace: a second and a half for the furnace and the grin, and the longest wind-up for the last blow. The hammer glows hotter with each, and leaves a trail of fire along its whole arc, which the owner asked for. The court cracks open where it strikes, molten metal rises in the cracks, and after the third blow fire bursts out of them from the middle outwards. The fire and the melt are looks only and hurt nobody: the three blows do. It is the same in every place.
+- **Modelled faces** instead of painted ones, for all of them.
 - **Weight over speed for Verity's skill.** She plants her sword with a hop and a plunge, leans on it, strains and stumbles back as it comes free. That takes 1.7 seconds, but one can walk, dodge or strike after 0.6.
 
 ## Decided for later

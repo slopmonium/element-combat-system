@@ -1,0 +1,219 @@
+[gd_resource type="Resource" script_class="BurstScore" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/burst_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/burst_1.ogg" id="burst_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/burst_2.ogg" id="burst_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/close_1.ogg" id="close_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/door_1.ogg" id="door_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_1.ogg" id="hit_heavy_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_2.ogg" id="hit_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_3.ogg" id="hit_heavy_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/schism_1.ogg" id="schism_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_1.ogg" id="swing_heavy_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_2.ogg" id="swing_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_3.ogg" id="swing_heavy_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/tension_1.ogg" id="tension_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/torch_1.ogg" id="torch_1"]
+
+[sub_resource type="Resource" id="lifted_hammer"]
+script = ExtResource("cue")
+resource_name = "lifted hammer"
+variations = Array[AudioStream]([ExtResource("swing_heavy_1")])
+volume = -10.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_lifted_hammer"]
+script = ExtResource("timed")
+time = 0.08
+cue = SubResource("lifted_hammer")
+
+[sub_resource type="Resource" id="planted_hammer"]
+script = ExtResource("cue")
+resource_name = "planted hammer"
+variations = Array[AudioStream]([ExtResource("hit_heavy_1"), ExtResource("hit_heavy_2")])
+volume = -4.0
+pitch = 0.62
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_planted_hammer"]
+script = ExtResource("timed")
+time = 0.33
+cue = SubResource("planted_hammer")
+
+[sub_resource type="Resource" id="kicked_furnace"]
+script = ExtResource("cue")
+resource_name = "kicked furnace"
+variations = Array[AudioStream]([ExtResource("close_1")])
+volume = -2.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_kicked_furnace"]
+script = ExtResource("timed")
+time = 0.6
+cue = SubResource("kicked_furnace")
+
+[sub_resource type="Resource" id="waking_fire"]
+script = ExtResource("cue")
+resource_name = "waking fire"
+variations = Array[AudioStream]([ExtResource("torch_1")])
+volume = -3.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_waking_fire"]
+script = ExtResource("timed")
+time = 0.62
+cue = SubResource("waking_fire")
+
+[sub_resource type="Resource" id="first_swing"]
+script = ExtResource("cue")
+resource_name = "first swing"
+variations = Array[AudioStream]([ExtResource("swing_heavy_2")])
+volume = -4.0
+pitch = 0.72
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_first_swing"]
+script = ExtResource("timed")
+time = 1.85
+cue = SubResource("first_swing")
+
+[sub_resource type="Resource" id="first_blow"]
+script = ExtResource("cue")
+resource_name = "first blow"
+variations = Array[AudioStream]([ExtResource("hit_heavy_3")])
+volume = 0.0
+pitch = 0.65
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_first_blow"]
+script = ExtResource("timed")
+time = 1.95
+cue = SubResource("first_blow")
+
+[sub_resource type="Resource" id="second_swing"]
+script = ExtResource("cue")
+resource_name = "second swing"
+variations = Array[AudioStream]([ExtResource("swing_heavy_1")])
+volume = -4.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_second_swing"]
+script = ExtResource("timed")
+time = 2.36
+cue = SubResource("second_swing")
+
+[sub_resource type="Resource" id="second_blow"]
+script = ExtResource("cue")
+resource_name = "second blow"
+variations = Array[AudioStream]([ExtResource("hit_heavy_1")])
+volume = -1.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_second_blow"]
+script = ExtResource("timed")
+time = 2.5
+cue = SubResource("second_blow")
+
+[sub_resource type="Resource" id="rising_heat"]
+script = ExtResource("cue")
+resource_name = "rising heat"
+variations = Array[AudioStream]([ExtResource("tension_1")])
+volume = -6.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_rising_heat"]
+script = ExtResource("timed")
+time = 2.75
+cue = SubResource("rising_heat")
+
+[sub_resource type="Resource" id="last_swing"]
+script = ExtResource("cue")
+resource_name = "last swing"
+variations = Array[AudioStream]([ExtResource("swing_heavy_3")])
+volume = -2.0
+pitch = 0.5
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_last_swing"]
+script = ExtResource("timed")
+time = 3.51
+cue = SubResource("last_swing")
+
+[sub_resource type="Resource" id="split_ground"]
+script = ExtResource("cue")
+resource_name = "split ground"
+variations = Array[AudioStream]([ExtResource("schism_1")])
+volume = 0.0
+pitch = 0.62
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_split_ground"]
+script = ExtResource("timed")
+time = 3.65
+cue = SubResource("split_ground")
+
+[sub_resource type="Resource" id="first_eruption"]
+script = ExtResource("cue")
+resource_name = "first eruption"
+variations = Array[AudioStream]([ExtResource("burst_1")])
+volume = -4.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_first_eruption"]
+script = ExtResource("timed")
+time = 3.683
+cue = SubResource("first_eruption")
+
+[sub_resource type="Resource" id="last_eruption"]
+script = ExtResource("cue")
+resource_name = "last eruption"
+variations = Array[AudioStream]([ExtResource("burst_2")])
+volume = -7.0
+pitch = 0.6
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_last_eruption"]
+script = ExtResource("timed")
+time = 4.03
+cue = SubResource("last_eruption")
+
+[sub_resource type="Resource" id="shut_furnace"]
+script = ExtResource("cue")
+resource_name = "shut furnace"
+variations = Array[AudioStream]([ExtResource("door_1")])
+volume = -8.0
+pitch = 1.2
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_shut_furnace"]
+script = ExtResource("timed")
+time = 4.08
+cue = SubResource("shut_furnace")
+
+[resource]
+script = ExtResource("score")
+ability = &"ember_ultimate"
+moments = Array[ExtResource("timed")]([SubResource("at_lifted_hammer"), SubResource("at_planted_hammer"), SubResource("at_kicked_furnace"), SubResource("at_waking_fire"), SubResource("at_first_swing"), SubResource("at_first_blow"), SubResource("at_second_swing"), SubResource("at_second_blow"), SubResource("at_rising_heat"), SubResource("at_last_swing"), SubResource("at_split_ground"), SubResource("at_first_eruption"), SubResource("at_last_eruption"), SubResource("at_shut_furnace")])

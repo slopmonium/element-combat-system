@@ -52,6 +52,13 @@ func test_a_face_shows_what_happens() -> void:
 	await _pictures(30)
 	check(_weight(face, FaceShapes.SURPRISED) > 0.9, "Surprised when helpless")
 	visual.set_helpless(false)
+	visual.pull_face(FaceShapes.GRIN)
+	visual._material._until_blink = 0.05 # she would blink now
+	var shut := 0.0
+	for picture in 10:
+		await _pictures(1)
+		shut = maxf(shut, _weight(face, FaceShapes.BLINK))
+	check_near(shut, 0.0, "Nobody blinks while pulling a face")
 	visual.play_defeat()
 	await _pictures(60)
 	check(_weight(face, FaceShapes.BLINK) > 0.9 and _weight(face, FaceShapes.SURPRISED) < 0.1, "Eyes shut when defeated")

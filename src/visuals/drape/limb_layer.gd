@@ -64,22 +64,33 @@ func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
 	if side == Vector3.ZERO:
 		return side
 	var share := (place - _from).dot(_way) / _length_squared
-	if share < 0.0 or share > 1.0:
-		return _around_end(place, side, share, thickness) * _shares[column]
-	var away := place - _from - _way * share
+	var within := clampf(share, 0.0, 1.0)
+	var thick := lerpf(_thick_from, _thick_to, within) + thickness
+	var way := _onto(place - _from - _way * share, side, thick)
+	if share != within:
+		var past := absf(share - within) * sqrt(_length_squared) / thick
+		if past >= 1.0:
+			return Vector3.ZERO
+		way = way.lerp(_around_end(place - _from - _way * within, side, thick), past)
+	return way * _shares[column]
+
+
+## Out to the side that the cloth hangs on. What is beside the limb is held less the further away it
+## is: if that ended all at once, cloth at the edge would jump up and down.
+func _onto(away: Vector3, side: Vector3, thick: float) -> Vector3:
 	var out := away.dot(side)
-	var thick := lerpf(_thick_from, _thick_to, share) + thickness
-	var room := 1.0 - (away.length_squared() - out * out) / ((thick + _spread) * (thick + _spread))
-	if room <= 0.0:
+	var beside := (away - side * out).length()
+	var edge := thick + _spread
+	if beside >= edge:
 		return Vector3.ZERO
-	var missing := thick * sqrt(room) - out
-	return side * missing * _shares[column] if missing > 0.0 and missing < _deepest + thick else Vector3.ZERO
+	var missing := thick * sqrt(1.0 - beside * beside / (edge * edge)) - out
+	if missing <= 0.0 or missing >= _deepest + thick:
+		return Vector3.ZERO
+	return side * missing * (minf((edge - beside) / _spread, 1.0) if _spread > 0.0 else 1.0)
 
 
 ## Limbs end in half a ball, so that a bent knee is round. Cloth slides off it to any side.
-func _around_end(place: Vector3, side: Vector3, share: float, thickness: float) -> Vector3:
-	var thick := (_thick_from if share < 0.0 else _thick_to) + thickness
-	var away := place - _from - (_way if share > 1.0 else Vector3.ZERO)
+static func _around_end(away: Vector3, side: Vector3, thick: float) -> Vector3:
 	var far := away.length()
 	if far >= thick or far < 0.001 or away.dot(side) < 0.0:
 		return Vector3.ZERO

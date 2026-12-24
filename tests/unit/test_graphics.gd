@@ -82,6 +82,28 @@ func test_relief_only_ever_takes_away() -> void:
 				check(option.index_in(after) <= option.index_in(before), "%s, step %d: %s" % [quality.id, step, option.property])
 
 
+## New shader programs stall a browser for seconds. Whether a setting needs any was measured there:
+## those listed do not, but for occlusion, whose single one `GraphicsDirector.rehearsal` prepares.
+## Measure a setting before adding it, by counting `linkProgram` while it changes.
+func test_relief_needs_no_new_shaders_in_a_browser() -> void:
+	const HARMLESS: Array[StringName] = [&"render_scale", &"antialiasing", &"shadow_limit", &"occlusion", &"reflections", &"glow", &"surface_detail", &"effects", &"foliage"]
+	for preset in GraphicsCatalog.presets():
+		var quality := GraphicsCatalog.fitted(preset, false)
+		for step in range(1, QualityRelief.STEPS + 1):
+			var eased := QualityRelief.eased(quality, step)
+			for property in quality.get_property_list():
+				if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and property.name not in HARMLESS:
+					check_equal(eased.get(property.name), quality.get(property.name), "%s, step %d: %s" % [quality.id, step, property.name])
+
+
+func test_relief_makes_shadows_smaller() -> void:
+	var high := GraphicsCatalog.preset(&"high")
+	check_equal(high.shadow_extent(), Q.Shadows.HIGH, "nothing given up")
+	check_equal(QualityRelief.eased(high, 3).shadow_extent(), Q.Shadows.MEDIUM, "smaller")
+	check_equal(QualityRelief.eased(high, 4).shadow_extent(), Q.Shadows.LOW, "smallest")
+	check_equal(QualityRelief.eased(GraphicsCatalog.preset(&"low"), 3).shadow_extent(), Q.Shadows.LOW, "never larger than chosen")
+
+
 func test_a_strong_machine_starts_on_ultra() -> void:
 	check_equal(GraphicsHardware.suggest(true, GraphicsHardware.DISCRETE), &"ultra", "graphics card")
 	check_equal(GraphicsHardware.suggest(true, GraphicsHardware.INTEGRATED), &"medium", "built-in graphics")
