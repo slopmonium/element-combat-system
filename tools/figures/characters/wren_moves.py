@@ -6,6 +6,7 @@ He stands on springy knees with the spear low across his way, left foot ahead.""
 import numpy as np
 
 from kit.moves.gait import Gait
+from kit.moves.hanging import swinging
 from kit.moves.loops import breathing, drifting
 from kit.moves.pendulum import pendulum
 from kit.moves.poses import HIT, REST, Altered, Keyed
@@ -27,29 +28,25 @@ def still(pose):
     return {part: [(0, value)] for part, value in pose.items()}
 
 
-## He strolls as if the ground were a little too light to hold him. The leg he stands on gets straight and lifts him,
-## the hips swing, and the chest follows them late, then the shoulders, then the head. The arms only hang there.
-WALK = Gait(stride=1.46, stance=0.54, reach=0.36, width=0.040, height=0.924, bounce=0.017, lowest=0.07, sway=0.030, twist=13, turn=15, drop=7.0, bend=6.0,
-            hips_lean=-2, lean=1, head=2, nod=3.0, follow=0.40, lag=0.07, shrug=8, lift=0.060, toes=20, push=60, kick=20, toe_out=7).keyed({
+## He strolls as if the ground were a little too light to hold him, with loose arms: the shoulders swing, the elbows give
+## way after them, and the hands come last. The trunk stays calm, or he would seem to throw his arms with it.
+WALK = Gait(stride=1.46, stance=0.54, reach=0.36, width=0.040, height=0.916, bounce=0.017, lowest=0.07, sway=0.026, twist=9, turn=8, drop=5.0, bend=3.5,
+            hips_lean=-2, lean=1, head=2, nod=2.0, follow=0.30, lag=0.05, shrug=3, lift=0.060, toes=20, push=60, kick=20, toe_out=7).keyed({
     "hold": [(0, 0)],
-    "aim": pendulum(32, behind=(0.03, 0.03, -1.0), low=(0.05, 0.12, -0.99), ahead=(0.04, 0.24, -0.97), late=5.0, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))], "elbow_r": [(0, (0.45, 0.0, 0.90))],
-    "left_aim": pendulum(32, behind=(0.10, -0.40, -0.92), low=(0.18, 0.02, -0.98), ahead=(0.28, 0.42, -0.86), late=5.0), "left_flat": [(0, (1.0, 0.1, 0.1))],
-    "elbow_l": [(0, (-0.30, 0.0, 0.95))], "left_curl": [(0, 0.3)],
-}, carried={
-    "hand": pendulum(32, behind=(0.285, 0.862, 0.090), low=(0.295, 0.842, -0.030), ahead=(0.285, 0.872, -0.150), late=3.0, begin=0.5),
-    "left": pendulum(32, behind=(-0.275, 0.882, 0.170), low=(-0.280, 0.840, -0.010), ahead=(-0.245, 0.897, -0.230), late=3.0)})
+    "hang_r": swinging(32, ahead=(-20, 14), bend=(12, 40), out=13, begin=0.5),
+    "aim": pendulum(32, behind=(-0.05, 0.10, -1.0), low=(-0.04, 0.12, -0.99), ahead=(-0.05, 0.24, -0.97), late=5.0, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))],
+    "hang_l": swinging(32, ahead=(-28, 20), bend=(8, 50), out=11, wrist=14), "left_flat": [(0, (1.0, 0.1, 0.1))], "left_curl": [(0, 0.3)],
+})
 
-## What he is made for: long, light leaps. Every step throws him up, the chest swings against the hips and the arms
-## go along, close at his sides.
-RUN = Gait(stride=3.25, stance=0.245, reach=0.31, width=0.040, height=0.855, bounce=0.055, lowest=0.13, sway=0.024, forward=-0.03, twist=17, turn=17, drop=8, bend=6.0,
-           hips_lean=-10, lean=-22, head=3, nod=4.5, follow=0.35, lag=0.05, shrug=9, aside=0, lift=0.29, highest=0.36, toes=8, push=62, kick=40, toe_out=5).keyed({
+## What he is made for: long, light leaps. Every step throws him up, and the arms pump loosely from the shoulder,
+## close at his sides.
+RUN = Gait(stride=3.25, stance=0.245, reach=0.31, width=0.040, height=0.855, bounce=0.055, lowest=0.13, sway=0.020, forward=-0.03, twist=13, turn=11, drop=6, bend=4.0,
+           hips_lean=-10, lean=-20, head=3, nod=3.5, follow=0.30, lag=0.04, shrug=4, aside=0, lift=0.29, highest=0.36, toes=8, push=62, kick=40, toe_out=5).keyed({
     "hold": [(0, 0)],
-    "aim": pendulum(32, behind=(0.06, -0.02, -1.0), low=(0.05, 0.08, -0.99), ahead=(0.02, 0.20, -0.98), late=4.5, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))], "elbow_r": [(0, (0.35, 0.10, 0.93))],
-    "left_aim": pendulum(32, behind=(-0.10, -0.55, -0.83), low=(0.15, -0.05, -0.98), ahead=(0.35, 0.65, -0.68), late=4.5), "left_flat": [(0, (1.0, 0.1, 0.1))],
-    "elbow_l": [(0, (-0.40, 0.10, 0.91))], "left_curl": [(0, 0.35)],
-}, carried={
-    "hand": pendulum(32, behind=(0.300, 0.885, 0.100), low=(0.310, 0.840, -0.070), ahead=(0.305, 0.900, -0.250), late=2.0, begin=0.5),
-    "left": pendulum(32, behind=(-0.310, 0.920, 0.200), low=(-0.320, 0.840, -0.050), ahead=(-0.300, 0.980, -0.340), late=2.0)})
+    "hang_r": swinging(32, ahead=(-44, 8), bend=(34, 72), out=15, begin=0.5, late=0.02, gives=0.08),
+    "aim": pendulum(32, behind=(-0.06, 0.02, -1.0), low=(-0.06, 0.10, -0.99), ahead=(-0.07, 0.22, -0.98), late=4.5, begin=0.5), "flat": [(0, (0.0, 1.0, 0.1))],
+    "hang_l": swinging(32, ahead=(-56, 26), bend=(36, 90), out=15, wrist=12, late=0.02, gives=0.08), "left_flat": [(0, (1.0, 0.1, 0.1))], "left_curl": [(0, 0.75)],
+})
 
 ## Where the first three blows of the combo end. The next one begins there, when one is cut short.
 LUNGED = {
