@@ -18,6 +18,13 @@ const HEART := Vector3(0, 0.23, 0)
 @export var drapes: Array[DrapeFabric] = []
 ## Whether the weapon looks the same after half a turn about its length, as one with two edges does.
 @export var even_weapon := false
+@export_group("Beasts")
+## What it strikes with if it holds nothing: joints, and how far along each the part that hits is, in metres.
+@export var strikers: Dictionary[StringName, float] = {}
+@export var on_all_fours := false
+## Where the lips meet while the mouth is shut, on the body as it was modelled. Its lower half belongs to
+## the joint "jaw".
+@export var lips := Vector3.ZERO
 
 var _moves: SculptedMoves
 var _body: Node3D
@@ -44,7 +51,7 @@ func prepare() -> void:
 func configure(definition: ActorDefinition, tint: Color) -> void:
 	_look = definition.figure if definition.figure else FigureDefinition.new()
 	_moves = moves()
-	_give = JointGive.new(_moves.joints)
+	_give = JointGive.new(_moves.joints, on_all_fours)
 	_bearing = SculptedBearing.new(_moves, _carriage)
 	_bearing.stepped.connect(stepped.emit)
 	_material = FigureMaterial.new(_look, tint)
@@ -81,6 +88,18 @@ func joint(title: StringName) -> Transform3D:
 	if not _moves.joints.names.has(title):
 		return super(title)
 	return global_transform * _body.transform * _moves.joints.place_of(_shown as JointPose, title)
+
+
+## The middle between the jaws, however far they are open.
+func mouth() -> Vector3:
+	if lips == Vector3.ZERO:
+		return super()
+	return (_carried_by(JointTree.HEAD, lips) + _carried_by(JointTree.JAW, lips)) / 2.0
+
+
+## Where a point of the modelled body is now that moves along with a joint.
+func _carried_by(title: StringName, at: Vector3) -> Vector3:
+	return joint(title) * (_moves.joints.place_of(_moves.joints.rest(), title).affine_inverse() * at)
 
 
 ## Faces throw none: they are inside the shadow of the hair, and have many triangles.
@@ -146,31 +165,44 @@ func _expression() -> StringName:
 
 
 func _sweeps_at(clip: Clip, beat: float) -> Array[Sweep]:
-	var hands: Array[StringName] = [JointTree.ITEM_L if (clip as SculptedClip).left_blows else JointTree.ITEM_R]
-	if _look.weapon == FigureDefinition.Weapon.CLAWS:
-		hands = _foremost(clip.sample(beat) as JointPose)
+	var parts := _striking(clip as SculptedClip)
+	if parts.size() > 1:
+		parts = _foremost(parts, clip.sample(beat) as JointPose)
 	var sweeps: Array[Sweep] = []
-	for hand in hands:
-		sweeps.append(_sweep_of(hand, clip as SculptedClip, beat))
+	for part in parts:
+		sweeps.append(_sweep_of(part, parts[part], clip as SculptedClip, beat))
 	return sweeps
 
 
-## Of two hands that both can strike, the one in front, or both if they are side by side.
-func _foremost(pose: JointPose) -> Array[StringName]:
-	var right := _moves.joints.place_of(pose, JointTree.ITEM_R).origin.z
-	var left := _moves.joints.place_of(pose, JointTree.ITEM_L).origin.z
-	if absf(right - left) < SweepFinder.TOGETHER:
-		return [JointTree.ITEM_R, JointTree.ITEM_L]
-	return [JointTree.ITEM_R if right < left else JointTree.ITEM_L]
+## The joints that may land a blow, and how far along each the part that hits is.
+func _striking(clip: SculptedClip) -> Dictionary[StringName, float]:
+	if not strikers.is_empty():
+		return strikers
+	if _look.weapon == FigureDefinition.Weapon.CLAWS:
+		return {JointTree.ITEM_R: 0.0, JointTree.ITEM_L: 0.0}
+	if clip.left_blows:
+		return {JointTree.ITEM_L: 0.0}
+	return {JointTree.ITEM_R: SweepFinder.LENGTHS.get(_look.weapon, 0.0)}
 
 
-func _sweep_of(hand: StringName, clip: SculptedClip, beat: float) -> Sweep:
-	var reach: float = SweepFinder.LENGTHS.get(_look.weapon, 0.0) if hand == JointTree.ITEM_R else 0.0
+## Of several that can strike, the one in front, and those side by side with it.
+func _foremost(parts: Dictionary[StringName, float], pose: JointPose) -> Dictionary[StringName, float]:
+	var ahead: Dictionary[StringName, float] = {}
+	for part in parts:
+		ahead[part] = (_moves.joints.place_of(pose, part) * Vector3(0, parts[part], 0)).z
+	var result: Dictionary[StringName, float] = {}
+	for part in parts:
+		if ahead[part] < ahead.values().min() + SweepFinder.TOGETHER:
+			result[part] = parts[part]
+	return result
+
+
+func _sweep_of(part: StringName, reach: float, clip: SculptedClip, beat: float) -> Sweep:
 	var around := AROUND / clip.length
 	var tips: PackedVector3Array = [] # seen from the chest
 	for step in STEPS * 2 + 1:
 		var pose := clip.sample(beat + around * (float(step) / STEPS - 1.0)) as JointPose
-		var tip := _moves.joints.place_of(pose, hand) * Vector3(0, reach, 0)
+		var tip := _moves.joints.place_of(pose, part) * Vector3(0, reach, 0)
 		tips.append(tip - _moves.joints.place_of(pose, JointTree.TORSO) * HEART)
 	return SweepPath.read(tips)
 

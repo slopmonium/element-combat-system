@@ -1,0 +1,230 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_grunt_1.ogg" id="deep_grunt_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_grunt_2.ogg" id="deep_grunt_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snort_1.ogg" id="snort_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snort_2.ogg" id="snort_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/inhale_1.ogg" id="inhale_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/breath_blast_1.ogg" id="breath_blast_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_roar_1.ogg" id="deep_roar_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_groan_1.ogg" id="deep_groan_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_groan_2.ogg" id="deep_groan_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/last_breath_1.ogg" id="last_breath_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_1.ogg" id="hoofbeat_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_2.ogg" id="hoofbeat_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_3.ogg" id="hoofbeat_3"]
+
+[sub_resource type="Resource" id="snarl"]
+script = ExtResource("cue")
+resource_name = "deep_grunt"
+variations = Array[AudioStream]([ExtResource("deep_grunt_1"), ExtResource("deep_grunt_2")])
+volume = -8.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="snort"]
+script = ExtResource("cue")
+resource_name = "snort"
+variations = Array[AudioStream]([ExtResource("snort_1"), ExtResource("snort_2")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="inhale"]
+script = ExtResource("cue")
+resource_name = "inhale"
+variations = Array[AudioStream]([ExtResource("inhale_1")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="blast"]
+script = ExtResource("cue")
+resource_name = "breath_blast"
+variations = Array[AudioStream]([ExtResource("breath_blast_1")])
+volume = -6.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 14.0
+
+[sub_resource type="Resource" id="roar"]
+script = ExtResource("cue")
+resource_name = "deep_roar"
+variations = Array[AudioStream]([ExtResource("deep_roar_1")])
+volume = -5.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 18.0
+
+[sub_resource type="Resource" id="groan"]
+script = ExtResource("cue")
+resource_name = "deep_groan"
+variations = Array[AudioStream]([ExtResource("deep_groan_1"), ExtResource("deep_groan_2")])
+volume = -8.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="end"]
+script = ExtResource("cue")
+resource_name = "last_breath"
+variations = Array[AudioStream]([ExtResource("last_breath_1")])
+volume = -7.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="hoof"]
+script = ExtResource("cue")
+resource_name = "hoofbeat"
+variations = Array[AudioStream]([ExtResource("hoofbeat_1"), ExtResource("hoofbeat_2"), ExtResource("hoofbeat_3")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.05
+voices = 5
+
+[sub_resource type="Resource" id="behemoth_swipe_0"]
+script = ExtResource("timed")
+time = 0.25
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="behemoth_swipe"]
+script = ExtResource("score")
+ability = &"behemoth_swipe"
+moments = Array[ExtResource("timed")]([SubResource("behemoth_swipe_0")])
+
+[sub_resource type="Resource" id="behemoth_toss_0"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="behemoth_toss_1"]
+script = ExtResource("timed")
+time = 0.8
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="behemoth_toss"]
+script = ExtResource("score")
+ability = &"behemoth_toss"
+moments = Array[ExtResource("timed")]([SubResource("behemoth_toss_0"), SubResource("behemoth_toss_1")])
+
+[sub_resource type="Resource" id="behemoth_breath_0"]
+script = ExtResource("timed")
+time = 0.25
+cue = SubResource("inhale")
+
+[sub_resource type="Resource" id="behemoth_breath_1"]
+script = ExtResource("timed")
+time = 1.22
+cue = SubResource("blast")
+
+[sub_resource type="Resource" id="behemoth_breath"]
+script = ExtResource("score")
+ability = &"behemoth_breath"
+moments = Array[ExtResource("timed")]([SubResource("behemoth_breath_0"), SubResource("behemoth_breath_1")])
+
+[sub_resource type="Resource" id="behemoth_charge_0"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="behemoth_charge_1"]
+script = ExtResource("timed")
+time = 0.72
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="behemoth_charge_2"]
+script = ExtResource("timed")
+time = 1.15
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="behemoth_charge_3"]
+script = ExtResource("timed")
+time = 1.3
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_4"]
+script = ExtResource("timed")
+time = 1.48
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_5"]
+script = ExtResource("timed")
+time = 1.54
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_6"]
+script = ExtResource("timed")
+time = 1.73
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_7"]
+script = ExtResource("timed")
+time = 1.92
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_8"]
+script = ExtResource("timed")
+time = 1.97
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_9"]
+script = ExtResource("timed")
+time = 2.17
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_10"]
+script = ExtResource("timed")
+time = 2.35
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_11"]
+script = ExtResource("timed")
+time = 2.41
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_12"]
+script = ExtResource("timed")
+time = 2.68
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge_13"]
+script = ExtResource("timed")
+time = 2.76
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="behemoth_charge"]
+script = ExtResource("score")
+ability = &"behemoth_charge"
+moments = Array[ExtResource("timed")]([SubResource("behemoth_charge_0"), SubResource("behemoth_charge_1"), SubResource("behemoth_charge_2"), SubResource("behemoth_charge_3"), SubResource("behemoth_charge_4"), SubResource("behemoth_charge_5"), SubResource("behemoth_charge_6"), SubResource("behemoth_charge_7"), SubResource("behemoth_charge_8"), SubResource("behemoth_charge_9"), SubResource("behemoth_charge_10"), SubResource("behemoth_charge_11"), SubResource("behemoth_charge_12"), SubResource("behemoth_charge_13")])
+
+[sub_resource type="Resource" id="rally_0"]
+script = ExtResource("timed")
+time = 0.95
+cue = SubResource("roar")
+
+[sub_resource type="Resource" id="rally_1"]
+script = ExtResource("timed")
+time = 2.4
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="rally"]
+script = ExtResource("score")
+ability = &"rally"
+moments = Array[ExtResource("timed")]([SubResource("rally_0"), SubResource("rally_1")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"behemoth"
+calls = Array[ExtResource("score")]([SubResource("behemoth_swipe"), SubResource("behemoth_toss"), SubResource("behemoth_breath"), SubResource("behemoth_charge"), SubResource("rally")])
+hurt = SubResource("groan")
+death = SubResource("end")

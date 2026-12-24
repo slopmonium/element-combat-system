@@ -22,6 +22,10 @@ extends Resource
 @export var lunge_end := 0.15
 ## Stop lunging in front of the target instead of passing through.
 @export var lunge_stops_at_target := true
+## Runs through others while it lunges, instead of bumping into them.
+@export var barges := false
+## Seconds that it is dazed if it lunges into a wall. 0 does nothing.
+@export var crash_stagger := 0.0
 ## Keeps turning toward the target until this time.
 @export var track_until := 0.1
 @export_group("Defence")

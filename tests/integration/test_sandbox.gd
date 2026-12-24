@@ -158,7 +158,7 @@ func test_team_gets_back_up_after_a_wipe() -> void:
 ## Leaves the enemies to themselves to catch errors in the AI.
 func test_a_fight_runs_on_its_own() -> void:
 	await _begin()
-	for id: String in ["grunt", "caster", "heavy"]:
+	for id: String in ["grunt", "caster", "heavy", "hound", "behemoth"]:
 		for emblem: Emblem.Id in [E.CROWN, E.TORCH]:
 			_sandbox.spawner.spawn(load("res://data/enemies/%s.tres" % id), emblem, Vector3.ZERO)
 	var hurt := [false]

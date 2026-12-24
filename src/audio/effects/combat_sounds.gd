@@ -16,6 +16,9 @@ func _ready() -> void:
 	battle.projectile_launched.connect(_on_projectile_launched)
 	battle.field_placed.connect(func(field: LingeringField) -> void:
 		world.play(sounds.emblems.get(field.owner_combatant.emblem), field.global_position))
+	battle.onslaught_begun.connect(func(onslaught: Onslaught) -> void:
+		if onslaught.definition.hit.marks:
+			world.play(sounds.emblems.get(onslaught.attacker.emblem), onslaught.attacker.heart))
 	battle.parried.connect(func(by: Combatant, attacker: Combatant) -> void:
 		world.play(sounds.parry, (by.position + attacker.position) / 2.0 + CHEST))
 	battle.rallied.connect(func(combatant: Combatant) -> void: world.play(sounds.rally, combatant.position + CHEST))

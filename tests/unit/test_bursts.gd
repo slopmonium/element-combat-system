@@ -96,9 +96,9 @@ func test_moments_of_a_show_come_before_its_blow() -> void:
 
 func test_every_burst_is_heard() -> void:
 	for burst in BurstCatalog.all():
-		var scores := BurstSounds.all().filter(func(score: BurstScore) -> bool: return score.ability == burst.ability)
+		var scores := BurstSounds.all().filter(func(score: AbilityScore) -> bool: return score.ability == burst.ability)
 		check_equal(scores.size(), 1, "sounds of %s" % burst.ability)
-		for moment: TimedCue in (scores[0] as BurstScore).moments:
+		for moment: TimedCue in (scores[0] as AbilityScore).moments:
 			check(moment.time < _ultimate_of(burst.ability).cancel_time, "%s: %s comes while it lasts" % [burst.ability, moment.cue.resource_name])
 
 

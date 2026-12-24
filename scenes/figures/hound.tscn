@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
+[ext_resource type="PackedScene" path="res://assets/figures/hound.glb" id="2_model"]
+
+[node name="Hound" type="Node3D"]
+script = ExtResource("1_visual")
+model = ExtResource("2_model")
+strikers = Dictionary[StringName, float]({
+&"head": 0.34,
+&"hand_l": 0.06,
+&"hand_r": 0.06
+})
+on_all_fours = true

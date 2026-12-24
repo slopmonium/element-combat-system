@@ -1,19 +1,23 @@
 class_name JointGive
 extends RefCounted
 ## Lets a sculpted body lean, sink and buckle with its inertia, while its feet stay where the
-## move puts them.
+## move puts them. A beast keeps its front paws there as well.
 
 const LEGS := [[&"leg_l", &"shin_l", &"foot_l"], [&"leg_r", &"shin_r", &"foot_r"]]
+const FORELEGS := [[&"arm_l", &"fore_l", &"hand_l"], [&"arm_r", &"fore_r", &"hand_r"]]
 ## Less than this does not show, in metres and degrees.
 const NOTHING := 0.0005
 ## A knee never opens all the way.
 const SLACK := 0.004
 
 var _joints: JointTree
+var _planted := LEGS
 
 
-func _init(joints: JointTree) -> void:
+func _init(joints: JointTree, on_all_fours := false) -> void:
 	_joints = joints
+	if on_all_fours:
+		_planted = LEGS + FORELEGS
 
 
 func applied(pose: JointPose, inertia: Inertia) -> JointPose:
@@ -28,7 +32,7 @@ func applied(pose: JointPose, inertia: Inertia) -> JointPose:
 	for bend: Array in [[JointTree.HIPS, hips], [JointTree.WAIST, hips.slerp(chest, 0.5)], [JointTree.TORSO, chest], [JointTree.NECK, chest.slerp(head, 0.5)], [JointTree.HEAD, head]]:
 		_bend(result, pose, bend[0], before, bend[1])
 		before = bend[1]
-	for leg: Array in LEGS:
+	for leg: Array in _planted:
 		_plant(result, pose, leg[0], leg[1], leg[2])
 	return result
 
@@ -47,11 +51,11 @@ func _bend(result: JointPose, pose: JointPose, joint: StringName, before: Quater
 	result.turns[number] = parent.inverse() * before.inverse() * turn * was
 
 
-## Bends a leg so that its foot is where it was before the hips moved.
+## Bends a leg so that its foot is where it was before the body moved.
 func _plant(result: JointPose, pose: JointPose, thigh: StringName, shin: StringName, foot: StringName) -> void:
 	var was: Array[Transform3D] = [_joints.place_in_skeleton(pose, thigh), _joints.place_in_skeleton(pose, shin), _joints.place_in_skeleton(pose, foot)]
-	var hips := _joints.place_in_skeleton(result, JointTree.HIPS)
-	var root := hips * _joints.offset_of(thigh)
+	var trunk := _joints.place_in_skeleton(result, _joints.names[_joints.parent_of(_joints.number_of(thigh))])
+	var root := trunk * _joints.offset_of(thigh)
 	var upper := _joints.offset_of(shin).length()
 	var lower := _joints.offset_of(foot).length()
 	var line := was[2].origin - root
@@ -63,7 +67,7 @@ func _plant(result: JointPose, pose: JointPose, thigh: StringName, shin: StringN
 	var knee := root + along * reached + aside * sqrt(maxf(upper * upper - reached * reached, 0.0))
 	var thigh_turn := _following(was[1].origin - was[0].origin, knee - root) * was[0].basis.get_rotation_quaternion()
 	var shin_turn := _following(was[2].origin - was[1].origin, root + along * length - knee) * was[1].basis.get_rotation_quaternion()
-	result.turns[_joints.number_of(thigh)] = hips.basis.get_rotation_quaternion().inverse() * thigh_turn
+	result.turns[_joints.number_of(thigh)] = trunk.basis.get_rotation_quaternion().inverse() * thigh_turn
 	result.turns[_joints.number_of(shin)] = thigh_turn.inverse() * shin_turn
 	result.turns[_joints.number_of(foot)] = shin_turn.inverse() * was[2].basis.get_rotation_quaternion()
 

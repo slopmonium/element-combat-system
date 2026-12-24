@@ -26,8 +26,11 @@ func test_they_stand_on_the_ground_at_their_size() -> void:
 		var visual: SculptedVisual = definition.visual.instantiate()
 		var moves := visual.moves()
 		var pose := moves.find(&"ready").sample(0.0) as JointPose
-		for foot: StringName in [&"foot_l", &"foot_r"]:
-			check(moves.joints.place_of(pose, foot).origin.y < 0.12, "%s: %s is on the ground" % [definition.id, foot])
+		var feet: Array[StringName] = [&"foot_l", &"foot_r"]
+		if visual.on_all_fours: # it stands on its toes, and its heels are high
+			feet = [&"toes_l", &"toes_r", &"fingers_l", &"fingers_r"]
+		for foot in feet:
+			check(moves.joints.place_of(pose, foot).origin.y < maxf(0.12, definition.height * 0.07), "%s: %s is on the ground" % [definition.id, foot])
 		visual.free()
 
 
@@ -35,6 +38,9 @@ func test_they_stand_on_the_ground_at_their_size() -> void:
 func test_weapons_point_where_the_move_wants_at_a_blow() -> void:
 	for definition in _enemies():
 		var visual: SculptedVisual = definition.visual.instantiate()
+		if not visual.strikers.is_empty():
+			visual.free()
+			continue
 		var moves := visual.moves()
 		for attack in (definition as EnemyDefinition).attacks:
 			var title := attack.ability.animation
@@ -45,6 +51,20 @@ func test_weapons_point_where_the_move_wants_at_a_blow() -> void:
 			var apart := rad_to_deg(held.y.angle_to(wanted))
 			check(apart < ASTRAY, "%s of %s is %.0f degrees astray" % [title, definition.id, apart])
 		visual.free()
+
+
+func test_the_behemoth_breathes_through_its_open_mouth() -> void:
+	var definition: EnemyDefinition = load("res://data/enemies/behemoth.tres")
+	var visual: SculptedVisual = definition.visual.instantiate()
+	tree.root.add_child(visual)
+	visual.configure(definition, Color.WHITE)
+	var clip := visual.moves().find(&"breath")
+	visual._shown = clip.sample(clip.beats[0])
+	var upper := visual._carried_by(JointTree.HEAD, visual.lips)
+	var lower := visual._carried_by(JointTree.JAW, visual.lips)
+	check(upper.y - lower.y > 0.2, "the mouth is open (%.2f m)" % (upper.y - lower.y))
+	check(visual.mouth().y < upper.y - 0.1 and visual.mouth().y > lower.y + 0.1, "breath comes out between the jaws")
+	visual.free()
 
 
 func _enemies() -> Array[ActorDefinition]:

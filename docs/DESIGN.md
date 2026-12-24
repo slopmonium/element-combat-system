@@ -84,7 +84,23 @@ One character per emblem, team of three.
 
 Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and **parry swap** (swap as an attack flashes gold).
 
-Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them can hold any emblem.
+Enemies: grunt (melee), caster (ranged), heavy (slow and parryable), hound (small and fast: it circles slowly, bites up close and pounces from afar, and calls its emblem with a howl), behemoth (huge and slow). Any of them can hold any emblem.
+
+The Behemoth has more to learn than the others. Its swipe and its tusk toss flash gold and can be parried. The other two attacks flash red, show on the ground what they are about to strike, and have to be dodged:
+
+- **Breath:** it sweeps its emblem's power from its left to its right, which marks. Behind it one is safe.
+- **Charge:** it paws the ground twice and runs through everyone in a straight line. It stops aiming just before it runs, and is open afterwards. If it runs into a wall, it is dazed.
+
+The owner chose these two, and wanted the breath to do something different for each emblem:
+
+| Emblem | Its breath also |
+|---|---|
+| Crown | leashes: no dodging for a moment |
+| Cradle | shields the Behemoth and its companions nearby |
+| Fang | leaves a wound that bleeds |
+| Torch | leaves burning ground |
+| Swift | slows down |
+| Veil | clouds the mind: skills come back later and less energy is gained |
 
 ## Places
 
@@ -136,7 +152,7 @@ Four pages: Team, Places, Codex and Settings. What is only for trying things out
 ## Look
 
 - **Setting:** a ruined council court on a floating island at golden hour, above a sea of clouds. The arena is bright so that the dark interface stands out. Whoever rules tints the sky, clouds and floor.
-- **Characters:** anime proportions, about six and a half heads tall, with painted faces, cel shading and ink outlines. Enemies wear masks, so allies are the only faces on the field.
+- **Characters:** anime proportions, about six and a half heads tall, with painted faces, cel shading and ink outlines. Enemies wear masks, so allies are the only human faces on the field. Beasts show theirs.
 - **Interface:** [Arcane UI](https://github.com/slopmonium/arcane-ui). Gold marks one thing per view.
 
 ## Movement and impact
@@ -190,13 +206,15 @@ The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and 
 
 ## Characters from Blender
 
-- **All characters come from Blender,** the team and the three enemies.
+- **All characters come from Blender,** the team and the enemies.
 - **The Blender file is the source.** Scripts only start it. Moves are carried over from the code to get a character running, and then every one gets key poses of its own.
 - **A body is one skin.** Neck, trunk, arms, hands and legs are one mesh without seams, for every character, and clothes are put on top. The owner asked for that after shoulders made of balls looked dislocated.
 - **Joints in Blender, live in the game.** Capes, skirts and hair are not animated. They swing with the wind and the body, as before.
 - **Light on faces is drawn, not simulated.** Skin is lit in one clean shape, as in the games this one looks up to: no shadows from bangs or shoulders, and it falls from the side. This goes for all characters. Hair catches the light as one round shape instead of lock by lock, and ink lines are fine, more so around skin and hair.
 - **Verity keeps her darker skin.** Of three looks side by side, the owner took the middle one: a head a little smaller, a nose and lips that show from the side, smaller shoulder plates and lighter hair, but not its paler skin. Larger eyes and calmer metal were not chosen.
 - **Enemies are light and bold:** at most 1,500 triangles each, a sixth of before, because eight of them are on screen at once and mostly far away. They keep their roles and what they hold, but hoods, masks, horns and weapons are larger, so that each is known by its outline. Up close they look angular, which was accepted. Their limbs are separate from the trunk, unlike other bodies, because one skin takes more triangles than that. Caps, plates and skirts cover the joints. Their moves are those they had, so blows land at the same moments.
+- **The Hound is a beast, not a costume:** on the owner's wish it has no crest, no skull and no mask, a long body, and a head of the same colour as the rest. Only its eyes and the tips of its mane and tail have the emblem's colour. It moves on four legs, with key poses of its own.
+- **The Behemoth is built like the Hound, but like a boar and a bear at once:** two and a half metres tall, with tusks, a mane like slate and forelegs heavier than its hind legs. Everything it does begins slowly, so that one can see it coming.
 - **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
 - **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
 - **Ember is a smith of barricades.** She was redesigned more boldly too: a split leather apron, one large shoulder guard, and hair with tips like embers. Her body is one piece like the others', solid and curvy, with a wider waist.

@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://data/sounds/combat/pack_bite.tres" id="cue_bite"]
 [ext_resource type="Resource" path="res://data/sounds/combat/pack_pounce.tres" id="cue_pounce"]
 [ext_resource type="Resource" path="res://data/sounds/combat/pack_farewell.tres" id="cue_farewell"]
+[ext_resource type="Script" path="res://src/audio/effects/voice_sounds.gd" id="voices"]
 [ext_resource type="Script" path="res://src/audio/effects/movement_sounds.gd" id="movement"]
 [ext_resource type="Script" path="res://src/audio/effects/team_sounds.gd" id="team"]
 [ext_resource type="Script" path="res://src/audio/effects/menu_sounds.gd" id="menu"]
@@ -38,7 +39,7 @@
 [ext_resource type="Resource" path="res://data/sounds/press.tres" id="cue_press"]
 [ext_resource type="Resource" path="res://data/sounds/focus.tres" id="cue_focus"]
 
-[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "bursts", "pack", "movement", "team_sounds", "menu_sounds", "wind", "reading")]
+[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "bursts", "pack", "voices", "movement", "team_sounds", "menu_sounds", "wind", "reading")]
 script = ExtResource("stage")
 mixer = NodePath("Mixer")
 watch = NodePath("Music/FightWatch")
@@ -48,6 +49,7 @@ fanfare = NodePath("Music/Fanfare")
 combat = NodePath("Effects/Combat")
 bursts = NodePath("Effects/Bursts")
 pack = NodePath("Effects/Pack")
+voices = NodePath("Effects/Voices")
 movement = NodePath("Effects/Movement")
 team_sounds = NodePath("Effects/Team")
 menu_sounds = NodePath("Effects/Menu")
@@ -109,6 +111,10 @@ world = NodePath("../World")
 bite = ExtResource("cue_bite")
 pounce = ExtResource("cue_pounce")
 farewell = ExtResource("cue_farewell")
+
+[node name="Voices" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("voices")
+world = NodePath("../World")
 
 [node name="Movement" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
 script = ExtResource("movement")

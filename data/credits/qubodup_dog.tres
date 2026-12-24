@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="Credit" format=3]
 
-[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_hl833"]
+[ext_resource type="Script" path="res://src/credits/credit.gd" id="1_eull0"]
 
 [resource]
-script = ExtResource("1_hl833")
+script = ExtResource("1_eull0")
 title = "Dog Snarl Grunt Grumble"
 author = "qubodup"
 link = "https://opengameart.org/content/dog-snarl-grunt-grumble"

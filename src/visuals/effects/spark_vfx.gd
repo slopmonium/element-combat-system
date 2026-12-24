@@ -21,6 +21,7 @@ func _ready() -> void:
 	battle.rallied.connect(func(combatant: Combatant) -> void: _erupt(combatant.position, EmblemCatalog.color_of(combatant.emblem), 0.8))
 	battle.reactions.reacted.connect(_on_reacted)
 	battle.projectile_launched.connect(_on_projectile_launched)
+	battle.onslaught_begun.connect(_on_onslaught_begun)
 	battle.combatant_joined.connect(_on_joined)
 
 
@@ -40,7 +41,7 @@ func _on_dealt(report: HitReport) -> void:
 	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED]:
 		return
 	var color := EmblemCatalog.color_of(report.emblem)
-	var chest := report.position + Vector3.UP * 1.1
+	var chest := report.position + report.victim.heart - report.victim.position
 	var away := (report.position - report.attacker.position).normalized() if report.attacker else Vector3.UP
 	_throw(ParticleBurst.sparks(color, _count(_sparks_of(report)), 9.0 if report.heavy else 6.0, (away + Vector3.UP * 0.8).normalized()), chest)
 	if report.kind != HitReport.Kind.PACK:
@@ -85,6 +86,16 @@ func _on_projectile_launched(projectile: Projectile) -> void:
 	lamp.omni_range = 4.5
 	lamp.light_volumetric_fog_energy = 2.0
 	projectile.add_child(lamp)
+
+
+func _on_onslaught_begun(onslaught: Onslaught) -> void:
+	if detail == GraphicsQuality.Effects.SIMPLE:
+		return
+	var color := EmblemCatalog.color_of(onslaught.attacker.emblem)
+	var sparks := OnslaughtSparks.new(onslaught)
+	sparks.dust_wanted.connect(func(at: Vector3) -> void: _kick_up_dust(at, 6, 3.4))
+	sparks.embers_wanted.connect(func(at: Vector3) -> void: _throw(ParticleBurst.embers(color, _count(9), 1.1, 0.9), at))
+	onslaught.add_child(sparks)
 
 
 func _erupt(at: Vector3, color: Color, strength: float) -> void:

@@ -30,6 +30,7 @@ var voice: PlaceVoice:
 @export var combat: CombatSounds
 @export var bursts: BurstSounds
 @export var pack: PackSounds
+@export var voices: VoiceSounds
 @export var movement: MovementSounds
 @export var team_sounds: TeamSounds
 @export var menu_sounds: MenuSounds
@@ -41,7 +42,7 @@ var voice: PlaceVoice:
 func _enter_tree() -> void:
 	mixer.settings = volume
 	reading.attention = attention
-	for part: Node in [watch, fanfare, combat, bursts, pack, movement]:
+	for part: Node in [watch, fanfare, combat, bursts, pack, voices, movement]:
 		part.set(&"battle", battle)
 	team_sounds.team = team
 	team_sounds.chain_attack = chain_attack
@@ -75,4 +76,6 @@ func all_streams() -> Array[AudioStream]:
 				streams.append_array((resource as SoundCue).variations)
 	for score in BurstSounds.all():
 		streams.append_array(score.streams())
+	for creature in CreatureVoice.all():
+		streams.append_array(creature.streams())
 	return streams

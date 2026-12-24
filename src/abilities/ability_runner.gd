@@ -47,9 +47,10 @@ func start(use: AbilityUse) -> void:
 func interrupt() -> void:
 	if current == null:
 		return
-	var ability := current.ability
+	var use := current
 	current = null
-	interrupted.emit(ability)
+	use.ended.emit()
+	interrupted.emit(use.ability)
 
 
 func advance(delta: float) -> void:
@@ -68,6 +69,7 @@ func advance(delta: float) -> void:
 			return # The cue's consequences ended this ability.
 	if elapsed >= use.ability.duration:
 		current = null
+		use.ended.emit()
 		finished.emit(use.ability)
 
 
