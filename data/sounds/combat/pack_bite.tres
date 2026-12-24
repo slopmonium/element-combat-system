@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_1.ogg" id="snarl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_2.ogg" id="snarl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_3.ogg" id="snarl_3"]
+
+[resource]
+script = ExtResource("cue")
+variations = Array[AudioStream]([ExtResource("snarl_1"), ExtResource("snarl_2"), ExtResource("snarl_3")])
+volume = -11.0
+pitch = 1.12
+pitch_spread = 0.12
+gap = 0.22
+voices = 3

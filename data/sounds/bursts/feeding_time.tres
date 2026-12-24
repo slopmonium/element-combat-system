@@ -1,0 +1,189 @@
+[gd_resource type="Resource" script_class="AbilityScore" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fang_1.ogg" id="fang_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/howl_1.ogg" id="howl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/jump_1.ogg" id="jump_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/land_1.ogg" id="land_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_1.ogg" id="snarl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_2.ogg" id="snarl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_3.ogg" id="snarl_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swift_1.ogg" id="swift_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_heavy_2.ogg" id="swing_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swing_light_1.ogg" id="swing_light_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/veil_1.ogg" id="veil_1"]
+
+[sub_resource type="Resource" id="drops"]
+script = ExtResource("cue")
+resource_name = "drops"
+variations = Array[AudioStream]([ExtResource("jump_1")])
+volume = -10.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_drops"]
+script = ExtResource("timed")
+time = 0.04
+cue = SubResource("drops")
+
+[sub_resource type="Resource" id="claws_down"]
+script = ExtResource("cue")
+resource_name = "claws down"
+variations = Array[AudioStream]([ExtResource("land_1")])
+volume = -3.0
+pitch = 0.75
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_claws_down"]
+script = ExtResource("timed")
+time = 0.21
+cue = SubResource("claws_down")
+
+[sub_resource type="Resource" id="drawn_breath"]
+script = ExtResource("cue")
+resource_name = "drawn breath"
+variations = Array[AudioStream]([ExtResource("swing_light_1")])
+volume = -16.0
+pitch = 0.55
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_drawn_breath"]
+script = ExtResource("timed")
+time = 0.45
+cue = SubResource("drawn_breath")
+
+[sub_resource type="Resource" id="howl"]
+script = ExtResource("cue")
+resource_name = "howl"
+variations = Array[AudioStream]([ExtResource("howl_1")])
+volume = 0.0
+pitch = 1.0
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_howl"]
+script = ExtResource("timed")
+time = 0.66
+cue = SubResource("howl")
+
+[sub_resource type="Resource" id="sinking_light"]
+script = ExtResource("cue")
+resource_name = "sinking light"
+variations = Array[AudioStream]([ExtResource("veil_1")])
+volume = -8.0
+pitch = 0.55
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_sinking_light"]
+script = ExtResource("timed")
+time = 0.7
+cue = SubResource("sinking_light")
+
+[sub_resource type="Resource" id="first_out"]
+script = ExtResource("cue")
+resource_name = "first out"
+variations = Array[AudioStream]([ExtResource("snarl_1")])
+volume = -5.0
+pitch = 0.9
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_first_out"]
+script = ExtResource("timed")
+time = 0.88
+cue = SubResource("first_out")
+
+[sub_resource type="Resource" id="pours_out"]
+script = ExtResource("cue")
+resource_name = "pours_out"
+variations = Array[AudioStream]([ExtResource("swift_1")])
+volume = -7.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_pours_out"]
+script = ExtResource("timed")
+time = 0.94
+cue = SubResource("pours_out")
+
+[sub_resource type="Resource" id="circling"]
+script = ExtResource("cue")
+resource_name = "circling"
+variations = Array[AudioStream]([ExtResource("snarl_2"), ExtResource("snarl_3")])
+volume = -6.0
+pitch = 1.0
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_circling"]
+script = ExtResource("timed")
+time = 1.3
+cue = SubResource("circling")
+
+[sub_resource type="Resource" id="arm_drawn"]
+script = ExtResource("cue")
+resource_name = "arm drawn"
+variations = Array[AudioStream]([ExtResource("swing_light_1")])
+volume = -10.0
+pitch = 0.7
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_arm_drawn"]
+script = ExtResource("timed")
+time = 1.62
+cue = SubResource("arm_drawn")
+
+[sub_resource type="Resource" id="lets_them_loose"]
+script = ExtResource("cue")
+resource_name = "lets them loose"
+variations = Array[AudioStream]([ExtResource("swing_heavy_2")])
+volume = -5.0
+pitch = 0.8
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_lets_them_loose"]
+script = ExtResource("timed")
+time = 1.83
+cue = SubResource("lets_them_loose")
+
+[sub_resource type="Resource" id="her_own_voice"]
+script = ExtResource("cue")
+resource_name = "her own voice"
+variations = Array[AudioStream]([ExtResource("fang_1")])
+volume = -4.0
+pitch = 0.85
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_her_own_voice"]
+script = ExtResource("timed")
+time = 1.86
+cue = SubResource("her_own_voice")
+
+[sub_resource type="Resource" id="the_pack_answers"]
+script = ExtResource("cue")
+resource_name = "the pack answers"
+variations = Array[AudioStream]([ExtResource("snarl_1"), ExtResource("snarl_3")])
+volume = -3.0
+pitch = 0.9
+pitch_spread = 0.03
+carry = 14.0
+
+[sub_resource type="Resource" id="at_the_pack_answers"]
+script = ExtResource("timed")
+time = 1.92
+cue = SubResource("the_pack_answers")
+
+[resource]
+script = ExtResource("score")
+ability = &"rusk_ultimate"
+moments = Array[ExtResource("timed")]([SubResource("at_drops"), SubResource("at_claws_down"), SubResource("at_drawn_breath"), SubResource("at_howl"), SubResource("at_sinking_light"), SubResource("at_first_out"), SubResource("at_pours_out"), SubResource("at_circling"), SubResource("at_arm_drawn"), SubResource("at_lets_them_loose"), SubResource("at_her_own_voice"), SubResource("at_the_pack_answers")])

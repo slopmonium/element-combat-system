@@ -22,6 +22,7 @@ func _ready() -> void:
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.projectile_launched.connect(_on_projectile_launched)
 	battle.field_placed.connect(_on_field_placed)
+	battle.pack_called.connect(func(pack: HuntingPack) -> void: pack.add_child(PackLook.new(pack)))
 	battle.onslaught_begun.connect(_on_onslaught_begun)
 	battle.parried.connect(_on_parried)
 	battle.rallied.connect(_on_rallied)
@@ -101,7 +102,7 @@ func _trace(at: Vector3, facing: Basis, sweep: Sweep, hit: HitDefinition, color:
 func _on_dealt(report: HitReport) -> void:
 	var color := EmblemCatalog.color_of(report.emblem)
 	var size := 1.2 if report.heavy else 0.7
-	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED]:
+	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED, HitReport.Kind.PACK]:
 		size = 0.45
 	var at := report.position + report.victim.heart - report.victim.position + Vector3(randf_range(-0.2, 0.2), randf_range(-SCATTER, SCATTER) * report.victim.height / 1.7, randf_range(-0.2, 0.2))
 	effects.star(at, size, color.lightened(0.2), 0.22, randf() * PI)
