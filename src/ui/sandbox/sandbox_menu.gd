@@ -7,9 +7,6 @@ signal travel_requested(place: PlaceDefinition)
 signal opened
 signal closed
 
-## In the order of the tabs.
-const TAB_ICONS: Array[Texture2D] = [Icons.TEAM, Icons.PLACES, Icons.CODEX, Icons.SETTINGS]
-
 @export var tabs: TabContainer
 @export var team_page: TeamPage
 @export var places_page: PlacesPage
@@ -22,13 +19,11 @@ var _opened_at := 0
 
 func _ready() -> void:
 	hide()
-	for page in TAB_ICONS.size():
-		tabs.set_tab_icon(page, TAB_ICONS[page])
 	places_page.travel_requested.connect(_travel)
 	team_page.team_chosen.connect(team_chosen.emit)
 	resume_button.pressed.connect(close)
 	tabs.tab_changed.connect(func(_tab: int) -> void: _show_ground())
-	backdrop.side = team_page.side()
+	backdrop.side = team_page.ground
 	_show_ground()
 
 

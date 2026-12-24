@@ -4,8 +4,6 @@ extends HBoxContainer
 
 signal chosen(index: int)
 
-const HEIGHT := 44.0
-
 var current := 0
 
 var _buttons: Array[Button] = []
@@ -21,7 +19,6 @@ func add_choice(words: String, face: Control = null) -> void:
 	var button := Button.new()
 	button.toggle_mode = true
 	button.focus_mode = Control.FOCUS_NONE
-	button.custom_minimum_size.y = HEIGHT
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if face:
 		button.tooltip_text = words
@@ -29,11 +26,17 @@ func add_choice(words: String, face: Control = null) -> void:
 		button.add_child(face)
 	else:
 		button.text = words
-		button.add_theme_font_size_override(&"font_size", 14)
 	button.pressed.connect(choose.bind(index))
 	_buttons.append(button)
 	add_child(button)
 	button.set_pressed_no_signal(index == current)
+
+
+## How tall the buttons are, and their text.
+func fit(height: float, text: int) -> void:
+	for button in _buttons:
+		button.custom_minimum_size.y = height
+		button.add_theme_font_size_override(&"font_size", text)
 
 
 func choose(index: int) -> void:

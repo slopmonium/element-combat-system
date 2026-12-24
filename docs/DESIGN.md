@@ -125,6 +125,14 @@ Four pages: Team, Places, Codex and Settings. What is only for trying things out
 
 **What the interface goes by** are two separate questions. Which keys it names depends on the device used last (`DeviceMonitor`). How it is laid out depends on how much room there is (`UiScale` and the page's own size), never on what kind of device it is. A tablet therefore gets the same page as a computer.
 
+**Where there is little height** (`UiRoom`: the ordinary layout would shrink below 85 %, as on a phone) the same pieces are arranged for two thumbs:
+
+- The wheel takes the whole height on the right. Undo and Resume lie in the corners beside its top.
+- A finger cannot point without pressing, so nobody is tried out: a tap swaps, the new reactions light up, and Undo takes it back.
+- One strip explains whatever was touched last, the chosen member or a reaction, whose name on the wheel can be pressed.
+- The training panel is a sheet over the left side. It covers the stick and part of the health bar, which the owner chose over moving them. The attack buttons stay free.
+- Everything that can be pressed on these two is at least 44 pixels of the phone wide and high.
+
 ## Look
 
 - **Setting:** a ruined council court on a floating island at golden hour, above a sea of clouds. The arena is bright so that the dark interface stands out. Whoever rules tints the sky, clouds and floor.
@@ -200,7 +208,6 @@ Verity's and Isolde's ultimates are staged as scenes of three and a half seconds
 
 ## Decided for later
 
-- **A team page for phones.** For now a phone shows the ordinary page, drawn smaller.
 - **Voices** for the characters.
 - **Breakable beliefs** for bosses and tougher enemies: the emblem works as a shield, its opposite cracks it fastest, its neighbours barely work, and breaking it staggers.
 - Waves or runs, after the sandbox.

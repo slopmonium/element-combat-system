@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://src/ui/training/training_panel.gd" id="training"]
 [ext_resource type="Script" path="res://src/ui/sandbox/menu_backdrop.gd" id="backdrop"]
 [ext_resource type="Script" path="res://src/ui/sandbox/page_keys.gd" id="page_keys"]
+[ext_resource type="Script" path="res://src/ui/sandbox/menu_top.gd" id="menu_top"]
 [ext_resource type="Script" path="res://src/ui/team/team_page.gd" id="team"]
 [ext_resource type="Script" path="res://src/ui/sandbox/codex_page.gd" id="codex"]
 [ext_resource type="Script" path="res://src/ui/sandbox/controls_page.gd" id="controls"]
@@ -244,14 +245,6 @@ offset_left = -56.0
 offset_right = -8.0
 script = ExtResource("key")
 
-[node name="Training" type="Control" parent="Game/Frame"]
-offset_left = 164.0
-offset_top = 14.0
-offset_right = 332.0
-offset_bottom = 56.0
-mouse_filter = 2
-script = ExtResource("training")
-
 [node name="FrameRate" type="Label" parent="Game/Frame"]
 offset_left = 346.0
 offset_top = 24.0
@@ -261,6 +254,14 @@ theme_type_variation = &"Number"
 theme_override_colors/font_outline_color = Color(0.055, 0.051, 0.071, 0.9)
 theme_override_constants/outline_size = 5
 script = ExtResource("frame_rate")
+
+[node name="Training" type="Control" parent="Game/Frame"]
+offset_left = 164.0
+offset_top = 14.0
+offset_right = 332.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("training")
 
 [node name="Use" type="Control" parent="Game/Frame"]
 anchor_left = 0.5
@@ -338,8 +339,9 @@ mouse_filter = 2
 theme_type_variation = &"PageTabs"
 current_tab = 0
 
-[node name="Team" type="Control" parent="Menu/Frame/Tabs"]
+[node name="Team" type="Control" parent="Menu/Frame/Tabs" node_paths=PackedStringArray("menu_area")]
 script = ExtResource("team")
+menu_area = NodePath("../..")
 
 [node name="Places" type="Control" parent="Menu/Frame/Tabs"]
 
@@ -386,10 +388,12 @@ script = ExtResource("controls")
 [node name="Credits" type="RichTextLabel" parent="Menu/Frame/Tabs/Settings/Window/Pages"]
 script = ExtResource("credits")
 
-[node name="Bar" type="Control" parent="Menu/Frame"]
+[node name="Bar" type="Control" parent="Menu/Frame" node_paths=PackedStringArray("tabs", "resume_button")]
 anchor_right = 1.0
 offset_bottom = 60.0
-mouse_filter = 2
+script = ExtResource("menu_top")
+tabs = NodePath("../Tabs")
+resume_button = NodePath("Resume")
 
 [node name="Keys" type="HBoxContainer" parent="Menu/Frame/Bar" node_paths=PackedStringArray("tabs")]
 script = ExtResource("page_keys")

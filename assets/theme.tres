@@ -410,6 +410,49 @@ corner_radius_bottom_left = 10
 anti_aliasing_size = 0.8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lc17e"]
+content_margin_left = 17.0
+content_margin_top = 18.0
+content_margin_right = 17.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 0)
+border_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wraj"]
+content_margin_left = 17.0
+content_margin_top = 18.0
+content_margin_right = 17.0
+content_margin_bottom = 18.0
+bg_color = Color(0.15764706, 0.14156863, 0.19156863, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.248, 0.22956863, 0.28486276, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ds8u"]
+content_margin_left = 17.0
+content_margin_top = 18.0
+content_margin_right = 17.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 0)
+border_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nly31"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -422,7 +465,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 anti_aliasing_size = 0.8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wraj"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgm8g"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -435,7 +478,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 anti_aliasing_size = 0.8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ds8u"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_47khg"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -448,7 +491,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 anti_aliasing_size = 0.8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nly31"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oe7sk"]
 content_margin_left = 4.0
 content_margin_top = 0.0
 content_margin_right = 4.0
@@ -576,7 +619,12 @@ Title/base_type = &"Label"
 Title/colors/font_color = Color(0.9254902, 0.9019608, 0.85490197, 1)
 Title/font_sizes/font_size = 30
 Title/fonts/font = ExtResource("2_wycmq")
-VScrollBar/styles/grabber = SubResource("StyleBoxFlat_lc17e")
-VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_5wraj")
-VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_7ds8u")
-VScrollBar/styles/scroll = SubResource("StyleBoxFlat_nly31")
+TouchTabs/base_type = &"PageTabs"
+TouchTabs/font_sizes/font_size = 20
+TouchTabs/styles/tab_hovered = SubResource("StyleBoxFlat_lc17e")
+TouchTabs/styles/tab_selected = SubResource("StyleBoxFlat_5wraj")
+TouchTabs/styles/tab_unselected = SubResource("StyleBoxFlat_7ds8u")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_nly31")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_fgm8g")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_47khg")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_oe7sk")

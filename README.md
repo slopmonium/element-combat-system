@@ -96,7 +96,7 @@ cp web/* assets/fonts/{Cinzel,Geist}-Variable.woff2 export/web/
 python3 -m http.server -d export/web
 ```
 
-On a phone, add the page to the home screen to play it as an app. It then covers the whole screen, and the interface stays clear of the notch and the home bar.
+On a phone, add the page to the home screen to play it as an app. It then covers the whole screen, and the interface stays clear of the notch and the home bar. The team page and the training panel have a layout of their own there, made for two thumbs.
 
 ## Extending it
 

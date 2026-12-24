@@ -7,6 +7,17 @@ var second: Emblem.Id
 var reaction: ReactionDefinition
 ## Whether it would only come with the one who is being tried out.
 var is_new := false
+## Whether it is pointed out, because it just came about or is being explained.
+var is_told := false
+
+
+## The colour of its side of the triangle.
+func ink() -> Color:
+	return Arcane.FOREGROUND if is_new or is_told else Arcane.MUTED_FOREGROUND.darkened(0.25)
+
+
+func has(emblem: Emblem.Id) -> bool:
+	return emblem in [first, second]
 
 
 ## Every pair of [param plan], as it is shown right now.

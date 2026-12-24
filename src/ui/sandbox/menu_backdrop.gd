@@ -31,7 +31,7 @@ func _ready() -> void:
 func _draw() -> void:
 	if not is_open or side == null:
 		return
-	var left := _here(side, Vector2.ZERO).x - TeamPage.MARGIN * side.get_global_transform().get_scale().x
+	var left := _here(side, Vector2.ZERO).x
 	var low := _here(bar, bar.size).y
 	draw_rect(Rect2(0, 0, left, low), Color(Arcane.BACKGROUND, BAR_FILL))
 	draw_rect(Rect2(left, 0, size.x - left, size.y), Color(Arcane.BACKGROUND, SIDE_FILL))

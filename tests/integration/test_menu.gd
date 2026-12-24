@@ -76,7 +76,7 @@ func _wheel() -> TeamWheel:
 
 
 func _portrait(emblem: Emblem.Id) -> WheelPortrait:
-	return _wheel().get_children().filter(func(portrait: WheelPortrait) -> bool: return portrait.character.emblem == emblem)[0]
+	return _wheel().get_children().filter(func(part: Node) -> bool: return part is WheelPortrait and part.character.emblem == emblem)[0]
 
 
 func _emblems() -> Array:

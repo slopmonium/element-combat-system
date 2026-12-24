@@ -6,11 +6,9 @@ extends Control
 signal picked(character: CharacterDefinition)
 ## Someone is pointed at, or null.
 signal regarded(character: CharacterDefinition)
+## The name of a reaction was pressed.
+signal asked(pair: TeamPair)
 
-const RADIUS := 156.0
-const WANTED := Vector2(392, 396)
-const LABEL_HEIGHT := 24.0
-const LABEL_SIZE := 13
 ## How far the stick has to be tilted to point at someone.
 const TILT := 0.6
 
@@ -32,13 +30,21 @@ const NEIGHBOURS: Dictionary[Emblem.Id, Array] = {
 
 var _portraits: Dictionary[CharacterDefinition, WheelPortrait] = {}
 var _pairs: Array[TeamPair] = []
+var _tags: Array[ReactionTag] = []
+var _measures: WheelMeasures
 
 
-func _init(characters: Array[CharacterDefinition]) -> void:
-	custom_minimum_size = WANTED
+func _init(characters: Array[CharacterDefinition], measures: WheelMeasures) -> void:
+	_measures = measures
+	custom_minimum_size = measures.wanted
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in Team.SIZE * (Team.SIZE - 1) / 2:
+		var tag := ReactionTag.new()
+		tag.pressed.connect(_on_name_pressed)
+		_tags.append(tag)
+		add_child(tag) # before the portraits, which come first where both could be meant
 	for character in characters:
-		var portrait := WheelPortrait.new(character)
+		var portrait := WheelPortrait.new(character, measures)
 		portrait.pressed.connect(picked.emit.bind(character))
 		portrait.mouse_entered.connect(regarded.emit.bind(character))
 		portrait.mouse_exited.connect(regarded.emit.bind(null))
@@ -57,6 +63,7 @@ func show_plan(plan: TeamPlan, pairs: Array[TeamPair]) -> void:
 	var shown := plan.shown()
 	for character in _portraits:
 		_portraits[character].show_state(plan.members.find(character) + 1, character in shown)
+	_arrange_tags()
 	queue_redraw()
 
 
@@ -65,23 +72,24 @@ func focus_on(character: CharacterDefinition, quietly := false) -> void:
 	_portraits[character].grab_focus(quietly)
 
 
-## Where a portrait lies, measured from the middle of the wheel.
-static func portrait_rect(emblem: Emblem.Id) -> Rect2:
-	return Rect2(Emblem.direction(emblem) * RADIUS - Vector2(WheelPortrait.SIZE.x / 2.0, 40.0), WheelPortrait.SIZE)
-
-
-## Where the name of a reaction lies, measured from the middle of the wheel. Between
-## neighbours it keeps outside of them, otherwise it keeps away from whoever stands between.
-static func label_rect(a: Emblem.Id, b: Emblem.Id, words: String) -> Rect2:
-	var middle := (Emblem.direction(a) + Emblem.direction(b)) / 2.0 * RADIUS
-	middle *= 1.18 if Emblem.distance(a, b) == 1 else 0.82
-	var wide := Arcane.SANS_STRONG.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE).x + 18.0
-	return Rect2(middle - Vector2(wide, LABEL_HEIGHT) / 2.0, Vector2(wide, LABEL_HEIGHT))
-
-
 func _arrange() -> void:
 	for character in _portraits:
-		_portraits[character].position = size / 2.0 + portrait_rect(character.emblem).position
+		_portraits[character].position = size / 2.0 + _measures.portrait_rect(character.emblem).position
+	_arrange_tags()
+
+
+func _arrange_tags() -> void:
+	for index in _pairs.size():
+		_tags[index].show_pair(_pairs[index], _measures, size / 2.0)
+
+
+## What a finger may hit overlaps where two names lie close together, so the nearer one counts.
+func _on_name_pressed() -> void:
+	var nearest := _tags[0]
+	for tag in _tags:
+		if tag.pointer_distance() < nearest.pointer_distance():
+			nearest = tag
+	asked.emit(nearest.pair)
 
 
 func _join_neighbours() -> void:
@@ -111,23 +119,13 @@ func _on_portrait_input(event: InputEvent, portrait: WheelPortrait) -> void:
 
 func _draw() -> void:
 	var centre := size / 2.0
-	WheelPainter.draw_disc(self, centre, RADIUS, Arcane.CARD)
-	WheelPainter.draw_outline(self, centre, RADIUS, Arcane.INPUT, 1.5)
+	WheelPainter.draw_disc(self, centre, _measures.radius, Arcane.CARD)
+	WheelPainter.draw_outline(self, centre, _measures.radius, Arcane.INPUT, 1.5)
 	for pair in _pairs:
-		var from := centre + Emblem.direction(pair.first) * RADIUS
-		var to := centre + Emblem.direction(pair.second) * RADIUS
+		var from := centre + Emblem.direction(pair.first) * _measures.radius
+		var to := centre + Emblem.direction(pair.second) * _measures.radius
 		var width := WIDTHS[pair.reaction.family()]
 		if pair.is_new:
 			draw_dashed_line(from, to, Arcane.FOREGROUND, width, 10.0, true, true)
 		else:
-			draw_line(from, to, _ink(pair), width, true)
-	for pair in _pairs:
-		var words := pair.reaction.display_name
-		var label := label_rect(pair.first, pair.second, words)
-		label.position += centre
-		ArcanePaint.box(self, label, Arcane.BACKGROUND, _ink(pair), Arcane.RADIUS_SMALL)
-		ArcanePaint.text(self, Arcane.SANS_STRONG, label.get_center(), words, LABEL_SIZE, Arcane.FOREGROUND, ArcanePaint.CENTRE)
-
-
-static func _ink(pair: TeamPair) -> Color:
-	return Arcane.FOREGROUND if pair.is_new else Arcane.MUTED_FOREGROUND.darkened(0.25)
+			draw_line(from, to, pair.ink(), width, true)
