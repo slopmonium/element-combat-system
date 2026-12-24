@@ -22,12 +22,13 @@ def _worn(place):
 
 
 EAR = [(0.062, 0.782, -0.400), (0.098, 0.845, -0.330), (0.135, 0.880, -0.225)]
-TAIL = [(0, 0.478, 0.245), (0, 0.470, 0.330), (0, 0.415, 0.420), (0, 0.355, 0.490), (0, 0.335, 0.570), (0, 0.350, 0.630)]
-BODY = Beast(joints=HOUND | {
+TAIL = [part.longer(place) for place in [(0, 0.478, 0.245), (0, 0.470, 0.330), (0, 0.415, 0.420), (0, 0.355, 0.490), (0, 0.335, 0.570), (0, 0.350, 0.630)]]
+JOINTS = {name: (parent, part.longer(at), part.longer(to)) for name, (parent, at, to) in HOUND.items()}
+BODY = Beast(joints=JOINTS | {
     "neck": ("torso", HOUND["neck"][1], WORN), "head": ("neck", WORN, _worn((0, 0.640, -0.690))),
     "jaw": ("head", _worn((0, 0.645, -0.455)), _worn((0, 0.580, -0.680))),
     "ear_r": ("head", _worn(EAR[0]), _worn(EAR[2])),
-    "tail_root": ("hips", TAIL[0], TAIL[2]), "tail_middle": ("tail_root", TAIL[2], TAIL[4]), "tail_tip": ("tail_middle", TAIL[4], (0, 0.375, 0.700)),
+    "tail_root": ("hips", TAIL[0], TAIL[2]), "tail_middle": ("tail_root", TAIL[2], TAIL[4]), "tail_tip": ("tail_middle", TAIL[4], part.longer((0, 0.375, 0.700))),
 })
 
 ## From the brow to the nose, see hound_parts.
@@ -41,7 +42,8 @@ MANE = [
     (-0.390, 26, 0.130, 0.050, "accent"), (-0.385, 74, 0.125, 0.052, "accent"), (-0.375, 122, 0.120, 0.052, "accent"),
     (-0.335, 0, 0.175, 0.058, "accent"), (-0.330, 50, 0.165, 0.060, "accent"), (-0.320, 98, 0.150, 0.060, "accent"),
     (-0.265, 25, 0.200, 0.064, "accent"), (-0.250, 74, 0.165, 0.062, "accent"), (-0.200, 0, 0.215, 0.066, "accent"), (-0.180, 46, 0.170, 0.060, "accent"),
-    (-0.115, 20, 0.170, 0.056, "accent"), (-0.040, 0, 0.150, 0.050, "hair"), (0.035, 0, 0.120, 0.042, "hair"),
+    (-0.115, 20, 0.170, 0.056, "accent"), (-0.098, 0, 0.175, 0.056, "hair"), (-0.080, 22, 0.150, 0.052, "hair"),
+    (-0.066, 0, 0.160, 0.052, "hair"), (-0.046, 0, 0.145, 0.048, "hair"), (-0.024, 0, 0.130, 0.044, "hair"), (0.000, 0, 0.112, 0.040, "hair"), (0.045, 0, 0.095, 0.036, "hair"),
 ]
 
 
@@ -68,7 +70,7 @@ def _worn_head():
 
 
 def _tail():
-    follow = along("hips", ("tail_root", 0.255, 0.02), ("tail_middle", TAIL[2][2], 0.035), ("tail_tip", TAIL[4][2], 0.03), axis=2)
+    follow = along("hips", ("tail_root", part.back(0.255), 0.02), ("tail_middle", TAIL[2][2], 0.035), ("tail_tip", TAIL[4][2], 0.03), axis=2)
     end = part.tuft(TAIL[5], (0, 0.3, 1), (0, 0.5, 1), 0.110, 0.042, "accent")
     for at, out, long in ((TAIL[4], (0, 1, 0.1), 0.10), (TAIL[4], (0.8, -0.3, 0.2), 0.10), (TAIL[4], (-0.8, -0.3, 0.2), 0.10), (TAIL[3], (0, 1, 0), 0.09), (TAIL[3], (0, -1, 0), 0.09)):
         end.merge(part.tuft(at, out, (0, -0.15, 1), long * 1.3, 0.038, "hair"))
@@ -76,7 +78,7 @@ def _tail():
 
 
 def pieces():
-    spine = along("hips", ("waist", 0.03, -0.05), ("torso", -0.085, -0.05), ("neck", -0.315, -0.03), axis=2)
+    spine = along("hips", ("waist", part.back(0.03), -0.05), ("torso", part.back(-0.085), -0.05), ("neck", -0.315, -0.03), axis=2)
     return [part.skin(), *part.claws(), *_worn_head(), Piece(part.mane(MANE), "floor", spine, "cut"), *_tail()]
 
 

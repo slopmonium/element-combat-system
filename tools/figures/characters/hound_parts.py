@@ -9,27 +9,40 @@ from kit.shapes.net import Net
 from kit.shapes.patch import Pattern, wrap
 from kit.shapes.piece import Piece, pair
 
+LONGER = 0.15 ## metres that lie between the front and the hind legs beyond the length its numbers were written for
+
+
+def back(along):
+    """Where a place along the body lies once the body is longer: all behind the ribs moves back."""
+    return along + LONGER * float(np.clip((along + 0.10) / 0.11, 0.0, 1.0))
+
+
+def longer(place):
+    x, y, along = place
+    return x, y, back(along)
+
+
 ROUND = 8 ## points of a ring of the trunk, from the spine toward the right
 SIX = np.radians(np.arange(6) * 60.0 + 30.0)
 FIVE = [(np.cos(a), np.sin(a)) for a in np.linspace(0, 2 * np.pi, 6)[:-1]]
 
 ## From the tail to inside of the head: place along, height of the middle, half-width, how far up and how far down.
-TRUNK = [
+TRUNK = [(back(along), *ring) for along, *ring in [
     (0.270, 0.475, 0.034, 0.030, 0.034), (0.232, 0.460, 0.074, 0.050, 0.062), (0.165, 0.450, 0.110, 0.082, 0.100), (0.080, 0.465, 0.094, 0.080, 0.086),
-    (0.010, 0.490, 0.084, 0.076, 0.074), (-0.060, 0.505, 0.110, 0.100, 0.110), (-0.140, 0.520, 0.144, 0.128, 0.155), (-0.220, 0.530, 0.150, 0.130, 0.165),
+    (0.010, 0.490, 0.084, 0.076, 0.074), (-0.030, 0.496, 0.092, 0.084, 0.088), (-0.068, 0.507, 0.114, 0.103, 0.115), (-0.140, 0.520, 0.144, 0.128, 0.155), (-0.220, 0.530, 0.150, 0.130, 0.165),
     (-0.300, 0.545, 0.118, 0.104, 0.135), (-0.360, 0.560, 0.090, 0.084, 0.095), (-0.415, 0.565, 0.070, 0.068, 0.070),
-]
-LEAN = [0, 0, 0, 0, 0, 0, 0, 0.05, 0.12, 0.2, 0.2] ## how far a ring leans back with the neck, as a share of its height
-HIND, FORE = (1, 3), (6, 8) ## the rings between which legs begin, on the side of the third face
+]]
+LEAN = [0, 0, 0, 0, 0, 0, 0, 0, 0.05, 0.12, 0.2, 0.2] ## how far a ring leans back with the neck, as a share of its height
+HIND, FORE = (1, 3), (7, 9) ## the rings between which legs begin, on the side of the third face
 ## Rings of legs, downward: place, half-width, half-depth and what the ring above it is made of.
 FORE_LEG = [
     ((0.152, 0.410, -0.225), 0.058, 0.088, "hide"), ((0.150, 0.325, -0.175), 0.046, 0.060, "hide"), ((0.140, 0.225, -0.190), 0.035, 0.043, "hide"),
     ((0.138, 0.130, -0.204), 0.036, 0.042, "dark"), ((0.139, 0.088, -0.222), 0.046, 0.056, "dark"), ((0.142, 0.048, -0.262), 0.070, 0.088, "dark"), ((0.142, 0.002, -0.270), 0.073, 0.094, "dark"),
 ]
-HIND_LEG = [
+HIND_LEG = [(longer(place), *ring) for place, *ring in [
     ((0.124, 0.365, 0.122), 0.058, 0.090, "hide"), ((0.130, 0.290, 0.088), 0.046, 0.066, "hide"), ((0.118, 0.225, 0.155), 0.030, 0.038, "hide"),
     ((0.112, 0.168, 0.230), 0.026, 0.032, "dark"), ((0.112, 0.090, 0.208), 0.030, 0.034, "dark"), ((0.114, 0.042, 0.168), 0.052, 0.068, "dark"), ((0.114, 0.002, 0.160), 0.055, 0.073, "dark"),
-]
+]]
 FORE_JOINTS = [{"arm": 0.75, "shoulder": 0.25}, {"arm": 0.5, "fore": 0.5}, {"fore": 1}, {"fore": 0.55, "hand": 0.45}, {"hand": 1}, {"hand": 0.45, "fingers": 0.55}, {"hand": 0.45, "fingers": 0.55}]
 HIND_JOINTS = [{"leg": 1}, {"leg": 0.5, "shin": 0.5}, {"shin": 1}, {"shin": 0.5, "foot": 0.5}, {"foot": 1}, {"foot": 0.45, "toes": 0.55}, {"foot": 0.45, "toes": 0.55}]
 
@@ -97,7 +110,7 @@ def _give_way(joints, edge, moved, side):
 def _along_spine(along):
     """Which joints of the trunk move a ring."""
     shares, left = {}, 1.0
-    for joint, begins, reach in (("neck", -0.310, 0.03), ("torso", -0.085, 0.05), ("waist", 0.030, 0.05)):
+    for joint, begins, reach in (("neck", -0.310, 0.03), ("torso", back(-0.085), 0.05), ("waist", back(0.030), 0.05)):
         share = float(smooth(begins + reach, begins - reach, along)) * left
         if share:
             shares[joint] = share
@@ -205,10 +218,11 @@ def tuft(at, out, back, long, wide, tip="hair"):
 
 
 def mane(rows):
-    """Locks that stand out of the trunk. Each row is (place along, degrees from the spine to the right,
+    """Locks that stand out of the trunk. Each row is (place along before back(), degrees from the spine to the right,
     length, width, what the tips are made of). What does not lie on the spine grows on both sides."""
     form = Form()
     for along, degrees, long, wide, tip in rows:
+        along = back(along)
         height, across, up, down = (np.interp(-along, [-ring[0] for ring in TRUNK], [ring[i] for ring in TRUNK]) for i in range(1, 5))
         for turn in {np.radians(degrees), -np.radians(degrees)} if degrees % 180 else {np.radians(degrees)}:
             rise = np.cos(turn)
