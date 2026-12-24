@@ -88,7 +88,7 @@ func test_moments_of_a_show_come_before_its_blow() -> void:
 		check(show != null, "%s has a show" % burst.ability)
 		var strike := _strike_of(_ultimate_of(burst.ability))
 		check(show.length > strike, "%s goes on after its blow" % burst.ability)
-		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars", &"kick", &"grin", &"dusk", &"breath", &"flare", &"smile", &"resolve", &"howl", &"hunt", &"gather", &"catches", &"lift", &"hang", &"tip"]:
+		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars", &"kick", &"grin", &"dusk", &"breath", &"flare", &"smile", &"resolve", &"howl", &"gather", &"catches", &"lift", &"hang", &"tip"]:
 			if moment in show:
 				check(show.get(moment) < strike, "%s: %s" % [burst.ability, moment])
 		show.free()
@@ -100,48 +100,6 @@ func test_every_burst_is_heard() -> void:
 		check_equal(scores.size(), 1, "sounds of %s" % burst.ability)
 		for moment: TimedCue in (scores[0] as BurstScore).moments:
 			check(moment.time < _ultimate_of(burst.ability).cancel_time, "%s: %s comes while it lasts" % [burst.ability, moment.cue.resource_name])
-
-
-func test_a_dash_is_measured_at_any_moment() -> void:
-	var dash := AbilityDefinition.new()
-	dash.lunge_distance = 3.0
-	dash.lunge_start = 1.0
-	dash.lunge_end = 2.0
-	check_near(dash.lunged_by(0.5), 0.0, "not yet")
-	check_near(dash.lunged_by(1.5), 1.5, "half way", 0.01)
-	check_near(dash.lunged_by(5.0), 3.0, "all of it")
-
-
-func test_a_timed_path_is_where_it_should_be_in_time() -> void:
-	var path := TimedPath.new()
-	path.through(Vector3.ZERO, 1.0)
-	path.through(Vector3(2, 0, 0), 2.0)
-	path.through(Vector3(2, 0, 4), 3.0)
-	check_near(path.begins(), 1.0, "begins")
-	check_near(path.ends(), 3.0, "ends")
-	check(path.at(0.0).is_equal_approx(Vector3.ZERO), "waits at its beginning")
-	check(path.at(2.0).is_equal_approx(Vector3(2, 0, 0)), "goes through its points")
-	check(path.at(9.0).is_equal_approx(Vector3(2, 0, 4)), "stays at its end")
-
-
-## A wolf without a way stands still in front of the camera.
-func test_the_pack_goes_home() -> void:
-	var pack := ShadowPack.new()
-	tree.root.add_child(pack)
-	pack.lay_out(Transform3D.IDENTITY, Vector3(0, 0, -3), Vector3(0, 0.6, 3), [1.6, 1.9, 2.2, 2.667])
-	var home := Vector3(0, 1, -2)
-	var seen := {}
-	for step in 80:
-		var seconds := 1.0 + step * 0.05
-		pack.show_moment(seconds, home, 1.0)
-		for wolf: Node3D in pack.get_children():
-			check(wolf.global_transform.is_finite(), "somewhere at %.2f" % seconds)
-			if wolf.visible:
-				seen[wolf] = true
-	check_equal(seen.size(), pack.get_child_count(), "all of them come out")
-	for wolf: Node3D in pack.get_children():
-		check(not wolf.visible, "and are gone in the end")
-	pack.free()
 
 
 func test_every_overlay_is_rehearsed() -> void:

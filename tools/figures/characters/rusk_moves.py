@@ -128,7 +128,7 @@ def on_all_fours(speed=SPEED):
     }
 
 
-## Her ultimate runs like this (`on_all_fours`). As a run of its own nothing plays it: the owner loves it, but it did
+## How she ran at first. Nothing plays it: the owner loves it, but it did
 ## not go together with her walk. She fell onto her hands within a tenth of a second, and half knelt at the paces
 ## in between. It needs moves that lead into and out of it.
 RUN_ON_ALL_FOURS = Keyed(32, loop=True, stride=3.30, main=list(range(0, 33, 4)), keys={"hold": [(0, 0)], **on_all_fours()})
@@ -261,13 +261,18 @@ WORRY = Keyed(52, blows=[11], keys={
 })
 
 
+def with_more(keys, later):
+    """The keys of a hand, and what it does after them."""
+    return {part: [*keys[part], *later[part]] for part in keys}
+
+
 def both(*keys):
     """Two hands that do the same on both sides. Keys as for the right one."""
     other = [(frame, *(way if way in (HIT, REST) else (-way[0], *way[1:]) for way in of)) for frame, *of in keys]
     return right(*keys), left(*other)
 
 
-## What Gut and the last blow of her ultimate share, from the top of the leap on: frames after that.
+## How Gut opens the prey, from the top of the leap on: frames after that.
 OPENED = [(0, (0.27, 1.98, 0.04), (0.10, 0.75, 0.65), (0.10, -0.65, 0.75)), (3, (0.27, 1.94, -0.10), (0.05, 0.85, 0.40), (0.10, -0.40, 0.90)), (6, (0.24, 1.66, -0.72), (0.0, 0.35, -0.94), (0.20, 0.90, 0.35)), (8, (0.13, 0.98, -1.10), (-0.05, -0.25, -0.95), (0.30, 0.90, -0.25), HIT),
           (12, (0.50, 0.42, -0.88), (0.60, -0.50, -0.55), (-0.10, 0.60, -0.75)), (17, (0.54, 0.40, -0.66), (0.72, -0.45, -0.40), (0.0, 0.60, -0.75)), (30, (0.53, 0.41, -0.66), (0.72, -0.45, -0.40), (0.0, 0.60, -0.75))]
 
@@ -351,53 +356,27 @@ PARRY = Keyed(52, blows=[10], keys={
     "sole_l": [(0, REST), (11, (-40, 12, 0)), (28, (-40, 12, 0)), (42, REST), (52, REST)],
 })
 
-## Her ultimate. She springs back onto all fours, sits down on her haunches and howls until the pack is there. Then she
-## runs in the middle of it, and leaps at the prey with both hands.
-LANDED, HOWLS, OFF, LEAPS, FALLS, FED = 13, 40, 78, 140, 152, 228
-BACK, HUNT = 2.8, 2.6 ## metres that she springs back, and that the game carries her ahead during the hunt
-PACE = (BACK + HUNT) / (FALLS + 6 - OFF) ## metres in a frame
-CROUCHED_R, CROUCHED_L = both((0, REST), (6, (0.30, 0.55, -0.60), (0.05, -0.45, -0.90), (0.2, 0.9, -0.4)), (LANDED, (0.25, 0.060, -0.62), *FLAT_R, HIT), (26, (0.25, 0.060, -0.62), *FLAT_R), (33, (0.36, 0.36, -0.40), (0.20, -0.80, -0.55), (0.75, 0.30, -0.60)), (HOWLS + 1, (0.52, 0.56, 0.06), (0.55, -0.65, -0.35), (0.65, 0.65, -0.25)), (52, (0.55, 0.60, 0.12), (0.62, -0.60, -0.30), (0.60, 0.70, -0.25)), (64, (0.53, 0.58, 0.10), (0.60, -0.62, -0.30), (0.62, 0.68, -0.25)),
-                              (70, (0.34, 0.34, -0.42), (0.05, -0.4, -0.90), (0.2, 0.9, -0.4)), (74, (0.20, 0.060, -0.60), *FLAT_R, HIT))
-LAST_R, LAST_L = both((134, (0.25, 0.44, -0.30), (0.0, -0.85, -0.50), (0.25, 0.5, -0.85)), (140, (0.36, 0.92, -0.42), (0.15, -0.30, -0.95), (0.55, 0.70, -0.30)), (146, (0.36, 1.80, -0.40), (0.10, 0.85, -0.45), (0.30, -0.10, 0.90)), (152, (0.30, 2.20, 0.02), (0.10, 0.80, 0.55), (0.10, -0.60, 0.75)), (155, (0.29, 2.16, -0.16), (0.05, 0.90, 0.30), (0.10, -0.35, 0.90)), *opened(FALLS)[2:], (206, (0.40, 0.66, -0.42), *HANGS_R), (FED, REST))
+## Her ultimate. She drops onto all fours, sits down on her haunches and howls until the pack is there. Then she rises in the
+## middle of it, draws back one arm and points at the prey.
+LANDED, HOWLS, QUIET, DRAWN, POINTS, LOWERS, LOOSED = 13, 40, 64, 99, 112, 134, 168
+CROUCHED_R, CROUCHED_L = both((0, REST), (6, (0.30, 0.55, -0.60), (0.05, -0.45, -0.90), (0.2, 0.9, -0.4)), (LANDED, (0.25, 0.060, -0.62), *FLAT_R, HIT), (26, (0.25, 0.060, -0.62), *FLAT_R), (33, (0.36, 0.36, -0.40), (0.20, -0.80, -0.55), (0.75, 0.30, -0.60)), (HOWLS + 1, (0.52, 0.56, 0.06), (0.55, -0.65, -0.35), (0.65, 0.65, -0.25)), (52, (0.55, 0.60, 0.12), (0.62, -0.60, -0.30), (0.60, 0.70, -0.25)), (QUIET, (0.53, 0.58, 0.10), (0.60, -0.62, -0.30), (0.62, 0.68, -0.25)))
 
-
-def running(part, keys, begin=OFF - 22, first=OFF + 2, last=133):
-    """Keys of a part of the run on all fours, as often as it goes round. She takes off in its 22nd frame."""
-    return [(frame + begin + 32 * turn, *of) for turn in range(4) for frame, *of in sorted(keys[part]) if first <= frame + begin + 32 * turn <= last]
-
-
-def feeding_time():
-    hunt = on_all_fours(PACE)
-    around = {
-        "hips": ([(0, REST), (6, (0.0, 0.900, -0.02)), (LANDED + 1, (0.0, 0.560, 0.12), HIT), (26, (0.0, 0.545, 0.14)), (HOWLS, (0.0, 0.400, 0.17)), (64, (0.0, 0.410, 0.17)), (73, (0.0, 0.500, 0.20)), (OFF, (0.0, 0.640, 0.04))],
-                 [(140, (0.0, 0.860, -0.04)), (146, (0.0, 1.140, -0.04)), (152, (0.0, 1.230, -0.06)), (160, (0.0, 0.720, -0.24), HIT), (165, (0.0, 0.590, -0.26)), (192, (0.0, 0.620, -0.24)), (FED, REST)]),
-        "pelvis": ([(0, REST), (6, (-30, -6, 0)), (LANDED + 1, (-54, 0, 0)), (26, (-56, 0, 0)), (HOWLS, (4, 0, 0)), (64, (6, 0, 0)), (73, (-46, 0, 0)), (OFF, (-60, 0, 0))],
-                   [(140, (-40, 0, 0)), (146, (-30, 0, 0)), (152, (-14, 0, 0)), (160, (-16, 0, 0), HIT), (165, (-28, 0, 0)), (192, (-26, 0, 0)), (FED, REST)]),
-        "chest": ([(0, REST), (6, (-48, -6, 0)), (LANDED + 1, (-78, 0, 0)), (26, (-84, 0, 0)), (HOWLS + 1, (-4, 0, 0)), (52, (2, 0, 0)), (64, (-2, 0, 0)), (73, (-80, 0, 0)), (OFF, (-70, 0, 0))],
-                  [(140, (-44, 0, 0)), (147, (-14, 0, 0)), (152, (14, 0, 0)), (160, (-36, 0, 0), HIT), (165, (-60, 0, 0)), (192, (-55, 0, 0)), (FED, REST)]),
-        "head": ([(0, REST), (8, (-6, 0, 0)), (LANDED + 2, (-20, 0, 0)), (25, (-26, 0, 0)), (HOWLS + 2, (46, 0, 0)), (54, (52, 0, 0)), (64, (46, 0, 0)), (73, (-20, 0, 0)), (OFF + 1, (-10, 0, 0))],
-                 [(142, (0, 0, 0)), (152, (6, 0, 0)), (160, (-12, 0, 0)), (167, (-20, 0, 0)), (184, (-14, 0, 0)), (194, (4, 0, 0)), (FED, REST)]),
-        "ball_l": ([(0, REST), (5, (-0.16, 0.14, 0.02)), (9, (-0.18, 0.18, 0.20)), (LANDED, (-0.17, GROUND, 0.24), HIT), (26, (-0.17, GROUND, 0.24)), (32, (-0.21, 0.06, 0.06)), (37, (-0.24, GROUND, -0.10)), (66, (-0.24, GROUND, -0.10)), (71, (-0.18, 0.06, 0.12)), (74, (-0.15, GROUND, 0.26)), (OFF, (-0.13, 0.03, 0.44))],
-                   [(146, (-0.14, 0.50, 0.80)), (152, (-0.18, 0.72, 0.52)), (159, (-0.24, GROUND, -0.52), HIT), (202, (-0.24, GROUND, -0.52)), (210, (-0.18, 0.05, -0.36)), (217, REST), (FED, REST)]),
-        "sole_l": ([(0, REST), (9, (-40, 6, 0)), (LANDED, (-44, 6, 0)), (26, (-46, 6, 0)), (37, (-10, 24, 0)), (66, (-10, 24, 0)), (74, (-46, 6, 0)), (OFF, (-64, 6, 0))],
-                   [(146, (-84, 8, 0)), (152, (-66, 10, 0)), (159, (0, 20, 0)), (202, (0, 20, 0)), (217, REST), (FED, REST)]),
-        "ball_r": ([(0, REST), (7, (0.18, 0.12, 0.30)), (LANDED - 1, (0.18, GROUND, 0.36), HIT), (28, (0.18, GROUND, 0.36)), (34, (0.22, 0.06, 0.12)), (39, (0.25, GROUND, -0.06)), (67, (0.25, GROUND, -0.06)), (72, (0.19, 0.06, 0.18)), (76, (0.15, GROUND, 0.34)), (OFF + 1, (0.13, 0.03, 0.50))],
-                   [(147, (0.16, 0.40, 0.86)), (153, (0.20, 0.62, 0.74)), (160, (0.25, GROUND, 0.16), HIT), (200, (0.25, GROUND, 0.16)), (208, (0.21, 0.04, 0.17)), (215, REST), (FED, REST)]),
-        "sole_r": ([(0, REST), (LANDED - 1, (-48, -10, 0)), (28, (-50, -10, 0)), (39, (-10, -26, 0)), (67, (-10, -26, 0)), (76, (-50, -8, 0)), (OFF + 1, (-66, -8, 0))],
-                   [(147, (-86, -10, 0)), (153, (-80, -14, 0)), (160, (-28, -30, 0)), (200, (-28, -30, 0)), (215, REST), (FED, REST)]),
-        **{part: (CROUCHED_R[part], LAST_R[part]) for part in LAST_R}, **{part: (CROUCHED_L[part], LAST_L[part]) for part in LAST_L},
-        **{name: ([(0, 0), (6, 0), (LANDED, 1), (26, 1), (33, 0), (68, 0), (74, 1)], [(136, 0), (FED, 0)]) for name in ("laid", "left_laid")},
-        **{name: ([(0, REST), (8, 0.0), (30, 0.0), (HOWLS + 2, -0.3), (62, -0.2), (74, 0.0)], [(140, 0.1), (152, 0.1), (160, 0.0), (165, 0.6), (194, 0.5), (FED, REST)]) for name in ("curl", "left_curl")},
-    }
-    return {part: before + running(part, hunt) + after for part, (before, after) in around.items()} | {
-        "elbow_r": [(0, REST), (LANDED, (0.80, 0.25, 0.50)), (26, (0.80, 0.25, 0.50)), (HOWLS, (0.55, 0.05, 0.85)), (64, (0.55, 0.05, 0.85)), (74, (0.75, 0.25, 0.60)), (134, (0.70, 0.20, 0.70)), (146, (0.90, 0.0, 0.20)), (152, (0.95, 0.0, -0.20)), (160, (0.90, -0.40, 0.10)), (166, (0.60, 0.50, 0.60)), (192, (0.60, 0.50, 0.60)), (FED, REST)],
-        "elbow_l": [(0, REST), (LANDED, (-0.80, 0.25, 0.50)), (26, (-0.80, 0.25, 0.50)), (HOWLS, (-0.55, 0.05, 0.85)), (64, (-0.55, 0.05, 0.85)), (74, (-0.75, 0.25, 0.60)), (134, (-0.70, 0.20, 0.70)), (146, (-0.90, 0.0, 0.20)), (152, (-0.95, 0.0, -0.20)), (160, (-0.90, -0.40, 0.10)), (166, (-0.60, 0.50, 0.60)), (192, (-0.60, 0.50, 0.60)), (FED, REST)],
-        "away": [(0, (0, 0, 0)), (3, (0, 0, 0.15)), (LANDED, (0, 0, BACK)), (OFF, (0, 0, BACK)), *((frame, (0, 0, BACK * (1 - (frame - OFF) / (FALLS + 6 - OFF)))) for frame in range(OFF + 2, FALLS + 6, 6)), (FALLS + 6, (0, 0, 0)), (FED, (0, 0, 0))],
-    }
-
-
-## The pack tears at the prey three times while she comes, and the last blow is hers.
-FEEDING_TIME = Keyed(FED, blows=[96, 114, 132, 160], keys=feeding_time())
+FEEDING_TIME = Keyed(LOOSED, blows=[45, 52, POINTS], keys={
+    "hips": [(0, REST), (6, (0.0, 0.900, -0.02)), (LANDED + 1, (0.0, 0.560, 0.12), HIT), (26, (0.0, 0.545, 0.14)), (HOWLS, (0.0, 0.400, 0.17)), (QUIET, (0.0, 0.410, 0.17)), (77, (0.0, 0.450, 0.13)), (89, (0.0, 0.640, 0.10)), (DRAWN, (0.0, 0.750, 0.07)), (POINTS, (0.0, 0.725, -0.13), HIT), (LOWERS, (0.0, 0.740, -0.12)), (LOOSED, REST)],
+    "pelvis": [(0, REST), (6, (-30, -6, 0)), (LANDED + 1, (-54, 0, 0)), (26, (-56, 0, 0)), (HOWLS, (4, 0, 0)), (QUIET, (6, 0, 0)), (77, (-12, 0, 0)), (DRAWN, (-14, -20, 0)), (POINTS, (-14, 14, 0), HIT), (LOWERS, (-13, 12, 0)), (LOOSED, REST)],
+    "chest": [(0, REST), (6, (-48, -6, 0)), (LANDED + 1, (-78, 0, 0)), (26, (-84, 0, 0)), (HOWLS + 1, (-4, 0, 0)), (52, (2, 0, 0)), (QUIET, (-2, 0, 0)), (78, (-36, 0, 0)), (DRAWN + 1, (-22, -34, 0)), (POINTS, (-34, 22, 0), HIT), (117, (-37, 26, 0)), (LOWERS, (-33, 20, 0)), (LOOSED, REST)],
+    "head": [(0, REST), (8, (-6, 0, 0)), (LANDED + 2, (-20, 0, 0)), (25, (-26, 0, 0)), (HOWLS + 2, (46, 0, 0)), (54, (52, 0, 0)), (QUIET, (46, 0, 0)), (80, (-12, 0, 0)), (DRAWN + 2, (-4, -8, 0)), (POINTS + 2, (-10, 4, 0)), (LOWERS, (-7, 2, 0)), (LOOSED, REST)],
+    "ball_l": [(0, REST), (5, (-0.16, 0.14, 0.02)), (9, (-0.18, 0.18, 0.20)), (LANDED, (-0.17, GROUND, 0.24), HIT), (26, (-0.17, GROUND, 0.24)), (32, (-0.21, 0.06, 0.06)), (37, (-0.24, GROUND, -0.10)), (98, (-0.24, GROUND, -0.10)), (105, (-0.21, 0.08, -0.36)), (POINTS - 1, (-0.19, GROUND, -0.56), HIT), (140, (-0.19, GROUND, -0.56)), (148, (-0.16, 0.05, -0.40)), (156, REST), (LOOSED, REST)],
+    "sole_l": [(0, REST), (9, (-40, 6, 0)), (LANDED, (-44, 6, 0)), (26, (-46, 6, 0)), (37, (-10, 24, 0)), (98, (-10, 24, 0)), (POINTS - 1, (0, 14, 0)), (140, (0, 14, 0)), (156, REST), (LOOSED, REST)],
+    "ball_r": [(0, REST), (7, (0.18, 0.12, 0.30)), (LANDED - 1, (0.18, GROUND, 0.36), HIT), (28, (0.18, GROUND, 0.36)), (34, (0.22, 0.06, 0.12)), (39, (0.25, GROUND, -0.06)), (80, (0.25, GROUND, -0.06)), (87, (0.24, 0.07, 0.12)), (94, (0.23, GROUND, 0.26)), (LOOSED, REST)],
+    "sole_r": [(0, REST), (LANDED - 1, (-48, -10, 0)), (28, (-50, -10, 0)), (39, (-10, -26, 0)), (80, (-10, -26, 0)), (94, (-14, -24, 0)), (POINTS, (-34, -20, 0)), (LOWERS, (-32, -20, 0)), (LOOSED, REST)],
+    **with_more(CROUCHED_R, right((80, (0.48, 0.60, 0.16), (0.25, -0.85, -0.45), (0.80, 0.40, -0.35)), (DRAWN + 1, (0.60, 1.24, 0.22), (0.35, 0.85, 0.35), (0.40, -0.30, 0.85)), (106, (0.56, 1.42, -0.36), (0.20, 0.70, -0.70), (0.20, 0.70, 0.65)), (POINTS, (0.18, 1.24, -1.04), (0.0, 0.05, -1.0), (0.10, 1.0, 0.05), HIT), (LOWERS, (0.19, 1.21, -1.01), (0.0, 0.02, -1.0), (0.10, 1.0, 0.05)), (150, (0.36, 0.92, -0.50), *HANGS_R), (LOOSED, REST))),
+    **with_more(CROUCHED_L, left((80, (-0.48, 0.60, 0.10), (-0.25, -0.85, -0.45), (-0.80, 0.40, -0.35)), (DRAWN + 1, (-0.42, 0.74, -0.34), (-0.10, -0.70, -0.70), (-0.70, 0.50, -0.45)), (POINTS + 1, (-0.52, 0.66, 0.10), (-0.20, -0.90, -0.30), (-0.85, 0.30, -0.30)), (LOWERS, (-0.50, 0.66, 0.08), (-0.18, -0.90, -0.32), (-0.85, 0.30, -0.30)), (LOOSED, REST))),
+    "laid": [(0, 0), (6, 0), (LANDED, 1), (26, 1), (33, 0), (LOOSED, 0)], "left_laid": [(0, 0), (6, 0), (LANDED, 1), (26, 1), (33, 0), (LOOSED, 0)],
+    "curl": [(0, REST), (8, 0.0), (30, 0.0), (HOWLS + 2, -0.3), (62, -0.2), (80, 0.3), (DRAWN, 0.35), (POINTS, -0.1), (LOWERS, 0.0), (LOOSED, REST)], "left_curl": [(0, REST), (8, 0.0), (30, 0.0), (HOWLS + 2, -0.3), (62, -0.2), (80, 0.3), (POINTS, 0.1), (LOOSED, REST)],
+    "elbow_r": [(0, REST), (LANDED, (0.80, 0.25, 0.50)), (26, (0.80, 0.25, 0.50)), (HOWLS, (0.55, 0.05, 0.85)), (QUIET, (0.55, 0.05, 0.85)), (DRAWN, (0.75, -0.30, 0.60)), (POINTS, (0.75, -0.60, 0.25)), (LOWERS, (0.75, -0.60, 0.25)), (LOOSED, REST)],
+    "elbow_l": [(0, REST), (LANDED, (-0.80, 0.25, 0.50)), (26, (-0.80, 0.25, 0.50)), (HOWLS, (-0.55, 0.05, 0.85)), (QUIET, (-0.55, 0.05, 0.85)), (DRAWN, (-0.70, 0.05, 0.70)), (POINTS, (-0.55, 0.05, 0.85)), (LOWERS, (-0.55, 0.05, 0.85)), (LOOSED, REST)],
+})
 
 MOVES = {
     "ready": [READY, breathing(300)], "walk": WALK, "run": RUN, "run_on_all_fours": RUN_ON_ALL_FOURS, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,

@@ -29,7 +29,7 @@ func _init(use: AbilityUse) -> void:
 			var hit := (cue as StrikeCue).hit
 			strike = cue.time
 			reach = hit.reach
-			centre = Ground.under(actor, feet + use.aim * (use.ability.lunged_by(cue.time) + hit.forward_offset), 4.0, 12.0)
+			centre = Ground.under(actor, feet + use.aim * hit.forward_offset, 4.0, 12.0)
 
 
 ## Whether the ability still goes on.

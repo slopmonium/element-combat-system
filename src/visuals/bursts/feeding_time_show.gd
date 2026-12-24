@@ -1,8 +1,8 @@
 class_name FeedingTimeShow
 extends BurstShow
-## Rusk's ultimate lets the pack out. She howls, and the light sinks to a blood-red dusk. Shadow
-## wolves leap out of her pelt and hunt with her, wave after wave, and after the last blow they
-## melt back into it and take the dusk with them.
+## Rusk's ultimate lets the pack out. She howls, and the light sinks to a blood-red dusk while the
+## wolves pour out of her pelt. They are the ones that hunt later, so they are not part of the
+## show. As she points them at the prey, the day comes back.
 
 const BLOOD := Color("ff2a24")
 ## Where the pelt is, seen from her chest.
@@ -14,19 +14,13 @@ const WIDEST := 21.0
 @export_group("Moments")
 ## She throws her head back, and the dusk begins to roll.
 @export var howl := 0.62
-## The first wolves are out, and she runs.
-@export var hunt := 1.25
-## The day comes back, and how long that takes.
-@export var daybreak := 3.1
-@export var clearing := 0.55
+## The pack is out, and she grins.
+@export var joy := 1.2
+## She lets them loose. The day comes back, and how long that takes.
+@export var daybreak := 1.87
+@export var clearing := 0.5
 
 var _dusk := BloodDusk.new()
-var _pack := ShadowPack.new()
-
-
-## The materials of everything in the world. That of the dusk is laid over the picture.
-static func materials() -> Array[Material]:
-	return ShadowWolf.materials()
 
 
 func _set_up() -> void:
@@ -35,11 +29,11 @@ func _set_up() -> void:
 	add_child(mask)
 	_dusk.keep(mask)
 	_dusk.stand_on(performance.ground.origin.y)
-	add_child(_pack)
-	var bites: PackedFloat32Array = []
-	for blow in performance.blows():
-		bites.append(blow.time)
-	_pack.lay_out(performance.ground, performance.centre, performance.ground * Vector3(0, 0.6, 3.0), bites)
+
+
+## The howl is only the beginning.
+func _has_happened() -> bool:
+	return performance.seconds >= daybreak
 
 
 func _exit_tree() -> void:
@@ -48,37 +42,25 @@ func _exit_tree() -> void:
 
 func _show_moment(seconds: float, strength: float) -> void:
 	_pull_face(_face_at(seconds) if strength >= 1.0 else FaceShapes.CALM)
-	var pelt := performance.joint(&"torso") * PELT
-	_pack.show_moment(seconds, pelt, strength)
 	var spread := minf(maxf(seconds - howl, 0.0) * ROLLING, WIDEST)
 	var drawn_in := smoothstep(0.0, 1.0, ShowPiece.share(seconds, daybreak, daybreak + clearing))
-	_dusk.show_moment(pelt, lerpf(spread, 0.0, drawn_in), strength, _shock_at(seconds))
-	_throw_effects()
+	_dusk.show_moment(performance.joint(&"torso") * PELT, lerpf(spread, 0.0, drawn_in), strength, _shock_at(seconds))
+	if _has_come(performance.strike):
+		effects.ring(performance.centre, performance.reach, BLOOD, 0.6, 0.2)
 
 
 func _face_at(seconds: float) -> StringName:
 	if seconds < howl - 0.1:
 		return FaceShapes.DETERMINED
-	return FaceShapes.BREATH if seconds < hunt - 0.15 else FaceShapes.GRIN
+	return FaceShapes.BREATH if seconds < joy else FaceShapes.GRIN
 
 
-## Every blow flashes for an instant, the last one the most.
+## The howl presses the picture together for an instant.
 func _shock_at(seconds: float) -> float:
-	var shock := 0.0
-	for blow in performance.blows():
-		if seconds >= blow.time:
-			shock = maxf(shock, exp(-(seconds - blow.time) * 13.0) * (1.0 if blow.time == performance.strike else 0.45))
-	return shock
+	return exp(-(seconds - performance.strike) * 9.0) if seconds >= performance.strike else 0.0
 
 
 func _pull_face(expression: StringName) -> void:
 	var visual := ActorVisual.of(performance.actor) if performance and is_instance_valid(performance.actor) else null
 	if visual:
 		visual.pull_face(expression)
-
-
-func _throw_effects() -> void:
-	var middle := performance.centre + Vector3.UP * 0.9
-	if _has_come(performance.strike):
-		effects.star(middle, 1.1, BLOOD, 0.14)
-		effects.ring(performance.centre, performance.reach, BLOOD, 0.55, 0.2)

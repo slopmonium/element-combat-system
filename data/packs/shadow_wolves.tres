@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PackDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/pack/pack_definition.gd" id="pack"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("hit")
+damage = 0.11
+poise_damage = 3.0
+energy = 0.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="pounce"]
+script = ExtResource("hit")
+damage = 0.22
+marks = true
+poise_damage = 16.0
+energy = 0.0
+knockback = 0.0
+
+[resource]
+script = ExtResource("pack")
+bite = SubResource("bite")
+pounce = SubResource("pounce")

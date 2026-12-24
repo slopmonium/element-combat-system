@@ -4,4 +4,4 @@
 
 [node name="FeedingTime" type="Node3D"]
 script = ExtResource("show")
-length = 3.75
+length = 2.75
