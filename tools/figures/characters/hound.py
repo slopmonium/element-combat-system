@@ -1,4 +1,4 @@
-"""The Hound: a small, hunched beast with a skull for a face, heavy shoulders and long claws. The tips of
+"""The Hound: a small, hunched beast with a long muzzle full of teeth, heavy shoulders and long claws. The tips of
 its mane and its eyes have the emblem's colour, so that everyone sees whose side it was set loose for."""
 import numpy as np
 
@@ -32,11 +32,11 @@ BODY = Beast(joints=JOINTS | {
 })
 
 ## From the brow to the nose, see hound_parts.
-MASK = [(0.385, 0.800, 0.074, 0.100), (0.425, 0.806, 0.106, 0.150), (0.492, 0.780, 0.110, 0.150), (0.538, 0.712, 0.058, 0.080), (0.670, 0.690, 0.044, 0.064), (0.706, 0.668, 0.028, 0.044)]
+FACE = [(0.385, 0.800, 0.074, 0.100), (0.425, 0.806, 0.106, 0.150), (0.492, 0.780, 0.110, 0.150), (0.538, 0.712, 0.058, 0.080), (0.670, 0.690, 0.044, 0.064), (0.706, 0.668, 0.028, 0.044)]
 SOCKET = [(0.35, 2.97), (0.50, 2.03), (0.715, 2.03), (0.715, 2.50)]
 EYE = [(0.40, 2.88), (0.52, 2.26), (0.68, 2.16), (0.68, 2.44)]
 BROW = [(0.020, 0.724, -0.548), (0.054, 0.748, -0.517), (0.087, 0.754, -0.490), (0.110, 0.740, -0.450)] ## heavy, and lowest between the eyes
-JAW = [(0.445, 0.655, 0.076, 0.058), (0.530, 0.622, 0.058, 0.048), (0.610, 0.598, 0.044, 0.040), (0.680, 0.588, 0.028, 0.030)]
+JAW = [(0.385, 0.668, 0.066, 0.076), (0.445, 0.655, 0.076, 0.058), (0.530, 0.622, 0.058, 0.048), (0.610, 0.598, 0.044, 0.040), (0.680, 0.588, 0.028, 0.030)]
 ## See hound_parts.mane. It is longest over the shoulders.
 MANE = [
     (-0.390, 26, 0.130, 0.050, "accent"), (-0.385, 74, 0.125, 0.052, "accent"), (-0.375, 122, 0.120, 0.052, "accent"),
@@ -48,18 +48,19 @@ MANE = [
 
 
 def _head():
-    throat = sweep([(0, 0.665, -0.300), (0, 0.690, -0.360), (0, 0.698, -0.440), (0, 0.664, -0.530), (0, 0.650, -0.660)], [0.06, 0.080, 0.076, 0.034, 0.018], "inner", (0, 1, 0), 0.9, part.FIVE)
-    skull = sweep([(0, 0.655, -0.320), (0, 0.690, -0.350), (0, 0.708, -0.395), (0, 0.716, -0.435), (0, 0.716, -0.450)], [0.075, 0.098, 0.106, 0.100, 0.06], "hide", (0, 1, 0.2), 1.0)
+    throat = sweep([(0, 0.665, -0.300), (0, 0.690, -0.360), (0, 0.698, -0.440), (0, 0.664, -0.530), (0, 0.646, -0.694)], [0.06, 0.080, 0.076, 0.036, 0.030], "inner", (0, 1, 0), 0.9, part.FIVE)
+    skull = sweep([(0, 0.655, -0.320), (0, 0.690, -0.350), (0, 0.700, -0.392), (0, 0.698, -0.430), (0, 0.698, -0.450)], [0.078, 0.102, 0.108, 0.101, 0.07], "hide", (0, 1, 0.2), 1.0)
     upper = part.teeth([((0.048, 0.642, -0.555), 0.030, 0.012), ((0.041, 0.636, -0.605), 0.040, 0.013), ((0.028, 0.634, -0.688), 0.068, 0.015), ((0.010, 0.634, -0.704), 0.026, 0.009)], -1)
     return [Piece(throat, "floor", rigid("head")), Piece(skull, "floor", rigid("head")),
-            Piece(part.mask(MASK, [("inner", SOCKET), ("glow", EYE)]), "floor", rigid("head"), "plate"),
-            *pair(Piece(sweep(BROW, [0.008, 0.017, 0.015, 0.004], "bone", (0, 1, 0), section=[(1, 0), (0, 1), (-1, 0), (0, -1)]), "floor", rigid("head"), "plate")),
+            Piece(part.face(FACE, [("inner", SOCKET), ("glow", EYE)]), "floor", rigid("head"), "plate"),
+            *pair(Piece(sweep(BROW, [0.008, 0.017, 0.015, 0.004], "hide", (0, 1, 0), section=[(1, 0), (0, 1), (-1, 0), (0, -1)]), "floor", rigid("head"), "plate")),
             Piece(part.nose((0, 0.672, -0.708), 0.022, 0.026, 0.026), "floor", rigid("head"), "cut"), Piece(upper, "floor", rigid("head"), "cut")]
 
 
 def _jaw():
     lower = part.teeth([((0.046, 0.606, -0.585), 0.034, 0.011), ((0.036, 0.592, -0.655), 0.058, 0.014), ((0.012, 0.586, -0.677), 0.026, 0.009)], 1)
-    return [Piece(part.jaw(JAW), "floor", rigid("jaw"), "plate"), Piece(lower, "floor", rigid("jaw"), "cut")]
+    tongue = sweep([(0, 0.645, -0.480), (0, 0.632, -0.540), (0, 0.612, -0.610), (0, 0.606, -0.655)], [0.022, 0.034, 0.030, 0.012], "tongue", (0, 1, 0), 0.30, [(1, 0), (0, 1), (-1, 0), (0, -1)])
+    return [Piece(tongue, "floor", rigid("jaw")), Piece(part.jaw(JAW), "floor", rigid("jaw"), "plate"), Piece(lower, "floor", rigid("jaw"), "cut")]
 
 
 def _worn_head():
@@ -84,7 +85,7 @@ def pieces():
 
 CHARACTER = Character(
     body=BODY,
-    palette=palette(skin=rgb("d9a884"), hair=rgb("332c3e"), cloth=rgb("6a6478"), under=rgb("3a3644"), metal=rgb("cfc8bc"), bone=rgb("e4dccc"), trim=rgb("c9a25a"),
-                    hide=rgb("6a6276"), dark=rgb("423a4e"), inner=rgb("1d1a24"), **TINTED),
+    palette=palette(skin=rgb("d9a884"), hair=rgb("332c3e"), cloth=rgb("6a6478"), under=rgb("3a3644"), metal=rgb("cfc8bc"), trim=rgb("c9a25a"),
+                    hide=rgb("6a6276"), dark=rgb("423a4e"), inner=rgb("1d1a24"), tongue=rgb("6b3440"), **TINTED),
     pieces=pieces,
 )

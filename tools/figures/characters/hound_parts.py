@@ -145,8 +145,8 @@ def _across(rows):
     return surface
 
 
-def mask(rows, marks, stuff="bone"):
-    """A bone face over the upper half of the head. [marks] are (stuff, polygon) for its right half,
+def face(rows, marks, stuff="hide"):
+    """The face: the upper half of the head, from the brow to the nose. [marks] are (stuff, polygon) for its right half,
     across and along, which lie on it."""
     surface = _across(rows)
     form = wrap(Pattern(np.array([-1, -0.72, -0.34, 0, 0.34, 0.72, 1]), np.arange(len(rows), dtype=float), stuff), surface, 0.016, "inner", back=False)
@@ -163,13 +163,13 @@ def mask(rows, marks, stuff="bone"):
 
 
 def nose(at, wide, deep, high):
-    """A dark wedge at the end of the mask, given by the middle of its upper edge."""
+    """A dark wedge at the end of the muzzle, given by the middle of its upper edge."""
     x, y, z = at
     points = [(x - wide, y, z), (x + wide, y, z), (x, y - high, z - deep * 0.2), (x - wide * 0.6, y + high * 0.12, z + deep), (x + wide * 0.6, y + high * 0.12, z + deep)]
     return Form().add(points, [(0, 1, 2), (0, 3, 4, 1), (0, 2, 3), (1, 4, 2)], "inner").outward()
 
 
-def jaw(rows, stuff="bone"):
+def jaw(rows, stuff="hide"):
     """The lower half, open above: place ahead, height of its edge, half-width and how deep."""
     sections = [[(-w, y, -z), (-w * 0.7, y - d, -z), (w * 0.7, y - d, -z), (w, y, -z)] for z, y, w, d in rows]
     points = np.array(sections).reshape(-1, 3)
