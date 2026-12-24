@@ -16,6 +16,7 @@ var _inhabitants: Array[Inhabitant] = []
 
 
 func _ready() -> void:
+	pasture.dress(TarryGrowth.ground())
 	road_end.way_out.used.connect(left.emit)
 	sounds.hushed.connect(hushed.emit)
 

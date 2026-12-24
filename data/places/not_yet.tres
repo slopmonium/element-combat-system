@@ -10,4 +10,4 @@ summary = "The town of Tarry, one night long. Something is about to land on it, 
 caption = "Taking the road to Tarry"
 scene = "res://scenes/tarry.tscn"
 political = false
-order = 1
+order = 2

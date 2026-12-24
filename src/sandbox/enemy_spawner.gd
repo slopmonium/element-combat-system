@@ -44,7 +44,20 @@ func spawn(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -> Act
 ## Puts everyone where they live.
 func settle(inhabitants: Array[Inhabitant]) -> void:
 	for inhabitant in inhabitants:
-		inhabitant.brain = _brain_of(_place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem))
+		var enemy := _place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem)
+		inhabitant.brain = _brain_of(enemy)
+		enemy.fell.connect(inhabitant.fell.emit)
+
+
+## Takes someone away who settled earlier, without a fight.
+func dismiss(inhabitant: Inhabitant) -> void:
+	if not is_instance_valid(inhabitant.brain):
+		return
+	var enemy := inhabitant.brain.actor
+	inhabitant.brain = null
+	_battle.leave(enemy.combatant)
+	enemy.queue_free()
+	count_changed.emit(living_count())
 
 
 func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> Actor:

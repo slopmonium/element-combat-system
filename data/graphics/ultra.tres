@@ -18,3 +18,4 @@ glow = true
 surface_detail = true
 effects = 2
 foliage = 3
+view_distance = 2

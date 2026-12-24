@@ -28,7 +28,7 @@ static func find(body: CharacterBody3D, direction: Vector3, shape: CapsuleShape3
 
 ## Walls are rarely whole, so it feels for them at several heights.
 static func _wall_ahead(body: CharacterBody3D, feet: Vector3, ahead: Vector3, reach: float, lowest: float, highest: float) -> Dictionary:
-	for share: float in [0.85, 0.5, 0.15]:
+	for share: float in [0.85, 0.5, 0.15, 0.0]:
 		var from := feet + Vector3.UP * lerpf(lowest, highest, share) * 0.95
 		var found := _look(body, from, from + ahead * reach)
 		if found:

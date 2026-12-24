@@ -1,11 +1,15 @@
 class_name Inhabitant
 extends RefCounted
-## Someone a place starts out with, and where.
+## Someone who lives in a place, and where.
+
+## It was defeated.
+@warning_ignore("unused_signal")
+signal fell
 
 var definition: EnemyDefinition
 var emblem: Emblem.Id
 var at: Vector3
-## Set once it has settled there.
+## Set while it is there.
 var brain: EnemyBrain
 
 

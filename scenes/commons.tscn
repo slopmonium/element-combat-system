@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/arena/ruler_signs.gd" id="signs"]
+[ext_resource type="Script" path="res://src/arena/regime_mood.gd" id="mood"]
+[ext_resource type="Script" path="res://src/arena/scenery/court_floor.gd" id="floor"]
+[ext_resource type="Script" path="res://src/arena/scenery/emblem_stones.gd" id="stones"]
+[ext_resource type="Script" path="res://src/arena/scenery/ruins.gd" id="ruins"]
+[ext_resource type="Script" path="res://src/arena/scenery/sky_wheel.gd" id="wheel"]
+[ext_resource type="Script" path="res://src/arena/scenery/skyline.gd" id="skyline"]
+[ext_resource type="Script" path="res://src/arena/scenery/pasture.gd" id="pasture"]
+[ext_resource type="Script" path="res://src/arena/scenery/petals.gd" id="petals"]
+[ext_resource type="Script" path="res://src/arena/scenery/motes.gd" id="motes"]
+[ext_resource type="Script" path="res://src/arena/atmosphere.gd" id="atmosphere"]
+[ext_resource type="Script" path="res://src/commons/commons.gd" id="commons"]
+[ext_resource type="Script" path="res://src/commons/court_solid.gd" id="court_solid"]
+[ext_resource type="Script" path="res://src/commons/ground/commons_land.gd" id="land"]
+[ext_resource type="Script" path="res://src/commons/greenery/woods.gd" id="woods"]
+[ext_resource type="Script" path="res://src/commons/occupation.gd" id="occupation"]
+[ext_resource type="Script" path="res://src/commons/camps/camp_warden.gd" id="warden"]
+[ext_resource type="Script" path="res://src/commons/landmarks/rocks.gd" id="rocks"]
+[ext_resource type="Script" path="res://src/commons/landmarks/ridge_steps.gd" id="steps"]
+[ext_resource type="Script" path="res://src/commons/landmarks/beast_bones.gd" id="bones"]
+[ext_resource type="Shader" path="res://assets/shaders/world/sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("sky_shader")
+shader_parameter/noise = ExtResource("noise")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+radiance_size = 0
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.68, 0.86, 1)
+ambient_light_energy = 0.36
+reflected_light_source = 1
+glow_enabled = true
+glow_intensity = 0.4
+glow_strength = 1.0
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_light_color = Color(1, 0.83, 0.72, 1)
+fog_density = 0.0021
+fog_sky_affect = 0.0
+
+[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation")]
+script = ExtResource("commons")
+atmosphere = NodePath("Atmosphere")
+signs = NodePath("Signs")
+land = NodePath("Land")
+pasture = NodePath("Pasture")
+woods = NodePath("Woods")
+petals = NodePath("Petals")
+motes = NodePath("Court/Motes")
+warden = NodePath("Warden")
+occupation = NodePath("Occupation")
+arrival = Vector3(0, 14, 6)
+arrival_yaw = -120.0
+gathering = Vector3(0, 14, 0)
+lowest = -25.0
+
+[node name="Mood" type="Node" parent="."]
+script = ExtResource("mood")
+
+[node name="Signs" type="Node" parent="." node_paths=PackedStringArray("mood", "floor_slab", "stones", "wheel")]
+script = ExtResource("signs")
+mood = NodePath("../Mood")
+floor_slab = NodePath("../Court/Floor")
+stones = NodePath("../Court/Stones")
+wheel = NodePath("../Wheel")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." groups=["sun"]]
+transform = Transform3D(-0.492, 0.4535, -0.743, 0, 0.8535, 0.521, 0.8705, 0.2563, -0.42, 0, 20, 0)
+light_color = Color(1, 0.945, 0.85, 1)
+light_energy = 1.0
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.6
+shadow_blur = 1.4
+directional_shadow_mode = 0
+directional_shadow_max_distance = 36.0
+
+[node name="Atmosphere" type="Node" parent="." node_paths=PackedStringArray("world", "sun")]
+script = ExtResource("atmosphere")
+world = NodePath("../WorldEnvironment")
+sun = NodePath("../Sun")
+
+[node name="Skyline" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("skyline")
+sun = NodePath("../Sun")
+sea_level = -70.0
+further = 210.0
+
+[node name="Wheel" type="Node3D" parent="."]
+script = ExtResource("wheel")
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, 0, 74, -330)
+
+[node name="Court" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+
+[node name="Floor" type="Node3D" parent="Court"]
+script = ExtResource("floor")
+
+[node name="Stones" type="Node3D" parent="Court"]
+script = ExtResource("stones")
+
+[node name="Ruins" type="Node3D" parent="Court"]
+script = ExtResource("ruins")
+gap = 4.4
+
+[node name="Solid" type="StaticBody3D" parent="Court"]
+script = ExtResource("court_solid")
+
+[node name="Motes" type="GPUParticles3D" parent="Court"]
+script = ExtResource("motes")
+
+[node name="Land" type="StaticBody3D" parent="."]
+script = ExtResource("land")
+
+[node name="Pasture" type="Node3D" parent="."]
+script = ExtResource("pasture")
+
+[node name="Woods" type="Node3D" parent="."]
+script = ExtResource("woods")
+
+[node name="Petals" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("petals")
+roams = true
+
+[node name="Rocks" type="StaticBody3D" parent="."]
+script = ExtResource("rocks")
+
+[node name="RidgeSteps" type="StaticBody3D" parent="."]
+script = ExtResource("steps")
+
+[node name="BeastBones" type="StaticBody3D" parent="."]
+script = ExtResource("bones")
+
+[node name="Occupation" type="Node3D" parent="."]
+script = ExtResource("occupation")
+
+[node name="Warden" type="Node" parent="."]
+script = ExtResource("warden")

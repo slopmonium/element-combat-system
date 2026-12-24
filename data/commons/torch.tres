@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LandDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/commons/land_definition.gd" id="land"]
+
+[resource]
+script = ExtResource("land")
+emblem = 3
+title = "The Torch's Heath"
+tint = Color(1.0, 0.70, 0.60, 1)
+leaf_shade = Color(0.52, 0.2, 0.22, 1)
+leaf_bright = Color(0.96, 0.44, 0.28, 1)
+flowers = 0.06
+tall_grass = 0.0

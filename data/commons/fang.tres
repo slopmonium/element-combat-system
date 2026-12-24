@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="LandDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/commons/land_definition.gd" id="land"]
+[ext_resource type="Script" path="res://src/commons/camps/camp_definition.gd" id="camp"]
+[ext_resource type="Script" path="res://src/commons/camps/camp_member.gd" id="member"]
+[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
+[ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
+[ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
+
+[sub_resource type="Resource" id="member_0_0"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-2.6, 2.2)
+
+[sub_resource type="Resource" id="member_0_1"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(2.8, 2.6)
+
+[sub_resource type="Resource" id="member_0_2"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(0.4, -2.8)
+
+[sub_resource type="Resource" id="member_1_0"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-3.0, 2.0)
+
+[sub_resource type="Resource" id="member_1_1"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(3.2, 1.2)
+
+[sub_resource type="Resource" id="member_1_2"]
+script = ExtResource("member")
+definition = ExtResource("heavy")
+offset = Vector2(0, 3.4)
+
+[sub_resource type="Resource" id="member_1_3"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(-0.6, -3.0)
+
+[sub_resource type="Resource" id="camp_0"]
+script = ExtResource("camp")
+at = Vector2(-24, 92)
+wide = 8.0
+members = Array[ExtResource("member")]([SubResource("member_0_0"), SubResource("member_0_1"), SubResource("member_0_2")])
+
+[sub_resource type="Resource" id="camp_1"]
+script = ExtResource("camp")
+at = Vector2(14, 160)
+wide = 9.0
+members = Array[ExtResource("member")]([SubResource("member_1_0"), SubResource("member_1_1"), SubResource("member_1_2"), SubResource("member_1_3")])
+
+[resource]
+script = ExtResource("land")
+emblem = 2
+title = "The Fang's Wilds"
+tint = Color(0.97, 0.80, 0.60, 1)
+leaf_shade = Color(0.58, 0.24, 0.16, 1)
+leaf_bright = Color(0.98, 0.62, 0.3, 1)
+flowers = 0.08
+tall_grass = 0.55
+sign_at = Vector3(0, 13.5, 105)
+camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1")])
+clearings = Array[Vector3]([Vector3(0, 104, 11), Vector3(0, 118, 13), Vector3(0, 132, 14), Vector3(0, 146, 13)])

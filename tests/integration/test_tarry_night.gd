@@ -1,7 +1,7 @@
 extends TestCase
 ## Spoilers: what the last lamp of Tarry does, and where.
 
-var _tarry: TarryFixture
+var _tarry: PlaceFixture
 var _lamp: Lamp
 
 
@@ -11,7 +11,7 @@ func after_each() -> void:
 
 
 func _begin() -> void:
-	_tarry = await TarryFixture.open(tree)
+	_tarry = await PlaceFixture.open(tree, "not_yet")
 	_lamp = _tarry.part(^"Lamp")
 
 

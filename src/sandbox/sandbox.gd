@@ -32,6 +32,8 @@ func _enter_tree() -> void:
 	graphics.place = place
 	footing.lowest = place.lowest
 	place.left.connect(_leave)
+	place.called_up.connect(func(inhabitant: Inhabitant) -> void: spawner.settle([inhabitant]))
+	place.sent_home.connect(spawner.dismiss)
 	hud.set_political(Journey.destination().political)
 	hud.set_training(Journey.destination().training)
 	lineup.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(place.gathering_yaw)), place.gathering)
@@ -43,6 +45,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	place.watch(battle.compass)
 	place.welcome(team)
+	if not Journey.destination().political:
+		hud.quiet.watch.ended.connect(battle.compass.clear) # every fight starts from the centre
 	Cast.prepare() # while loading, so that nobody's arrival costs a frame
 	team.setup(battle)
 	controller.setup(battle)

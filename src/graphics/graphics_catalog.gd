@@ -81,4 +81,6 @@ static func _all(advanced: bool) -> Array[GraphicsOption]:
 			.offer("Simple", Q.Effects.SIMPLE).offer("Sparks", Q.Effects.SPARKS).offer("Cinematic", Q.Effects.CINEMATIC),
 		GraphicsOption.new(&"foliage", "Foliage", "How much grass, flowers and blossom.")
 			.offer("Sparse", Q.Foliage.SPARSE).offer("Half", Q.Foliage.HALF).offer("Full", Q.Foliage.FULL).offer("Lush", Q.Foliage.LUSH, advanced),
+		GraphicsOption.new(&"view_distance", "View distance", "How far away trees and hills keep their full shape.")
+			.offer("Near", Q.ViewDistance.NEAR).offer("Medium", Q.ViewDistance.MEDIUM).offer("Far", Q.ViewDistance.FAR),
 	]

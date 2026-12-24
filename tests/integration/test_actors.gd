@@ -108,3 +108,27 @@ func _model_scene(attack: StringName) -> PackedScene:
 	scene.pack(root)
 	root.free()
 	return scene
+
+
+## A body catches on edges that are lower than one would think.
+func test_no_kerb_is_too_low_to_step_over() -> void:
+	_begin()
+	for step in range(2, 26):
+		var high := step * 0.02
+		var kerb := StaticBody3D.new()
+		var collider := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(3.0, high, 3.0)
+		collider.shape = shape
+		collider.position = Vector3(0, high / 2.0, -3.0)
+		kerb.add_child(collider)
+		_fixture.add_child(kerb)
+		var actor := _fixture.add_character("verity", Vector3.ZERO)
+		for frame in 60:
+			actor.walk(Vector3.FORWARD)
+			actor.climb(Vector3.FORWARD)
+			await tree.physics_frame
+		check(actor.global_position.z < -2.0, "stuck at a kerb of %.2f m" % high)
+		_fixture.battle.leave(actor.combatant)
+		actor.free()
+		kerb.free()

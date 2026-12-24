@@ -22,12 +22,14 @@ static func eased(quality: GraphicsQuality, step: int) -> GraphicsQuality:
 		result.foliage = mini(quality.foliage, Q.Foliage.FULL) as Q.Foliage
 		result.occlusion = Q.Occlusion.OFF
 		result.light_shafts = false
+		result.view_distance = mini(quality.view_distance, Q.ViewDistance.MEDIUM) as Q.ViewDistance
 	if step >= 3:
 		result.global_light = Q.GlobalLight.SIMPLE
 		result.shadow_limit = Q.Shadows.MEDIUM
 		result.foliage = mini(quality.foliage, Q.Foliage.HALF) as Q.Foliage
 		result.effects = mini(quality.effects, Q.Effects.SPARKS) as Q.Effects
 		result.glow = false
+		result.view_distance = Q.ViewDistance.NEAR
 	if step >= 4:
 		result.antialiasing = Q.Antialiasing.OFF
 		result.reflections = Q.Reflections.OFF

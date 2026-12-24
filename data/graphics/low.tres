@@ -18,3 +18,4 @@ glow = false
 surface_detail = false
 effects = 0
 foliage = 0
+view_distance = 0

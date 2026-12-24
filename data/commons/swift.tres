@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LandDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/commons/land_definition.gd" id="land"]
+
+[resource]
+script = ExtResource("land")
+emblem = 4
+title = "The Swift's Downs"
+tint = Color(0.90, 1.0, 0.82, 1)
+leaf_shade = Color(0.28, 0.46, 0.42, 1)
+leaf_bright = Color(0.72, 0.88, 0.62, 1)
+flowers = 0.24
+tall_grass = 0.12

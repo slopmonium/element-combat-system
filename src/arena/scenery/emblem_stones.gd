@@ -2,7 +2,6 @@ class_name EmblemStones
 extends Node3D
 ## Six standing stones, one at the head of each sector, flying that emblem's banner.
 
-const CLOTH := preload("res://assets/shaders/world/cloth.gdshader")
 const BANNER := Vector2(2.1, 4.4)
 const DIM := 0.35
 const BRIGHT := 3.2
@@ -59,15 +58,8 @@ static func _slab(bottom_width: float, top_width: float, bottom_depth: float, to
 
 
 func _banner(emblem: Emblem.Id) -> Banner:
-	var material := WorldMaterial.of(CLOTH)
-	material.set_shader_parameter(&"color", EmblemCatalog.color_of(emblem).darkened(0.22))
-	material.set_shader_parameter(&"emblem", EmblemGlyph.texture(emblem))
-	material.set_shader_parameter(&"aspect", BANNER.y / BANNER.x)
-	material.set_shader_parameter(&"phase", emblem * 1.7)
-	material.set_shader_parameter(&"glow", 0.0)
-	material.set_shader_parameter(&"wave", 0.25)
-	_banners[emblem] = material
-	var banner := Banner.new(BANNER, material, 0.20)
+	var banner := EmblemBanner.new(emblem, BANNER, 0.20)
+	_banners[emblem] = banner.cloth
 	banner.position = Vector3(0, 6.35, -0.78)
 	banner.rotation.y = PI
 	return banner

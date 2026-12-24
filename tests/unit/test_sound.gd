@@ -116,7 +116,8 @@ func test_no_place_unpacks_the_music_of_another() -> void:
 		var prepared := _prepared_for(destination)
 		check(PlaceVoice.of(destination.id).calm.stream.resource_path in prepared, "%s has its own" % destination.id)
 		for other in Journey.all():
-			check(other == destination or PlaceVoice.of(other.id).calm.stream.resource_path not in prepared, "%s has that of %s too" % [destination.id, other.id])
+			var is_shared := PlaceVoice.of(other.id).calm == PlaceVoice.of(destination.id).calm
+			check(is_shared or PlaceVoice.of(other.id).calm.stream.resource_path not in prepared, "%s has that of %s too" % [destination.id, other.id])
 
 
 ## The paths of the sounds that are prepared on the way to a place.

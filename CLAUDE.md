@@ -30,6 +30,7 @@ Dependencies point downward only.
 | `src/places` | what a place is, travelling between places, who lives there | the above |
 | `src/visuals`, `src/ui`, `src/arena`, `src/camera` | everything seen, `src/arena` being the Council Court | listens to the above, never decides outcomes |
 | `src/tarry` | the place "Not Yet": its scenery, creatures, rule and secret | all of the above |
+| `src/commons` | the place "The Commons": its ground, lands, camps and landmarks | the same as `src/tarry`, but not `src/tarry` |
 | `src/audio` | everything heard | listens to all of the above, never decides outcomes |
 | `src/sandbox` | connects it all | everything |
 
@@ -83,10 +84,16 @@ Dependencies point downward only.
 - What `QualityRelief` gives up during a fight must not need new shader programs in a browser. Shadow splits and shadow filters do, for every material at once, so only `shadow_limit` is lowered. A test lists the settings that were measured. `GraphicsDirector.rehearsal` draws every step once while loading, because switching multisampling off stalls some drivers too.
 - Every material kind costs a browser about five shader programs at the start. Reuse a shader before adding one: `FigureMaterial.for_prop` paints small objects.
 - Tarry's buildings and landmarks extend `Landmark` and are built by a `Masonry`, in `_raise`: `block` is solid, `trim` is only seen, `bar` is only solid, `leaf` and `tuft` grow on it. Small things go into `up_close`: they throw no shadow and are left out from afar. Their colours come from `TarryPaint`, whose alpha says what they are made of (`TarryStuff`). `Grain` lays the pattern along each piece, so nothing needs texture coordinates.
+- What is built of stone anywhere goes through `Stonework`. Tarry's `Structure` adds its plants.
 - What a `Masonry` builds is cut by `MeshCells` where it is wide and has many triangles, because a mesh is drawn whole, and once more for each shadow split. Each piece is a draw call, so small ones are not cut.
 - Measurements that several parts of Tarry share are in `TownPlan` and `Hollow`. Routes in `tests/tarry_ways.gd` are walked by a test: after moving anything one can stand on, run `test_tarry`.
+- The ground of the Commons is asked for its height in `CommonsRelief`, where things stand is said as across and out in a land (`CommonsPlan.spot`), and what grows there in `CommonsGrowth`. `HeightGrid` measures all of it once, and what is seen, what is solid and the grass read the same grid. Tiles with less detail keep their borders, or gaps would open between them.
+- A land of the Commons is a `LandDefinition` in `data/commons`, with its camps. Its landmark is a `CommonsStonework` in `src/commons/landmarks`, and keeps groves and boulders away through `clearings`. After moving anything run `test_commons`, which walks the roads, passes and ledges.
+- Enemies that are far away still cost time in every picture. In a large place they sleep: `Place.called_up` and `sent_home` ask the sandbox to bring them and take them away, as `CampWarden` does.
+- What a place shows only further on needs its shaders during loading too. The leaves' shadow had none until trees stood around the court of the Commons. Count `linkProgram` while walking after adding a new kind of thing.
+- A tint that multiplies a material's colour goes through `tinting()`, or it is stronger in Compatibility.
 - `LittleTarry` copies parts of Tarry by the names of their nodes. A new landmark near the town belongs in its list, one in the hills does not.
-- Grass in Tarry stands around the camera (`Pasture`) and asks `TarryGrowth` where it may grow. Mark new floors there, and a test looks for grass that comes through one.
+- Grass in Tarry and the Commons stands around the camera (`Pasture`) and is told by a `PastureGround` how the land lies and what grows there. In Tarry that comes from `TarryGrowth`. Mark new floors there, and a test looks for grass that comes through one.
 - `Wind.hold` stops the air in the middle of a gust, for a whole place (`StillAir`).
 - Many copies of one mesh go through `Crowd`, which always stores a colour: Compatibility reads one from every `MultiMesh`, and finds garbage where there is none.
 - A `MultiMesh` is drawn whole if any of it is in view. The court's grass is therefore planted in beds (`Meadow`), and those further away show plain tufts.

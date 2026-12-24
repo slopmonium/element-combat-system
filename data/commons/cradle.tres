@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LandDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/commons/land_definition.gd" id="land"]
+
+[resource]
+script = ExtResource("land")
+emblem = 1
+title = "The Cradle's Garden"
+tint = Color(0.80, 1.0, 0.74, 1)
+leaf_shade = Color(0.74, 0.34, 0.46, 1)
+leaf_bright = Color(1.0, 0.78, 0.76, 1)
+flowers = 0.42
+tall_grass = 0.0

@@ -34,6 +34,17 @@ func push(emblem: Emblem.Id, amount: float, faction: Faction.Id) -> void:
 	moved.emit(position)
 
 
+## Back to the centre, as if nothing had happened: nobody rules, and nobody is remembered.
+func clear() -> void:
+	for faction in _shares:
+		_shares[faction] = Vector2.ZERO
+	if ruler != Emblem.Id.NONE:
+		_depose()
+	_remembered = Emblem.Id.NONE
+	_memory_left = 0.0
+	moved.emit(position)
+
+
 func advance(delta: float) -> void:
 	if ruler == Emblem.Id.NONE and _memory_left > 0.0:
 		_memory_left -= delta

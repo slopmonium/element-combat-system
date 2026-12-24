@@ -91,7 +91,22 @@ Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them
 The game holds several places, chosen on the menu's Places page. A place knows its scenery, its creatures, where one arrives and what it wants to sound like. The game knows a place only by that, so a new one needs no change to it.
 
 - **The Council Court** is where the ideologies are fought over, and the place to try things out.
-- **Not Yet** is the opposite: a place to explore, with an atmosphere, a history and a rule of its own. The emblems play no part in it, so the compass stays away unless somebody fights.
+- **The Commons** is a wide island to explore and fight in, with the court in its middle.
+- **Not Yet** is the opposite of the court: a place to explore, with an atmosphere, a history and a rule of its own. The emblems play no part in it, so the compass stays away unless somebody fights.
+
+### The Commons
+
+An island 400 metres across: small enough to stay in memory as a whole, so nothing is loaded on the way.
+
+- **Hills and ledges.** The court stands on a rise that is seen from everywhere. Ridges between the lands hide what lies behind them. Each has a pass, and ledges to climb onto its crest.
+- **One world, six accents.** The light, the stone and the shaders are the same everywhere. Each emblem's land has its own leaves, tint of the grass and plants, and is to have ruins and one large landmark. A look is a file in `data/commons`.
+- **The compass counts only in fights.** It is hidden while one explores, and every fight starts from its centre.
+- **Camps stay cleared for the visit.** A cleared camp loses its fire and its banner. Once all camps of a land are cleared, the emblem over its landmark turns to gold. Everything is back when one returns to the island: there is no save file.
+- **Camps sleep.** An enemy costs a phone time in every picture, however far away it is. So they come out when the team is within 60 metres and go home beyond 78, and at most eight are out at once.
+- **It may cost a phone about what Tarry does, or a little more,** which the owner measured to be near the limit of theirs. The first land leaves room for the others.
+- **No threads.** The browser build stays single-threaded: threads need headers that GitHub Pages does not send.
+- **Finished so far:** all of the ground, and the Fang's Wilds with two camps and the bones of a beast. The other five lands have their colours and groves, but no camps and no landmarks yet.
+- **Borrowed for now:** the court's calm track.
 
 ### Not Yet
 
@@ -178,12 +193,12 @@ The ultimates of Verity, Isolde and Oma are staged as scenes of three and a half
 - **A takeover has a flourish:** the battle track's own last chord over a gong, while the score steps back.
 - **Warnings can be heard.** The gold flash rings high, the red one low, so a parry can be timed by ear.
 - **Every emblem has its own sound,** and so does each kind of reaction.
-- **Every place has its own calm track and its own wind,** and may ask for silence. Fights sound the same everywhere.
+- **Every place has its own calm track and its own wind,** except that the Commons share the court's until they get one, and may ask for silence. Fights sound the same everywhere.
 - **Free licences only,** and every author is named in the menu's Credits and in the README, including those who do not ask for it.
 
 ## Loading
 
-- **Shapes are packed ready-made.** Figures, ruins, islands, trees, banners and the meadow are built by code. An export does that once and packs the results, about two megabytes. In the editor they are built on the spot, so they are never out of date. Animations stay code: a pose costs almost nothing to work out.
+- **Shapes are packed ready-made.** Figures, ruins, islands, trees, banners and the meadow are built by code. An export does that once and packs the results, about twelve megabytes. In the editor they are built on the spot, so they are never out of date. Animations stay code: a pose costs almost nothing to work out.
 - **Two bars that look like one.** The web page's bar covers the download, up to 40 %, and creeps on while the engine starts. The game takes over from there with the same picture, and moves on as shaders and sounds become ready.
 - **Shaders are prepared behind the loading screen.** Travelling to another place goes through the same screen. The world is shown one kind of surface at a time, and every effect a fight can show is drawn once, too small to see. Without this the first slash, projectile and field each stopped a browser for a moment.
 - **The official engine stays.** Godot's browser renderer compiles four or five versions of every shader and uses one or two, which is most of what is left of the wait. Only an engine built for this game could skip them, and that was not worth maintaining.

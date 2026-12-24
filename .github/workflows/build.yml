@@ -47,7 +47,7 @@ jobs:
           godot --headless --path . --export-release Web
           cp web/* assets/fonts/Cinzel-Variable.woff2 assets/fonts/Geist-Variable.woff2 export/web/
           for file in index.html index.js index.wasm index.pck manifest.webmanifest loading.css loading.js; do test -s "export/web/$file"; done
-          for shape in ruins tarry_wave_cells; do grep -aq "ready_made/$shape.res" export/web/index.pck; done # the shapes were built and packed
+          for shape in ruins tarry_wave_cells commons_tiles; do grep -aq "ready_made/$shape.res" export/web/index.pck; done # the shapes were built and packed
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: export/web

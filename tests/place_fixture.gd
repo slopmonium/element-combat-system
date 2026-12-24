@@ -1,6 +1,6 @@
-class_name TarryFixture
+class_name PlaceFixture
 extends RefCounted
-## The game, opened in Tarry, for tests that go there.
+## The game, opened in one of its places, for tests that go there.
 
 var game: Sandbox
 var walker: Actor
@@ -9,10 +9,10 @@ var _tree: SceneTree
 
 
 ## Awaitable.
-static func open(tree: SceneTree) -> TarryFixture:
-	var fixture := TarryFixture.new()
+static func open(tree: SceneTree, place: String) -> PlaceFixture:
+	var fixture := PlaceFixture.new()
 	fixture._tree = tree
-	Journey.head_for(load("res://data/places/not_yet.tres"))
+	Journey.head_for(load("res://data/places/%s.tres" % place))
 	fixture.game = (load("res://scenes/sandbox.tscn") as PackedScene).instantiate()
 	tree.root.add_child(fixture.game)
 	fixture.game.controller.set_physics_process(false)

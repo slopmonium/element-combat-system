@@ -9,6 +9,12 @@ signal left
 @warning_ignore("unused_signal")
 signal hushed(is_quiet: bool)
 
+## Someone who lives here should come out now, or may go home unseen.
+@warning_ignore("unused_signal")
+signal called_up(inhabitant: Inhabitant)
+@warning_ignore("unused_signal")
+signal sent_home(inhabitant: Inhabitant)
+
 ## Where the team arrives.
 @export var arrival := Vector3(0, 0, 6)
 ## Which way the camera looks then, in degrees. 0 is north.

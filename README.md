@@ -23,6 +23,7 @@ Enemies hold emblems too. They mark you, react on you and rally for their own si
 The menu's Places page travels between them.
 
 - **The Council Court** is the sandbox: a ruin in the evening sky to try out teams, reactions and enemies.
+- **The Commons** is a wide island around the court, with a land for each emblem. Walk or climb from land to land and clear the camps. So far one land is held by foes, the Fang's Wilds.
 - **Not Yet** is a place to explore. Something is about to land on the town of Tarry, and has been for quite a while. Walk, climb and look around: hardly anything is explained, and there is something to find at the end. Ideologies play no part there, and only a few wild creatures get in the way.
 
 ![The gate of Tarry](docs/not_yet.jpg)
@@ -67,7 +68,7 @@ The menu's Graphics settings have four presets, and every part can be set on its
 |---|---|---|
 | Low, Medium, High | yes | yes |
 | Ultra | | yes |
-| Shadows, ambient occlusion, glow, sky reflections, sparks, effect lights | yes | yes |
+| Shadows, ambient occlusion, glow, sky reflections, sparks, effect lights, view distance | yes | yes |
 | Global illumination (SDFGI), indirect occlusion, scene reflections, light shafts | | yes |
 | MSAA 8x, TAA, FSR 1 and 2 | | yes |
 
