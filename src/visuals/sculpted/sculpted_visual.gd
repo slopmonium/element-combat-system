@@ -112,16 +112,33 @@ func _expression() -> StringName:
 
 
 func _sweeps_at(clip: Clip, beat: float) -> Array[Sweep]:
-	var from_left := (clip as SculptedClip).left_blows
-	var striking := JointTree.ITEM_L if from_left else JointTree.ITEM_R
-	var reach: float = 0.0 if from_left else SweepFinder.LENGTHS.get(_look.weapon, 0.0)
-	var around := AROUND / (clip as SculptedClip).length
+	var hands: Array[StringName] = [JointTree.ITEM_L if (clip as SculptedClip).left_blows else JointTree.ITEM_R]
+	if _look.weapon == FigureDefinition.Weapon.CLAWS:
+		hands = _foremost(clip.sample(beat) as JointPose)
+	var sweeps: Array[Sweep] = []
+	for hand in hands:
+		sweeps.append(_sweep_of(hand, clip as SculptedClip, beat))
+	return sweeps
+
+
+## Of two hands that both can strike, the one in front, or both if they are side by side.
+func _foremost(pose: JointPose) -> Array[StringName]:
+	var right := _moves.joints.place_of(pose, JointTree.ITEM_R).origin.z
+	var left := _moves.joints.place_of(pose, JointTree.ITEM_L).origin.z
+	if absf(right - left) < SweepFinder.TOGETHER:
+		return [JointTree.ITEM_R, JointTree.ITEM_L]
+	return [JointTree.ITEM_R if right < left else JointTree.ITEM_L]
+
+
+func _sweep_of(hand: StringName, clip: SculptedClip, beat: float) -> Sweep:
+	var reach: float = SweepFinder.LENGTHS.get(_look.weapon, 0.0) if hand == JointTree.ITEM_R else 0.0
+	var around := AROUND / clip.length
 	var tips: PackedVector3Array = [] # seen from the chest
 	for step in STEPS * 2 + 1:
 		var pose := clip.sample(beat + around * (float(step) / STEPS - 1.0)) as JointPose
-		var tip := _moves.joints.place_of(pose, striking) * Vector3(0, reach, 0)
+		var tip := _moves.joints.place_of(pose, hand) * Vector3(0, reach, 0)
 		tips.append(tip - _moves.joints.place_of(pose, JointTree.TORSO) * HEART)
-	return [SweepPath.read(tips)]
+	return SweepPath.read(tips)
 
 
 func _pose_skeleton(pose: JointPose) -> void:

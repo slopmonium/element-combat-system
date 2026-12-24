@@ -3,7 +3,7 @@ import numpy as np
 
 from kit.body.skin import HEAD
 from kit.body.weapon import Weapon
-from kit.face.look import BrowShape, EyeShape, FaceLook, FacePaint, MouthShape
+from kit.face.look import BrowShape, EyeShape, FaceLook, FacePaint, JawShape, MouthShape
 from kit.parts import hair, head, spears
 from kit.shapes.paint import Stuff, palette, rgb
 from kit.shapes.piece import Piece
@@ -73,16 +73,16 @@ def windswept():
     return Piece(head.placed(form), "head", HEAD, rounded=lambda points: hair.as_one(head.unplaced(points)))
 
 
-## Wide awake and about to laugh: eyes less tall than those of the women, strong brows, a broad mouth.
+## A young man's face: narrow eyes under low, straight, strong brows, no lashes to speak of, a firm jaw.
 FACE = FaceLook(
-    FacePaint(skin=SKIN, eyes=rgb("4aa3b8"), ink=rgb("4a3228"), lips=rgb("c98a72"), blush=0.12, painted_lips=0.12),
+    FacePaint(skin=SKIN, eyes=rgb("3f93a8"), ink=rgb("5a4030"), lips=rgb("c58c74"), blush=0.05, painted_lips=0.0),
     EyeShape(
-        upper=((-17.6, -5.0), (-15.8, 0.6), (-11.2, 5.8), (-4.0, 8.9), (4.8, 9.4), (12.4, 7.6), (17.2, 3.6), (19.4, -0.4)),
-        lower=((-17.6, -5.0), (-14.0, -8.4), (-7.8, -10.9), (0.5, -11.7), (8.4, -10.8), (14.6, -7.0), (19.4, -0.4)),
-        shut=((-17.6, -4.6), (-14.2, -7.2), (-7.8, -9.6), (0.5, -10.4), (8.4, -9.4), (14.4, -6.2), (19.2, -1.6)),
-        iris=(11.0, 12.6), lashes=0.55, wing=0.35),
-    BrowShape(line=((-17.0, 23.0), (-8.0, 25.4), (4.0, 27.4), (15.0, 26.8), (25.0, 22.4)), thick=(2.2, 4.2, 4.4, 3.0, 0.0)),
-    MouthShape(wide=11.0, corners=1.2))
+        upper=((-16.8, -4.4), (-15.0, 0.4), (-10.6, 4.4), (-3.8, 6.4), (4.8, 6.6), (12.0, 5.2), (16.8, 2.2), (18.8, -0.8)),
+        lower=((-16.8, -4.4), (-13.4, -7.0), (-7.4, -8.8), (0.5, -9.3), (8.2, -8.6), (14.2, -5.8), (18.8, -0.8)),
+        shut=((-16.8, -4.2), (-13.6, -6.0), (-7.4, -7.8), (0.5, -8.4), (8.2, -7.6), (14.0, -5.2), (18.6, -1.6)),
+        iris=(9.4, 10.6), lashes=0.52, wing=0.0, points=False),
+    BrowShape(line=((-17.0, 15.6), (-8.0, 18.0), (4.0, 20.6), (15.0, 21.4), (25.5, 17.6)), thick=(3.4, 5.4, 5.4, 4.0, 0.4)),
+    MouthShape(wide=11.6, corners=1.2), JawShape(broad=0.13, chin=0.22, long=0.0035))
 
 
 def spear(ribbon):

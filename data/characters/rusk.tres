@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/actors/character_definition.gd" id="7_464un"]
 [ext_resource type="Script" path="res://src/abilities/cues/empower_cue.gd" id="8_drw6l"]
 [ext_resource type="Resource" path="res://data/statuses/bloodlust.tres" id="9_rdcfy"]
+[ext_resource type="PackedScene" path="res://scenes/figures/rusk.tscn" id="90_figure"]
 
 [sub_resource type="Resource" id="Resource_q8jql"]
 script = ExtResource("2_pxx4w")
@@ -20,7 +21,7 @@ arc = 360.0
 [sub_resource type="Resource" id="Resource_bo4kw"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_q8jql")
-time = 0.28
+time = 0.333
 
 [sub_resource type="Resource" id="Resource_skpr3"]
 script = ExtResource("2_pxx4w")
@@ -35,19 +36,20 @@ arc = 360.0
 [sub_resource type="Resource" id="Resource_3h88p"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_skpr3")
-time = 0.46
+time = 0.55
 
 [sub_resource type="Resource" id="Resource_vqjh7"]
 script = ExtResource("4_j6u67")
 id = &"rusk_charged"
 display_name = "Circle the Prey"
-animation = &"spin"
-duration = 0.85
-cancel_time = 0.6
+animation = &"circle_the_prey"
+duration = 1.47
+cancel_time = 0.86
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_bo4kw"), SubResource("Resource_3h88p")])
 lunge_distance = 2.2
-lunge_end = 0.3
+lunge_end = 0.5
 track_until = 0.3
+lunge_start = 0.1
 
 [sub_resource type="Resource" id="Resource_v86vn"]
 script = ExtResource("2_pxx4w")
@@ -61,19 +63,19 @@ arc = 130.0
 [sub_resource type="Resource" id="Resource_aa3p4"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_v86vn")
-time = 0.13
+time = 0.15
 
 [sub_resource type="Resource" id="Resource_8b5hv"]
 script = ExtResource("4_j6u67")
 id = &"rusk_1"
 display_name = "Scratch"
-animation = &"claw_right"
-duration = 0.42
-cancel_time = 0.24
+animation = &"scratch"
+duration = 0.8
+cancel_time = 0.3
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_aa3p4")])
 lunge_distance = 1.6
-lunge_end = 0.12
-track_until = 0.12
+lunge_end = 0.15
+track_until = 0.13
 
 [sub_resource type="Resource" id="Resource_hwlte"]
 script = ExtResource("2_pxx4w")
@@ -87,19 +89,19 @@ arc = 130.0
 [sub_resource type="Resource" id="Resource_p2lhe"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_hwlte")
-time = 0.13
+time = 0.167
 
 [sub_resource type="Resource" id="Resource_qkyd1"]
 script = ExtResource("4_j6u67")
 id = &"rusk_2"
 display_name = "Tear"
-animation = &"claw_left"
-duration = 0.42
-cancel_time = 0.24
+animation = &"tear"
+duration = 0.83
+cancel_time = 0.32
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_p2lhe")])
 lunge_distance = 1.2
-lunge_end = 0.12
-track_until = 0.12
+lunge_end = 0.16
+track_until = 0.14
 
 [sub_resource type="Resource" id="Resource_yyqpq"]
 script = ExtResource("2_pxx4w")
@@ -113,19 +115,19 @@ arc = 130.0
 [sub_resource type="Resource" id="Resource_q52rn"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_yyqpq")
-time = 0.13
+time = 0.183
 
 [sub_resource type="Resource" id="Resource_w480t"]
 script = ExtResource("4_j6u67")
 id = &"rusk_3"
 display_name = "Worry"
-animation = &"claw_right"
-duration = 0.42
-cancel_time = 0.24
+animation = &"worry"
+duration = 0.87
+cancel_time = 0.36
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_q52rn")])
 lunge_distance = 1.2
-lunge_end = 0.12
-track_until = 0.12
+lunge_end = 0.18
+track_until = 0.15
 
 [sub_resource type="Resource" id="Resource_cfqqm"]
 script = ExtResource("2_pxx4w")
@@ -141,19 +143,20 @@ knockback = 4.0
 [sub_resource type="Resource" id="Resource_jxy80"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_cfqqm")
-time = 0.24
+time = 0.317
 
 [sub_resource type="Resource" id="Resource_w2wgp"]
 script = ExtResource("4_j6u67")
 id = &"rusk_4"
 display_name = "Gut"
-animation = &"claw_both"
-duration = 0.66
-cancel_time = 0.44
+animation = &"gut"
+duration = 1.13
+cancel_time = 0.62
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_jxy80")])
 lunge_distance = 1.6
-lunge_end = 0.2
-track_until = 0.2
+lunge_end = 0.31
+track_until = 0.26
+lunge_start = 0.08
 
 [sub_resource type="Resource" id="Resource_8c607"]
 script = ExtResource("6_qx0b4")
@@ -184,14 +187,14 @@ knockback = 6.0
 [sub_resource type="Resource" id="Resource_w0772"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_jea28")
-time = 0.16
+time = 0.167
 
 [sub_resource type="Resource" id="Resource_883tq"]
 script = ExtResource("4_j6u67")
 id = &"parry"
 display_name = "Parry"
-animation = &"claw_both"
-duration = 0.75
+animation = &"claw_parry"
+duration = 0.87
 cancel_time = 0.5
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_w0772")])
 lunge_distance = 4.5
@@ -214,7 +217,7 @@ knockback = 3.0
 [sub_resource type="Resource" id="Resource_wjlt0"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_4ewng")
-time = 0.4
+time = 0.45
 
 [sub_resource type="Resource" id="Resource_56d2u"]
 script = ExtResource("4_j6u67")
@@ -222,16 +225,16 @@ id = &"rusk_skill"
 display_name = "Pounce"
 description = "Leaps at a foe and lands on it."
 animation = &"pounce"
-duration = 0.85
-cancel_time = 0.58
+duration = 1.43
+cancel_time = 0.82
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_wjlt0")])
 cooldown = 7.0
 lunge_distance = 7.0
-lunge_start = 0.12
-lunge_end = 0.38
-track_until = 0.38
+lunge_start = 0.17
+lunge_end = 0.44
+track_until = 0.42
 invulnerable_from = 0.1
-invulnerable_until = 0.38
+invulnerable_until = 0.44
 
 [sub_resource type="Resource" id="Resource_wu4ok"]
 script = ExtResource("2_pxx4w")
@@ -304,9 +307,9 @@ script = ExtResource("4_j6u67")
 id = &"rusk_ultimate"
 display_name = "Feeding Time"
 description = "A flurry of claws, then Rusk attacks faster for a while."
-animation = &"flurry"
-duration = 1.6
-cancel_time = 1.36
+animation = &"feeding_time"
+duration = 1.77
+cancel_time = 1.42
 cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_4n6n7"), SubResource("Resource_hpknw"), SubResource("Resource_v5akp"), SubResource("Resource_vtard"), SubResource("Resource_0fqib")])
 energy_cost = 100.0
 invulnerable_until = 1.6
@@ -329,4 +332,5 @@ max_health = 1050.0
 max_poise = 35.0
 power = 95.0
 move_speed = 6.2
+visual = ExtResource("90_figure")
 figure = SubResource("Resource_8c607")
