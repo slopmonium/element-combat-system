@@ -112,12 +112,14 @@ func _expression() -> StringName:
 
 
 func _sweeps_at(clip: Clip, beat: float) -> Array[Sweep]:
-	var reach: float = SweepFinder.LENGTHS.get(_look.weapon, 0.0)
+	var from_left := (clip as SculptedClip).left_blows
+	var striking := JointTree.ITEM_L if from_left else JointTree.ITEM_R
+	var reach: float = 0.0 if from_left else SweepFinder.LENGTHS.get(_look.weapon, 0.0)
 	var around := AROUND / (clip as SculptedClip).length
 	var tips: PackedVector3Array = [] # seen from the chest
 	for step in STEPS * 2 + 1:
 		var pose := clip.sample(beat + around * (float(step) / STEPS - 1.0)) as JointPose
-		var tip := _moves.joints.place_of(pose, JointTree.ITEM_R) * Vector3(0, reach, 0)
+		var tip := _moves.joints.place_of(pose, striking) * Vector3(0, reach, 0)
 		tips.append(tip - _moves.joints.place_of(pose, JointTree.TORSO) * HEART)
 	return [SweepPath.read(tips)]
 

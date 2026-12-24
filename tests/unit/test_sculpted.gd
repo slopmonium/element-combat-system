@@ -87,6 +87,9 @@ func test_traces_follow_the_weapon() -> void:
 			var clip := _moves_of(definition).find(ability.animation)
 			if clip.beats.is_empty(): # as long as its move is missing, which another test says
 				continue
+			if clip.left_blows:
+				_check_shield_blow(visual, clip, ability)
+				continue
 			for cue in ability.cues:
 				if not cue is StrikeCue:
 					continue
@@ -105,6 +108,15 @@ func test_traces_follow_the_weapon() -> void:
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
 				check(not has_blade or absf(way.dot(between.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(between.basis.x))])
 		visual.free()
+
+
+## A shield is pushed, not swung, and she goes along with it.
+func _check_shield_blow(visual: SculptedVisual, clip: SculptedClip, ability: AbilityDefinition) -> void:
+	visual.play_action(ability.animation, ability.duration, _cues_of(ability))
+	visual._elapsed = _cues_of(ability)[0]
+	var place := visual._moves.joints.place_of(clip.sample(clip.beats[0]), JointTree.ITEM_L).origin
+	check(visual.sweeps()[0].is_thrust(), "%s is pushed" % ability.id)
+	check(place.z < -0.45, "%s: the shield is ahead (%s)" % [ability.id, place])
 
 
 ## A book that floats beside its reader goes its own way, and is back in the hand when nothing happens.
@@ -190,7 +202,7 @@ func test_a_skirt_does_not_bulge_at_the_hips() -> void:
 ## Bent legs that hardly move are the hardest case: cloth that is held up at one place and let go right
 ## beside it would jump between the two.
 func test_a_skirt_rests_on_bent_legs() -> void:
-	for id: String in ["isolde", "ember"]:
+	for id: String in ["isolde", "ember", "oma"]:
 		var visual := _visual_of(load("res://data/characters/%s.tres" % id))
 		tree.root.add_child(visual)
 		visual.set_helpless(true)

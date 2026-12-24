@@ -10,7 +10,7 @@ from kit.shapes.paint import Stuff, palette, rgb
 from kit.shapes.piece import Piece
 from settings import TINTED
 
-WEAPON = Weapon(near=-0.14, reach=0.63, thick=0.05, edges=2)
+WEAPON = Weapon(near=-0.115, reach=0.63, thick=0.05, edges=2)
 
 SKIN = rgb("b58a78")
 COLOURS = dict(skin=SKIN, hair=rgb("d6c9d3"), metal=rgb("d9ccbc"), trim=rgb("dca655"), iron=Stuff(rgb("8d7f88"), 0.45, 0.4), fire=Stuff(rgb("ffc062"), glow=1.0),
@@ -23,7 +23,7 @@ def colours(**more):
 
 HAIRLINE = [(0, 0.166), (25, 0.164), (45, 0.152), (58, 0.130), (66, 0.105), (74, 0.075), (84, 0.090), (97, 0.112), (112, 0.095), (126, 0.055), (145, 0.036), (180, 0.026)]
 NAPE = (0.0, 0.122, 0.116)
-BRAID = tresses.sheet(0.72, columns=(165.0, 195.0), rows=5)
+BRAID = tresses.sheet(0.72, columns=(180.0,), rows=5) ## one chain: two would cross, and turn it inside out
 
 ## One smooth sweep from a parting on her left, whose tips flick out past the temple. It lies close to the head.
 FRINGE = [ # degrees, height and distance from the head from the root to the tip, then width and shade

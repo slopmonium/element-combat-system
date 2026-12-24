@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
+[ext_resource type="PackedScene" path="res://assets/figures/oma.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/visuals/drape/drape_fabric.gd" id="3_fabric"]
+[ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="4_sway"]
+
+[sub_resource type="Resource" id="skirt"]
+script = ExtResource("3_fabric")
+title = &"skirt"
+hold_top = 170.0
+hold_hem = 130.0
+carried = 0.7
+drag = 4.0
+lies_on = Array[StringName]([&"thigh_l", &"thigh_r", &"calf_l", &"calf_r", &"ankles"])
+spread = 0.12
+sewn = 0.85
+thickness = -0.004
+flared = 0.015
+widest = 1.5
+gravity = 18.0
+steepest = -0.1
+
+[sub_resource type="Resource" id="mantle"]
+script = ExtResource("3_fabric")
+title = &"mantle"
+hold_top = 260.0
+hold_hem = 60.0
+lies_on = Array[StringName]([&"chest"])
+
+[sub_resource type="Resource" id="cape"]
+script = ExtResource("4_sway")
+title = &"cape"
+stiffness = 0.35
+drag = 0.22
+gravity = 1.6
+thickness = 0.012
+blocked_by = Array[StringName]([&"shoulders", &"back", &"seat", &"thigh_l", &"thigh_r"])
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("4_sway")
+title = &"hair"
+stiffness = 0.35
+drag = 0.2
+gravity = 0.6
+thickness = 0.11
+blocked_by = Array[StringName]([&"torso", &"shoulders", &"back"])
+
+[node name="Oma" type="Node3D"]
+script = ExtResource("1_visual")
+model = ExtResource("2_model")
+cloth = Array[ExtResource("4_sway")]([SubResource("hair"), SubResource("cape")])
+drapes = Array[ExtResource("3_fabric")]([SubResource("skirt"), SubResource("mantle")])

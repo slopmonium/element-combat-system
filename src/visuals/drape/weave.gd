@@ -25,6 +25,7 @@ var _pushed: PackedVector3Array = [] # how far each was put somewhere in this st
 var _lengths: PackedFloat32Array = [] # up to the point above
 var _gaps: PackedFloat32Array = [] # over to the next column
 var _holds: PackedFloat32Array = [] # for each row
+var _thickness: PackedFloat32Array = [] # the same
 
 
 ## [param shape] are the points as modelled. A [param closed] one goes all around the body.
@@ -40,6 +41,7 @@ func _init(fabric: DrapeFabric, shape: PackedVector3Array, in_columns: int, clos
 		_gaps[point] = shape[point].distance_to(shape[_next_to(point)])
 	for row in size:
 		_holds.append(lerpf(fabric.hold_top, fabric.hold_hem, sqrt(float(maxi(row - 1, 0)) / maxi(size - 2, 1))))
+		_thickness.append(fabric.thickness + fabric.flared * sqrt(float(maxi(row - 1, 0)) / maxi(size - 2, 1)))
 	settle(shape)
 
 
@@ -117,7 +119,6 @@ func _keep_gaps() -> void:
 ## Looks at the points, and between them too, as a knee may be there. Not just below the pinned
 ## ones: those are inside the body, and cloth would stand out in a bulge to keep clear of it.
 func _lie_on(layers: Array[DrapeLayer]) -> void:
-	var thickness := _fabric.thickness
 	var linked := _fabric.widest > 0.0
 	for column in columns:
 		var first := column * size
@@ -127,16 +128,16 @@ func _lie_on(layers: Array[DrapeLayer]) -> void:
 			if not layer.concerns(column):
 				continue
 			for point in range(first + 1, first + size):
-				var off := layer.way_out(points[point], column, thickness)
+				var off := layer.way_out(points[point], column, _thickness[point % size])
 				if off:
 					_push(point, off)
 				if point > first + 1:
-					off = layer.way_out((points[point] + points[point - 1]) * 0.5, column, thickness)
+					off = layer.way_out((points[point] + points[point - 1]) * 0.5, column, _thickness[point % size])
 					if off:
 						_push(point, off)
 						_push(point - 1, off)
 				if has_other:
-					off = layer.way_out((points[point] + points[point + other]) * 0.5, column, thickness)
+					off = layer.way_out((points[point] + points[point + other]) * 0.5, column, _thickness[point % size])
 					if off:
 						_push(point, off)
 						_push(point + other, off)

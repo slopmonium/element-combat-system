@@ -12,6 +12,7 @@ const NECK := &"neck"
 const HEAD := &"head"
 ## The things in the hands. They point along +Y, their edges or faces along X.
 const ITEM_R := &"item_r"
+const ITEM_L := &"item_l"
 
 var names: Array[StringName] = []
 ## The bone of each joint.

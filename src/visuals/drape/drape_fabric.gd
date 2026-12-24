@@ -17,6 +17,8 @@ extends Resource
 @export_range(0.0, 1.0) var carried := 0.5
 ## How thick it is where it lies on something.
 @export var thickness := 0.015
+## How much thicker it is at its hem, such as a skirt that is tight around the hips and wide below.
+@export var flared := 0.0
 ## The parts of the body it lies on, as named in [SculptedDrape].
 @export var lies_on: Array[StringName] = []
 ## How far it can have got into them and still be pushed out. More than that suits a skirt, which a
