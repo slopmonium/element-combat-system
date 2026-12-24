@@ -102,6 +102,23 @@ The owner chose these two, and wanted the breath to do something different for e
 | Swift | slows down |
 | Veil | clouds the mind: skills come back later and less energy is gained |
 
+### Enemies of one emblem
+
+Six more enemies are planned, one for each emblem, which never hold another. Emblems that are opposite have enemies that are opposites. The owner approved all six, and they are made one after the other in this order. The numbers are where to start from.
+
+| Threat | Enemy | Emblem | Size | Health | What it is about |
+|---|---|---|---|---|---|
+| 1 | Rabble    | Torch  | 0.9 m, four to six at once | 350 | a mob without a leader: they throw fire and are bold together, but the last one runs. A defeated one explodes and hurts other enemies too |
+| 3 | Stalker   | Fang   | a lean cat, 1.5 m at the shoulder | 2,800 | hunts in the open, harder the more its prey is hurt. It bleeds its prey, leaps away when pressed, and grows fiercer when wounded |
+| 4 | Homestead | Cradle | a tortoise with a house on its back, 3.2 m | 6,500 | shelters every enemy near it, hides in its shell, and gets angry when a companion falls |
+| 3 | Rumour    | Veil   | 1.8 m, floating | 1,700 | splits into three. Only the true one throws a shadow, and hitting a false one clouds the mind |
+| 2 | Harrier   | Swift  | a bird, 2 m from wing to wing | 800 | never lands. It dives along a line shown on the ground, and crashes if it misses or is parried |
+| 5 | Heirs     | Crown  | three knights of 2 m, 2.6 m with the crown | 2,800 each | a fight over one crown, see below |
+
+**The Heirs** have a greatsword, a spear and a shield. Whoever wears the crown is larger and stronger, and orders the others to strike together, which can be seen coming. Staggering the wearer knocks the crown off (Torch does it fastest: this is the first "breakable belief"). It rolls away, and the nearest heir runs for it. The player can take it first: the team then hits harder for about ten seconds, but all heirs go after them. Each defeat makes the others stronger, and the last one keeps the crown.
+
+They took the place of a walking throne with decrees such as "do not strike". The owner liked how complex that was but found it annoying: **complexity should come from choices, never from forbidding the player to act.**
+
 ## Places
 
 The game holds several places, chosen on the menu's Places page. A place knows its scenery, its creatures, where one arrives and what it wants to sound like. The game knows a place only by that, so a new one needs no change to it.
@@ -215,6 +232,7 @@ The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and 
 - **Enemies are light and bold:** at most 1,500 triangles each, a sixth of before, because eight of them are on screen at once and mostly far away. They keep their roles and what they hold, but hoods, masks, horns and weapons are larger, so that each is known by its outline. Up close they look angular, which was accepted. Their limbs are separate from the trunk, unlike other bodies, because one skin takes more triangles than that. Caps, plates and skirts cover the joints. Their moves are those they had, so blows land at the same moments.
 - **The Hound is a beast, not a costume:** on the owner's wish it has no crest, no skull and no mask, a long body, and a head of the same colour as the rest. Only its eyes and the tips of its mane and tail have the emblem's colour. It moves on four legs, with key poses of its own.
 - **The Behemoth is built like the Hound, but like a boar and a bear at once:** two and a half metres tall, with tusks, a mane like slate and forelegs heavier than its hind legs. Everything it does begins slowly, so that one can see it coming.
+- **The Rabble are goblins of a riot,** 0.9 m tall: a large head behind a grinning mask made of scrap, with one round eye and one that squints, hair like a flame, large ears, a jug of burning oil in the hand and a powder keg on the back, which tells what happens when one falls. The hair blows to one side: standing up evenly it looked like a crown, and in two parts like horns.
 - **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
 - **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
 - **Ember is a smith of barricades.** She was redesigned more boldly too: a split leather apron, one large shoulder guard, and hair with tips like embers. Her body is one piece like the others', solid and curvy, with a wider waist.
