@@ -10,6 +10,8 @@ var length: float
 var loops := false
 ## The ground covered by one round of a walk or a run, in metres. Zero for other moves.
 var stride := 0.0
+## Whether its blows land with what the left hand holds, such as a shield.
+var left_blows := false
 
 var _animation: Animation
 var _rest: JointPose
@@ -19,13 +21,14 @@ var _away: Dictionary[int, int] = {} # tracks of the joints that leave their pla
 
 
 ## [param about] is what the Blender file says about the move: "loop", "blows" in seconds and
-## "stride".
+## "stride" and "left_blows".
 func _init(animation: Animation, joints: JointTree, about: Dictionary) -> void:
 	_animation = animation
 	_rest = joints.rest()
 	length = animation.length
 	loops = about.get("loop", false)
 	stride = about.get("stride", 0.0)
+	left_blows = about.get("left_blows", false)
 	for blow: float in about.get("blows", []):
 		beats.append(blow / length)
 	_tracks.resize(joints.names.size())

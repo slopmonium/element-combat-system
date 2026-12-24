@@ -8,11 +8,14 @@ const CALM := &""
 const DETERMINED := &"determined"
 const SURPRISED := &"surprised"
 const GRIN := &"grin"
+## Blowing gently, with closed eyes.
+const BREATH := &"breath"
+const SMILE := &"smile"
 ## How much of a change happens in a second.
 const LID_SPEED := 22.0
 const FACE_SPEED := 9.0
 ## Expressions whose lids are shut already.
-const SHUT: Array[StringName] = [&"joy"]
+const SHUT: Array[StringName] = [&"joy", BREATH]
 
 var _mesh: MeshInstance3D
 var _shapes: Dictionary[StringName, int] = {}

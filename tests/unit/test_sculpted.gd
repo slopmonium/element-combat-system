@@ -87,6 +87,11 @@ func test_traces_follow_the_weapon() -> void:
 			var clip := _moves_of(definition).find(ability.animation)
 			if clip.beats.is_empty(): # as long as its move is missing, which another test says
 				continue
+			if BurstCatalog.of(ability): # has a show of its own instead of traces
+				continue
+			if clip.left_blows:
+				_check_shield_blow(visual, clip, ability)
+				continue
 			for cue in ability.cues:
 				if not cue is StrikeCue:
 					continue
@@ -100,11 +105,20 @@ func test_traces_follow_the_weapon() -> void:
 				var after := joints.place_of(clip.sample(beat), JointTree.ITEM_R)
 				var way := (after * Vector3(0, reach, 0) - before * Vector3(0, reach, 0)).normalized()
 				if sweep.is_thrust():
-					check(not has_blade, "%s is swung" % ability.id)
+					check(not has_blade or definition.figure.weapon == W.SPEAR, "%s is swung" % ability.id) # only a spear is made to stab
 					continue
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
 				check(not has_blade or absf(way.dot(between.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(between.basis.x))])
 		visual.free()
+
+
+## A shield is pushed, not swung, and she goes along with it.
+func _check_shield_blow(visual: SculptedVisual, clip: SculptedClip, ability: AbilityDefinition) -> void:
+	visual.play_action(ability.animation, ability.duration, _cues_of(ability))
+	visual._elapsed = _cues_of(ability)[0]
+	var place := visual._moves.joints.place_of(clip.sample(clip.beats[0]), JointTree.ITEM_L).origin
+	check(visual.sweeps()[0].is_thrust(), "%s is pushed" % ability.id)
+	check(place.z < -0.45, "%s: the shield is ahead (%s)" % [ability.id, place])
 
 
 ## A book that floats beside its reader goes its own way, and is back in the hand when nothing happens.
@@ -190,7 +204,7 @@ func test_a_skirt_does_not_bulge_at_the_hips() -> void:
 ## Bent legs that hardly move are the hardest case: cloth that is held up at one place and let go right
 ## beside it would jump between the two.
 func test_a_skirt_rests_on_bent_legs() -> void:
-	for id: String in ["isolde", "ember"]:
+	for id: String in ["isolde", "ember", "oma"]:
 		var visual := _visual_of(load("res://data/characters/%s.tres" % id))
 		tree.root.add_child(visual)
 		visual.set_helpless(true)
@@ -245,6 +259,27 @@ func test_long_hair_stays_over_the_mantle() -> void:
 	for title: StringName in [&"citation", &"footnote", &"appendix", &"dodge"]:
 		await _play(visual, title)
 	check(worst[0] < 0.03, "hair is %.2f m inside the mantle" % worst[0])
+	visual.free()
+
+
+func test_a_braid_hangs_down_and_bends_softly() -> void:
+	var visual := _visual_of(load("res://data/characters/oma.tres"))
+	tree.root.add_child(visual)
+	var braid := _drape_of(visual, &"hair")
+	var worst := {bend = 0.0, rise = -1.0, inside = 0.0}
+	braid.modification_processed.connect(func() -> void:
+		var points := braid.weave.points
+		for row in range(2, points.size()):
+			var before := points[row - 2].direction_to(points[row - 1])
+			var after := points[row - 1].direction_to(points[row])
+			worst.bend = maxf(worst.bend, rad_to_deg(before.angle_to(after)))
+			worst.rise = maxf(worst.rise, after.y)
+			worst.inside = maxf(worst.inside, braid._under.way_out(points[row], 0, 0.0).length()))
+	for title: StringName in [&"ready", &"walk", &"knock", &"threshold", &"hearthstone", &"dodge"]:
+		await _play(visual, title)
+	check(worst.bend < braid._fabric.most_bent + 1.0, "it bends by %.0f degrees at one joint" % worst.bend)
+	check(worst.rise < 0.2, "it points up by %.2f" % worst.rise)
+	check(worst.inside < 0.03, "it is %.2f m inside the mantle" % worst.inside)
 	visual.free()
 
 

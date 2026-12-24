@@ -22,6 +22,10 @@ func _init() -> void:
 	super(ProjectileLook.ribbon(SIZE, TAIL), ProjectileLook.COMET)
 
 
+static func materials() -> Array[Material]:
+	return EffectSamples.of_shaders([ProjectileLook.COMET])
+
+
 ## Call every picture. At a [param size] of 0 there is none.
 func follow(place: Vector3, delta: float, size: float, color: Color) -> void:
 	if _begun and delta > 0.0:

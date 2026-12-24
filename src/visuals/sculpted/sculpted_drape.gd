@@ -17,6 +17,10 @@ const BETWEEN: Dictionary[StringName, Array] = {&"knees": [&"shin_l", &"shin_r",
 ## What hangs down the back lies on this. The place between the shoulders, seen from the torso's joint.
 const BACK := &"back"
 const SHOULDERS := Vector3(0, 0.30, -0.06)
+## The rim of a hood that was put down is this far above the torso's joint. From there it slopes
+## away from the back, by so many degrees.
+const HOOD_RIM := 0.50
+const HOOD_SLOPE := 20.0
 ## A jump this far in one frame is a new place, not movement.
 const TELEPORT := 1.5
 const LONGEST_STEP := 1.0 / 30.0
@@ -36,6 +40,7 @@ var _limbs: Array[LimbLayer] = []
 var _ends: Array[PackedInt32Array] = []
 var _layers: Array[DrapeLayer] = []
 var _back: BackLayer
+var _hood: BackLayer
 var _torso: int
 var _under: WeaveLayer
 var _under_parent: int
@@ -62,6 +67,9 @@ func _init(skeleton: Skeleton3D, fabric: DrapeFabric, bulk: float, under: Sculpt
 	_layers.assign(_limbs)
 	if _back:
 		_layers.append(_back)
+	if fabric.hood > 0.0:
+		_hood = BackLayer.new()
+		_layers.append(_hood)
 	if under:
 		_under_parent = under._parent
 		_under = WeaveLayer.new(under.weave, _upright(skeleton.get_bone_global_rest(_under_parent), skeleton, _under_parent))
@@ -108,8 +116,11 @@ func _move_layers(skeleton: Skeleton3D, parent: Transform3D, up: Vector3) -> voi
 		outward[column] = (parent.basis * outward[column]).normalized()
 	for limb in _limbs.size():
 		_limbs[limb].move(skeleton.get_bone_global_pose(_ends[limb][0]).origin, skeleton.get_bone_global_pose(_ends[limb][1]).origin, outward, up)
+	var torso := _upright(skeleton.get_bone_global_pose(_torso), skeleton, _torso)
 	if _back:
-		_back.move(_upright(skeleton.get_bone_global_pose(_torso), skeleton, _torso).translated_local(SHOULDERS), outward)
+		_back.move(torso.translated_local(SHOULDERS), outward)
+	if _hood:
+		_hood.move(torso * Transform3D(Basis(Vector3.RIGHT, deg_to_rad(HOOD_SLOPE)), Vector3(0, HOOD_RIM, -_fabric.hood)), outward)
 	if _under:
 		_under.move(_upright(skeleton.get_bone_global_pose(_under_parent), skeleton, _under_parent))
 
