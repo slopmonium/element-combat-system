@@ -1,5 +1,5 @@
 class_name ArcanePaint
-## Draws Arcane UI's parts straight onto a canvas, for widgets that redraw every frame.
+## Draws Arcane UI's parts straight onto a canvas, for widgets that paint themselves.
 
 const LEFT := 0.0
 const CENTRE := 0.5

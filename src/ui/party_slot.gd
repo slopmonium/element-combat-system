@@ -10,6 +10,7 @@ var is_active := false
 var prompt := ""
 
 var _action: StringName
+var _repainter := Repainter.new()
 
 
 func _init(actor: Actor, index: int) -> void:
@@ -20,7 +21,10 @@ func _init(actor: Actor, index: int) -> void:
 
 
 func _process(_delta: float) -> void:
-	queue_redraw()
+	if not is_instance_valid(member) or member.combatant.health == null:
+		return
+	var combatant := member.combatant
+	_repainter.keep(self, [combatant.is_alive(), combatant.emblem, combatant.health.ratio(), combatant.energy.current, combatant.energy.maximum, is_active, prompt])
 
 
 func _input(event: InputEvent) -> void:
