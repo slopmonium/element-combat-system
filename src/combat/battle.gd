@@ -7,6 +7,7 @@ signal combatant_left(combatant: Combatant)
 signal attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3)
 signal projectile_launched(projectile: Projectile)
 signal field_placed(field: LingeringField)
+signal onslaught_begun(onslaught: Onslaught)
 signal rallied(combatant: Combatant)
 signal parried(by: Combatant, attacker: Combatant)
 
@@ -66,6 +67,23 @@ func place_field(creator: Combatant, definition: LingeringFieldDefinition, at: V
 	field_placed.emit(field)
 
 
+func fields_near(at: Vector3, reach: float) -> Array[LingeringField]:
+	var result: Array[LingeringField] = []
+	for child in get_children():
+		if child is LingeringField and CombatantRegistry.flat_distance((child as LingeringField).global_position, at) < reach:
+			result.append(child)
+	return result
+
+
+## Begins a strike that goes on until its time is over or somebody stops it.
+func unleash(attacker: Combatant, definition: OnslaughtDefinition, aim: Vector3) -> Onslaught:
+	var onslaught := Onslaught.new()
+	onslaught.begin(self, attacker, definition, aim)
+	add_child(onslaught)
+	onslaught_begun.emit(onslaught)
+	return onslaught
+
+
 func rally(combatant: Combatant, amount: float) -> void:
 	compass.push(combatant.emblem, amount, combatant.allegiance())
 	rallied.emit(combatant)
@@ -75,7 +93,7 @@ func rally(combatant: Combatant, amount: float) -> void:
 func clear_leftovers() -> void:
 	scheduler.clear()
 	for child in get_children():
-		if child is Projectile or child is LingeringField:
+		if child is Projectile or child is LingeringField or child is Onslaught:
 			child.queue_free()
 
 

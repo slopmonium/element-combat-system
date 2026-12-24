@@ -22,6 +22,7 @@ func _ready() -> void:
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.projectile_launched.connect(_on_projectile_launched)
 	battle.field_placed.connect(_on_field_placed)
+	battle.onslaught_begun.connect(_on_onslaught_begun)
 	battle.parried.connect(_on_parried)
 	battle.rallied.connect(_on_rallied)
 	battle.combatant_joined.connect(_on_joined)
@@ -118,6 +119,13 @@ func _on_projectile_launched(projectile: Projectile) -> void:
 
 func _on_field_placed(field: LingeringField) -> void:
 	field.add_child(FieldLook.new(field))
+
+
+func _on_onslaught_begun(onslaught: Onslaught) -> void:
+	var color := EmblemCatalog.color_of(onslaught.attacker.emblem)
+	effects.ring(onslaught.attacker.position, 3.2, color, 0.5)
+	if onslaught.definition.kind == OnslaughtDefinition.Kind.BREATH:
+		effects.add_child(BreathLook.new(onslaught))
 
 
 func _on_parried(by: Combatant, attacker: Combatant) -> void:

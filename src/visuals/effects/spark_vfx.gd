@@ -21,6 +21,7 @@ func _ready() -> void:
 	battle.rallied.connect(func(combatant: Combatant) -> void: _erupt(combatant.position, EmblemCatalog.color_of(combatant.emblem), 0.8))
 	battle.reactions.reacted.connect(_on_reacted)
 	battle.projectile_launched.connect(_on_projectile_launched)
+	battle.onslaught_begun.connect(_on_onslaught_begun)
 	battle.combatant_joined.connect(_on_joined)
 
 
@@ -78,6 +79,16 @@ func _on_projectile_launched(projectile: Projectile) -> void:
 	lamp.omni_range = 4.5
 	lamp.light_volumetric_fog_energy = 2.0
 	projectile.add_child(lamp)
+
+
+func _on_onslaught_begun(onslaught: Onslaught) -> void:
+	if detail == GraphicsQuality.Effects.SIMPLE:
+		return
+	var color := EmblemCatalog.color_of(onslaught.attacker.emblem)
+	var sparks := OnslaughtSparks.new(onslaught)
+	sparks.dust_wanted.connect(func(at: Vector3) -> void: _kick_up_dust(at, 6, 3.4))
+	sparks.embers_wanted.connect(func(at: Vector3) -> void: _throw(ParticleBurst.embers(color, _count(9), 1.1, 0.9), at))
+	onslaught.add_child(sparks)
 
 
 func _erupt(at: Vector3, color: Color, strength: float) -> void:

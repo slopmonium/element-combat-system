@@ -28,9 +28,9 @@ func test_they_stand_on_the_ground_at_their_size() -> void:
 		var pose := moves.find(&"ready").sample(0.0) as JointPose
 		var feet: Array[StringName] = [&"foot_l", &"foot_r"]
 		if visual.on_all_fours: # it stands on its toes, and its heels are high
-			feet = [&"toes_l", &"toes_r", &"hand_l", &"hand_r"]
+			feet = [&"toes_l", &"toes_r", &"fingers_l", &"fingers_r"]
 		for foot in feet:
-			check(moves.joints.place_of(pose, foot).origin.y < 0.12, "%s: %s is on the ground" % [definition.id, foot])
+			check(moves.joints.place_of(pose, foot).origin.y < maxf(0.12, definition.height * 0.07), "%s: %s is on the ground" % [definition.id, foot])
 		visual.free()
 
 

@@ -2,6 +2,10 @@ class_name AbilityUse
 extends RefCounted
 ## One performance of an ability: who, where to, and at whom.
 
+## It is over, whether it was finished or not. The runner raises it.
+@warning_ignore("unused_signal")
+signal ended
+
 var ability: AbilityDefinition
 var user: Combatant
 var battle: Battle

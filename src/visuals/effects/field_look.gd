@@ -36,6 +36,8 @@ func _init(field: LingeringField) -> void:
 			_add_dome()
 		LingeringFieldDefinition.Style.PAGES:
 			_add_pages()
+		LingeringFieldDefinition.Style.FIRE:
+			_spinner.add_child(GroundFire.new(field.definition.hit.reach, _color))
 
 
 func _ready() -> void:

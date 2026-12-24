@@ -141,7 +141,7 @@ func _wait_around(target: Combatant) -> void:
 func _pick_attack(distance: float) -> EnemyAttack:
 	var total := 0.0
 	var options := _definition.attacks.filter(func(attack: EnemyAttack) -> bool:
-		return distance >= attack.minimum_distance)
+		return distance >= attack.minimum_distance and actor.cooldowns.is_ready(attack.ability))
 	for option: EnemyAttack in options:
 		total += option.weight
 	var roll := randf() * total
