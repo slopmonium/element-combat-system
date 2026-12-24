@@ -100,12 +100,18 @@ func garden(m: Masonry, size: Vector2, high: float, jut: float, upper: float) ->
 ## Firewood for a winter that has not come.
 func _logs(m: Masonry, at: Vector3) -> void:
 	const ROWS := 4
-	for row in ROWS:
+	# What the pile looks like from afar, and what throws its shadow.
+	m.trim(Vector3(0.5, ROWS * 0.21 - 0.06, 1.8), TarryPaint.WOOD.lerp(TarryPaint.OLD_WOOD, 0.5).darkened(0.25), at + Vector3.UP * ROWS * 0.105)
+	m.up_close(func() -> void: _stack(m, at, ROWS))
+	m.bar(Vector3(0.6, ROWS * 0.22, 2.0), at + Vector3.UP * ROWS * 0.11)
+
+
+func _stack(m: Masonry, at: Vector3, rows: int) -> void:
+	for row in rows:
 		for log in 8 - row % 2:
 			var tone := TarryPaint.WOOD.lerp(TarryPaint.OLD_WOOD, _chance.randf())
 			var radius := _chance.randf_range(0.10, 0.13)
 			m.shape(PartMesh.new().cone(radius, radius, 0.6, tone, Vector3.ZERO), Transform3D(Basis(Vector3.BACK, PI / 2.0), at + Vector3(_chance.randf_range(-0.04, 0.04), 0.13 + row * 0.21, (log - 3.5 + (row % 2) * 0.5) * 0.25)))
-	m.bar(Vector3(0.6, ROWS * 0.22, 2.0), at + Vector3.UP * ROWS * 0.11)
 
 
 func _stone() -> Color:

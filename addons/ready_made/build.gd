@@ -15,8 +15,7 @@ func _build() -> void:
 		var place: Place = (load(destination.scene) as PackedScene).instantiate()
 		root.add_child(place)
 		place.build_the_rest()
-	for look in Cast.figures():
-		FigureBuilder.prepare(look)
+	Cast.prepare()
 	quit(_save(ReadyMade.collection(), folder))
 
 

@@ -1,7 +1,7 @@
 class_name Masonry
 extends RefCounted
-## Builds something large out of simple shapes: what is seen of it, what shines by itself,
-## what is solid about it, and what grows on it. Everything goes where [member place] says.
+## Builds something large out of simple shapes: what is seen of it, what is seen of it only from
+## close by, what shines by itself, what is solid about it, and what grows on it. Everything goes where [member place] says.
 
 const TUFT_SEED := 3
 
@@ -9,12 +9,14 @@ const TUFT_SEED := 3
 var place := Transform3D.IDENTITY
 
 var part := PartMesh.new()
+var trifles := PartMesh.new()
 var glow := PartMesh.new()
 var leaves := Canopy.crowd()
 var tufts := Crowd.new(GrassTuft.build(_seeded(TUFT_SEED)))
 
 var _solid: PackedVector3Array = []
 var _shapes := 0
+var _is_trifling := false
 
 
 ## Moves everything that [param work] adds, on top of where it would go already.
@@ -28,6 +30,14 @@ func within(moved: Transform3D, work: Callable) -> void:
 ## The same, for the usual case of a turn about the upright axis.
 func at(where: Vector3, degrees: float, work: Callable) -> void:
 	within(Transform3D(Basis(Vector3.UP, deg_to_rad(degrees)), where), work)
+
+
+## What [param work] adds is too small to be seen from afar or to throw a shadow.
+func up_close(work: Callable) -> void:
+	var before := _is_trifling
+	_is_trifling = true
+	work.call()
+	_is_trifling = before
 
 
 ## A box that is seen and solid. [param where] is its middle.
@@ -57,7 +67,7 @@ func shape(other: PartMesh, moved := Transform3D.IDENTITY) -> void:
 	if other.uvs.is_empty() and not other.colors.is_empty():
 		_shapes += 1
 		Grain.lay(other, true, Vector2(fmod(_shapes * 6.18, 10.0), fmod(_shapes * 4.14, 10.0)))
-	part.merge(other, place * moved)
+	(trifles if _is_trifling else part).merge(other, place * moved)
 
 
 static func _turned(where: Vector3, degrees: Vector3) -> Transform3D:

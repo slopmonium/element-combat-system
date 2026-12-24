@@ -10,7 +10,6 @@
 [ext_resource type="Script" path="res://src/ui/action_button.gd" id="button"]
 [ext_resource type="Script" path="res://src/ui/action_bar.gd" id="bar"]
 [ext_resource type="Script" path="res://src/ui/reaction_feed.gd" id="feed"]
-[ext_resource type="Script" path="res://src/ui/regime_announcer.gd" id="announcer"]
 [ext_resource type="Script" path="res://src/ui/touch/virtual_stick.gd" id="stick"]
 [ext_resource type="Script" path="res://src/ui/touch/look_area.gd" id="look"]
 [ext_resource type="Script" path="res://src/ui/sandbox/sandbox_menu.gd" id="menu"]
@@ -41,14 +40,13 @@
 [sub_resource type="ShaderMaterial" id="starfield"]
 shader = ExtResource("stars")
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "announcer", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "sound_page", "frame_rate", "use_prompt", "words", "quiet", "wheel", "curtain")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("menu", "visibility", "overhead", "floating_text", "compass", "party", "vitals", "feed", "log_page", "action_bar", "look_area", "graphics_page", "sound_page", "frame_rate", "use_prompt", "words", "quiet", "wheel", "curtain")]
 process_mode = 3
 script = ExtResource("hud")
 menu = NodePath("Menu")
 visibility = NodePath("Visibility")
 overhead = NodePath("Game/Overhead")
 floating_text = NodePath("Game/Floating")
-announcer = NodePath("Game/Announcer")
 compass = NodePath("Game/Frame/Compass")
 party = NodePath("Game/Frame/Party")
 vitals = NodePath("Game/Frame/Vitals")
@@ -112,13 +110,6 @@ anchor_right = 0.42
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("stick")
-
-[node name="Announcer" type="Control" parent="Game"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-script = ExtResource("announcer")
 
 [node name="Compass" type="Control" parent="Game/Frame"]
 anchor_left = 0.5

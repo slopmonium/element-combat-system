@@ -20,6 +20,7 @@ uniform float apothem = 17.0;
 uniform sampler2D scan : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float span = 2.6; // metres until the scan repeats
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D broad_noise : repeat_enable, filter_linear_mipmap; // the same picture, for patterns too large to need sharpening
 
 const float COURSE = 0.86;
 const float RUN = 1.28;
@@ -41,7 +42,7 @@ void vertex() {
 
 void fragment() {
 	vec2 p = world.xz;
-	vec4 broad = texture(noise, p * 0.045);
+	vec4 broad = texture(broad_noise, p * 0.045);
 	vec4 fine = texture(noise, p * 0.21);
 	float turn = fract(atan(p.x, -p.y) / TAU + 1.0 + 1.0 / 12.0); // Crown is -Z, clockwise
 	int sector = int(floor(turn * 6.0)) % 6;
@@ -68,7 +69,7 @@ void fragment() {
 	base *= 0.95 + 0.1 * fine.b;
 	base = mix(base, base * (0.7 + sectors[sector] * 0.9), 0.07);
 	base *= 1.0 + bevel * 0.10 - smoothstep(0.62, 0.8, fine.a) * 0.08;
-	float cracks = (1.0 - smoothstep(0.0, 0.16, texture(noise, p * 0.06 + tone * 3.0).g)) * step(0.72, tone);
+	float cracks = (1.0 - smoothstep(0.0, 0.16, texture(broad_noise, p * 0.06 + tone * 3.0).g)) * step(0.72, tone);
 	base = mix(base, joint.rgb, cracks * 0.45);
 
 	// Every slab shows another piece of the scan, and its edges are rounded off.
@@ -97,13 +98,13 @@ void fragment() {
 	surface = mix(surface, metal, inlays);
 
 	// Rain left in the hollows, where something can be reflected.
-	float hollow = texture(noise, p * 0.028 + 0.37).r * 0.7 + fine.r * 0.3 - joints * 0.03;
+	float hollow = texture(broad_noise, p * 0.028 + 0.37).r * 0.7 + fine.r * 0.3 - joints * 0.03;
 	float puddle = smoothstep(0.635, 0.66, hollow) * surface_wetness;
 	float damp = smoothstep(0.59, 0.65, hollow) * surface_wetness;
 	surface *= 1.0 - damp * 0.16 - puddle * 0.32;
 
 	float polish = inlays * surface_detail * 0.25;
-	vec2 ripple = (texture(noise, p * 0.9 + TIME * 0.03).rg - 0.5) * 0.02 * puddle;
+	vec2 ripple = (texture(broad_noise, p * 0.9 + TIME * 0.03).rg - 0.5) * 0.02 * puddle;
 	vec3 lean = relief.lean * surface_detail * (1.0 - joints) * (1.0 - inlays * 0.8) * (1.0 - puddle);
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(lean + vec3(ripple.x, 0.0, ripple.y), 0.0)).xyz);
 

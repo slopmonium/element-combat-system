@@ -8,15 +8,9 @@ enum Symbol { ATTACK, DODGE, JUMP, SKILL, ULTIMATE }
 @export var action: StringName
 @export var symbol: Symbol = Symbol.ATTACK
 
-var accent := Arcane.FOREGROUND:
-	set(value):
-		accent = value
-		queue_redraw()
+var accent := Arcane.FOREGROUND
 var emblem: Emblem.Id = Emblem.Id.NONE
-var prompt := "":
-	set(value):
-		prompt = value
-		queue_redraw()
+var prompt := ""
 ## Seconds until usable, and the share of the full cooldown that is.
 var cooldown_left := 0.0
 var cooldown_ratio := 0.0
@@ -24,10 +18,12 @@ var cooldown_ratio := 0.0
 var charge := 1.0
 
 var _grip := TouchGrip.new()
+var _repainter := Repainter.new()
 
 
 func _process(_delta: float) -> void:
-	queue_redraw()
+	var turning := Time.get_ticks_msec() if symbol == Symbol.ULTIMATE and _is_usable() else 0
+	_repainter.keep(self, [accent, emblem, prompt, cooldown_left, cooldown_ratio, charge, _grip.is_held, turning])
 
 
 func _input(event: InputEvent) -> void:
@@ -59,6 +55,10 @@ func _release() -> void:
 		Input.action_release(action)
 
 
+func _is_usable() -> bool:
+	return cooldown_left <= 0.0 and charge >= 1.0
+
+
 func _radius() -> float:
 	return minf(size.x, size.y) / 2.0
 
@@ -66,7 +66,7 @@ func _radius() -> float:
 func _draw() -> void:
 	var centre := size / 2.0
 	var radius := _radius()
-	var usable := cooldown_left <= 0.0 and charge >= 1.0
+	var usable := _is_usable()
 	if symbol == Symbol.ATTACK:
 		_draw_main(centre, radius)
 	else:

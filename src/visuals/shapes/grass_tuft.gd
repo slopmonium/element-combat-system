@@ -4,7 +4,8 @@ class_name GrassTuft
 const BLADES := 5
 
 
-static func build(chance: RandomNumberGenerator) -> ArrayMesh:
+## [param bends] is how many pieces a blade is made of. One makes it straight.
+static func build(chance: RandomNumberGenerator, bends := 2) -> ArrayMesh:
 	var part := PartMesh.new()
 	for blade in BLADES:
 		var angle := TAU * blade / BLADES + chance.randf_range(-0.4, 0.4)
@@ -14,14 +15,18 @@ static func build(chance: RandomNumberGenerator) -> ArrayMesh:
 		var foot := out * chance.randf_range(0.02, 0.14)
 		var lean := chance.randf_range(0.08, 0.24)
 		var first := part.vertices.size()
-		for step in 3:
-			var along := step / 2.0
+		for step in bends + 1:
+			var along := float(step) / bends
 			var at := foot + out * lean * along * along + Vector3.UP * tall * along
-			for edge: float in ([-1.0, 1.0] if step < 2 else [0.0]):
+			for edge: float in ([-1.0, 1.0] if step < bends else [0.0]):
 				part.vertices.append(at + side * edge * (1.0 - along * 0.35))
 				part.normals.append(Vector3.UP)
 				part.colors.append(Color(along, 0, 0))
-		part.indices.append_array([first, first + 1, first + 2, first + 1, first + 3, first + 2, first + 2, first + 3, first + 4])
+		for step in bends - 1:
+			var low := first + step * 2
+			part.indices.append_array([low, low + 1, low + 2, low + 1, low + 3, low + 2])
+		var top := first + (bends - 1) * 2
+		part.indices.append_array([top, top + 1, top + 2])
 	return part.mesh()
 
 

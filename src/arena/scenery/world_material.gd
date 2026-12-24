@@ -30,6 +30,14 @@ static func of(shader: Shader) -> ShaderMaterial:
 	return material
 
 
+## Paving, which fills half the picture and is seen at a slant. Sharpening every pattern on it
+## costs much, so its shaders take the broad ones from a plainer sampler.
+static func ground_of(shader: Shader) -> ShaderMaterial:
+	var material := of(shader)
+	material.set_shader_parameter(&"broad_noise", NOISE)
+	return material
+
+
 ## Cut stone, as in walls and pillars.
 static func stone(mossiness := 0.55) -> ShaderMaterial:
 	return _rough(STONE, ROCK, 4.0, mossiness)
@@ -52,7 +60,7 @@ static func bark() -> ShaderMaterial:
 
 
 static func paving() -> ShaderMaterial:
-	var material := of(FLOOR)
+	var material := ground_of(FLOOR)
 	material.set_shader_parameter(&"scan", ROCK)
 	return material
 

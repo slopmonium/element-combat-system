@@ -20,7 +20,6 @@ extends CanvasLayer
 @export var visibility: HudVisibility
 @export var overhead: OverheadLayer
 @export var floating_text: FloatingTextLayer
-@export var announcer: RegimeAnnouncer
 @export var compass: CompassWidget
 @export var party: PartyPanel
 @export var vitals: VitalsBar
@@ -43,7 +42,6 @@ extends CanvasLayer
 func _enter_tree() -> void:
 	overhead.battle = battle
 	floating_text.battle = battle
-	announcer.battle = battle
 	party.team = team
 	party.devices = devices
 	vitals.team = team

@@ -9,6 +9,7 @@ render_mode specular_disabled;
 global uniform float surface_wetness;
 
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D broad_noise : repeat_enable, filter_linear_mipmap; // the same picture, for patterns too large to need sharpening
 uniform sampler2D scan : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float span = 1.9; // metres until the scan repeats
 uniform vec4 stone : source_color = vec4(0.53, 0.50, 0.61, 1.0);
@@ -31,11 +32,11 @@ void vertex() {
 
 void fragment() {
 	vec2 p = world.xz * model;
-	vec4 broad = texture(noise, p * 0.041);
+	vec4 broad = texture(broad_noise, p * 0.041);
 	vec4 fine = texture(noise, p * 0.31);
 	// Rows bend a little, slowly enough that no stone is torn.
 	vec2 at = p + vec2(sin(p.y * 0.21) * 0.3, sin(p.x * 0.33 + p.y * 0.07) * 0.16 + sin(p.x * 0.9) * 0.035);
-	at += (texture(noise, p * 0.11).rg - 0.5) * 0.08; // no two edges are the same
+	at += (texture(broad_noise, p * 0.11).rg - 0.5) * 0.08; // no two edges are the same
 	float row = floor(at.y / course);
 	float wide = course * mix(1.0, 1.6, hash(vec2(row, 3.0)));
 	float run = at.x / wide + hash(vec2(row, 7.0));
@@ -52,7 +53,7 @@ void fragment() {
 	color = mix(color, color * vec3(0.90, 0.97, 1.10), hash(cell + 9.0) * 0.7 * (1.0 - far));
 	color *= 0.95 + 0.1 * fine.b;
 	vec3 lean = vec3(within.x, 0.0, within.y) * (1.0 - top) * 0.6 * (1.0 - far);
-	float wet = smoothstep(0.54, 0.64, texture(noise, p * 0.021).r) * mix(0.8, 1.0, surface_wetness);
+	float wet = smoothstep(0.54, 0.64, texture(broad_noise, p * 0.021).r) * mix(0.8, 1.0, surface_wetness);
 	if (surface_detail > 0.0) {
 		// Every stone shows another piece of the scan.
 		vec2 piece = p / span;

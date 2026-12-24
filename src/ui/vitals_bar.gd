@@ -4,9 +4,15 @@ extends Control
 
 var team: Team
 
+var _repainter := Repainter.new()
+
 
 func _process(_delta: float) -> void:
-	queue_redraw()
+	if team.active == null or team.active.combatant.health == null:
+		return
+	var combatant := team.active.combatant
+	var health := combatant.health
+	_repainter.keep(self, [combatant.display_name, health.current, health.maximum, health.shield, combatant.energy.current, combatant.energy.maximum, combatant.marks.emblem, combatant.statuses.active()])
 
 
 func _draw() -> void:

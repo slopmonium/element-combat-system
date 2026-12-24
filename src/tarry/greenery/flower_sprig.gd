@@ -4,6 +4,8 @@ class_name FlowerSprig
 
 const STEMS := 2
 const PETALS := 5
+## Where two petals touch, as a share of their length.
+const WIDEST := 0.73
 
 
 static func build(chance: RandomNumberGenerator) -> ArrayMesh:
@@ -24,16 +26,17 @@ static func _stem(part: PartMesh, foot: Vector3, head: Vector3, side: Vector3) -
 	part.indices.append_array([first, first + 1, first + 2])
 
 
-## Petals like kites around the middle, a little raised at their tips.
+## A star of petals that touch where they are widest, a little raised at their tips.
 static func _head(part: PartMesh, at: Vector3, up: Vector3, size: float) -> void:
 	var across := up.cross(Vector3.BACK).normalized()
+	var first := part.vertices.size()
 	for petal in PETALS:
-		var way := across.rotated(up, TAU * petal / PETALS)
-		var side := up.cross(way) * size * 0.42
-		var first := part.vertices.size()
-		for place: Vector3 in [at, at + way * size * 0.6 + side, at + way * size * 0.6 - side, at + way * size + up * size * 0.3]:
-			_corner(part, place, 1.0, 1.0)
-		part.indices.append_array([first, first + 1, first + 2, first + 1, first + 3, first + 2])
+		_corner(part, at + across.rotated(up, TAU * (petal - 0.5) / PETALS) * size * WIDEST, 1.0, 1.0)
+	for petal in PETALS:
+		_corner(part, at + across.rotated(up, TAU * petal / PETALS) * size + up * size * 0.3, 1.0, 1.0)
+		part.indices.append_array([first + petal, first + PETALS + petal, first + (petal + 1) % PETALS])
+	for corner in PETALS - 2:
+		part.indices.append_array([first, first + corner + 1, first + corner + 2])
 
 
 static func _corner(part: PartMesh, at: Vector3, along: float, petal: float) -> void:

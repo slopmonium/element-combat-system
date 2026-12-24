@@ -32,12 +32,13 @@ static var _noise := _make_noise()
 func _ready() -> void:
 	collision_layer = Structure.LAYERS
 	collision_mask = 0
-	var seen := MeshInstance3D.new()
-	seen.mesh = ReadyMade.take("tarry_wave", _build)
-	seen.material_override = TarryMaterial.built()
-	add_child(seen)
+	for mesh in (ReadyMade.take("tarry_wave_cells", func() -> Resource: return MeshCells.cut(_build())) as MeshCells).meshes:
+		var seen := MeshInstance3D.new()
+		seen.mesh = mesh
+		seen.material_override = TarryMaterial.built()
+		add_child(seen)
 	var collider := CollisionShape3D.new()
-	collider.shape = ReadyMade.take("tarry_wave_solid", func() -> Shape3D: return _build().create_trimesh_shape())
+	collider.shape = ReadyMade.take("tarry_wave_solid", func() -> Shape3D: return _build().mesh().create_trimesh_shape())
 	add_child(collider)
 	add_child(Structure.seen("tarry_wave_lip", _fringe, TarryMaterial.built()))
 	for part in CREST_PARTS:
@@ -111,7 +112,7 @@ static func surface(degrees: float, row: float) -> Vector3:
 	return Vector3(at.x, 7.0 * smoothstep(38.0, 52.0, out) + across.y * tall, at.y)
 
 
-func _build() -> ArrayMesh:
+func _build() -> PartMesh:
 	var rows := PROFILE.size()
 	var part := PartMesh.new()
 	for step in AROUND + 1:
@@ -127,7 +128,7 @@ func _build() -> ArrayMesh:
 			part.indices.append_array([a, a + 1, b, b, a + 1, b + 1])
 	var cut := part.faceted()
 	Grain.lay(cut)
-	return cut.mesh()
+	return cut
 
 
 static func _degrees(step: int) -> float:

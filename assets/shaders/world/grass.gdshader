@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, specular_disabled, depth_draw_always;
+render_mode cull_disabled, specular_disabled, depth_draw_always, world_vertex_coords;
 // Tufts swaying in gusts that roll across the island. COLOR.r is the height along a blade,
 // and COLOR.g is 1 on petals. INSTANCE_CUSTOM.r is a random number and .g makes it a flower.
 //
@@ -54,7 +54,7 @@ void vertex() {
 	kind = vec3(INSTANCE_CUSTOM.rg, 0.0);
 	facing = 0.8;
 	float tall = 1.0;
-	vec3 at = mat3(MODEL_MATRIX) * VERTEX;
+	vec3 at = VERTEX - origin;
 	if (roam > 0.0) {
 		vec3 ahead = -INV_VIEW_MATRIX[2].xyz;
 		vec2 middle = CAMERA_POSITION_WORLD.xz + ahead.xz * roam * 0.40;
@@ -74,8 +74,8 @@ void vertex() {
 	float give = (0.24 + 0.08 * kind.x) * along * along * (1.0 + kind.z) * tall;
 	vec3 lean = wind_lean(origin + kind.x, TIME) * give;
 	lean.y = -length(lean) * 0.25;
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(origin + at + lean, 1.0)).xyz;
-	NORMAL = normalize((inverse(MODEL_MATRIX) * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	VERTEX = origin + at + lean;
+	NORMAL = vec3(0.0, 1.0, 0.0);
 }
 
 void fragment() {

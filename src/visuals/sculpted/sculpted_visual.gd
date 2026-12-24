@@ -31,6 +31,15 @@ var _asked: StringName # an expression somebody asked for
 var _away: Array[int] = [] # joints that are not in their place now
 
 
+func prepare() -> void:
+	moves()
+	var body := model.instantiate()
+	for shape: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if not _is_face(shape):
+			ShadowShape.of(shape.mesh, _title(shape))
+	body.free()
+
+
 func configure(definition: ActorDefinition, tint: Color) -> void:
 	_look = definition.figure if definition.figure else FigureDefinition.new()
 	_moves = moves()
@@ -43,6 +52,7 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
 	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		shape.material_override = _material
+		_throw_shadow(shape)
 	_face = FaceShapes.found_in(_body)
 	_shown = _moves.find(SculptedMoves.READY).sample(0.0)
 	_pose_skeleton(_shown as JointPose)
@@ -64,6 +74,22 @@ func joint(title: StringName) -> Transform3D:
 	if not _moves.joints.names.has(title):
 		return super(title)
 	return global_transform * _body.transform * _moves.joints.place_of(_shown as JointPose, title)
+
+
+## Faces throw none: they are inside the shadow of the hair, and have many triangles.
+func _throw_shadow(shape: MeshInstance3D) -> void:
+	if _is_face(shape):
+		shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	else:
+		ShadowShape.stand_in(shape, _title(shape))
+
+
+static func _is_face(shape: MeshInstance3D) -> bool:
+	return shape.get_blend_shape_count() > 0
+
+
+func _title(shape: MeshInstance3D) -> String:
+	return "%s_%s" % [model.resource_path.get_file().get_basename(), shape.name]
 
 
 func _drape_over(skeleton: Skeleton3D) -> void:

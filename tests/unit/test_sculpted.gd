@@ -347,14 +347,16 @@ func test_what_hangs_behind_stays_behind() -> void:
 		var visual := _visual_of(definition)
 		tree.root.add_child(visual)
 		var skeleton := visual._skeleton
-		if skeleton.find_bone("cape_2_1") < 0:
+		var middle := "cape_%d_" % (_count(skeleton, "cape_%d_0") / 2)
+		var rows := _count(skeleton, middle + "%d")
+		if rows == 0:
 			visual.free()
 			continue
 		var farthest := [INF]
 		visual._sway.modification_processed.connect(func() -> void:
 			# Who leans forward has the shoulders before the hips, so being behind one of them is enough.
-			for row in range(1, 4):
-				var place := skeleton.get_bone_global_pose(skeleton.find_bone("cape_2_%d" % row)).origin
+			for row in range(1, rows):
+				var place := skeleton.get_bone_global_pose(skeleton.find_bone(middle + str(row))).origin
 				var behind := [&"torso", &"hips"].map(func(part: StringName) -> float: return -(skeleton.get_bone_global_pose(skeleton.find_bone(part)).affine_inverse() * place).z)
 				farthest[0] = minf(farthest[0], behind.max()))
 		for ability in _abilities_of(definition):
@@ -378,6 +380,14 @@ func test_they_walk_on_the_ground_they_cover() -> void:
 			carriage.advance(1.0 / 60.0)
 			bearing.pose(5.4, 1.0 / 60.0)
 		check(absi(steps[0] - roundi(2.0 * 2.0 * 5.4 / _moves_of(definition).find(&"run").stride)) <= 1, "%d steps in two seconds" % steps[0])
+
+
+## How many joints there are whose names differ only in a number.
+func _count(skeleton: Skeleton3D, title: String) -> int:
+	var number := 0
+	while skeleton.find_bone(title % number) >= 0:
+		number += 1
+	return number
 
 
 ## Calls [param look] with the moves, a pose and a name, all through everything they do.
@@ -442,4 +452,6 @@ func _abilities_of(definition: ActorDefinition) -> Array[AbilityDefinition]:
 		for item: Variant in value if value is Array else [value]:
 			if item is AbilityDefinition:
 				result.append(item)
+			elif item is EnemyAttack:
+				result.append(item.ability)
 	return result

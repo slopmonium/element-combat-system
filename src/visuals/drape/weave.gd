@@ -26,6 +26,7 @@ var _lengths: PackedFloat32Array = [] # up to the point above
 var _gaps: PackedFloat32Array = [] # over to the next column
 var _holds: PackedFloat32Array = [] # for each row
 var _thickness: PackedFloat32Array = [] # the same
+var _thickest := -INF
 
 
 ## [param shape] are the points as modelled. A [param closed] one goes all around the body.
@@ -42,6 +43,7 @@ func _init(fabric: DrapeFabric, shape: PackedVector3Array, in_columns: int, clos
 	for row in size:
 		_holds.append(lerpf(fabric.hold_top, fabric.hold_hem, sqrt(float(maxi(row - 1, 0)) / maxi(size - 2, 1))))
 		_thickness.append(fabric.thickness + fabric.flared * sqrt(float(maxi(row - 1, 0)) / maxi(size - 2, 1)))
+		_thickest = maxf(_thickest, _thickness[row])
 	settle(shape)
 
 
@@ -69,12 +71,13 @@ func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vec
 		points[point] = before[point] + speed.limit_length(FASTEST) * delta
 		var side := sides[point / size]
 		_push(point, side * ((shape[point] - points[point]).dot(side) * _fabric.sewn))
+	var edges := _edges_of(layers)
 	for round in ROUNDS:
 		_keep_lengths(0.35, up)
 		if _fabric.widest > 0.0:
 			_keep_gaps()
 		_keep_round(shape)
-		_lie_on(layers)
+		_lie_on(layers, edges)
 	_keep_lengths(0.0, up)
 	_keep_round(shape)
 	for point in points.size():
@@ -136,31 +139,48 @@ func _keep_gaps() -> void:
 			_push(other, -off)
 
 
+## How far each layer matters to each column, layer by layer. They stay where they are for a step.
+func _edges_of(layers: Array[DrapeLayer]) -> Array[Plane]:
+	var edges: Array[Plane] = []
+	for layer in layers:
+		for column in columns:
+			edges.append(layer.edge(column, _thickest))
+	return edges
+
+
 ## Looks at the points, and between them too, as a knee may be there. Not just below the pinned
 ## ones: those are inside the body, and cloth would stand out in a bulge to keep clear of it.
-func _lie_on(layers: Array[DrapeLayer]) -> void:
+func _lie_on(layers: Array[DrapeLayer], edges: Array[Plane]) -> void:
 	var linked := _fabric.widest > 0.0
 	for column in columns:
 		var first := column * size
 		var other := (column + 1) % columns * size - first
 		var has_other := linked and (_closed or column < columns - 1)
-		for layer in layers:
-			if not layer.concerns(column):
+		for number in layers.size():
+			var edge := edges[number * columns + column]
+			if edge == DrapeLayer.NOWHERE:
 				continue
+			var layer := layers[number]
 			for point in range(first + 1, first + size):
-				var off := layer.way_out(points[point], column, _thickness[point % size])
-				if off:
-					_push(point, off)
+				var place := points[point]
+				if not edge.is_point_over(place):
+					var off := layer.way_out(place, column, _thickness[point % size])
+					if off:
+						_push(point, off)
 				if point > first + 1:
-					off = layer.way_out((points[point] + points[point - 1]) * 0.5, column, _thickness[point % size])
-					if off:
-						_push(point, off)
-						_push(point - 1, off)
+					place = (points[point] + points[point - 1]) * 0.5
+					if not edge.is_point_over(place):
+						var off := layer.way_out(place, column, _thickness[point % size])
+						if off:
+							_push(point, off)
+							_push(point - 1, off)
 				if has_other:
-					off = layer.way_out((points[point] + points[point + other]) * 0.5, column, _thickness[point % size])
-					if off:
-						_push(point, off)
-						_push(point + other, off)
+					place = (points[point] + points[point + other]) * 0.5
+					if not edge.is_point_over(place):
+						var off := layer.way_out(place, column, _thickness[point % size])
+						if off:
+							_push(point, off)
+							_push(point + other, off)
 
 
 func _push(point: int, off: Vector3) -> void:
