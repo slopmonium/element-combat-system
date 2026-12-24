@@ -48,6 +48,4 @@ func _push(victim: Combatant, hit: HitDefinition, origin: Vector3) -> void:
 		return
 	if victim.poise.take(hit.poise_damage):
 		victim.poise_broken.emit()
-	var away := victim.position - origin
-	away.y = 0.0
-	victim.launched.emit(away.normalized() * hit.knockback + Vector3.UP * hit.lift)
+	victim.launched.emit(hit.push_on(victim.position - origin))

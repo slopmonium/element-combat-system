@@ -96,6 +96,23 @@ func test_beyond_its_edge_a_layer_never_pushes() -> void:
 		check(pushed > 100 and beyond > 1000, "both happen: %d and %d times" % [pushed, beyond])
 
 
+func test_a_cape_opens_like_two_wings() -> void:
+	var shape: PackedVector3Array = [] # two columns for each half, seen from behind
+	for side: float in [-1.0, 1.0]:
+		for beside: float in [0.05, 0.2]:
+			for row in ROWS:
+				shape.append(Vector3(side * beside, -LONG * row, 0.1))
+	var open := WingSpread.new().opened(shape, 4)
+	for column in 4:
+		var top := column * ROWS
+		check(open[top] == shape[top], "it stays pinned to the shoulders")
+		var hem := top + ROWS - 1
+		check(open[hem].x * shape[hem].x > 0.0 and absf(open[hem].x) > absf(shape[hem].x) + 0.2, "column %d goes to its own side" % column)
+		for row in range(1, ROWS):
+			check_near(open[top + row].distance_to(open[top + row - 1]), LONG, "nothing stretches", 0.001)
+	check(open[2 * ROWS - 1].y > open[ROWS - 1].y, "the outer feathers point up further than the inner ones")
+
+
 func _loose() -> DrapeFabric:
 	var fabric := DrapeFabric.new()
 	fabric.hold_top = 0.0

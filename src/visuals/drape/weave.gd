@@ -12,7 +12,15 @@ const YIELDING := 0.35
 ## With all of it cloth would bounce, and flutter where they disagree.
 const BOUNCE := 0.15
 
+## How strongly a shape is held that wind has opened, and how far its columns then part.
+const OPENED_HOLD := 260.0
+const OPENED_GAP := 9.0
+
 var points: PackedVector3Array = []
+## From 0 to 1, how far wind holds it open in its shape, and how far it may point up and part
+## like a pennant. Set these before a step.
+var opened := 0.0
+var freed := 0.0
 var columns: int
 var size: int ## points in a column
 ## Which way is along the hem, for each column. Set these before a step.
@@ -67,7 +75,7 @@ func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vec
 		if point % size == 0:
 			points[point] = shape[point]
 			continue
-		var speed := shift.basis * _speeds[point] * keeping + (push + (shape[point] - before[point]) * _holds[point % size]) * delta
+		var speed := shift.basis * _speeds[point] * keeping + (push + (shape[point] - before[point]) * lerpf(_holds[point % size], OPENED_HOLD, opened)) * delta
 		points[point] = before[point] + speed.limit_length(FASTEST) * delta
 		var side := sides[point / size]
 		_push(point, side * ((shape[point] - points[point]).dot(side) * _fabric.sewn))
@@ -99,7 +107,7 @@ func _keep_lengths(lifting: float, up: Vector3) -> void:
 		if row == 0:
 			continue
 		var way := points[point] - points[point - 1]
-		var hanging := way - up * maxf(way.dot(up) - _fabric.steepest * _lengths[point], 0.0)
+		var hanging := way - up * maxf(way.dot(up) - lerpf(_fabric.steepest, 1.0, freed) * _lengths[point], 0.0)
 		var off := way - hanging * (_lengths[point] / maxf(hanging.length(), 0.0001))
 		var lifted := lifting if row > 1 else 0.0
 		points[point] -= off * (1.0 - lifted)
@@ -132,7 +140,7 @@ func _keep_gaps() -> void:
 		var other := _next_to(point)
 		var way := points[other] - points[point]
 		var gap := maxf(way.length(), 0.0001)
-		var wanted := clampf(gap, _gaps[point] * _fabric.closest, _gaps[point] * _fabric.widest)
+		var wanted := clampf(gap, _gaps[point] * _fabric.closest, _gaps[point] * lerpf(_fabric.widest, OPENED_GAP, opened))
 		if wanted != gap:
 			var off := way * ((1.0 - wanted / gap) * YIELDING)
 			_push(point, off)

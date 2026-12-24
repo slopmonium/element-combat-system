@@ -39,3 +39,5 @@ extends Resource
 ## hair, whose strands go their own way.
 @export var widest := 1.12
 @export var closest := 0.35
+## How it opens when somebody asks for wings. Null for what never does.
+@export var wings: WingSpread

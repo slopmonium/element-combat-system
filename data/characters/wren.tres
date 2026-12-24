@@ -286,42 +286,45 @@ damage = 1.4
 marks = true
 poise_damage = 12.0
 energy = 0.0
-reach = 6.0
+reach = 7.5
 arc = 360.0
 knockback = 0.0
+gathers = 0.36
 
 [sub_resource type="Resource" id="Resource_1jtwx"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_pqwoq")
-time = 0.4
+time = 1.05
 
 [sub_resource type="Resource" id="Resource_8j5p8"]
 script = ExtResource("2_qtlfx")
 damage = 1.4
 poise_damage = 12.0
 energy = 0.0
-reach = 6.0
+reach = 7.5
 arc = 360.0
 knockback = 0.0
+gathers = 0.36
 
 [sub_resource type="Resource" id="Resource_i2iin"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_8j5p8")
-time = 0.62
+time = 1.333
 
 [sub_resource type="Resource" id="Resource_onncj"]
 script = ExtResource("2_qtlfx")
 damage = 1.4
 poise_damage = 12.0
 energy = 0.0
-reach = 6.0
+reach = 7.5
 arc = 360.0
 knockback = 0.0
+gathers = 0.36
 
 [sub_resource type="Resource" id="Resource_agy5l"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_onncj")
-time = 0.84
+time = 1.617
 
 [sub_resource type="Resource" id="Resource_k7twe"]
 script = ExtResource("2_qtlfx")
@@ -332,24 +335,25 @@ energy = 0.0
 heavy = true
 reach = 7.0
 arc = 360.0
-knockback = 8.0
+knockback = 13.0
 
 [sub_resource type="Resource" id="Resource_bafx5"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_k7twe")
-time = 1.15
+time = 2.5
 
 [sub_resource type="Resource" id="Resource_rnogi"]
 script = ExtResource("4_megrx")
 id = &"wren_ultimate"
 display_name = "No Fixed Address"
-description = "Everywhere at once."
+description = "He rides a whirlwind that drags foes together, and falls out of the sun into the middle of them."
 animation = &"no_fixed_address"
-duration = 1.7
-cancel_time = 1.42
+duration = 3.75
+cancel_time = 3.5
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_1jtwx"), SubResource("Resource_i2iin"), SubResource("Resource_agy5l"), SubResource("Resource_bafx5")])
 energy_cost = 100.0
-invulnerable_until = 1.6
+track_until = 0.0
+invulnerable_until = 3.75
 steadfast = true
 
 [resource]
