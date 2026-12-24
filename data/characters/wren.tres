@@ -204,7 +204,7 @@ hit = SubResource("Resource_sp47u")
 [sub_resource type="Resource" id="Resource_jlm12"]
 script = ExtResource("9_dnnd6")
 field = SubResource("Resource_726wi")
-time = 0.04
+time = 0.033
 
 [sub_resource type="Resource" id="Resource_hmieq"]
 script = ExtResource("2_qtlfx")
@@ -246,7 +246,7 @@ hit = SubResource("Resource_m1ywa")
 [sub_resource type="Resource" id="Resource_febdt"]
 script = ExtResource("9_dnnd6")
 field = SubResource("Resource_ifmlt")
-time = 0.26
+time = 0.267
 
 [sub_resource type="Resource" id="Resource_2psq1"]
 script = ExtResource("2_qtlfx")

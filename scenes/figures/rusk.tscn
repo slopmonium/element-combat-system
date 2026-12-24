@@ -3,26 +3,35 @@
 [ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
 [ext_resource type="PackedScene" path="res://assets/figures/rusk.glb" id="2_model"]
 [ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="3_fabric"]
+[ext_resource type="Script" path="res://src/visuals/drape/drape_fabric.gd" id="4_drape"]
 
 [sub_resource type="Resource" id="cape"]
-script = ExtResource("3_fabric")
+script = ExtResource("4_drape")
 title = &"cape"
-stiffness = 0.12
-drag = 0.16
-gravity = 0.9
-thickness = 0.035
-blocked_by = Array[StringName]([&"shoulders", &"back", &"seat", &"thigh_l", &"thigh_r", &"calf_l", &"calf_r"])
+hold_top = 120.0
+hold_hem = 30.0
+steepest = 0.25
+drag = 4.0
+gravity = 15.0
+carried = 0.85
+thickness = 0.04
+lies_on = Array[StringName]([&"chest", &"seat", &"back", &"thigh_l", &"thigh_r"])
+deepest = 0.5
+spread = 0.1
+sewn = 0.3
+closest = 0.7
 
 [sub_resource type="Resource" id="hair"]
 script = ExtResource("3_fabric")
 title = &"hair"
-stiffness = 0.14
-drag = 0.14
-gravity = 0.7
+stiffness = 0.2
+drag = 0.2
+gravity = 1.2
 thickness = 0.07
 blocked_by = Array[StringName]([&"shoulders", &"back"])
 
 [node name="Rusk" type="Node3D"]
 script = ExtResource("1_visual")
 model = ExtResource("2_model")
-cloth = Array[ExtResource("3_fabric")]([SubResource("cape"), SubResource("hair")])
+cloth = Array[ExtResource("3_fabric")]([SubResource("hair")])
+drapes = Array[ExtResource("4_drape")]([SubResource("cape")])

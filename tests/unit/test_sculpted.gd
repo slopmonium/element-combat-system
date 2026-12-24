@@ -87,6 +87,8 @@ func test_traces_follow_the_weapon() -> void:
 			var clip := _moves_of(definition).find(ability.animation)
 			if clip.beats.is_empty(): # as long as its move is missing, which another test says
 				continue
+			if BurstCatalog.of(ability): # has a show of its own instead of traces
+				continue
 			if clip.left_blows:
 				_check_shield_blow(visual, clip, ability)
 				continue
@@ -103,7 +105,7 @@ func test_traces_follow_the_weapon() -> void:
 				var after := joints.place_of(clip.sample(beat), JointTree.ITEM_R)
 				var way := (after * Vector3(0, reach, 0) - before * Vector3(0, reach, 0)).normalized()
 				if sweep.is_thrust():
-					check(not has_blade, "%s is swung" % ability.id)
+					check(not has_blade or definition.figure.weapon == W.SPEAR, "%s is swung" % ability.id) # only a spear is made to stab
 					continue
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
 				check(not has_blade or absf(way.dot(between.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(between.basis.x))])
