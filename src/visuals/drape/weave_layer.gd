@@ -13,6 +13,9 @@ var _weave: Weave
 var _angles: PackedFloat32Array = []
 ## Height and distance from the middle for each point.
 var _outline: PackedVector2Array = []
+var _lowest: float
+var _highest: float
+var _widest: float
 var _frame: Transform3D
 var _to_frame: Transform3D
 
@@ -30,13 +33,23 @@ func _init(weave: Weave, frame: Transform3D) -> void:
 func move(frame: Transform3D) -> void:
 	_frame = frame
 	_to_frame = frame.affine_inverse()
+	_lowest = INF
+	_highest = -INF
+	_widest = 0.0
 	for point in _weave.points.size():
 		var place := _to_frame * _weave.points[point]
-		_outline[point] = Vector2(place.y, Vector2(place.x, place.z).length())
+		var reach := Vector2(place.x, place.z).length()
+		_outline[point] = Vector2(place.y, reach)
+		_lowest = minf(_lowest, place.y)
+		_highest = maxf(_highest, place.y)
+		_widest = maxf(_widest, reach)
 
 
 func way_out(place: Vector3, _column: int, thickness: float) -> Vector3:
 	var here := _to_frame * place
+	var out := Vector2(here.x, here.z).length()
+	if out >= _widest + thickness or here.y < _lowest or here.y > _highest + YOKE_HEIGHTS[-1]:
+		return Vector3.ZERO
 	var angle := fposmod(atan2(here.x, here.z), TAU)
 	for column in _angles.size():
 		var next := (column + 1) % _angles.size()
@@ -49,7 +62,6 @@ func way_out(place: Vector3, _column: int, thickness: float) -> Vector3:
 		if one <= 0.0 and two <= 0.0:
 			return Vector3.ZERO # below its hem
 		var reach := lerpf(one if one > 0.0 else two, two if two > 0.0 else one, share) + thickness
-		var out := Vector2(here.x, here.z).length()
 		if out >= reach or out < reach - DEEPEST:
 			return Vector3.ZERO
 		return _frame.basis * (Vector3(here.x, 0, here.z) * (reach / maxf(out, 0.001) - 1.0))

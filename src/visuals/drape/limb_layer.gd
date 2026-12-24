@@ -54,8 +54,9 @@ func move(from: Vector3, to: Vector3, outward: PackedVector3Array, up: Vector3) 
 		_sides[column] = (out + up * rising).slide(along).normalized() if share > 0.0 else Vector3.ZERO
 
 
-func concerns(column: int) -> bool:
-	return _sides[column] != Vector3.ZERO
+func edge(column: int, thickness: float) -> Plane:
+	var side := _sides[column]
+	return Plane(side, _from.dot(side) + maxf(_thick_from, _thick_to) + thickness) if side else NOWHERE
 
 
 func way_out(place: Vector3, column: int, thickness: float) -> Vector3:

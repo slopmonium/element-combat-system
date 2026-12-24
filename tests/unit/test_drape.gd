@@ -73,6 +73,29 @@ func test_one_cloth_lies_over_another() -> void:
 	check(layer.way_out(Vector3(0, -0.9, 0.12), 0, 0.02) == Vector3.ZERO, "below the hem there is nothing to lie on")
 
 
+func test_beyond_its_edge_a_layer_never_pushes() -> void:
+	var limb := LimbLayer.new(0.1, 0.06, 0.6, 0.07)
+	limb.move(Vector3(0.1, 0.9, 0), Vector3(0.2, 0.5, 0.3), _outward(), Vector3.UP)
+	var back := BackLayer.new()
+	back.move(Transform3D(Basis(Vector3.RIGHT, 0.4), Vector3(0, 1.4, 0)), _outward())
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 5
+	for layer: DrapeLayer in [limb, back]:
+		var pushed := 0
+		var beyond := 0
+		for step in 4000:
+			var place := Vector3(chance.randf_range(-0.5, 0.5), chance.randf_range(0.2, 1.5), chance.randf_range(-0.5, 0.5))
+			var column := step % COLUMNS
+			var is_pushed := layer.way_out(place, column, 0.02) != Vector3.ZERO
+			var is_beyond := layer.edge(column, 0.02).is_point_over(place)
+			pushed += int(is_pushed)
+			beyond += int(is_beyond)
+			if is_pushed and is_beyond:
+				check(false, "%s pushes %s, which is beyond its edge" % [layer.get_script().get_global_name(), place])
+				return
+		check(pushed > 100 and beyond > 1000, "both happen: %d and %d times" % [pushed, beyond])
+
+
 func _loose() -> DrapeFabric:
 	var fabric := DrapeFabric.new()
 	fabric.hold_top = 0.0

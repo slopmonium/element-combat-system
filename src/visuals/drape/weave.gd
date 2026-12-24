@@ -67,11 +67,12 @@ func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vec
 		points[point] = before[point] + speed.limit_length(FASTEST) * delta
 		var side := sides[point / size]
 		_push(point, side * ((shape[point] - points[point]).dot(side) * _fabric.sewn))
+	var edges := _edges_of(layers)
 	for round in ROUNDS:
 		_keep_lengths(0.35, up)
 		if _fabric.widest > 0.0:
 			_keep_gaps()
-		_lie_on(layers)
+		_lie_on(layers, edges)
 	_keep_lengths(0.0, up)
 	for point in points.size():
 		_speeds[point] = (points[point] - before[point] - _pushed[point] * (1.0 - BOUNCE)) / delta
@@ -114,32 +115,49 @@ func _keep_gaps() -> void:
 			_push(other, -off)
 
 
+## How far each layer matters to each column, layer by layer. They stay where they are for a step.
+func _edges_of(layers: Array[DrapeLayer]) -> Array[Plane]:
+	var edges: Array[Plane] = []
+	for layer in layers:
+		for column in columns:
+			edges.append(layer.edge(column, _fabric.thickness))
+	return edges
+
+
 ## Looks at the points, and between them too, as a knee may be there. Not just below the pinned
 ## ones: those are inside the body, and cloth would stand out in a bulge to keep clear of it.
-func _lie_on(layers: Array[DrapeLayer]) -> void:
+func _lie_on(layers: Array[DrapeLayer], edges: Array[Plane]) -> void:
 	var thickness := _fabric.thickness
 	var linked := _fabric.widest > 0.0
 	for column in columns:
 		var first := column * size
 		var other := (column + 1) % columns * size - first
 		var has_other := linked and (_closed or column < columns - 1)
-		for layer in layers:
-			if not layer.concerns(column):
+		for number in layers.size():
+			var edge := edges[number * columns + column]
+			if edge == DrapeLayer.NOWHERE:
 				continue
+			var layer := layers[number]
 			for point in range(first + 1, first + size):
-				var off := layer.way_out(points[point], column, thickness)
-				if off:
-					_push(point, off)
+				var place := points[point]
+				if not edge.is_point_over(place):
+					var off := layer.way_out(place, column, thickness)
+					if off:
+						_push(point, off)
 				if point > first + 1:
-					off = layer.way_out((points[point] + points[point - 1]) * 0.5, column, thickness)
-					if off:
-						_push(point, off)
-						_push(point - 1, off)
+					place = (points[point] + points[point - 1]) * 0.5
+					if not edge.is_point_over(place):
+						var off := layer.way_out(place, column, thickness)
+						if off:
+							_push(point, off)
+							_push(point - 1, off)
 				if has_other:
-					off = layer.way_out((points[point] + points[point + other]) * 0.5, column, thickness)
-					if off:
-						_push(point, off)
-						_push(point + other, off)
+					place = (points[point] + points[point + other]) * 0.5
+					if not edge.is_point_over(place):
+						var off := layer.way_out(place, column, thickness)
+						if off:
+							_push(point, off)
+							_push(point + other, off)
 
 
 func _push(point: int, off: Vector3) -> void:

@@ -28,8 +28,8 @@ func move(shoulders: Transform3D, outward: PackedVector3Array) -> void:
 			_concerned.append(out.dot(_back) > BEHIND)
 
 
-func concerns(column: int) -> bool:
-	return _concerned[column]
+func edge(column: int, thickness: float) -> Plane:
+	return Plane(_back, _shoulders.dot(_back) + thickness) if _concerned[column] else NOWHERE
 
 
 func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
