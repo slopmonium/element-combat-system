@@ -21,15 +21,19 @@ the ready pose, by(x, y, z) is that much away from it. Parts left out stay at re
     pages, shut             how many of its leaves are turned, and how far it is closed, 0 to 1
     ball_l, ball_r          place of the ball of the foot, which a foot turns on
     sole_l, sole_r          degrees, as above. -50 about X stands on the toes
-    elbow_l, elbow_r        directions the elbows point to"""
+    elbow_l, elbow_r        directions the elbows point to
+    shrug_l, shrug_r        degrees that a shoulder is up and ahead by itself, on top of how it goes along with its arm
+    hang_l, hang_r          degrees of the joints of an arm that hangs free: the upper arm ahead and out, the elbow bent,
+                            the hand flopping ahead. It takes the place of hand, elbow and, where that has no keys, aim"""
 from dataclasses import dataclass, field
 
 import numpy as np
 from mathutils import Matrix, Vector
 
-from kit.moves import level
-from kit.moves.neutral import FREE, HOLD, LAID, PAGES, SHUT, listed, places
+from kit.moves import hanging, level
+from kit.moves.neutral import FREE, HOLD, LAID, PAGES, SHRUG, SHUT, listed, places
 
+HANG = {"r": "hang_r", "l": "hang_l"} ## arms that are posed by their joints
 REST, HIT = None, "hit"
 SHARP = 1.6 ## how much faster than the average of its way a part arrives at a HIT
 
@@ -73,6 +77,7 @@ MADE_OF = {
     "hips": TRUNK, "chest": TRUNK, "head": TRUNK | {"head"}, HOLD: {HOLD},
     "hand_r": {"hand", "aim", "flat"}, "elbow_r": TRUNK | {"hand", "elbow_r"}, "hand_l": {"left", "left_aim", "left_flat"}, "elbow_l": TRUNK | {"left", "elbow_l"},
     "curl_r": {"curl"}, "curl_l": {"left_curl"}, LAID["r"]: {"laid"}, LAID["l"]: {"left_laid"}, FREE: {FREE}, PAGES: {PAGES}, SHUT: {SHUT}, "item_l": {"item", "item_aim", "item_flat", "left", "left_aim", "left_flat"},
+    **{name: {f"shrug_{side}"} for side in "lr" for name in SHRUG[side]},
     **{f"foot_{side}": {f"ball_{side}", f"sole_{side}"} for side in "lr"}, **{f"knee_{side}": TRUNK | {f"ball_{side}", f"sole_{side}"} for side in "lr"},
 }
 
@@ -98,11 +103,12 @@ def drawn(keyed, ready, body, weapon=None, strapped=False):
     `left_aim` says where the top of the shield looks, and the elbow goes where that is possible."""
     joints = _Joints(body, weapon, strapped)
     rest = joints.described(ready)
-    _check(keyed.keys, rest)
-    at = {name: track([(key[0], _value(key[1], rest[name]), *key[2:]) for key in keyed.keys.get(name, [(0, REST)])], keyed.last, keyed.loop) for name in rest}
+    _check(keyed.keys, (*rest, *HANG.values()))
+    hanging_by = {name: track(keyed.keys[name], keyed.last, keyed.loop) for name in HANG.values() if name in keyed.keys}
+    at = hanging_by | {name: track([(key[0], _value(key[1], rest[name]), *key[2:]) for key in keyed.keys.get(name, [(0, REST)])], keyed.last, keyed.loop) for name in rest}
     frames, beyond = [], {}
     for number in range(keyed.last + 1):
-        frame, far = joints.posed({name: values[number] for name, values in at.items()}, ready)
+        frame, far = joints.posed(joints.hung({name: values[number] for name, values in at.items()}, keyed.keys), ready)
         frames.append(frame)
         _note(beyond, far, number)
     keys = keyed.main or sorted({key[0] for key in keyed.keys.get("hips", [(0,)])} | {0, keyed.last, *keyed.blows})
@@ -186,9 +192,20 @@ class _Joints:
             result |= {"hand" if side == "r" else "left": fist.translation[:], f"{prefix}aim": (-fist.to_3x3().col[2])[:], f"{prefix}flat": fist.to_3x3().col[1][:]}
             shoulder = at["chest"] @ self.shoulder[side]
             result[f"elbow_{side}"] = _aside(at[f"elbow_{side}"].translation - shoulder, fist.translation - shoulder)[:]
+            result[f"shrug_{side}"] = tuple(frame[name] for name in SHRUG[side])
             result[f"ball_{side}"] = (at[f"foot_{side}"] @ self.ball[side])[:]
             result[f"sole_{side}"] = _degrees(at[f"foot_{side}"])
         return result
+
+    def hung(self, of, keyed):
+        """The pose with the places of arms that hang free. A thing in the hand points where its keys say."""
+        chest = _place(_turned(of["chest"]), _place(_turned(of["pelvis"]), of["hips"]) @ self.waist)
+        for side, sign, name, aim in (("r", 1, "hand", "aim"), ("l", -1, "left", "left_aim")):
+            if HANG[side] in of:
+                shoulder = chest @ self.shoulder[side]
+                elbow, hand, thumb = hanging.hung(shoulder, of[HANG[side]], sign, self.upper, self.lower)
+                of |= {name: hand[:], f"elbow_{side}": (elbow - (shoulder + hand) / 2)[:]} | ({} if aim in keyed else {aim: thumb[:]})
+        return of
 
     def posed(self, of, ready):
         hips = _place(_turned(of["pelvis"]), of["hips"])
@@ -209,6 +226,7 @@ class _Joints:
             if side == "l" and self.strapped:
                 toward = level.toward(shoulder, hand, self.upper, self.lower, toward, Vector(of["left_aim"]))
             frame[f"elbow_{side}"] = _middle(shoulder, hand, self.upper, self.lower, toward)
+            frame |= {name: float(value) for name, value in zip(SHRUG[side], of[f"shrug_{side}"])}
             sole = _turned(of[f"sole_{side}"])
             foot = _place(sole, Vector(of[f"ball_{side}"]) - sole @ self.ball[side])
             frame[f"foot_{side}"] = listed(foot)

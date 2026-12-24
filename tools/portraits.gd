@@ -12,7 +12,7 @@ const SETTLING := 40 # pictures until hair hangs still
 ## The middle of the face, to the right and up in metres, and how far the picture reaches from it.
 const FACES: Dictionary[StringName, Vector3] = {
 	&"verity": Vector3(0.017, 1.543, 0.154), &"oma": Vector3(0.0, 1.545, 0.16), &"rusk": Vector3(0.02, 1.54, 0.17),
-	&"ember": Vector3(0.017, 1.535, 0.154), &"wren": Vector3(0.0, 1.526, 0.167), &"isolde": Vector3(0.0, 1.563, 0.154),
+	&"ember": Vector3(0.017, 1.535, 0.154), &"wren": Vector3(0.0, 1.56, 0.185), &"isolde": Vector3(0.0, 1.563, 0.154),
 }
 
 

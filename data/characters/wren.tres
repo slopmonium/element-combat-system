@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://src/actors/character_definition.gd" id="7_gu75x"]
 [ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="8_l8tdw"]
 [ext_resource type="Script" path="res://src/abilities/cues/field_cue.gd" id="9_dnnd6"]
+[ext_resource type="PackedScene" path="res://scenes/figures/wren.tscn" id="90_figure"]
 
 [sub_resource type="Resource" id="Resource_v7f5p"]
 script = ExtResource("2_qtlfx")
@@ -25,20 +26,20 @@ knockback = 6.0
 [sub_resource type="Resource" id="Resource_sa2i1"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_v7f5p")
-time = 0.34
+time = 0.35
 
 [sub_resource type="Resource" id="Resource_2utg8"]
 script = ExtResource("4_megrx")
 id = &"wren_charged"
 display_name = "Express"
-animation = &"thrust"
-duration = 0.85
-cancel_time = 0.58
+animation = &"express"
+duration = 1.1
+cancel_time = 0.72
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_sa2i1")])
 lunge_distance = 5.0
-lunge_start = 0.16
-lunge_end = 0.34
-track_until = 0.3
+lunge_start = 0.23
+lunge_end = 0.36
+track_until = 0.26
 
 [sub_resource type="Resource" id="Resource_00ecf"]
 script = ExtResource("2_qtlfx")
@@ -50,18 +51,19 @@ arc = 50.0
 [sub_resource type="Resource" id="Resource_3agnu"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_00ecf")
-time = 0.17
+time = 0.183
 
 [sub_resource type="Resource" id="Resource_mwmj7"]
 script = ExtResource("4_megrx")
 id = &"wren_1"
 display_name = "First Mile"
-animation = &"thrust"
-cancel_time = 0.3
+animation = &"first_mile"
+cancel_time = 0.36
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_3agnu")])
 lunge_distance = 1.5
-lunge_end = 0.16
+lunge_end = 0.18
 track_until = 0.16
+duration = 0.73
 
 [sub_resource type="Resource" id="Resource_kgk4q"]
 script = ExtResource("2_qtlfx")
@@ -72,18 +74,18 @@ arc = 150.0
 [sub_resource type="Resource" id="Resource_mthc3"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_kgk4q")
-time = 0.2
+time = 0.217
 
 [sub_resource type="Resource" id="Resource_gh1bo"]
 script = ExtResource("4_megrx")
 id = &"wren_2"
 display_name = "Detour"
-animation = &"slash_left"
-duration = 0.56
-cancel_time = 0.34
+animation = &"detour"
+duration = 0.77
+cancel_time = 0.42
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_mthc3")])
 lunge_distance = 1.2
-lunge_end = 0.18
+lunge_end = 0.2
 track_until = 0.18
 
 [sub_resource type="Resource" id="Resource_b6inn"]
@@ -96,18 +98,20 @@ arc = 50.0
 [sub_resource type="Resource" id="Resource_ibyar"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_b6inn")
-time = 0.17
+time = 0.217
 
 [sub_resource type="Resource" id="Resource_gs7hr"]
 script = ExtResource("4_megrx")
 id = &"wren_3"
 display_name = "Second Wind"
-animation = &"thrust"
-cancel_time = 0.3
+animation = &"second_wind"
+cancel_time = 0.42
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_ibyar")])
 lunge_distance = 1.5
-lunge_end = 0.16
-track_until = 0.16
+lunge_end = 0.22
+track_until = 0.18
+duration = 0.8
+lunge_start = 0.12
 
 [sub_resource type="Resource" id="Resource_qiaoj"]
 script = ExtResource("2_qtlfx")
@@ -122,19 +126,20 @@ knockback = 5.0
 [sub_resource type="Resource" id="Resource_7ppsj"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_qiaoj")
-time = 0.32
+time = 0.383
 
 [sub_resource type="Resource" id="Resource_xp1s6"]
 script = ExtResource("4_megrx")
 id = &"wren_4"
 display_name = "Crossroads"
-animation = &"spin"
-duration = 0.85
-cancel_time = 0.56
+animation = &"crossroads"
+duration = 1.2
+cancel_time = 0.74
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_7ppsj")])
 lunge_distance = 1.0
-lunge_end = 0.28
-track_until = 0.28
+lunge_end = 0.36
+track_until = 0.3
+lunge_start = 0.14
 
 [sub_resource type="Resource" id="Resource_jc4id"]
 script = ExtResource("6_j3i1f")
@@ -165,14 +170,14 @@ knockback = 6.0
 [sub_resource type="Resource" id="Resource_66sd7"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_d1nst")
-time = 0.16
+time = 0.167
 
 [sub_resource type="Resource" id="Resource_ux1j2"]
 script = ExtResource("4_megrx")
 id = &"parry"
 display_name = "Parry"
-animation = &"thrust"
-duration = 0.75
+animation = &"spear_parry"
+duration = 0.77
 cancel_time = 0.5
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_66sd7")])
 lunge_distance = 4.5
@@ -200,7 +205,7 @@ hit = SubResource("Resource_sp47u")
 [sub_resource type="Resource" id="Resource_jlm12"]
 script = ExtResource("9_dnnd6")
 field = SubResource("Resource_726wi")
-time = 0.04
+time = 0.033
 
 [sub_resource type="Resource" id="Resource_hmieq"]
 script = ExtResource("2_qtlfx")
@@ -242,7 +247,7 @@ hit = SubResource("Resource_m1ywa")
 [sub_resource type="Resource" id="Resource_febdt"]
 script = ExtResource("9_dnnd6")
 field = SubResource("Resource_ifmlt")
-time = 0.26
+time = 0.267
 
 [sub_resource type="Resource" id="Resource_2psq1"]
 script = ExtResource("2_qtlfx")
@@ -256,23 +261,24 @@ arc = 360.0
 [sub_resource type="Resource" id="Resource_8i8aq"]
 script = ExtResource("3_hj0c3")
 hit = SubResource("Resource_2psq1")
-time = 0.28
+time = 0.283
 
 [sub_resource type="Resource" id="Resource_bgvpg"]
 script = ExtResource("4_megrx")
 id = &"wren_skill"
 display_name = "Shortcut"
 description = "Dashes through foes and leaves a trail behind that marks them with Swift."
-animation = &"thrust"
-duration = 0.7
-cancel_time = 0.46
+animation = &"shortcut"
+duration = 0.97
+cancel_time = 0.62
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_jlm12"), SubResource("Resource_8apww"), SubResource("Resource_febdt"), SubResource("Resource_8i8aq")])
 cooldown = 8.0
 lunge_distance = 8.0
-lunge_end = 0.3
+lunge_end = 0.32
 lunge_stops_at_target = false
 track_until = 0.02
 invulnerable_until = 0.34
+lunge_start = 0.06
 
 [sub_resource type="Resource" id="Resource_pqwoq"]
 script = ExtResource("2_qtlfx")
@@ -338,9 +344,9 @@ script = ExtResource("4_megrx")
 id = &"wren_ultimate"
 display_name = "No Fixed Address"
 description = "Everywhere at once."
-animation = &"whirl"
-duration = 1.6
-cancel_time = 1.36
+animation = &"no_fixed_address"
+duration = 1.7
+cancel_time = 1.42
 cues = Array[ExtResource("1_cn3sy")]([SubResource("Resource_1jtwx"), SubResource("Resource_i2iin"), SubResource("Resource_agy5l"), SubResource("Resource_bafx5")])
 energy_cost = 100.0
 invulnerable_until = 1.6
@@ -362,4 +368,5 @@ display_name = "Wren"
 emblem = 4
 max_health = 1100.0
 move_speed = 6.3
+visual = ExtResource("90_figure")
 figure = SubResource("Resource_jc4id")
