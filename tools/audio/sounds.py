@@ -36,6 +36,8 @@ SOURCES = {
     'spells': ART + '80-CC0-RPG-SFX_0.zip',
     'breaking': ART + 'sfx_breaking_and_falling.zip',
     'gongs': ART + '100-CC0-SFX_0.zip',
+    'creatures': ART + '80-CC0-creature-SFX_0.zip',
+    'dogs': ART + 'dog_0.7z',
     'magic': ART + '8_rpg_battle_magic_sfx_free_samples.zip',
     'buffs': ART + '8_rpg_heals_buffs_sfx_samples.zip',
     'moves': ART + 'player_movement_samples.zip',
@@ -121,6 +123,14 @@ EFFECTS = {
     'ultimate': [[layer('magic', '45_Charge', length=1.3), layer('gongs', 'gong_02', -8, 0.75)]],
     'rally': [[layer('buffs', '16_Atk_buff', length=1.5, speed=0.8)]],
     # Bodies moving
+    # What creatures let out
+    'bite': [[layer('creatures', 'eat_02'), layer('swishes', 'swish-10', -6, 1.2)], [layer('creatures', 'eat_01', length=0.3), layer('swishes', 'swish-12', -6, 1.2)]],
+    'snarl': [[layer('dogs', 'dog-snarl')], [layer('dogs', 'dog-growl', speed=1.1)]],
+    'lunge_roar': [[layer('creatures', 'roar_02', speed=1.05), layer('dogs', 'dog-snarl', -5, 0.8)]],
+    'howl': [[layer('creatures', 'howl.', speed=0.40), layer('creatures', 'howl.', -3, 0.34, 0.40), layer('creatures', 'howl.', -12, 0.6, 0.2)]],
+    'yelp': [[layer('creatures', 'hurt_03', speed=0.85)], [layer('creatures', 'hurt_03')]],
+    'whimper': [[layer('creatures', 'hurt_03', speed=0.8), layer('creatures', 'hurt_04', -4, 0.8, 0.35)]],
+
     'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),
     'jump': [[layer('moves', '30_Jump'), layer('rpg', 'cloth.', -8)]],
     'land': [[layer('moves', '45_Landing'), layer('steps', 'StoneL1.ogg', -4, 0.85, length=0.24)]],

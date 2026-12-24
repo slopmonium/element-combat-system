@@ -1,18 +1,14 @@
 class_name BurstSounds
 extends Node
-## Lets staged ultimates be heard. It follows the ability's own time, so that a freeze holds
-## back the sounds as well.
+## Lets staged ultimates be heard.
 
 const FOLDER := "res://data/sounds/bursts"
-const CHEST := Vector3.UP
 
 @export var battle: Battle
 @export var world: WorldSounds
 
-var _scores: Dictionary[StringName, BurstScore] = {}
-var _performer: Actor
-var _score: BurstScore # null while there is nothing to play
-var _heard := -1.0
+var _scores: Dictionary[StringName, AbilityScore] = {}
+var _performance: ScorePerformance # null while there is nothing to play
 
 
 func _init() -> void:
@@ -20,8 +16,8 @@ func _init() -> void:
 		_scores[score.ability] = score
 
 
-static func all() -> Array[BurstScore]:
-	var result: Array[BurstScore] = []
+static func all() -> Array[AbilityScore]:
+	var result: Array[AbilityScore] = []
 	result.assign(ResourceFolder.load_all(FOLDER))
 	return result
 
@@ -36,19 +32,12 @@ func _on_joined(combatant: Combatant) -> void:
 		return
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
 		if _scores.has(use.ability.id):
-			_performer = actor
-			_score = _scores[use.ability.id]
-			_heard = -1.0)
+			_performance = ScorePerformance.new(_scores[use.ability.id], actor))
 
 
 func _process(_delta: float) -> void:
-	if _score == null:
+	if _performance == null:
 		return
-	if not is_instance_valid(_performer) or not _performer.abilities.is_busy() or _performer.abilities.current.ability.id != _score.ability:
-		_score = null
-		return
-	var now := _performer.abilities.elapsed
-	for moment in _score.moments:
-		if moment.time > _heard and moment.time <= now:
-			world.play(moment.cue, _performer.global_position + CHEST)
-	_heard = now
+	_performance.play_on(world)
+	if _performance.is_over():
+		_performance = null

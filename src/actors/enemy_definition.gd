@@ -7,6 +7,8 @@ extends ActorDefinition
 @export_group("Behaviour")
 ## Distance it tries to keep while waiting for its turn.
 @export var preferred_distance := 4.0
+## How fast it walks meanwhile, as a share of its speed.
+@export var waiting_pace := 0.45
 @export var rest_minimum := 1.0
 @export var rest_maximum := 2.2
 ## Chance to rally instead of attacking, when its emblem does not rule.

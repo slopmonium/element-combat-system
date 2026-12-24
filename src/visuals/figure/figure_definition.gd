@@ -5,7 +5,7 @@ extends Resource
 enum Hair { NONE, SHORT, LONG, BUN, WILD, HOOD, HELM }
 enum Outfit { TUNIC, COAT, ROBE, PLATE }
 enum Collar { NONE, SCARF, FUR }
-enum Weapon { GREATSWORD, SHIELD, CLAWS, HAMMER, SPEAR, TOME, CLUB, STAFF, MAUL }
+enum Weapon { GREATSWORD, SHIELD, CLAWS, HAMMER, SPEAR, TOME, CLUB, STAFF, MAUL, FANGS }
 ## The columns of assets/textures/faces.png.
 enum Gaze { CALM, SHARP, GENTLE, BRIGHT, COOL }
 

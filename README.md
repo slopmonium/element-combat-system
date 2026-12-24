@@ -103,7 +103,7 @@ On a phone, add the page to the home screen to play it as an app. It then covers
 Content is data. Files placed in these folders are picked up without code changes.
 
 - **A character:** duplicate a file in `data/characters/`, then change its `id`, `emblem`, abilities and figure. It appears in the menu's Team page. Each emblem has one character, who stands in its place on the wheel. Their face there comes from `tools/portraits.gd`.
-- **An enemy type:** the same in `data/enemies/`. Any emblem can be given to it when it is spawned.
+- **An enemy type:** the same in `data/enemies/`. Any emblem can be given to it when it is spawned. If it has a voice, that is a file in `data/sounds/voices/`.
 - **An ability:** a list of timed cues (strike, shoot, leave a field, mend, empower, rally) plus its duration, movement and cost. For something new, extend `AbilityCue`.
 - **A reaction:** each file in `data/reactions/` is a list of effects. Reorder them, retune them, or extend `ReactionEffect`.
 - **Balance of the arena:** `data/tuning/compass.tres`.
@@ -118,7 +118,7 @@ What hangs loose is listed in `sway_plan.gd`, with its stiffness, weight and dra
 
 ### Characters from Blender
 
-The six characters of the team and the three enemies are modelled and animated in Blender. The files in `art/figures`, such as `verity.blend`, are the sources: body, skeleton, controls to pose them with, and one action for each move. Open one in Blender 4.0 or newer, and after changing something write it out for the game:
+The six characters of the team and the enemies are modelled and animated in Blender. The files in `art/figures`, such as `verity.blend`, are the sources: body, skeleton, controls to pose them with, and one action for each move. Open one in Blender 4.0 or newer, and after changing something write it out for the game:
 
 ```sh
 python3 tools/figures/figure.py export verity    # --help lists everything else it can do
@@ -194,6 +194,8 @@ The game also uses the work below, which keeps its own licence. The Credits, in 
 | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [Dog Snarl Grunt Grumble](https://opengameart.org/content/dog-snarl-grunt-grumble) | qubodup | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [Forrest Ground 01](https://polyhaven.com/a/forrest_ground_01) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
 | [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |
 | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Poly Haven | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | repainted |

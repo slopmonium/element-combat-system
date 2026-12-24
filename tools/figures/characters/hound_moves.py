@@ -35,8 +35,8 @@ READY = Keyed(ROUND, loop=True, keys={
 
 
 # Stalking: the head stays level and low, the shoulders roll.
-STEPS = 32
-WALKING = Pace(stride=0.62, last=STEPS, lands=WALK, stance=0.62, lift=(0.095, 0.075), push=34, kick=14, toes=3).keyed({
+STEPS = 30
+WALKING = Pace(stride=0.76, last=STEPS, lands=WALK, stance=0.60, lift=(0.095, 0.075), push=34, kick=14, toes=3).keyed({
     "body": shifting(STEPS, (0, -0.055, 0), 0.014, 0.008, 2, 0.05, 2),
     "lean": swaying(STEPS, (-3, 0, 0), (0.8, 0, 2.0), 1, 0.05, 2),
     "hips": swaying(STEPS, (2, 0, 0), (0, 6, 3.0), 1, 0.30, 2),

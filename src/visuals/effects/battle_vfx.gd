@@ -4,7 +4,8 @@ extends Node
 
 const GOLD := Color("ffd76a")
 const DANGER := Color("ff5a4a")
-const CHEST := Vector3.UP * 1.15
+## How far above and below the chest blows are seen to land.
+const SCATTER := 0.25
 ## Blows that reach further do so with a shockwave, not with the weapon.
 const LONGEST_TRACE := 4.0
 ## A weapon that turns less than this much, in degrees, was hardly swung.
@@ -66,7 +67,7 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 		sweeps = [Sweep.new(Vector3.UP, Vector3.FORWARD)]
 	var facing := Basis.looking_at(forward)
 	for sweep in sweeps:
-		_trace(origin + CHEST, facing, sweep, hit, color)
+		_trace(origin + attacker.heart - attacker.position, facing, sweep, hit, color)
 
 
 ## How the weapons travel right now. A staged ultimate may have better things to show.
@@ -101,7 +102,7 @@ func _on_dealt(report: HitReport) -> void:
 	var size := 1.2 if report.heavy else 0.7
 	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED]:
 		size = 0.45
-	var at := report.position + Vector3(randf_range(-0.2, 0.2), randf_range(0.8, 1.3), randf_range(-0.2, 0.2))
+	var at := report.position + report.victim.heart - report.victim.position + Vector3(randf_range(-0.2, 0.2), randf_range(-SCATTER, SCATTER) * report.victim.height / 1.7, randf_range(-0.2, 0.2))
 	effects.star(at, size, color.lightened(0.2), 0.22, randf() * PI)
 	effects.shards(at, size * 1.5, color)
 

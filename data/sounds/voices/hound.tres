@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_1.ogg" id="snarl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_2.ogg" id="snarl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lunge_roar_1.ogg" id="lunge_roar_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/howl_1.ogg" id="howl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/yelp_1.ogg" id="yelp_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/yelp_2.ogg" id="yelp_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/whimper_1.ogg" id="whimper_1"]
+
+[sub_resource type="Resource" id="snarl"]
+script = ExtResource("cue")
+resource_name = "snarl"
+variations = Array[AudioStream]([ExtResource("snarl_1"), ExtResource("snarl_2")])
+volume = -9.0
+pitch_spread = 0.08
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="roar"]
+script = ExtResource("cue")
+resource_name = "roar"
+variations = Array[AudioStream]([ExtResource("lunge_roar_1")])
+volume = -7.0
+pitch_spread = 0.08
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="howl"]
+script = ExtResource("cue")
+resource_name = "howl"
+variations = Array[AudioStream]([ExtResource("howl_1")])
+volume = -6.0
+pitch_spread = 0.08
+gap = 0.12
+voices = 3
+carry = 16.0
+
+[sub_resource type="Resource" id="yelp"]
+script = ExtResource("cue")
+resource_name = "yelp"
+variations = Array[AudioStream]([ExtResource("yelp_1"), ExtResource("yelp_2")])
+volume = -10.0
+pitch_spread = 0.08
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="whimper"]
+script = ExtResource("cue")
+resource_name = "whimper"
+variations = Array[AudioStream]([ExtResource("whimper_1")])
+volume = -9.0
+pitch_spread = 0.08
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="hound_bite_snarl"]
+script = ExtResource("timed")
+time = 0.08
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="hound_bite"]
+script = ExtResource("score")
+ability = &"hound_bite"
+moments = Array[ExtResource("timed")]([SubResource("hound_bite_snarl")])
+
+[sub_resource type="Resource" id="hound_pounce_snarl"]
+script = ExtResource("timed")
+time = 0.1
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="hound_pounce_roar"]
+script = ExtResource("timed")
+time = 0.72
+cue = SubResource("roar")
+
+[sub_resource type="Resource" id="hound_pounce"]
+script = ExtResource("score")
+ability = &"hound_pounce"
+moments = Array[ExtResource("timed")]([SubResource("hound_pounce_snarl"), SubResource("hound_pounce_roar")])
+
+[sub_resource type="Resource" id="rally_howl"]
+script = ExtResource("timed")
+time = 0.72
+cue = SubResource("howl")
+
+[sub_resource type="Resource" id="rally"]
+script = ExtResource("score")
+ability = &"rally"
+moments = Array[ExtResource("timed")]([SubResource("rally_howl")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"hound"
+calls = Array[ExtResource("score")]([SubResource("hound_bite"), SubResource("hound_pounce"), SubResource("rally")])
+hurt = SubResource("yelp")
+death = SubResource("whimper")

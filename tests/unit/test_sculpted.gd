@@ -4,6 +4,7 @@ extends TestCase
 const W := FigureDefinition.Weapon
 const HAND := &"hand_r"
 const FEET: Array[StringName] = [&"foot_l", &"foot_r"]
+const PAWS: Array[StringName] = [&"hand_l", &"hand_r"]
 const BOOK := &"item_l"
 const STEPS := 40
 const IN_BLOW := 0.06 ## seconds around a beat
@@ -81,6 +82,10 @@ func test_only_blows_are_too_fast_to_follow() -> void:
 func test_traces_follow_the_weapon() -> void:
 	for definition in _sculpted():
 		var visual := _visual_of(definition)
+		if not visual.strikers.is_empty():
+			_check_bites(visual, definition)
+			visual.free()
+			continue
 		var joints := _moves_of(definition).joints
 		var has_blade := SweepFinder.LENGTHS.has(definition.figure.weapon)
 		var reach: float = SweepFinder.LENGTHS.get(definition.figure.weapon, 0.0)
@@ -111,6 +116,19 @@ func test_traces_follow_the_weapon() -> void:
 				check(sweep.axis.cross(after * Vector3(0, reach, 0) - FigurePose.HEART).normalized().dot(way) > 0.5, "%s goes with its trace" % ability.id)
 				check(not has_blade or absf(way.dot(between.basis.x)) > 0.7, "%s leads with the edge (%.2f)" % [ability.id, absf(way.dot(between.basis.x))])
 		visual.free()
+
+
+## Beasts strike with their bodies, which has to be ahead of them when it lands.
+func _check_bites(visual: SculptedVisual, definition: ActorDefinition) -> void:
+	for ability in _abilities_of(definition):
+		if not ability.cues[0] is StrikeCue:
+			continue
+		visual.play_action(ability.animation, ability.duration, _cues_of(ability))
+		visual._elapsed = ability.cues[0].time
+		var sweeps := visual.sweeps()
+		check(not sweeps.is_empty(), "%s leaves a trace" % ability.id)
+		for sweep in sweeps:
+			check(sweep.middle.z < -0.3, "%s goes ahead (%s)" % [ability.id, sweep.middle])
 
 
 ## A shield is pushed, not swung, and she goes along with it.
@@ -301,7 +319,8 @@ func _play(visual: SculptedVisual, title: StringName) -> void:
 func test_feet_stay_planted_when_the_body_gives_way() -> void:
 	for definition in _sculpted():
 		var moves := _moves_of(definition)
-		var give := JointGive.new(moves.joints)
+		var on_all_fours := _is_on_all_fours(definition)
+		var give := JointGive.new(moves.joints, on_all_fours)
 		var inertia := Inertia.new()
 		inertia.observe(Transform3D.IDENTITY, 1.0 / 60.0)
 		inertia.take_blow(Vector3(0.3, 0, 1.2))
@@ -311,7 +330,7 @@ func test_feet_stay_planted_when_the_body_gives_way() -> void:
 		var struck := give.applied(pose, inertia)
 		check(moves.joints.place_of(struck, JointTree.HEAD).origin.distance_to(moves.joints.place_of(pose, JointTree.HEAD).origin) > 0.05, "the head is thrown back")
 		check(moves.joints.place_of(struck, JointTree.HEAD).origin.z > moves.joints.place_of(pose, JointTree.HEAD).origin.z, "with the blow")
-		for foot in FEET:
+		for foot in FEET + PAWS if on_all_fours else FEET:
 			var gap := moves.joints.place_of(struck, foot).origin.distance_to(moves.joints.place_of(pose, foot).origin)
 			check(gap < 0.02, "%s moves %.3f m" % [foot, gap])
 
@@ -429,6 +448,13 @@ func _moves_of(definition: ActorDefinition) -> SculptedMoves:
 	var moves := visual.moves()
 	visual.free()
 	return moves
+
+
+func _is_on_all_fours(definition: ActorDefinition) -> bool:
+	var visual: SculptedVisual = definition.visual.instantiate()
+	var result := visual.on_all_fours
+	visual.free()
+	return result
 
 
 func _visual_of(definition: ActorDefinition) -> SculptedVisual:

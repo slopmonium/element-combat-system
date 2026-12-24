@@ -26,7 +26,10 @@ func test_they_stand_on_the_ground_at_their_size() -> void:
 		var visual: SculptedVisual = definition.visual.instantiate()
 		var moves := visual.moves()
 		var pose := moves.find(&"ready").sample(0.0) as JointPose
-		for foot: StringName in [&"foot_l", &"foot_r"]:
+		var feet: Array[StringName] = [&"foot_l", &"foot_r"]
+		if visual.on_all_fours: # it stands on its toes, and its heels are high
+			feet = [&"toes_l", &"toes_r", &"hand_l", &"hand_r"]
+		for foot in feet:
 			check(moves.joints.place_of(pose, foot).origin.y < 0.12, "%s: %s is on the ground" % [definition.id, foot])
 		visual.free()
 
@@ -35,6 +38,9 @@ func test_they_stand_on_the_ground_at_their_size() -> void:
 func test_weapons_point_where_the_move_wants_at_a_blow() -> void:
 	for definition in _enemies():
 		var visual: SculptedVisual = definition.visual.instantiate()
+		if not visual.strikers.is_empty():
+			visual.free()
+			continue
 		var moves := visual.moves()
 		for attack in (definition as EnemyDefinition).attacks:
 			var title := attack.ability.animation

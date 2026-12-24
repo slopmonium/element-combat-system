@@ -40,7 +40,7 @@ func _on_dealt(report: HitReport) -> void:
 	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED]:
 		return
 	var color := EmblemCatalog.color_of(report.emblem)
-	var chest := report.position + Vector3.UP * 1.1
+	var chest := report.position + report.victim.heart - report.victim.position
 	var away := (report.position - report.attacker.position).normalized() if report.attacker else Vector3.UP
 	_throw(ParticleBurst.sparks(color, _count(22 if report.heavy else 10), 9.0 if report.heavy else 6.0, (away + Vector3.UP * 0.8).normalized()), chest)
 	_shine(chest, color, 3.5 if report.heavy else 1.6, 5.0 if report.heavy else 3.5, 0.3)

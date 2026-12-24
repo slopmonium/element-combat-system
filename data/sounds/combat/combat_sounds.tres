@@ -26,6 +26,7 @@
 [ext_resource type="Resource" path="res://data/sounds/combat/swing_blade.tres" id="24_558qh"]
 [ext_resource type="Resource" path="res://data/sounds/combat/swing_light.tres" id="25_tjfac"]
 [ext_resource type="Resource" path="res://data/sounds/combat/ultimate.tres" id="26_msjtc"]
+[ext_resource type="Resource" path="res://data/sounds/combat/bite.tres" id="27_bite"]
 
 [resource]
 script = ExtResource("21_65c6u")
@@ -38,7 +39,8 @@ swings = Dictionary[int, ExtResource("1_byk77")]({
 5: ExtResource("22_1js26"),
 6: ExtResource("25_tjfac"),
 7: ExtResource("22_1js26"),
-8: ExtResource("15_13slt")
+8: ExtResource("15_13slt"),
+9: ExtResource("27_bite")
 })
 heavy_swing = ExtResource("15_13slt")
 blows = Dictionary[int, ExtResource("1_byk77")]({
@@ -50,7 +52,8 @@ blows = Dictionary[int, ExtResource("1_byk77")]({
 5: ExtResource("5_rbuit"),
 6: ExtResource("3_q3tj8"),
 7: ExtResource("5_rbuit"),
-8: ExtResource("4_agu3e")
+8: ExtResource("4_agu3e"),
+9: ExtResource("2_pv4wx")
 })
 heavy_blow = ExtResource("4_agu3e")
 shot = ExtResource("22_1js26")
