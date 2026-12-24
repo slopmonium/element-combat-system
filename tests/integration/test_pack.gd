@@ -50,6 +50,22 @@ func test_a_heavy_blow_sets_all_of_them_on_its_victim() -> void:
 	check_equal(foe.marks.emblem, _rusk.combatant.emblem, "they mark for her")
 
 
+func test_every_bite_leaves_her_mark() -> void:
+	await _set_up()
+	check(WOLVES.bite.marks and WOLVES.pounce.marks, "whatever they do")
+	var foe := _stand("heavy", Vector3(0, 0, -4))
+	var reactions: Array[ReactionReport] = []
+	_fixture.battle.reactions.reacted.connect(func(report: ReactionReport) -> void: reactions.append(report))
+	_call()
+	await _fixture.pass_time(WOLVES.gathering + 2.0)
+	check(_bitten.has(foe), "bitten")
+	check_equal(foe.marks.emblem, _rusk.combatant.emblem, "marked by a bite alone")
+	foe.marks.clear()
+	foe.marks.apply(Emblem.Id.TORCH)
+	await _fixture.pass_time(2.5)
+	check(not reactions.is_empty() and reactions[0].trigger == _rusk.combatant.emblem, "a bite sets off a reaction")
+
+
 func test_they_stay_when_she_leaves_the_field() -> void:
 	await _set_up()
 	var foe := _stand("heavy", Vector3(0, 0, -4))
