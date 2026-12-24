@@ -146,6 +146,16 @@ static func _add_tabs(theme: Theme) -> void:
 	theme.set_color(&"icon_selected_color", &"TabContainer", Arcane.PRIMARY)
 	theme.set_color(&"icon_hovered_color", &"TabContainer", Arcane.MUTED_FOREGROUND)
 	theme.set_color(&"icon_unselected_color", &"TabContainer", Arcane.MUTED_FOREGROUND)
+	_add_page_tabs(theme)
+
+
+## The menu's own tabs, which have the whole width of the screen under them.
+static func _add_page_tabs(theme: Theme) -> void:
+	const NAME := &"PageTabs"
+	theme.set_type_variation(NAME, &"TabContainer")
+	theme.set_stylebox(&"tabbar_background", NAME, StyleBoxEmpty.new())
+	theme.set_stylebox(&"panel", NAME, surface(Color.TRANSPARENT, Color.TRANSPARENT, 0, 0, Vector2(0, 8)))
+	theme.set_constant(&"side_margin", NAME, 18)
 
 
 static func _add_scrolling(theme: Theme) -> void:

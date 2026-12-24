@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterDefinition" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/isolde.png" id="portrait"]
 [ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_guj0h"]
 [ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_r8s68"]
 [ext_resource type="Script" path="res://src/combat/projectile_definition.gd" id="3_pp272"]
@@ -252,6 +253,7 @@ steadfast = true
 
 [resource]
 script = ExtResource("9_0g14o")
+portrait = ExtResource("portrait")
 title = "the Archivist"
 summary = "Fights from range. Her pages stay with whoever is on the field."
 combo = Array[ExtResource("5_en6cc")]([SubResource("Resource_r4fxa"), SubResource("Resource_e1a5p"), SubResource("Resource_t1yru")])

@@ -132,6 +132,7 @@ trace = NodePath("WalkerTrace")
 atmosphere = NodePath("Atmosphere")
 pasture = NodePath("Pasture")
 arrival = Vector3(0, 10.3, 78)
+gathering = Vector3(0, 10.05, 74)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")

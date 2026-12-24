@@ -45,6 +45,7 @@ func _enter_tree() -> void:
 	team_sounds.team = team
 	team_sounds.chain_attack = chain_attack
 	menu_sounds.menu = hud.menu
+	menu_sounds.training = hud.training
 
 
 func _ready() -> void:

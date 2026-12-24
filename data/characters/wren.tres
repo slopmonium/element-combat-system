@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterDefinition" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/wren.png" id="portrait"]
 [ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="1_cn3sy"]
 [ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="2_qtlfx"]
 [ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="3_hj0c3"]
@@ -347,6 +348,7 @@ steadfast = true
 
 [resource]
 script = ExtResource("7_gu75x")
+portrait = ExtResource("portrait")
 title = "the Courier"
 summary = "Always passing through. Leaves a trail that marks foes."
 combo = Array[ExtResource("4_megrx")]([SubResource("Resource_mwmj7"), SubResource("Resource_gh1bo"), SubResource("Resource_gs7hr"), SubResource("Resource_xp1s6")])

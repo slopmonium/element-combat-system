@@ -18,7 +18,11 @@ func _row(place: PlaceDefinition, is_here: bool) -> PanelContainer:
 	card.theme_type_variation = &"ChoiceRowFocused" if is_here else &"ChoiceRow"
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 18)
-	card.add_child(row)
+	var margin := MarginContainer.new()
+	for side: String in ["top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 10)
+	margin.add_child(row)
+	card.add_child(margin)
 	var texts := VBoxContainer.new()
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.add_child(_label(place.title, &"Heading"))

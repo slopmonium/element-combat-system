@@ -104,6 +104,9 @@ Dependencies point downward only.
 - The web engine lacks some classes, such as `RenderingDevice`. Naming one in a script breaks the web build while every test passes.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
 - Never use `relative` of a touch drag: on the web it is wrong while several fingers are down. A control that follows a finger holds a `TouchGrip`.
+- The menu's team page is made of pieces that know nothing of each other: `TeamPlan` (rules, no nodes), `TeamWheel`, `ReactionCard`, `MemberPlate` and, in the world, `Lineup`. Only `TeamPage` arranges them, so another layout is another page.
+- Godot 4.8 binds no controller button to `ui_accept` and `ui_cancel`. `project.godot` adds A and B.
+- The training panel must never take the focus, or the stick would steer it instead of the fighter.
 - Widgets belong in a `SafeFrame`, which keeps clear of notches. Only what should reach the screen's edges or is placed by world position stays outside of it.
 - A widget that paints itself asks a `Repainter` in `_process`, with everything its painting depends on, instead of painting in every picture. Only what moves all the time calls `queue_redraw` there.
 - A sound effect is a `SoundCue` in `data/sounds`, played by a listener in `src/audio/effects` through `WorldSounds` (at a place) or `PlainSounds` (without one). Combat, figures and widgets never play sounds. Its loudness is set in the cue: `tools/audio/sounds.py` brings all recordings to one level.

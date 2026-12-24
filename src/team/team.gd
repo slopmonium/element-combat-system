@@ -22,6 +22,13 @@ func setup(battle: Battle) -> void:
 	_battle = battle
 
 
+func definitions() -> Array[CharacterDefinition]:
+	var result: Array[CharacterDefinition] = []
+	for member in members:
+		result.append(member.definition as CharacterDefinition)
+	return result
+
+
 func assemble(definitions: Array[CharacterDefinition], at: Vector3) -> void:
 	_disband()
 	for definition in definitions:

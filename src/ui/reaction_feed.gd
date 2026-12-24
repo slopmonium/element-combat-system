@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func _on_added(report: ReactionReport) -> void:
-	var row := ReactionRow.new(report, false)
+	var row := ReactionRow.new(report)
 	add_child(row)
 	move_child(row, 0)
 	if get_child_count() > SHOWN:

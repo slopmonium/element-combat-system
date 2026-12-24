@@ -9,4 +9,5 @@ title = "The Council Court"
 summary = "A ruin in the evening sky, where six beliefs fight over who rules. The place to try out teams, reactions and enemies."
 caption = "Waking the court"
 scene = "res://scenes/arena.tscn"
+training = true
 order = 0
