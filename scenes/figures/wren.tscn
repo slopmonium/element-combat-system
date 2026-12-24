@@ -5,6 +5,11 @@
 [ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="3_fabric"]
 [ext_resource type="Script" path="res://src/visuals/drape/drape_fabric.gd" id="4_drape"]
 
+[ext_resource type="Script" path="res://src/visuals/drape/wing_spread.gd" id="5_wings"]
+
+[sub_resource type="Resource" id="wings"]
+script = ExtResource("5_wings")
+
 [sub_resource type="Resource" id="cape"]
 script = ExtResource("4_drape")
 title = &"cape"
@@ -20,6 +25,7 @@ deepest = 0.5
 spread = 0.1
 sewn = 0.3
 closest = 0.7
+wings = SubResource("wings")
 
 [sub_resource type="Resource" id="scarf"]
 script = ExtResource("4_drape")

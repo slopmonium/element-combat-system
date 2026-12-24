@@ -28,6 +28,10 @@ const LONGEST_STEP := 1.0 / 30.0
 const WIND_CAUGHT := 1.6
 
 var weave: Weave
+## From 0 to 1, how far its wings are open, if it has any.
+var opened := 0.0
+## From 0 to 1, how far it can stream up over the body, as in a fall.
+var freed := 0.0
 
 var _fabric: DrapeFabric
 var _bones: PackedInt32Array = [] # column by column
@@ -35,6 +39,7 @@ var _ends_at: PackedVector3Array = [] # of each joint, seen from itself
 var _parent: int
 var _to_parent: Transform3D # from the skeleton to the parent joint, both as modelled
 var _shape: PackedVector3Array = [] # as modelled, seen from the parent joint
+var _wings: PackedVector3Array = [] # the same with its wings open, or empty
 var _outward: PackedVector3Array = [] # the same for each column's way out
 var _limbs: Array[LimbLayer] = []
 var _ends: Array[PackedInt32Array] = []
@@ -56,6 +61,9 @@ func _init(skeleton: Skeleton3D, fabric: DrapeFabric, bulk: float, under: Sculpt
 	var columns := _read_shape(skeleton)
 	var modelled := PackedVector3Array(Array(_shape).map(func(place: Vector3) -> Vector3: return _to_parent.affine_inverse() * place))
 	weave = Weave.new(fabric, modelled, columns, _is_closed(columns))
+	if fabric.wings:
+		for place in fabric.wings.opened(modelled, columns):
+			_wings.append(_to_parent * place)
 	_torso = skeleton.find_bone(JointTree.TORSO)
 	for title in fabric.lies_on:
 		if title == BACK:
@@ -85,7 +93,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var parent := skeleton.get_bone_global_pose(_parent)
 	var shape := PackedVector3Array(_shape)
 	for point in shape.size():
-		shape[point] = parent * shape[point]
+		shape[point] = parent * (shape[point].lerp(_wings[point], opened) if _wings else shape[point])
 	var up := (place.basis.inverse() * Vector3.UP).normalized()
 	if _asleep or place.origin.distance_to(_last_place.origin) > TELEPORT:
 		weave.settle(shape)
@@ -93,6 +101,8 @@ func _process_modification_with_delta(delta: float) -> void:
 		_asleep = false
 	_move_layers(skeleton, parent, up)
 	weave.sides = _sides_of(parent)
+	weave.opened = opened if _wings else 0.0
+	weave.freed = freed
 	var push := place.basis.inverse() * (Wind.at(place.origin) * WIND_CAUGHT + Vector3.DOWN * _fabric.gravity)
 	var shift := place.affine_inverse() * _last_place
 	_last_place = place

@@ -18,8 +18,20 @@ extends Resource
 @export_group("Push")
 @export var knockback := 2.0
 @export var lift := 0.0
+## Drags whoever it hits this share of the way to the attacker instead, as a whirlwind does.
+@export_range(0.0, 1.0) var gathers := 0.0
 
 const HEIGHT := 3.0
+## Metres a second that take whoever is pushed one metre further, before the ground stops them.
+const SPEED_FOR_A_METRE := 5.5
+
+
+## How whoever stands [param away] from the attacker is thrown, in metres a second.
+func push_on(away: Vector3) -> Vector3:
+	var flat := Vector3(away.x, 0.0, away.z)
+	if gathers > 0.0:
+		return -flat * gathers * SPEED_FOR_A_METRE + Vector3.UP * lift
+	return flat.normalized() * knockback + Vector3.UP * lift
 
 
 func contains(origin: Vector3, forward: Vector3, target: Vector3, target_radius: float) -> bool:

@@ -25,6 +25,7 @@ var _skeleton: Skeleton3D
 var _bearing: SculptedBearing
 var _give: JointGive
 var _sway: SculptedSway
+var _drapes: Array[SculptedDrape] = []
 var _look: FigureDefinition
 var _face: FaceShapes # null for a face that is drawn
 var _asked: StringName # an expression somebody asked for
@@ -70,6 +71,12 @@ func pull_face(expression: StringName) -> void:
 	_asked = expression
 
 
+func ride_wind(opened: float, freed: float) -> void:
+	for drape in _drapes:
+		drape.opened = opened
+		drape.freed = freed
+
+
 func joint(title: StringName) -> Transform3D:
 	if not _moves.joints.names.has(title):
 		return super(title)
@@ -97,6 +104,7 @@ func _drape_over(skeleton: Skeleton3D) -> void:
 	for fabric in drapes:
 		layers[fabric.title] = SculptedDrape.new(skeleton, fabric, _look.bulk, layers.get(fabric.over))
 		skeleton.add_child(layers[fabric.title])
+	_drapes.assign(layers.values())
 
 
 ## The titles of all whose joints move by themselves.
