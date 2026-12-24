@@ -17,9 +17,9 @@ spread = 0.12
 sewn = 0.85
 thickness = -0.004
 flared = 0.015
-widest = 1.5
+widest = 1.25
 gravity = 18.0
-steepest = -0.1
+steepest = 0.05
 
 [sub_resource type="Resource" id="mantle"]
 script = ExtResource("3_fabric")
