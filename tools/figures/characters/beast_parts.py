@@ -1,5 +1,7 @@
-"""Parts of the Hound, all measured from the floor between its feet. Its skin is one mesh of rings:
-those of the trunk lie one behind the other, and each leg grows out of an opening in its side."""
+"""Parts of beasts, all measured from the floor between their feet. The skin is one mesh of rings: those
+of the trunk lie one behind the other, and each leg grows out of an opening in its side."""
+from dataclasses import dataclass
+
 import numpy as np
 
 from characters.foe_parts import spike
@@ -9,67 +11,53 @@ from kit.shapes.net import Net
 from kit.shapes.patch import Pattern, wrap
 from kit.shapes.piece import Piece, pair
 
-LONGER = 0.15 ## metres that lie between the front and the hind legs beyond the length its numbers were written for
-
-
-def back(along):
-    """Where a place along the body lies once the body is longer: all behind the ribs moves back."""
-    return along + LONGER * float(np.clip((along + 0.10) / 0.11, 0.0, 1.0))
-
-
-def longer(place):
-    x, y, along = place
-    return x, y, back(along)
-
-
 ROUND = 8 ## points of a ring of the trunk, from the spine toward the right
-SIX = np.radians(np.arange(6) * 60.0 + 30.0)
 FIVE = [(np.cos(a), np.sin(a)) for a in np.linspace(0, 2 * np.pi, 6)[:-1]]
-
-## From the tail to inside of the head: place along, height of the middle, half-width, how far up and how far down.
-TRUNK = [(back(along), *ring) for along, *ring in [
-    (0.270, 0.475, 0.034, 0.030, 0.034), (0.232, 0.460, 0.074, 0.050, 0.062), (0.165, 0.450, 0.110, 0.082, 0.100), (0.080, 0.465, 0.094, 0.080, 0.086),
-    (0.010, 0.490, 0.084, 0.076, 0.074), (-0.030, 0.496, 0.092, 0.084, 0.088), (-0.068, 0.507, 0.114, 0.103, 0.115), (-0.140, 0.520, 0.144, 0.128, 0.155), (-0.220, 0.530, 0.150, 0.130, 0.165),
-    (-0.300, 0.545, 0.118, 0.104, 0.135), (-0.360, 0.560, 0.090, 0.084, 0.095), (-0.415, 0.565, 0.070, 0.068, 0.070),
-]]
-LEAN = [0, 0, 0, 0, 0, 0, 0, 0, 0.05, 0.12, 0.2, 0.2] ## how far a ring leans back with the neck, as a share of its height
-HIND, FORE = (1, 3), (7, 9) ## the rings between which legs begin, on the side of the third face
-## Rings of legs, downward: place, half-width, half-depth and what the ring above it is made of.
-FORE_LEG = [
-    ((0.152, 0.410, -0.225), 0.058, 0.088, "hide"), ((0.150, 0.325, -0.175), 0.046, 0.060, "hide"), ((0.140, 0.225, -0.190), 0.035, 0.043, "hide"),
-    ((0.138, 0.130, -0.204), 0.036, 0.042, "dark"), ((0.139, 0.088, -0.222), 0.046, 0.056, "dark"), ((0.142, 0.048, -0.262), 0.070, 0.088, "dark"), ((0.142, 0.002, -0.270), 0.073, 0.094, "dark"),
-]
-HIND_LEG = [(longer(place), *ring) for place, *ring in [
-    ((0.124, 0.365, 0.122), 0.058, 0.090, "hide"), ((0.130, 0.290, 0.088), 0.046, 0.066, "hide"), ((0.118, 0.225, 0.155), 0.030, 0.038, "hide"),
-    ((0.112, 0.168, 0.230), 0.026, 0.032, "dark"), ((0.112, 0.090, 0.208), 0.030, 0.034, "dark"), ((0.114, 0.042, 0.168), 0.052, 0.068, "dark"), ((0.114, 0.002, 0.160), 0.055, 0.073, "dark"),
-]]
-FORE_JOINTS = [{"arm": 0.75, "shoulder": 0.25}, {"arm": 0.5, "fore": 0.5}, {"fore": 1}, {"fore": 0.55, "hand": 0.45}, {"hand": 1}, {"hand": 0.45, "fingers": 0.55}, {"hand": 0.45, "fingers": 0.55}]
-HIND_JOINTS = [{"leg": 1}, {"leg": 0.5, "shin": 0.5}, {"shin": 1}, {"shin": 0.5, "foot": 0.5}, {"foot": 1}, {"foot": 0.45, "toes": 0.55}, {"foot": 0.45, "toes": 0.55}]
-
 
 # The skin
 
-def skin():
-    net, joints = Net(), []
-    loops = []
-    for (along, height, wide, up, down), lean in zip(TRUNK, LEAN):
+@dataclass(frozen=True)
+class Leg:
+    """The right one of two legs. It grows out of an opening in the side of the trunk."""
+    ## The first and the last ring of the trunk that the opening lies between.
+    opening: tuple
+    ## From the opening down to the sole: place, half-width, half-depth and what the ring above it is made of.
+    rings: list
+    ## Which joints move each ring, and how much, without the side in their names.
+    moved_by: list
+    ## The faces of a ring of the trunk that are open, on its right.
+    faces: tuple = (2,)
+
+
+@dataclass(frozen=True)
+class Trunk:
+    ## From the tail to inside of the head: place along, height of the middle, half-width, how far up and how far down.
+    rings: list
+    ## How far each ring leans back with the neck, as a share of its height.
+    lean: list
+    ## The joints ahead of the hips, from the neck back: name, where it begins and over what length it fades in.
+    bends: list
+
+
+def skin(trunk, legs):
+    net, joints, loops = Net(), [], []
+    for (along, height, wide, up, down), lean in zip(trunk.rings, trunk.lean):
         angle = np.radians(np.arange(ROUND) * 360.0 / ROUND)
         rise = np.cos(angle) * np.where(np.cos(angle) > 0, up, down)
         loops.append(net.add(np.stack([np.sin(angle) * wide, height + rise, along + rise * lean], axis=-1)))
-        joints += [_along_spine(along)] * ROUND
-    openings = {(ring, face) for start, end in (HIND, FORE) for ring in range(start, end) for face in (2, 5)}
+        joints += [_along_spine(trunk.bends, along)] * ROUND
+    openings = {(ring, face) for leg in legs for ring in range(*leg.opening) for right in leg.faces for face in (right, ROUND - 1 - right)}
     for ring, (one, two) in enumerate(zip(loops, loops[1:])):
         for i in range(ROUND):
             if (ring, i) not in openings:
                 j = (i + 1) % ROUND
                 net.face((one[i], one[j], two[j], two[i]), "hide")
     net.face(loops[0][::-1], "hide")
-    for (start, end), rings, moved_by in ((HIND, HIND_LEG, HIND_JOINTS), (FORE, FORE_LEG, FORE_JOINTS)):
-        for face, side, sign in ((2, "r", 1), (5, "l", -1)):
-            above, middle, below = loops[start], loops[start + 1], loops[end]
-            edge = [above[face], above[face + 1], middle[face + 1], below[face + 1], below[face], middle[face]]
-            joints += _leg(net, edge, rings, moved_by, side, sign)
-            _give_way(joints, edge, moved_by[0], side)
+    for leg in legs:
+        for side, sign in (("r", 1), ("l", -1)):
+            edge = _edge(loops[leg.opening[0]:leg.opening[1] + 1], leg.faces if side == "r" else [ROUND - 1 - face for face in leg.faces[::-1]])
+            joints += _leg(net, edge, leg, side, sign)
+            _give_way(joints, edge, leg.moved_by[0], side)
     names = sorted({name for each in joints for name in each})
     shares = np.array([[each.get(name, 0.0) for name in names] for each in joints])
     form, kept = net.form(lambda tag: tag)
@@ -77,14 +65,21 @@ def skin():
     return Piece(form, "floor", lambda _points: weights, whole=True)
 
 
-def _leg(net, edge, rings, moved_by, side, sign):
-    middles = np.array([place for place, *_rest in rings]) * (sign, 1, 1)
+def _edge(loops, faces):
+    """The points around an opening, in order."""
+    across = [*faces, faces[-1] + 1]
+    return [loops[0][i] for i in across] + [loop[across[-1]] for loop in loops[1:-1]] + [loops[-1][i] for i in across[::-1]] + [loop[across[0]] for loop in loops[-2:0:-1]]
+
+
+def _leg(net, edge, leg, side, sign):
+    middles = np.array([place for place, *_rest in leg.rings]) * (sign, 1, 1)
     ways = unit(np.gradient(middles, axis=0) * (0, 1, 1))
     ways[-2:] = (0, -1, 0) # the sole lies flat
+    turns = np.radians((np.arange(len(edge)) + 0.5) * 360.0 / len(edge))
     last, joints = edge, []
-    for (_place, wide, deep, stuff), middle, way, moved in zip(rings, middles, ways, moved_by):
+    for (_place, wide, deep, stuff), middle, way, moved in zip(leg.rings, middles, ways, leg.moved_by):
         ahead = np.cross((1, 0, 0), way)
-        ring = middle + np.cos(SIX)[:, None] * (wide, 0, 0) + np.sin(SIX)[:, None] * ahead * deep
+        ring = middle + np.cos(turns)[:, None] * (wide, 0, 0) + np.sin(turns)[:, None] * ahead * deep
         last_loop, ring = last, _begun_like(net, last, ring)
         last = net.add(ring)
         net.bridge(last_loop, last, lambda _step, stuff=stuff: stuff)
@@ -94,11 +89,21 @@ def _leg(net, edge, rings, moved_by, side, sign):
 
 
 def _begun_like(net, loop, ring):
-    """The same ring, in the direction and from the point that lie best to a loop."""
+    """The same ring, in the direction of a loop and from the point that lies best to it."""
+    here = np.array([net.points[i] for i in loop])
+    onward = ring.mean(0) - here.mean(0)
+    if (_facing(ring) @ onward > 0) != (_facing(here) @ onward > 0): # or the leg would be inside out
+        ring = ring[::-1]
+
     def twist(points):
-        here = np.array([net.points[i] for i in loop])
         return np.linalg.norm((points - points.mean(0)) - (here - here.mean(0)), axis=1).sum()
-    return min((np.roll(way, -by, 0) for way in (ring, ring[::-1]) for by in range(len(ring))), key=twist)
+    return min((np.roll(ring, -by, 0) for by in range(len(ring))), key=twist)
+
+
+def _facing(ring):
+    """The direction from which a ring runs counterclockwise."""
+    spokes = ring - ring.mean(0)
+    return np.cross(spokes, np.roll(spokes, -1, 0)).sum(0)
 
 
 def _give_way(joints, edge, moved, side):
@@ -107,10 +112,10 @@ def _give_way(joints, edge, moved, side):
         joints[point] = {name: share * 0.55 for name, share in joints[point].items()} | {f"{joint}_{side}": share * 0.45 for joint, share in moved.items()}
 
 
-def _along_spine(along):
+def _along_spine(bends, along):
     """Which joints of the trunk move a ring."""
     shares, left = {}, 1.0
-    for joint, begins, reach in (("neck", -0.310, 0.03), ("torso", back(-0.085), 0.05), ("waist", back(0.030), 0.05)):
+    for joint, begins, reach in bends:
         share = float(smooth(begins + reach, begins - reach, along)) * left
         if share:
             shares[joint] = share
@@ -118,14 +123,13 @@ def _along_spine(along):
     return shares | ({"hips": left} if left > 0 else {})
 
 
-def claws():
-    """Three on each paw, larger in front."""
+def claws(leg, joint, long, wide=0.019):
+    """Three on each of two paws, which end in [joint]."""
+    (x, _y, z), across, deep, _stuff = leg.rings[-1]
     result = []
-    for joint, rings, long in (("fingers_r", FORE_LEG, 0.090), ("toes_r", HIND_LEG, 0.060)):
-        (x, _y, z), wide, deep, _stuff = rings[-1]
-        for turn in (-0.75, 0.0, 0.75):
-            at = (x + turn * wide, 0.024, z - deep * (0.93 - 0.18 * abs(turn)))
-            result.append(Piece(spike(at, (turn * 0.35, -0.34, -1), long, 0.019, "metal"), "floor", rigid(joint), "cut"))
+    for turn in (-0.75, 0.0, 0.75):
+        at = (x + turn * across, 0.024, z - deep * (0.93 - 0.18 * abs(turn)))
+        result.append(Piece(spike(at, (turn * 0.35, -0.34, -1), long, wide, "metal"), "floor", rigid(joint), "cut"))
     return pair(*result)
 
 
@@ -217,13 +221,12 @@ def tuft(at, out, back, long, wide, tip="hair"):
     return Form().add([*low, *high, end], faces, ["hair"] * 3 + [tip] * 3).outward()
 
 
-def mane(rows):
-    """Locks that stand out of the trunk. Each row is (place along before back(), degrees from the spine to the right,
+def mane(trunk, rows):
+    """Locks that stand out of the trunk. Each row is (place along, degrees from the spine to the right,
     length, width, what the tips are made of). What does not lie on the spine grows on both sides."""
     form = Form()
     for along, degrees, long, wide, tip in rows:
-        along = back(along)
-        height, across, up, down = (np.interp(-along, [-ring[0] for ring in TRUNK], [ring[i] for ring in TRUNK]) for i in range(1, 5))
+        height, across, up, down = (np.interp(-along, [-ring[0] for ring in trunk.rings], [ring[i] for ring in trunk.rings]) for i in range(1, 5))
         for turn in {np.radians(degrees), -np.radians(degrees)} if degrees % 180 else {np.radians(degrees)}:
             rise = np.cos(turn)
             high = up if rise > 0 else down

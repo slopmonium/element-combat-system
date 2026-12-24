@@ -2,7 +2,8 @@
 its mane and its eyes have the emblem's colour, so that everyone sees whose side it was set loose for."""
 import numpy as np
 
-from characters import hound_parts as part
+from characters import beast_parts as part
+from characters.hound_shape import FORE_LEG, HIND_LEG, TRUNK, back, longer
 from kit.body.beast import HOUND, Beast
 from kit.body.skin import along, rigid
 from kit.character import Character
@@ -22,22 +23,22 @@ def _worn(place):
 
 
 EAR = [(0.062, 0.782, -0.400), (0.098, 0.845, -0.330), (0.135, 0.880, -0.225)]
-TAIL = [part.longer(place) for place in [(0, 0.478, 0.245), (0, 0.470, 0.330), (0, 0.415, 0.420), (0, 0.355, 0.490), (0, 0.335, 0.570), (0, 0.350, 0.630)]]
-JOINTS = {name: (parent, part.longer(at), part.longer(to)) for name, (parent, at, to) in HOUND.items()}
+TAIL = [longer(place) for place in [(0, 0.478, 0.245), (0, 0.470, 0.330), (0, 0.415, 0.420), (0, 0.355, 0.490), (0, 0.335, 0.570), (0, 0.350, 0.630)]]
+JOINTS = {name: (parent, longer(at), longer(to)) for name, (parent, at, to) in HOUND.items()}
 BODY = Beast(joints=JOINTS | {
     "neck": ("torso", HOUND["neck"][1], WORN), "head": ("neck", WORN, _worn((0, 0.640, -0.690))),
     "jaw": ("head", _worn((0, 0.645, -0.455)), _worn((0, 0.580, -0.680))),
     "ear_r": ("head", _worn(EAR[0]), _worn(EAR[2])),
-    "tail_root": ("hips", TAIL[0], TAIL[2]), "tail_middle": ("tail_root", TAIL[2], TAIL[4]), "tail_tip": ("tail_middle", TAIL[4], part.longer((0, 0.375, 0.700))),
+    "tail_root": ("hips", TAIL[0], TAIL[2]), "tail_middle": ("tail_root", TAIL[2], TAIL[4]), "tail_tip": ("tail_middle", TAIL[4], longer((0, 0.375, 0.700))),
 })
 
-## From the brow to the nose, see hound_parts.
+## From the brow to the nose, see beast_parts.
 FACE = [(0.385, 0.800, 0.074, 0.100), (0.425, 0.806, 0.106, 0.150), (0.492, 0.780, 0.110, 0.150), (0.538, 0.712, 0.058, 0.080), (0.670, 0.690, 0.044, 0.064), (0.706, 0.668, 0.028, 0.044)]
 SOCKET = [(0.35, 2.97), (0.50, 2.03), (0.715, 2.03), (0.715, 2.50)]
 EYE = [(0.40, 2.88), (0.52, 2.26), (0.68, 2.16), (0.68, 2.44)]
 BROW = [(0.020, 0.724, -0.548), (0.054, 0.748, -0.517), (0.087, 0.754, -0.490), (0.110, 0.740, -0.450)] ## heavy, and lowest between the eyes
 JAW = [(0.385, 0.668, 0.066, 0.076), (0.445, 0.655, 0.076, 0.058), (0.530, 0.622, 0.058, 0.048), (0.610, 0.598, 0.044, 0.040), (0.680, 0.588, 0.028, 0.030)]
-## See hound_parts.mane. It is longest over the shoulders.
+## See beast_parts.mane, before back(). It is longest over the shoulders.
 MANE = [
     (-0.390, 26, 0.130, 0.050, "accent"), (-0.385, 74, 0.125, 0.052, "accent"), (-0.375, 122, 0.120, 0.052, "accent"),
     (-0.335, 0, 0.175, 0.058, "accent"), (-0.330, 50, 0.165, 0.060, "accent"), (-0.320, 98, 0.150, 0.060, "accent"),
@@ -71,7 +72,7 @@ def _worn_head():
 
 
 def _tail():
-    follow = along("hips", ("tail_root", part.back(0.255), 0.02), ("tail_middle", TAIL[2][2], 0.035), ("tail_tip", TAIL[4][2], 0.03), axis=2)
+    follow = along("hips", ("tail_root", back(0.255), 0.02), ("tail_middle", TAIL[2][2], 0.035), ("tail_tip", TAIL[4][2], 0.03), axis=2)
     end = part.tuft(TAIL[5], (0, 0.3, 1), (0, 0.5, 1), 0.110, 0.042, "accent")
     for at, out, long in ((TAIL[4], (0, 1, 0.1), 0.10), (TAIL[4], (0.8, -0.3, 0.2), 0.10), (TAIL[4], (-0.8, -0.3, 0.2), 0.10), (TAIL[3], (0, 1, 0), 0.09), (TAIL[3], (0, -1, 0), 0.09)):
         end.merge(part.tuft(at, out, (0, -0.15, 1), long * 1.3, 0.038, "hair"))
@@ -79,8 +80,8 @@ def _tail():
 
 
 def pieces():
-    spine = along("hips", ("waist", part.back(0.03), -0.05), ("torso", part.back(-0.085), -0.05), ("neck", -0.315, -0.03), axis=2)
-    return [part.skin(), *part.claws(), *_worn_head(), Piece(part.mane(MANE), "floor", spine, "cut"), *_tail()]
+    spine = along("hips", ("waist", back(0.03), -0.05), ("torso", back(-0.085), -0.05), ("neck", -0.315, -0.03), axis=2)
+    return [part.skin(TRUNK, [HIND_LEG, FORE_LEG]), *part.claws(FORE_LEG, "fingers_r", 0.090), *part.claws(HIND_LEG, "toes_r", 0.060), *_worn_head(), Piece(part.mane(TRUNK, [(back(along), *lock) for along, *lock in MANE]), "floor", spine, "cut"), *_tail()]
 
 
 CHARACTER = Character(
