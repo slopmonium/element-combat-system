@@ -77,24 +77,6 @@ static func diamond(canvas: CanvasItem, centre: Vector2, reach: float, color: Co
 	canvas.draw_polyline(points, color, 1.2, true)
 
 
-## A hairline that fades out at both ends, with three diamonds in the middle.
-static func ornament(canvas: CanvasItem, centre: Vector2, half_width: float, color := Arcane.PRIMARY, strength := 1.0) -> void:
-	for side: float in [-1.0, 1.0]:
-		var inner := centre + Vector2(side * 26.0, 0)
-		var outer := centre + Vector2(side * half_width, 0)
-		canvas.draw_polyline_colors([outer, inner], [Color(color, 0.0), Color(color, 0.55 * strength)], 1.0, true)
-		diamond(canvas, centre + Vector2(side * 15.0, 0), 4.0, Color(color, strength), false)
-	diamond(canvas, centre, 6.5, Color(color, strength))
-
-
-## Filigree brackets in the corners of a featured panel.
-static func corner_frame(canvas: CanvasItem, rect: Rect2, color := Arcane.PRIMARY, arm := 14.0) -> void:
-	for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
-		var at := rect.position + rect.size * corner
-		var inward := Vector2.ONE - corner * 2.0
-		canvas.draw_polyline([at + Vector2(0, arm * inward.y), at, at + Vector2(arm * inward.x, 0)], Color(color, 0.7), 1.5, true)
-
-
 static func _box(fill: Color, border: Color, radius: int, width: int) -> StyleBoxFlat:
 	var key_hash := hash([fill, border, radius, width])
 	if not _boxes.has(key_hash):
