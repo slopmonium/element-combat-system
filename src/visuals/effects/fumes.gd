@@ -1,6 +1,6 @@
 class_name Fumes
 extends MeshInstance3D
-## Fire, wind or fog that streams along a hose without ends: out of a mouth, or up from the ground.
+## Fire, wind or fog that streams: up from the ground in a hose without ends, or flat, as a fan.
 
 const FUMES := preload("res://assets/shaders/effects/fumes.gdshader")
 const SIDES := 20
@@ -8,6 +8,7 @@ const RINGS := 6
 
 static var _shapes: Dictionary[Vector2, ArrayMesh] = {}
 static var _fans: Dictionary[float, ArrayMesh] = {}
+static var _sheets: Dictionary[Vector2, ArrayMesh] = {}
 
 var _paint := ShaderMaterial.new()
 
@@ -28,6 +29,23 @@ static func over_ground(degrees: float, color: Color) -> Fumes:
 		_fans[degrees] = _fan(degrees)
 	fumes.mesh = _fans[degrees]
 	return fumes
+
+
+## A flat sheet from a narrow opening to the same edge as that of the fan. How the opening lies to the
+## fan's middle is up to the transform, see [method spanning].
+static func sheet(degrees: float, opening: float, color: Color, shift := 0.0, ragged := 0.0) -> Fumes:
+	var fumes := Fumes.new(Vector2.ONE, color, shift, ragged)
+	var measures := Vector2(degrees, opening)
+	if not _sheets.has(measures):
+		_sheets[measures] = _sheet(degrees, opening)
+	fumes.mesh = _sheets[measures]
+	return fumes
+
+
+## Where a sheet has to be to begin at [param from] and end [param reach] metres around [param middle].
+static func spanning(from: Vector3, middle: Vector3, forward: Vector3, reach: float) -> Transform3D:
+	var level := Basis.looking_at(forward).scaled(Vector3.ONE * reach)
+	return Transform3D(Basis(level.x, middle - from, level.z), from)
 
 
 func _dress(color: Color, shift: float, ragged: float) -> void:
@@ -76,4 +94,19 @@ static func _fan(degrees: float) -> ArrayMesh:
 				var along := float(ring + corner.y) / RINGS
 				tool.set_uv(Vector2(across, along))
 				tool.add_vertex(Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(degrees) * (0.5 - across)) * along)
+	return tool.commit()
+
+
+## Y says how far a point is on its way from the opening to the edge.
+static func _sheet(degrees: float, opening: float) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ring in RINGS:
+		for side in SIDES:
+			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+				var across := float(side + corner.x) / SIDES
+				var along := float(ring + corner.y) / RINGS
+				var edge := Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(degrees) * (0.5 - across)) + Vector3.UP
+				tool.set_uv(Vector2(across, along))
+				tool.add_vertex((Vector3.RIGHT * opening * (across - 0.5)).lerp(edge, along))
 	return tool.commit()

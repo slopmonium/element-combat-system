@@ -157,19 +157,20 @@ func test_a_breath_is_seen_wherever_it_strikes() -> void:
 	var look := BreathLook.new(onslaught)
 	_fixture.add_child(look)
 	var hit := onslaught.definition.hit
-	var points := (look._ground.mesh as ArrayMesh).get_faces()
-	var farthest := 0.0
-	var widest := 0.0
-	for point in points:
-		var at := look._ground.global_transform * point - onslaught.global_position
-		at.y = 0.0
-		farthest = maxf(farthest, at.length())
-		if at.length() > 0.5:
-			widest = maxf(widest, rad_to_deg(at.angle_to(onslaught.forward())))
-	check_near(farthest, hit.reach, "as far as it strikes", 0.02)
-	check_near(widest, hit.arc / 2.0, "as wide as it strikes", 0.2)
-	var end := look._stream.global_transform
-	check_near(end.basis.x.length(), hit.reach * tan(deg_to_rad(hit.arc / 2.0)), "the stream is as wide where it ends", 0.02)
+	for part: Fumes in [look._ground, look._stream]:
+		var farthest := 0.0
+		var widest := 0.0
+		var highest := 0.0
+		for point in (part.mesh as ArrayMesh).get_faces():
+			var at := part.global_transform * point - onslaught.global_position
+			highest = maxf(highest, at.y)
+			at.y = 0.0
+			farthest = maxf(farthest, at.length())
+			if at.length() > hit.reach - 0.02:
+				widest = maxf(widest, rad_to_deg(at.angle_to(onslaught.forward())))
+		check_near(farthest, hit.reach, "as far as it strikes", 0.02)
+		check_near(widest, hit.arc / 2.0, "as wide as it strikes", 0.2)
+		check(highest < look._visual.mouth().y - onslaught.global_position.y + 0.02, "it is flat and never rises above the mouth")
 
 
 func test_marks_on_the_ground_go_when_the_blow_comes() -> void:
