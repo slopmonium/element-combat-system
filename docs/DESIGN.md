@@ -104,7 +104,7 @@ The owner chose these two, and wanted the breath to do something different for e
 
 ### Enemies of one emblem
 
-Six more enemies are planned, one for each emblem, which never hold another. Emblems that are opposite have enemies that are opposites. The owner approved all six, and they are made one after the other in this order. The numbers are where to start from.
+There are six more enemies, one for each emblem, which never hold another. Emblems that are opposite have enemies that are opposites. The owner approved all six, and they were made in this order. The numbers are those of the plan, and the data has what became of them.
 
 | Threat | Enemy | Emblem | Size | Health | What it is about |
 |---|---|---|---|---|---|
