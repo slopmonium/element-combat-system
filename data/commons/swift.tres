@@ -6,6 +6,8 @@
 [ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
 [ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
 [ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/enemies/harrier.tres" id="harrier"]
+[ext_resource type="Resource" path="res://data/commons/beasts/circling.tres" id="circling"]
 
 [sub_resource type="Resource" id="member_0_0"]
 script = ExtResource("member")
@@ -57,6 +59,37 @@ leash = 14.0
 roam = 0.0
 travels = true
 
+[sub_resource type="Resource" id="member_1_0"]
+script = ExtResource("member")
+definition = ExtResource("harrier")
+offset = Vector2(0, -7)
+habit = ExtResource("circling")
+
+[sub_resource type="Resource" id="member_1_1"]
+script = ExtResource("member")
+definition = ExtResource("harrier")
+offset = Vector2(6.1, 3.5)
+habit = ExtResource("circling")
+
+[sub_resource type="Resource" id="member_1_2"]
+script = ExtResource("member")
+definition = ExtResource("harrier")
+offset = Vector2(-6.1, 3.5)
+habit = ExtResource("circling")
+
+[sub_resource type="Resource" id="camp_1"]
+script = ExtResource("camp")
+at = Vector2(-42, 132)
+wide = 10.0
+look = 10
+is_apart = true
+members = Array[ExtResource("member")]([SubResource("member_1_0"), SubResource("member_1_1"), SubResource("member_1_2")])
+leaves_grass = true
+stands_together = true
+notice = 14.0
+leash = 36.0
+roam = 0.0
+
 [resource]
 script = ExtResource("land")
 emblem = 4
@@ -67,6 +100,6 @@ leaf_bright = Color(0.72, 0.88, 0.62, 1)
 flowers = 0.24
 tall_grass = 0.12
 sign_at = Vector3(0, 34, 142)
-camps = Array[ExtResource("camp")]([SubResource("camp_0")])
+camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1")])
 clearings = Array[Vector3]([Vector3(0, 142, 18), Vector3(0, 194, 9), Vector3(30, 112, 5.5), Vector3(35.5, 117.5, 5.5), Vector3(41, 123, 5.5), Vector3(35, 129, 5.5), Vector3(29, 135, 5.5), Vector3(35.5, 140.5, 5.5), Vector3(42, 146, 5.5), Vector3(36, 152, 5.5), Vector3(30, 158, 5.5), Vector3(36, 164, 5.5), Vector3(42, 170, 5.5), Vector3(38, 177, 5.5), Vector3(34, 184, 5.5), Vector3(0, 118, 13), Vector3(58.1, 100.4, 13)])
 bare = Array[Vector3]([Vector3(30, 112, 1.8), Vector3(41, 123, 1.8), Vector3(29, 135, 1.8), Vector3(42, 146, 1.8), Vector3(30, 158, 1.8), Vector3(42, 170, 1.8), Vector3(34, 184, 1.8), Vector3(0, 142, 1.6), Vector3(0, 154.5, 1.2), Vector3(58.1, 100.4, 2.6), Vector3(54.6, 102.4, 1.9)])

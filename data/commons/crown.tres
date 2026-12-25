@@ -8,6 +8,9 @@
 [ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://data/commons/camps/drill.tres" id="drill"]
 [ext_resource type="Resource" path="res://data/commons/camps/command.tres" id="command"]
+[ext_resource type="Resource" path="res://data/enemies/heirs.tres" id="heirs"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/spear.tres" id="heir_spear"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/shield.tres" id="heir_shield"]
 
 [sub_resource type="Resource" id="member_0_0"]
 script = ExtResource("member")
@@ -89,6 +92,33 @@ notice = 15.0
 leash = 34.0
 roam = 0.0
 
+[sub_resource type="Resource" id="member_2_0"]
+script = ExtResource("member")
+definition = ExtResource("heirs")
+offset = Vector2(0, 1.6)
+
+[sub_resource type="Resource" id="member_2_1"]
+script = ExtResource("member")
+definition = ExtResource("heir_spear")
+offset = Vector2(-2.4, -1.2)
+
+[sub_resource type="Resource" id="member_2_2"]
+script = ExtResource("member")
+definition = ExtResource("heir_shield")
+offset = Vector2(2.4, -1.2)
+
+[sub_resource type="Resource" id="camp_2"]
+script = ExtResource("camp")
+at = Vector2(-5, 121.5)
+wide = 6.0
+look = 10
+is_apart = true
+members = Array[ExtResource("member")]([SubResource("member_2_0"), SubResource("member_2_1"), SubResource("member_2_2")])
+stands_together = true
+notice = 8.5
+leash = 34.0
+roam = 0.8
+
 [resource]
 script = ExtResource("land")
 emblem = 0
@@ -99,5 +129,5 @@ leaf_bright = Color(1.0, 0.84, 0.46, 1)
 flowers = 0.1
 tall_grass = 0.0
 sign_at = Vector3(-5, 34, 146)
-camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1")])
+camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1"), SubResource("camp_2")])
 clearings = Array[Vector3]([Vector3(0, 95, 10), Vector3(-5, 146, 15), Vector3(-5, 130, 13), Vector3(-32, 88, 9), Vector3(-32, 102, 9), Vector3(-32, 116, 9), Vector3(-32, 126, 8)])

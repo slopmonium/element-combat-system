@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/commons/camps/read.tres" id="read"]
 [ext_resource type="Resource" path="res://data/commons/camps/write.tres" id="write"]
 [ext_resource type="Resource" path="res://data/commons/camps/leavings.tres" id="leavings"]
+[ext_resource type="Resource" path="res://data/enemies/rumour.tres" id="rumour"]
 
 [sub_resource type="Resource" id="member_0_0"]
 script = ExtResource("member")
@@ -97,6 +98,23 @@ notice = 12.0
 leash = 36.0
 roam = 0.0
 
+[sub_resource type="Resource" id="member_2_0"]
+script = ExtResource("member")
+definition = ExtResource("rumour")
+offset = Vector2(0, 0)
+
+[sub_resource type="Resource" id="camp_2"]
+script = ExtResource("camp")
+at = Vector2(31, 109)
+wide = 5.0
+look = 10
+is_apart = true
+members = Array[ExtResource("member")]([SubResource("member_2_0")])
+leaves_grass = true
+notice = 11.0
+leash = 32.0
+roam = 5.0
+
 [resource]
 script = ExtResource("land")
 emblem = 5
@@ -107,6 +125,6 @@ leaf_bright = Color(0.76, 0.62, 0.92, 1)
 flowers = 0.18
 tall_grass = 0.0
 sign_at = Vector3(0, 17, 140)
-camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1")])
+camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1"), SubResource("camp_2")])
 clearings = Array[Vector3]([Vector3(0, 140, 12), Vector3(0, 126, 8), Vector3(28, 113, 9), Vector3(36, 106, 5), Vector3(43, 99, 5), Vector3(-57.9, 100.5, 13)])
 bare = Array[Vector3]([Vector3(0, 140, 8.4), Vector3(0, 129, 2.6), Vector3(0, 125.5, 1.8), Vector3(39.5, 103, 1.9), Vector3(-57.9, 100.5, 2.6), Vector3(-54.4, 102.5, 1.9)])

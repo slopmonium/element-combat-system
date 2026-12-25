@@ -21,6 +21,8 @@ extends Resource
 @export var pastime_pause := Vector2(1.5, 5.0)
 ## How they sleep, if they do nothing else.
 @export var sleep: SleepDefinition
+## What they do all the time while nobody comes, instead of strolling about.
+@export var habit: Habit
 ## Whether the others line up beside them, in a camp that fights in line.
 @export var leads := false
 ## Whether they stay in their place and hold a thread to each of the others, see [Kinship].

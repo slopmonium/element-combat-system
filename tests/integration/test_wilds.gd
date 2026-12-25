@@ -31,7 +31,7 @@ func _lodger() -> Inhabitant:
 
 
 func _camp() -> Camp:
-	return _place().occupation.camp_apart()
+	return _place().visits.camp
 
 
 func _walk_through_den(pace: float) -> void:
@@ -49,8 +49,8 @@ func _walk_through_den(pace: float) -> void:
 
 func test_the_den_is_where_its_camp_is() -> void:
 	var fang: Array = LandDefinition.all().filter(func(land: LandDefinition) -> bool: return land.emblem == Den.LAND)
-	var camps: Array = (fang[0] as LandDefinition).camps.filter(func(camp: CampDefinition) -> bool: return camp.is_apart)
-	check_equal(camps.size(), 1, "one lives apart")
+	var camps: Array = (fang[0] as LandDefinition).camps.filter(func(camp: CampDefinition) -> bool: return camp.members[0].definition.id == &"behemoth")
+	check(camps.size() == 1 and camps[0].is_apart, "one lives apart")
 	check((camps[0] as CampDefinition).at.distance_to(Den.AT) < 0.1, "in the den")
 	check((camps[0] as CampDefinition).outlook.distance_to(Den.OPENS) < 0.1, "looks out of it")
 

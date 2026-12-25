@@ -57,7 +57,7 @@ func _trodden(at: Vector2) -> float:
 	var emblem := CommonsPlan.land_at(at)
 	var worn := 0.0
 	for camp in _lands[emblem].camps:
-		if camp.travels:
+		if camp.travels or camp.leaves_grass:
 			continue
 		var away := at.distance_to(CommonsPlan.spot(emblem, camp.at.x, camp.at.y))
 		worn = maxf(worn, smoothstep(camp.wide + 2.0, camp.wide - 2.5, away) * 0.9)

@@ -107,7 +107,7 @@ func test_every_voice_belongs_to_a_creature_and_goes_with_what_it_does() -> void
 		var owners := EnemySpawner.archetypes().filter(func(enemy: EnemyDefinition) -> bool: return enemy.id == voice.creature)
 		check_equal(owners.size(), 1, "%s exists" % voice.creature)
 		var enemy: EnemyDefinition = owners[0]
-		var abilities := enemy.abilities() + _sleeping(enemy)
+		var abilities := enemy.abilities() + _in_peace(enemy)
 		for score in voice.calls:
 			var ability := abilities.filter(func(each: AbilityDefinition) -> bool: return each.id == score.ability)
 			check_equal(ability.size(), 1, "%s does %s" % [voice.creature, score.ability])
@@ -116,13 +116,18 @@ func test_every_voice_belongs_to_a_creature_and_goes_with_what_it_does() -> void
 
 
 ## What it does in its sleep, wherever it has a place to sleep.
-func _sleeping(enemy: EnemyDefinition) -> Array:
+## What those of its kind do on the Commons while nobody comes.
+func _in_peace(enemy: EnemyDefinition) -> Array:
 	var result: Array = []
 	for land in LandDefinition.all():
 		for camp in land.camps:
 			for member in camp.members:
-				if member.definition == enemy and member.sleep and result.is_empty():
-					result = [member.sleep.stir, member.sleep.rise, member.sleep.lie_down]
+				if member.definition != enemy:
+					continue
+				var known := [member.pastime] + ([member.sleep.stir, member.sleep.rise, member.sleep.lie_down] if member.sleep else [])
+				for ability: AbilityDefinition in known:
+					if ability and not ability in result:
+						result.append(ability)
 	return result
 
 

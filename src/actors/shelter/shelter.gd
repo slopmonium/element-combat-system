@@ -1,7 +1,7 @@
 class_name Shelter
 extends Node
 ## Protects the companions of an enemy who stand near it. It fails while that enemy reels or has lost
-## its temper. Whoever shelters others gets no shelter, or two of them would never fall.
+## its temper, and it is not needed in peace. Whoever shelters others gets no shelter, or two of them would never fall.
 
 signal raised
 signal lowered
@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 
 func _holds() -> bool:
 	var broken := definition.broken_by != null and actor.combatant.statuses.has(definition.broken_by.id)
-	return not broken and not actor.is_helpless()
+	return not broken and not actor.is_helpless() and not actor.combatant.calm
 
 
 ## Those of its side who could be sheltered, wherever they are.

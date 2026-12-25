@@ -33,9 +33,11 @@ func caravan() -> Caravan:
 	return _caravan
 
 
-## Those who belong to nobody's cause.
-func camp_apart() -> Camp:
-	return _camps.filter(func(camp: Camp) -> bool: return camp.is_apart)[0]
+## The first camp in which one of this kind lives, those apart before all others.
+func camp_of(kind: StringName) -> Camp:
+	var homes := _camps.filter(func(camp: Camp) -> bool: return camp.is_home_of(kind))
+	homes.sort_custom(func(one: Camp, other: Camp) -> bool: return one.is_apart and not other.is_apart)
+	return homes[0]
 
 
 func _put_up(land: LandDefinition, index: int) -> Camp:

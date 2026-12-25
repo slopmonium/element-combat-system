@@ -89,7 +89,7 @@ func way_to_go(at: Vector3, delta: float) -> Vector3:
 	if is_lured(at):
 		return _around(lure, at)
 	if is_called:
-		is_called = not is_home(at)
+		is_called = _flat(home, at) > NEAR_HOME
 		return _run.way(at, home, delta) if is_called else Vector3.ZERO
 	_under_way += delta
 	if _flat(_goal, at) > ARRIVED and _under_way < PATIENCE:
@@ -143,8 +143,9 @@ func way_home(at: Vector3) -> Vector3:
 	return way.normalized() if way.length() > ARRIVED else Vector3.ZERO
 
 
+## Whoever strolls about is at home wherever that leads.
 func is_home(at: Vector3) -> bool:
-	return _flat(home, at) <= NEAR_HOME
+	return _flat(home, at) <= maxf(NEAR_HOME, _roam + ARRIVED)
 
 
 ## Gives up a goal that cannot be reached.

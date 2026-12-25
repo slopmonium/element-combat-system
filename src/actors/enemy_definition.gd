@@ -53,6 +53,8 @@ extends ActorDefinition
 @export var leash := INF
 ## How far it strolls while nobody comes.
 @export var roam_radius := 0.0
+## What it does there all the time while nobody comes, or null.
+@export var habit: Habit
 ## Whether it fights from where it lives, and never leaves the spot.
 @export var stays := false
 @export_group("Nature")

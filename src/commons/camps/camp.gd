@@ -37,6 +37,7 @@ func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 	var kin := _make_kinship(definition)
 	for member in definition.members:
 		var who := Inhabitant.new(_settled(member, definition), land, _on_ground(definition.at + member.offset) + Vector3.UP * (member.up + 0.15))
+		who.middle = middle
 		who.toward = _outlook(definition, who.at)
 		who.watch = _watch
 		who.line = line
@@ -53,6 +54,20 @@ func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 ## Whoever only looks like somebody holds no camp.
 func is_cleared() -> bool:
 	return left.all(func(who: Inhabitant) -> bool: return who in _hollow)
+
+
+## The middles of the bodies of those who are out.
+func hearts() -> PackedVector3Array:
+	var result := PackedVector3Array()
+	for who in left:
+		if who.brain:
+			result.append(who.brain.actor.combatant.heart)
+	return result
+
+
+## Whether one of this kind is left there.
+func is_home_of(kind: StringName) -> bool:
+	return left.any(func(who: Inhabitant) -> bool: return who.definition.id == kind)
 
 
 func count_out() -> int:
@@ -125,9 +140,9 @@ func _make_masquerade(definition: CampDefinition) -> Masquerade:
 	return masquerade
 
 
-## Only those who hear, hide, or have a border or a line keep watch together.
+## Only those who stand together, hear, hide, or have a border or a line keep watch together.
 func _make_watch(definition: CampDefinition) -> Watch:
-	if definition.border == INF and not definition.in_line and not definition.by_ear and _hollow_in(definition) == 0:
+	if definition.border == INF and not definition.stands_together and not definition.in_line and not definition.by_ear and _hollow_in(definition) == 0:
 		return null
 	var watch := Watch.new()
 	if definition.border != INF:
@@ -171,6 +186,7 @@ static func _settled(member: CampMember, camp: CampDefinition) -> EnemyDefinitio
 	result.hollow = member.hollow
 	result.of_paper = member.hollow
 	result.sleep = member.sleep
+	result.habit = member.habit
 	result.stays = member.keeps_kin
 	result.duck = camp.duck
 	return result

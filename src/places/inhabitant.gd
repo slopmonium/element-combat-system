@@ -12,6 +12,8 @@ var at: Vector3:
 	get: return berth.global_position if berth else at
 ## A place that moves on, in which they live. Null for whoever lives in one spot.
 var berth: Node3D
+## The middle of where they live with others. Their own spot if there are none.
+var middle: Vector3
 ## What they look at while nothing happens. INF for nothing.
 var toward := Vector3.INF
 ## What they mind together with others, and the line they fight in. Null for neither.
@@ -32,3 +34,4 @@ func _init(who: EnemyDefinition, believes: Emblem.Id, where: Vector3) -> void:
 	definition = who
 	emblem = believes
 	at = where
+	middle = where

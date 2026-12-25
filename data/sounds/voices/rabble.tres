@@ -113,9 +113,14 @@ script = ExtResource("score")
 ability = &"rabble_cower"
 moments = Array[ExtResource("timed")]([SubResource("cower_0")])
 
+[sub_resource type="Resource" id="dance_call"]
+script = ExtResource("score")
+ability = &"rabble_dance"
+moments = Array[ExtResource("timed")]([SubResource("jeer_0"), SubResource("jeer_2")])
+
 [resource]
 script = ExtResource("voice")
 creature = &"rabble"
-calls = Array[ExtResource("score")]([SubResource("firebomb_call"), SubResource("swat_call"), SubResource("jeer_call"), SubResource("cower_call")])
+calls = Array[ExtResource("score")]([SubResource("firebomb_call"), SubResource("swat_call"), SubResource("jeer_call"), SubResource("cower_call"), SubResource("dance_call")])
 hurt = SubResource("squeal")
 death = SubResource("shriek")

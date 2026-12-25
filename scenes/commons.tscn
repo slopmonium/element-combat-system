@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://src/commons/water/wading.gd" id="wading"]
 [ext_resource type="Script" path="res://src/commons/water/drinking.gd" id="drinking"]
 [ext_resource type="Script" path="res://src/commons/landmarks/den.gd" id="den"]
+[ext_resource type="Script" path="res://src/commons/landmarks/harrier_nest.gd" id="harrier_nest"]
 [ext_resource type="Script" path="res://src/commons/tracks/tracks.gd" id="tracks"]
 [ext_resource type="Script" path="res://src/commons/tracks/night_visits.gd" id="night_visits"]
 [ext_resource type="Resource" path="res://data/sounds/commons/splash.tres" id="splash"]
@@ -270,6 +271,9 @@ script = ExtResource("drinking")
 
 [node name="Den" type="StaticBody3D" parent="."]
 script = ExtResource("den")
+
+[node name="HarrierNest" type="StaticBody3D" parent="."]
+script = ExtResource("harrier_nest")
 
 [node name="Tracks" type="StaticBody3D" parent="."]
 script = ExtResource("tracks")

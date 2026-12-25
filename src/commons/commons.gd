@@ -35,7 +35,7 @@ func _ready() -> void:
 	woods.plant(lands)
 	occupation.begin(lands, liberation)
 	warden.camps = occupation.camps()
-	visits.camp = occupation.camp_apart()
+	visits.camp = occupation.camp_of(&"behemoth")
 	warden.called_up.connect(called_up.emit)
 	warden.sent_home.connect(sent_home.emit)
 	drums.beaten.connect(warden.raise_alarm)

@@ -105,7 +105,10 @@ func test_a_camp_comes_out_goes_home_and_is_cleared_for_good() -> void:
 		check(camp.is_cleared(), "cleared")
 	check(_place().liberation.is_free(E.FANG), "free")
 	await _commons.pass_time(4.0)
-	check_equal(spawner.living_count(), _place().occupation.camp_apart().count_out(), "and nobody comes back")
+	var apart := 0
+	for camp in _place().occupation.camps():
+		apart += camp.count_out() if camp.is_apart else 0
+	check_equal(spawner.living_count(), apart, "and nobody comes back")
 
 
 func test_up_the_arm_through_the_crown_and_over_the_chest() -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
 [ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
 [ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/cues/sign_cue.gd" id="sign"]
 [ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
 [ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
 [ext_resource type="Resource" path="res://data/enemies/heirs/crown.tres" id="crown"]
@@ -121,12 +122,31 @@ steadfast = true
 parry_from = 0.98
 parry_until = 1.4
 
+[sub_resource type="Resource" id="challenging"]
+script = ExtResource("sign")
+title = &"challenge"
+time = 0.93
+
+[sub_resource type="Resource" id="challenge"]
+script = ExtResource("ability")
+id = &"heir_challenge"
+display_name = "Challenge"
+animation = &"cleave"
+duration = 1.9
+cancel_time = 1.7
+cues = Array[ExtResource("cue")]([SubResource("challenging")])
+lunge_distance = 1.2
+lunge_start = 0.75
+lunge_end = 0.93
+track_until = 0.0
+
 [sub_resource type="Resource" id="claim"]
 script = ExtResource("claim")
 crown = ExtResource("crown")
 taking = ExtResource("taking")
 order = ExtResource("order")
 joint_strike = SubResource("leap")
+challenge = SubResource("challenge")
 
 [sub_resource type="Resource" id="figure"]
 script = ExtResource("figure")

@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://data/commons/camps/weave.tres" id="weave"]
 [ext_resource type="Resource" path="res://data/commons/camps/warm.tres" id="warm"]
 [ext_resource type="Resource" path="res://data/commons/camps/duck.tres" id="duck"]
+[ext_resource type="Resource" path="res://data/enemies/homestead.tres" id="homestead"]
+[ext_resource type="Resource" path="res://data/commons/beasts/graze.tres" id="graze"]
 
 [sub_resource type="Resource" id="member_0_0"]
 script = ExtResource("member")
@@ -94,6 +96,36 @@ border = 152.5
 keeps_behind = true
 duck = ExtResource("duck")
 
+[sub_resource type="Resource" id="member_2_0"]
+script = ExtResource("member")
+definition = ExtResource("homestead")
+offset = Vector2(0, 0)
+pastime = ExtResource("graze")
+pastime_pause = Vector2(1, 6)
+
+[sub_resource type="Resource" id="member_2_1"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-4.6, -2.2)
+
+[sub_resource type="Resource" id="member_2_2"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(4.4, 2.6)
+
+[sub_resource type="Resource" id="camp_2"]
+script = ExtResource("camp")
+at = Vector2(-18, 129)
+wide = 9.0
+look = 10
+is_apart = true
+members = Array[ExtResource("member")]([SubResource("member_2_0"), SubResource("member_2_1"), SubResource("member_2_2")])
+leaves_grass = true
+stands_together = true
+notice = 0.0
+leash = 34.0
+roam = 4.0
+
 [resource]
 script = ExtResource("land")
 emblem = 1
@@ -104,7 +136,7 @@ leaf_bright = Color(1.0, 0.78, 0.76, 1)
 flowers = 0.42
 tall_grass = 0.0
 sign_at = Vector3(0, 50, 140)
-camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1")])
+camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1"), SubResource("camp_2")])
 clearings = Array[Vector3]([Vector3(0, 140, 17), Vector3(0, 122, 6), Vector3(-34, 100, 5.4), Vector3(-56, 154, 5), Vector3(-32, 154, 5), Vector3(-44, 148, 7), Vector3(51.3, 111.3, 5)])
 groves = Array[Vector2]([Vector2(-36, 109), Vector2(-31, 91)])
 bare = Array[Vector3]([Vector3(0, 140, 8.2), Vector3(-34, 100, 3), Vector3(-37.4, 100.8, 2), Vector3(-30.6, 99.2, 2), Vector3(51.3, 111.3, 3.4)])

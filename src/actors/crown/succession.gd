@@ -14,12 +14,15 @@ const FETCHING_PACE := 1.25
 ## How far from the crown an heir stops, as a share of its height, so that its hand comes down on it.
 const ARM := 0.34
 const SECONDS_TO_GROW := 0.5
+## Seconds that a crown lies out of reach of heirs who are at peace, until one of them has it again.
+const FORGOTTEN := 12.0
 
 var crown: Crown # null while there are no heirs
 
 var _battle: Battle
 var _heirs: Heirs
 var _orders: RoyalOrders
+var _quarrel: Quarrel
 var _fetching: Actor
 
 
@@ -47,6 +50,7 @@ func _begin(definition: CrownDefinition) -> void:
 	_heirs = Heirs.new(definition.inheritance)
 	_heirs.shaken.connect(_on_shaken)
 	_heirs.fell.connect(_let_fall)
+	_quarrel = Quarrel.new(_heirs)
 	_orders = RoyalOrders.new(_battle, _heirs, definition)
 	_orders.summoned.connect(summoned.emit)
 	_orders.unleashed.connect(unleashed.emit)
@@ -61,6 +65,7 @@ func _physics_process(delta: float) -> void:
 	match crown.place:
 		Crown.Spot.WORN:
 			_orders.advance(crown.bearer.body as Actor, delta)
+			_quarrel.advance(crown.bearer.body as Actor, delta)
 		Crown.Spot.ROLLING:
 			_send_nearest()
 		Crown.Spot.LYING:
@@ -68,6 +73,8 @@ func _physics_process(delta: float) -> void:
 			_look_for_thief()
 			if _heirs.living.is_empty() and crown.since > crown.definition.fading:
 				_end()
+			elif crown.place == Crown.Spot.LYING and crown.since > FORGOTTEN and _quarrel.is_on():
+				_enthrone(_heirs.living[0])
 		Crown.Spot.STOLEN:
 			_mind_thief()
 
@@ -103,6 +110,9 @@ func _on_sign(who: Combatant, title: StringName) -> void:
 		RoyalOrders.STRIKE:
 			if crown.place == Crown.Spot.WORN and crown.bearer == who:
 				_orders.carry_out(heir)
+		Quarrel.CHALLENGE:
+			if crown.place == Crown.Spot.WORN and crown.bearer != who:
+				(crown.bearer.body as Actor).stagger()
 
 
 func _on_taking_ended(heir: Actor) -> void:
@@ -140,7 +150,7 @@ func _let_fall(heir: Actor) -> void:
 
 func _roll_from(who: Combatant, head_start: float) -> void:
 	_call_back()
-	var foe := _foe()
+	var foe := null if _quarrel.is_on() else _foe()
 	var heirs: Array[Vector3] = []
 	heirs.assign(_heirs.able().map(func(heir: Actor) -> Vector3: return heir.global_position))
 	var from := who.position
@@ -170,6 +180,7 @@ func _look_for_thief() -> void:
 	for heir in _heirs.living:
 		heir.combatant.statuses.apply(crown.definition.robbed, heir.combatant)
 		EnemyBrain.of(heir).impatient = true
+		EnemyBrain.of(heir).provoke()
 
 
 ## The crown goes with whoever of them is on the field, until its time is over or somebody makes them reel.

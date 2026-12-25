@@ -76,6 +76,11 @@ func _exit_tree() -> void:
 		_tokens.release(self)
 
 
+## Gives it somebody to fight, whether they come near or not.
+func provoke() -> void:
+	_rouse(true)
+
+
 func _physics_process(delta: float) -> void:
 	if _definition == null or not actor.combatant.is_alive() or not actor.combatant.on_field:
 		return
@@ -95,7 +100,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if target == null or not _is_roused:
 		actor.panicking = false
-		_go_about(target, delta)
+		if duty == null or not duty.fulfil(actor, target):
+			_go_about(target, delta)
 		return
 	actor.panicking = _fright != null and _fright.grips(delta)
 	if actor.panicking:

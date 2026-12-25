@@ -141,6 +141,11 @@ Dependencies point downward only.
 - Ribbons and strokes of air are a `StripMesh`, worked out in scripts in every picture. That costs a phone time: give it few steps, and ask `is_due` first.
 - A `Refuge` is a place where the team recovers. It asks the battle for a `Truce`, in which `DamageDealer` and `HitResolver` let nobody be hurt.
 - A camp that `is_apart` belongs to no emblem's cause: it does not count for freeing its land and hears no drums. With the `look` `NONE` it puts nothing up, because a landmark such as `Den` stands there. A test compares where the two are.
+- What an enemy does all the time while it is calm, such as following somebody or circling, is a `Habit` (`src/actors/habits`), which makes a `Duty` that does nothing once it fights. `EnemyBrain.provoke` ends the peace. What it does now and then is a `pastime`, and whoever strolls does it anywhere within its `roam`.
+- A camp that `stands_together` has a `Watch` without a border: whoever has one of them against them has all. With `notice` at 0 they mind only blows.
+- `CampWarden.LIMIT` counts everybody, also those apart. Two camps of one land with more than that between them need about 50 metres, or the second one comes out in pieces. A test walks from the barricade to the Rabble.
+- Heirs who are calm have a `Quarrel`. Its blows are a `challenge` (`ClaimDefinition`) with only a sign and no hit, so nobody is hurt.
+- A `Strikable` also takes what goes off beside it, with the hit meant for the side of whoever caused it.
 - Whoever has a `SleepDefinition` sleeps until `LightSleep` wakes them. What they do in their sleep are abilities (`stir`, `rise`, `lie_down`), so their moves and sounds work like all others. `Combatant.asleep` tells figures and sounds.
 - The ground gives way to the Drinking Pool in `PoolBed`, which also says how deep the water is. Whatever has to lie exactly on the ground, such as water and prints, asks `HeightGrid.surface` and not `CommonsRelief.height`, which differs between the grid's corners.
 - A way that somebody goes is a `Trail` in the land's `trails`. It lays the prints, wears down the grass and keeps trees and boulders away. A test looks for trails that lead up a cliff.

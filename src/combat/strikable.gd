@@ -1,6 +1,7 @@
 class_name Strikable
 extends Node3D
-## Something in the world that is no fighter, but notices the blows and shots of the team.
+## Something in the world that is no fighter, but notices the blows and shots of the team, and what
+## goes off beside it, whoever's it is.
 
 signal struck(hit: HitDefinition)
 
@@ -30,6 +31,7 @@ func _enter_tree() -> void:
 func watch(battle: Battle) -> void:
 	battle.attack_swung.connect(_on_attack_swung)
 	battle.projectile_launched.connect(_on_projectile_launched)
+	battle.detonated.connect(_on_detonated)
 
 
 func take(hit: HitDefinition) -> void:
@@ -57,4 +59,10 @@ func _on_projectile_launched(shot: Projectile) -> void:
 
 func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3) -> void:
 	if available and attacker.allegiance() == Faction.Id.PLAYER and hit.contains(origin, forward, global_position, radius):
+		take(hit)
+
+
+func _on_detonated(_by: Combatant, blast: BlastDefinition, at: Vector3) -> void:
+	var hit := blast.own_hit if blast.own_hit else blast.hit
+	if available and hit.contains(at, Vector3.FORWARD, global_position, radius):
 		take(hit)
