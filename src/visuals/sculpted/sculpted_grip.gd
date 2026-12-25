@@ -17,6 +17,8 @@ func _init(skeleton: Skeleton3D) -> void:
 
 
 func let_go(seconds: float) -> void:
+	if _bone < 0:
+		return # a beast has nothing in its hands
 	_left = seconds + TAKING_OUT
 	_show(0.0)
 

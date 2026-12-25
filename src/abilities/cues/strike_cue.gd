@@ -5,6 +5,8 @@ extends AbilityCue
 @export var hit: HitDefinition
 ## For a strike at the end of a long leap: how wide the lane is that warns of it, in metres.
 @export var lane := 0.0
+## Whether what it covers is drawn on the ground beforehand, for a strike that reaches far.
+@export var marked := false
 
 
 func fire(use: AbilityUse) -> void:
@@ -12,4 +14,6 @@ func fire(use: AbilityUse) -> void:
 
 
 func danger(ability: AbilityDefinition) -> DangerArea:
-	return DangerArea.lane(ability.lunge_distance + hit.reach, lane) if lane > 0.0 else null
+	if lane > 0.0:
+		return DangerArea.lane(ability.lunge_distance + hit.reach, lane)
+	return DangerArea.fan(hit.reach, hit.arc) if marked else null

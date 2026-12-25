@@ -2,6 +2,12 @@ class_name BlastDefinition
 extends Resource
 ## Something that goes off at a place and strikes all around it.
 
+enum Style {
+	FIRE, ## A jug of burning oil.
+	CRYSTAL, ## A splinter that more of them grow from.
+}
+
+@export var style := Style.FIRE
 ## What foes of whoever caused it get.
 @export var hit: HitDefinition
 ## What their own side gets. Without it they are spared.

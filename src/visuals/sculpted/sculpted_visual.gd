@@ -24,6 +24,9 @@ const HEART := Vector3(0, 0.23, 0)
 ## What it strikes with if it holds nothing: joints, and how far along each the part that hits is, in metres.
 @export var strikers: Dictionary[StringName, float] = {}
 @export var on_all_fours := false
+## How much its body gives way to blows and sudden stops. A heavy one with short legs gives less, or its feet
+## would leave the ground.
+@export_range(0.0, 1.0) var give := 1.0
 ## Where the lips meet while the mouth is shut, on the body as it was modelled. Its lower half belongs to
 ## the joint "jaw".
 @export var lips := Vector3.ZERO
@@ -54,7 +57,7 @@ func prepare() -> void:
 func configure(definition: ActorDefinition, tint: Color) -> void:
 	_look = definition.figure if definition.figure else FigureDefinition.new()
 	_moves = moves()
-	_give = JointGive.new(_moves.joints, on_all_fours)
+	_give = JointGive.new(_moves.joints, on_all_fours, give)
 	_bearing = SculptedBearing.new(_moves, _carriage)
 	_bearing.stepped.connect(stepped.emit)
 	_material = FigureMaterial.new(_look, tint)

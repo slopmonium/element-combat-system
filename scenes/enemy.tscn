@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/actor.tscn" id="1"]
 [ext_resource type="Script" path="res://src/actors/enemy_brain.gd" id="2"]
 [ext_resource type="Script" path="res://src/actors/powder_keg.gd" id="3"]
+[ext_resource type="Script" path="res://src/actors/shelter/shelter.gd" id="4"]
 
 [node name="Enemy" instance=ExtResource("1")]
 
@@ -12,4 +13,8 @@ actor = NodePath("..")
 
 [node name="Keg" type="Node" parent="." node_paths=PackedStringArray("actor")]
 script = ExtResource("3")
+actor = NodePath("..")
+
+[node name="Shelter" type="Node" parent="." node_paths=PackedStringArray("actor")]
+script = ExtResource("4")
 actor = NodePath("..")

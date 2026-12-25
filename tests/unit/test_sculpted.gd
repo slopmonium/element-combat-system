@@ -319,8 +319,10 @@ func _play(visual: SculptedVisual, title: StringName) -> void:
 func test_feet_stay_planted_when_the_body_gives_way() -> void:
 	for definition in _sculpted():
 		var moves := _moves_of(definition)
-		var on_all_fours := _is_on_all_fours(definition)
-		var give := JointGive.new(moves.joints, on_all_fours)
+		var visual := _visual_of(definition)
+		var on_all_fours := visual.on_all_fours
+		var give := JointGive.new(moves.joints, on_all_fours, visual.give)
+		visual.free()
 		var inertia := Inertia.new()
 		inertia.observe(Transform3D.IDENTITY, 1.0 / 60.0)
 		inertia.take_blow(Vector3(0.3, 0, 1.2))
@@ -448,13 +450,6 @@ func _moves_of(definition: ActorDefinition) -> SculptedMoves:
 	var moves := visual.moves()
 	visual.free()
 	return moves
-
-
-func _is_on_all_fours(definition: ActorDefinition) -> bool:
-	var visual: SculptedVisual = definition.visual.instantiate()
-	var result := visual.on_all_fours
-	visual.free()
-	return result
 
 
 func _visual_of(definition: ActorDefinition) -> SculptedVisual:

@@ -7,10 +7,10 @@ var _actor: Actor
 var _ordeal: Ordeal
 
 
-func _init(reflexes: Array[Reflex], actor: Actor) -> void:
+func _init(reflexes: Array[Reflex], actor: Actor, dealer: DamageDealer) -> void:
 	_reflexes = reflexes
 	_actor = actor
-	_ordeal = Ordeal.new(actor.combatant)
+	_ordeal = Ordeal.new(actor.combatant, dealer)
 
 
 ## Time goes by for it too while the actor is busy.

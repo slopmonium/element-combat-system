@@ -114,6 +114,8 @@ EFFECTS = {
     'fuse': [[layer('spells', 'spell_fire_02', speed=1.25), layer('spells', 'spell_fire_01', -3, 1.4, 0.3)]],
     'jug': [[layer('breaking', 'bfh1_glass_breaking_01', speed=0.7), layer('spells', 'spell_fire_06', -2, 0.9), punch(21, -4, 0.3)], [layer('breaking', 'bfh1_glass_breaking_06', speed=0.7, length=0.6), layer('spells', 'spell_fire_06', -2, 1.0), punch(22, -4, 0.3)]],
     'blast': [[layer('gongs', 'explosion', speed=0.62), layer('breaking', 'bfh1_hit_07', -2, 0.6), layer('magic', '04_Fire', -4, 0.9, length=1.1)]],
+    'crystal_lob': [[layer('gongs', 'glass_02', speed=0.9, length=0.7), layer('swishes', 'swish-4', -3, 0.6)]],
+    'crystal_break': [[layer('breaking', 'bfh1_glass_breaking_01', speed=0.95), layer('gongs', 'glass_01', -5, 0.7, length=0.8), punch(21, -3, 0.3)], [layer('breaking', 'bfh1_glass_breaking_06', speed=0.95, length=0.7), layer('gongs', 'glass_02', -5, 0.65, length=0.8), punch(22, -3, 0.3)]],
     # The three families of reactions
     'accord': [[layer('buffs', '16_Atk_buff', length=1.3), layer('interface', 'glass_004', -4, 0.75)]],
     'tension': [[layer('magic', '18_Thunder', length=1.1), punch(21, -3, 0.4)]],
@@ -152,6 +154,13 @@ EFFECTS = {
     'cat_roar': [[layer('creatures', 'roar_02', speed=0.62), layer('dogs', 'dog-snarl', -4, 0.55, 0.05), layer('creatures', 'scream_02', -12, 0.62, 0.05)]],
     'cat_yowl': [[layer('creatures', 'hurt_03', speed=0.62), layer('creatures', 'roar_03', -7, 0.8)], [layer('creatures', 'hurt_03', speed=0.7), layer('dogs', 'dog-snarl', -8, 0.9)]],
     'cat_moan': [[layer('creatures', 'hurt_04', speed=0.5), layer('creatures', 'breath', -6, 0.5, 0.55)]],
+    'shell_hiss': [[layer('creatures', 'breath', speed=0.7), layer('creatures', 'monster_02', -9, 0.6), layer('things', 'creak1', -10, 0.6, 0.1, length=0.5)]],
+    'shell_shut': [[layer('breaking', 'bfh1_hit_02', speed=0.6), punch(33, -1, 0.5), layer('breaking', 'bfh1_rock_falling_03', -8, 0.9, 0.05, length=0.8)]],
+    'shell_shake': [[layer('breaking', 'bfh1_rock_falling_03', speed=0.7, length=1.8), layer('things', 'creak2', -8, 0.45, 0.1)]],
+    'quake': [[layer('magic', '30_Earth', speed=0.8, length=1.6), layer('breaking', 'bfh1_hit_07', -1, 0.5), punch(33, -2, 0.5)]],
+    'old_bellow': [[layer('creatures', 'howl.', speed=0.26), layer('creatures', 'troll_02', -2, 0.36, 0.05), layer('creatures', 'roar_01', -5, 0.3, 0.3)]],
+    'old_snort': [[layer('creatures', 'grunt_03', speed=0.5), layer('creatures', 'breath', -4, 0.6)], [layer('creatures', 'grunt_01', speed=0.48), layer('creatures', 'breath', -4, 0.56)]],
+    'old_groan': [[layer('creatures', 'troll_01', speed=0.42), layer('things', 'creak3', -8, 0.45, 0.2)]],
     'hoofbeat': [[punch(21, length=0.4), layer('steps', 'StoneL1.ogg', -5, 0.6, length=0.3)], [punch(22, length=0.4), layer('steps', 'StoneR2.ogg', -5, 0.6, length=0.3)], [punch(33, length=0.4), layer('steps', 'StoneL3.ogg', -5, 0.6, length=0.3)]],
 
     'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),

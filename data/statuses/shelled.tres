@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="status"]
+
+[resource]
+script = ExtResource("status")
+id = &"shelled"
+display_name = "In its shell"
+beneficial = true
+duration = 6.0
+modifiers = Dictionary[int, float]({
+1: -0.7
+})

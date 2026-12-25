@@ -32,7 +32,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	_circle_direction = 1.0 if randf() < 0.5 else -1.0
 	if definition.fright:
 		_fright = Fright.new(definition.fright, actor, battle.registry)
-	_reflexes = Reflexes.new(definition.reflexes, actor)
+	_reflexes = Reflexes.new(definition.reflexes, actor, battle.dealer)
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)

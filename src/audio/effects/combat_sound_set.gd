@@ -9,10 +9,11 @@ extends Resource
 @export var heavy_blow: SoundCue
 @export var shot: SoundCue
 @export_group("Blasts")
-@export var lob: SoundCue
+## When something is thrown, by what it is.
+@export var lobs: Dictionary[BlastDefinition.Style, SoundCue] = {}
 ## Burning down on somebody who has fallen.
 @export var fuse: SoundCue
-@export var blast: SoundCue
+@export var blasts: Dictionary[BlastDefinition.Style, SoundCue] = {}
 @export var heavy_blast: SoundCue
 @export_group("Turning points")
 @export var parry: SoundCue

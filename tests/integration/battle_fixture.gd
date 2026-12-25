@@ -48,6 +48,7 @@ func add_minded(id: String, emblem: Emblem.Id, at: Vector3) -> Actor:
 
 func _wake(enemy: Actor) -> Actor:
 	(enemy.get_node(^"Brain") as EnemyBrain).setup(enemy.definition as EnemyDefinition, battle, AttackTokens.new())
+	(enemy.get_node(^"Shelter") as Shelter).setup(battle, (enemy.definition as EnemyDefinition).shelter)
 	return enemy
 
 
@@ -68,7 +69,7 @@ static func touch() -> HitDefinition:
 
 func _add(definition: ActorDefinition, faction: Faction.Id, emblem: Emblem.Id, at: Vector3, scene := ACTOR) -> Actor:
 	var actor: Actor = scene.instantiate()
+	actor.position = at # before it is there, or it bumps into whoever stands in the middle
 	add_child(actor)
-	actor.global_position = at
 	actor.setup(battle, definition, faction, emblem)
 	return actor

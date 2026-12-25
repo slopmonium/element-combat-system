@@ -14,10 +14,10 @@ func _ready() -> void:
 	battle.attack_swung.connect(_on_attack_swung)
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.projectile_launched.connect(_on_projectile_launched)
-	battle.lobbed.connect(func(lob: Lob) -> void: world.play(sounds.lob, lob.global_position))
+	battle.lobbed.connect(func(lob: Lob) -> void: world.play(sounds.lobs.get(lob.definition.blast.style), lob.global_position))
 	battle.fuse_lit.connect(func(fuse: Fuse) -> void: world.play(sounds.fuse, fuse.global_position))
 	battle.detonated.connect(func(_by: Combatant, blast: BlastDefinition, at: Vector3) -> void:
-		world.play(sounds.heavy_blast if blast.hit.heavy else sounds.blast, at + CHEST))
+		world.play(sounds.heavy_blast if blast.hit.heavy else sounds.blasts.get(blast.style), at + CHEST))
 	battle.field_placed.connect(func(field: LingeringField) -> void:
 		world.play(sounds.emblems.get(field.owner_combatant.emblem), field.global_position))
 	battle.onslaught_begun.connect(func(onslaught: Onslaught) -> void:

@@ -8,6 +8,8 @@ extends ActorDefinition
 @export_range(1, 8) var pack := 1
 ## What goes off after it has fallen, or null.
 @export var keg: FuseDefinition
+## How it protects the others of its side, or null.
+@export var shelter: ShelterDefinition
 @export_group("Behaviour")
 ## For those who are only brave in company. Null never loses its courage.
 @export var fright: FrightDefinition

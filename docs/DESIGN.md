@@ -132,6 +132,15 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 - **It leaps away** backwards when it takes four blows in about two seconds, which it can do every eight seconds. Mostly a pounce follows.
 - **It rages** once it has lost half of its health: a roar with a bar above it, then thirteen seconds of greater strength and speed in which its stripes shine. Breaking its poise during the roar spares one the rage, until it tries again.
 
+**The Homestead** is done, all numbers in `data/enemies/homestead.tres`. It is slow and hardly ever alone, and every one of its habits asks the player whom to go for.
+
+- **Its shelter:** companions within eight metres are hurt half as much. The ground shows how far it reaches, and a strand of light leads from the crystal to each who is sheltered. Luring them away ends it, and so does breaking the tortoise's poise. Two Homesteads do not shelter each other, or they would never fall.
+- **It loses its temper** when a companion falls near it: a bellow with a bar above it, then twelve seconds in which its crystal shines, and it hits harder and trots. It forgets to shelter the others meanwhile. So whoever wants the shelter gone can slay a companion first, and has an angry tortoise to deal with. Breaking its poise during the bellow spares one that.
+- **It hides in its shell** when it takes seven blows in three seconds. Blows then do less than a third of their damage, but its poise still breaks as ever, which opens the shell for a long while. After four seconds it bursts out and throws back whoever stands near. The ground is marked all that time, so one can also just leave, or see to the others.
+- **Snap:** its neck shoots out of the shell. It can be parried.
+- **Stomp:** it rears up and comes down. The ground is marked all around it.
+- **Shards:** three splinters fly off its crystal in high arcs, and crystals shoot up where they come down. The first one is aimed, the others scatter.
+
 **The Heirs** have a greatsword, a spear and a shield. Whoever wears the crown is larger and stronger, and orders the others to strike together, which can be seen coming. Staggering the wearer knocks the crown off (Torch does it fastest: this is the first "breakable belief"). It rolls away, and the nearest heir runs for it. The player can take it first: the team then hits harder for about ten seconds, but all heirs go after them. Each defeat makes the others stronger, and the last one keeps the crown.
 
 They took the place of a walking throne with decrees such as "do not strike". The owner liked how complex that was but found it annoying: **complexity should come from choices, never from forbidding the player to act.**
@@ -251,6 +260,7 @@ The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and 
 - **The Behemoth is built like the Hound, but like a boar and a bear at once:** two and a half metres tall, with tusks, a mane like slate and forelegs heavier than its hind legs. Everything it does begins slowly, so that one can see it coming.
 - **The Rabble are goblins of a riot,** 0.9 m tall: a large head behind a grinning mask made of scrap, with one round eye and one that squints, hair like a flame, large ears, a jug of burning oil in the hand and a powder keg on the back, which tells what happens when one falls. The hair blows to one side: standing up evenly it looked like a crown, and in two parts like horns.
 - **The Stalker is a cat, where the Hound is a dog:** long, narrow and high on its legs, a metre and a half at the shoulder. It carries its head below its shoulder blades. It has sabre teeth and a tail as long as its trunk, and stripes instead of a mane, which hold the emblem's colour.
+- **The Homestead is a tortoise that carries a crystal:** three metres tall with it. A patch of meadow grows on its shell, and the crystal in it is dark pink. It was a small house at first, which gave it its name, and the owner preferred a crystal. The crystal shines when it is angry.
 - **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
 - **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
 - **Ember is a smith of barricades.** She was redesigned more boldly too: a split leather apron, one large shoulder guard, and hair with tips like embers. Her body is one piece like the others', solid and curvy, with a wider waist.

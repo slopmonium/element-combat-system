@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/crystal_break_1.ogg" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/crystal_break_2.ogg" id="2"]
+
+[resource]
+script = ExtResource("cue")
+variations = Array[AudioStream]([ExtResource("1"), ExtResource("2")])
+volume = -10.0
+pitch_spread = 0.08
+gap = 0.08
+voices = 3

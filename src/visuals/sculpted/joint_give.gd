@@ -12,10 +12,13 @@ const SLACK := 0.004
 
 var _joints: JointTree
 var _planted := LEGS
+var _share: float
 
 
-func _init(joints: JointTree, on_all_fours := false) -> void:
+## [param share] says how much of it shows: less on a heavy body.
+func _init(joints: JointTree, on_all_fours := false, share := 1.0) -> void:
 	_joints = joints
+	_share = share
 	if on_all_fours:
 		_planted = LEGS + FORELEGS
 
@@ -24,10 +27,10 @@ func applied(pose: JointPose, inertia: Inertia) -> JointPose:
 	if inertia.hips_shift().length() + inertia.chest_tilt().length() < NOTHING:
 		return pose
 	var result := pose.copy()
-	var hips := _tilted(inertia.hips_tilt())
-	var chest := _tilted(inertia.chest_tilt())
-	var head := _tilted(inertia.head_tilt())
-	result.hips += _joints.facing.inverse() * inertia.hips_shift()
+	var hips := _tilted(inertia.hips_tilt() * _share)
+	var chest := _tilted(inertia.chest_tilt() * _share)
+	var head := _tilted(inertia.head_tilt() * _share)
+	result.hips += _joints.facing.inverse() * inertia.hips_shift() * _share
 	var before := Quaternion.IDENTITY
 	for bend: Array in [[JointTree.HIPS, hips], [JointTree.WAIST, hips.slerp(chest, 0.5)], [JointTree.TORSO, chest], [JointTree.NECK, chest.slerp(head, 0.5)], [JointTree.HEAD, head]]:
 		_bend(result, pose, bend[0], before, bend[1])

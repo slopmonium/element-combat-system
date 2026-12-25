@@ -28,6 +28,8 @@
 [ext_resource type="Resource" path="res://data/sounds/combat/ultimate.tres" id="26_msjtc"]
 [ext_resource type="Resource" path="res://data/sounds/combat/bite.tres" id="27_bite"]
 [ext_resource type="Resource" path="res://data/sounds/combat/lob.tres" id="lob"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crystal_lob.tres" id="crystal_lob"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crystal_break.tres" id="crystal_break"]
 [ext_resource type="Resource" path="res://data/sounds/combat/fuse.tres" id="fuse"]
 [ext_resource type="Resource" path="res://data/sounds/combat/jug.tres" id="jug"]
 [ext_resource type="Resource" path="res://data/sounds/combat/blast.tres" id="blast"]
@@ -61,9 +63,15 @@ blows = Dictionary[int, ExtResource("1_byk77")]({
 })
 heavy_blow = ExtResource("4_agu3e")
 shot = ExtResource("22_1js26")
-lob = ExtResource("lob")
+lobs = Dictionary[int, ExtResource("1_byk77")]({
+0: ExtResource("lob"),
+1: ExtResource("crystal_lob")
+})
 fuse = ExtResource("fuse")
-blast = ExtResource("jug")
+blasts = Dictionary[int, ExtResource("1_byk77")]({
+0: ExtResource("jug"),
+1: ExtResource("crystal_break")
+})
 heavy_blast = ExtResource("blast")
 parry = ExtResource("16_1pol6")
 stagger = ExtResource("23_eq8mj")

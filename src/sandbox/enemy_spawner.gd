@@ -61,12 +61,13 @@ func settle(inhabitants: Array[Inhabitant]) -> void:
 
 func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> Actor:
 	var enemy: Actor = enemy_scene.instantiate()
+	enemy.position = to_local(at) # before it is there, or it bumps into whoever stands in the middle
 	add_child(enemy)
-	enemy.global_position = at
 	enemy.setup(_battle, definition, Faction.Id.ENEMY, definition.emblem_for(emblem))
 	enemy.reset_physics_interpolation()
 	_brain_of(enemy).setup(definition, _battle, _tokens)
 	(enemy.get_node(^"Keg") as PowderKeg).setup(_battle, definition.keg)
+	(enemy.get_node(^"Shelter") as Shelter).setup(_battle, definition.shelter)
 	enemy.fell.connect(_on_enemy_fell.bind(enemy))
 	count_changed.emit(living_count())
 	return enemy
