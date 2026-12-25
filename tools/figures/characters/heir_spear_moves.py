@@ -77,5 +77,7 @@ CHARGE = Keyed(142, blows=[84], main=[0, 12, 24, 42, 60, 66, 72, 78, 84, 92, 108
 })
 
 ## It leans on its spear while it reels, or it would fall.
-BEARING = Bearing(hips=1.030, droops=((0.330, 1.190, -0.250), (0.06, 0.985, 0.12)))
+BEARING = Bearing(hips=1.030, droops=((0.330, 1.190, -0.250), (0.06, 0.985, 0.12)),
+                  # The shaft tips up and down again without turning around itself.
+                  ordering={"flat": [(0, REST), (26, (0.10, -0.05, 0.99)), (64, (0.10, -0.15, 0.98)), (74, (0.10, 0.99, 0.02)), (100, (0.10, 0.99, 0.03)), (114, (0.10, 0.50, 0.85)), (126, REST)]})
 MOVES = {"ready": [READY, breathing()], "walk": WALK, "run": RUN, **shared(BEARING), "thrust": THRUST, "round": ROUND, "charge": CHARGE}

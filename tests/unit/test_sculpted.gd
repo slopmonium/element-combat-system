@@ -95,7 +95,8 @@ func test_traces_follow_the_weapon() -> void:
 			if BurstCatalog.of(ability): # has a show of its own instead of traces
 				continue
 			if clip.left_blows:
-				_check_shield_blow(visual, clip, ability)
+				if not (ability.cues[0] as StrikeCue).hit.shakes_ground: # that throws dust instead of leaving a trace
+					_check_shield_blow(visual, clip, ability)
 				continue
 			for cue in ability.cues:
 				if not cue is StrikeCue:

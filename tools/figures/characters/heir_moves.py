@@ -18,9 +18,10 @@ class Bearing:
     idle: tuple = ((-0.330, 0.900, -0.060), (0.10, -0.55, -0.80))
     ## The same while the body lies on the ground.
     lies: tuple = ((-0.300, 0.060, -0.980), (0.15, 0.0, -0.98))
-    ## Keys that are different for whoever takes the crown, or goes down, some other way.
+    ## Keys that are different for whoever takes the crown, goes down or gives orders some other way.
     taking: dict = field(default_factory=dict)
     falling: dict = field(default_factory=dict)
+    ordering: dict = field(default_factory=dict)
 
     def up(self, height):
         """A height on the eldest, for this one."""
@@ -118,7 +119,7 @@ def taking(b):
 def command(b, sinks=0.0):
     """The weapon goes up where everybody can see it, stays there, and comes down on whom the others shall strike."""
     left, left_aim = b.idle
-    return Keyed(126, blows=[74], main=[0, 12, 24, 36, 50, 64, 74, 80, 100, 126], keys={
+    keys = {
         "hips": [(0, REST), (14, (0.02, b.up(0.860), 0.030)), (34, (0.0, b.up(0.965), 0.0)), (64, (0.0, b.up(0.968), 0.010)), (74, (0.0, b.up(0.885), -0.110), HIT), (80, (0.0, b.up(0.870), -0.120)), (100, (0.0, b.up(0.880), -0.110)), (126, REST)],
         "pelvis": [(0, REST), (14, (-4, -30, 0)), (36, (3, -14, 0)), (64, (4, -18, 0)), (74, (-4, 12, 0), HIT), (100, (-4, 12, 0)), (126, REST)],
         "chest": [(0, REST), (14, (-10, -36, -4)), (37, (10, -10, 0)), (64, (12, -20, 0)), (74, (-10, 26, 0), HIT), (80, (-13, 30, 0)), (100, (-11, 28, 0)), (126, REST)],
@@ -130,7 +131,8 @@ def command(b, sinks=0.0):
         "left": [(0, REST), (20, left), (64, left), (76, (left[0] - 0.02, left[1] + 0.03, left[2] + 0.10)), (100, (left[0] - 0.02, left[1] + 0.03, left[2] + 0.10)), (126, REST)], "left_aim": [(0, REST), (20, left_aim), (100, left_aim), (126, REST)], "elbow_l": [(0, REST), (20, (-0.80, -0.20, 0.55)), (100, (-0.80, -0.20, 0.55)), (126, REST)],
         "ball_l": [(0, REST), (62, REST), (68, (-0.14, 0.07, -0.30)), (73, (-0.13, GROUND, -0.42), HIT), (106, (-0.13, GROUND, -0.42)), (113, (-0.14, 0.05, -0.30)), (120, REST)], "sole_l": [(0, REST), (68, (12, 6, 0)), (73, (0, 6, 0)), (106, (0, 6, 0)), (120, REST)],
         "ball_r": [(0, REST), (70, REST), (76, (0.19, GROUND, 0.20)), (102, (0.19, GROUND, 0.20)), (110, REST)], "sole_r": [(0, REST), (68, REST), (76, (-34, -26, 0)), (102, (-34, -26, 0)), (112, REST)],
-    })
+    }
+    return Keyed(126, blows=[74], main=[0, 12, 24, 36, 50, 64, 74, 80, 100, 126], keys=keys | b.ordering)
 
 
 def shared(b):

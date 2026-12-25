@@ -4,6 +4,7 @@ extends TestCase
 const LIMIT := 1500 ## as foe_parts.LIMIT in tools/figures/characters
 const MOST_JOINTS := 90
 const ASTRAY := 20.0 ## degrees
+const AHEAD := 60.0 ## degrees
 
 
 func test_enemies_have_few_triangles() -> void:
@@ -39,7 +40,8 @@ func test_they_stand_on_the_ground_at_their_size() -> void:
 		visual.free()
 
 
-## Fitting a move to another body can tip a long weapon away from where it should strike.
+## Fitting a move to another body, or cleaning it, can tip a long weapon away from where it should strike.
+## A move from the library is compared with it. One that a figure has of its own has to strike ahead.
 func test_weapons_point_where_the_move_wants_at_a_blow() -> void:
 	for definition in _enemies():
 		var visual: SculptedVisual = definition.visual.instantiate()
@@ -50,9 +52,15 @@ func test_weapons_point_where_the_move_wants_at_a_blow() -> void:
 		for attack in (definition as EnemyDefinition).attacks:
 			var title := attack.ability.animation
 			var clip := moves.find(title)
+			if clip.left_blows: # test_sculpted looks at blows with a shield
+				continue
+			var held := moves.joints.place_of(clip.sample(clip.beats[0]) as JointPose, JointTree.ITEM_R).basis
+			if not PoseLibrary.has(title):
+				var aside := rad_to_deg(held.y.angle_to(Vector3.FORWARD))
+				check(aside < AHEAD, "%s of %s points %.0f degrees aside" % [title, definition.id, aside])
+				continue
 			var meant := PoseLibrary.find(title, definition.figure.weapon)
 			var wanted: Vector3 = (meant.sample(meant.beats[0]) as FigurePose).parts[FigurePose.AIM_R]
-			var held := moves.joints.place_of(clip.sample(clip.beats[0]) as JointPose, JointTree.ITEM_R).basis
 			var apart := rad_to_deg(held.y.angle_to(wanted))
 			check(apart < ASTRAY, "%s of %s is %.0f degrees astray" % [title, definition.id, apart])
 		visual.free()

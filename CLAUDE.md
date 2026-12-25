@@ -75,6 +75,7 @@ Dependencies point downward only.
 - The Heirs' crown (`src/actors/crown`) is up to the `Succession` alone: `Crown` only knows where it is, `Heirs` who is left, `RoyalOrders` when they strike together, `CrownCourse` where it can roll to. What an heir needs for it is its `ClaimDefinition`. `CrownVfx` and `CrownSounds` listen.
 - Whoever changes size does so through `Actor.grow`. `Combatant.growth` makes its blows reach further, and `DangerMarks` follows it. `Combatant.shaken_by` says which emblems break its poise faster.
 - The Heirs share the moves in `characters/heir_moves.py`. A `Bearing` holds what differs: how each stands, how its weapon hangs, and where it lies.
+- Look at `figure.py touch <name> ready` before anything else: a weapon that touches the body in the ready pose does so at the start of every move. With clean poses `untangle` is not needed, and it can wrench a weapon aside or make it spin (`test_an_even_blade_does_not_spin`). Correct the pose, and then run only `reach`, `roll`, `steady`, `roll`. The attacks of the Heirs were made that way. A `flat` that follows the plane of a swing keeps the blade from rolling.
 - A status that has to be seen from afar is in `StatusGlow`: everything in the emblem's colour on the body shines.
 - What a figure throws leaves its hand (`ActorVisual.let_go`), and the next is there after `next_at_hand` seconds. One that panics runs with its move `flee`, if it has one.
 - In the training panel the kinds of foes are buttons, and on small screens two arrows (`KindChooser`): another row does not fit on a phone.
