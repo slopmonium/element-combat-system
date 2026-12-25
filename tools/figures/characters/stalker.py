@@ -55,21 +55,6 @@ STRIPES = [
 ]
 
 
-def _on_skin(place, degrees):
-    """A place on the flat faces of the trunk, and which way is out."""
-    def ring(turn):
-        height, wide, up, down = (np.interp(-place, [-each[0] for each in TRUNK.rings], [each[i] for each in TRUNK.rings]) for i in range(1, 5))
-        rise = np.cos(np.radians(turn))
-        return np.array((np.sin(np.radians(turn)) * wide, height + rise * (up if rise > 0 else down), place))
-    step = 360.0 / part.ROUND
-    before = np.floor(degrees / step) * step
-    one, two = ring(before), ring(before + step)
-    way = two - one
-    out = np.array((way[1], -way[0], 0.0))
-    out = out / np.linalg.norm(out)
-    return one + way * (degrees - before) / step, out if out @ (one - (0, one[1], one[2]) + (0, np.cos(np.radians(degrees)), 0)) > 0 else -out
-
-
 def _stripe(begin, end, first, last, wide):
     """A dart that runs down the side from the spine, on the right and on the left."""
     turns = sorted({first, last, *(turn for turn in (45, 90) if first + 4 < turn < last - 4)})
@@ -77,7 +62,7 @@ def _stripe(begin, end, first, last, wide):
     for turn in turns:
         share = (turn - first) / (last - first)
         middle, half = begin + (end - begin) * share, wide * 0.5 * (1 - share) ** 0.6 if share else wide * 0.32
-        rows.append([_on_skin(middle + side * half, turn) for side in (-1, 1)])
+        rows.append([part.on_skin(TRUNK, middle + side * half, turn) for side in (-1, 1)])
     rows[1:-1] = [[(place, out) for place, out in row] for row in rows[1:-1]]
     points = [place + out * 0.007 for row in rows for place, out in row]
     faces = [(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2) for i in range(len(rows) - 1)]

@@ -123,6 +123,21 @@ def _along_spine(bends, along):
     return shares | ({"hips": left} if left > 0 else {})
 
 
+def on_skin(trunk, place, degrees):
+    """A place on the flat faces of the trunk, and which way is out."""
+    def ring(turn):
+        height, wide, up, down = (np.interp(-place, [-each[0] for each in trunk.rings], [each[i] for each in trunk.rings]) for i in range(1, 5))
+        rise = np.cos(np.radians(turn))
+        return np.array((np.sin(np.radians(turn)) * wide, height + rise * (up if rise > 0 else down), place))
+    step = 360.0 / ROUND
+    before = np.floor(degrees / step) * step
+    one, two = ring(before), ring(before + step)
+    way = two - one
+    out = np.array((way[1], -way[0], 0.0))
+    out = out / np.linalg.norm(out)
+    return one + way * (degrees - before) / step, out if out @ (one - (0, one[1], one[2]) + (0, np.cos(np.radians(degrees)), 0)) > 0 else -out
+
+
 def claws(leg, joint, long, wide=0.019):
     """Three on each of two paws, which end in [joint]."""
     (x, _y, z), across, deep, _stuff = leg.rings[-1]
