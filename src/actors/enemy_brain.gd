@@ -1,6 +1,7 @@
 class_name EnemyBrain
 extends Node
-## Decides what one enemy does: wait its turn, close in, attack, rally, or run.
+## Decides what one enemy does: wait its turn, close in, attack, rally, run, or
+## follow a reflex.
 
 const PATIENCE := 4.0
 const STROLLING_PACE := 0.4
@@ -16,6 +17,7 @@ var _definition: EnemyDefinition
 var _battle: Battle
 var _tokens: AttackTokens
 var _fright: Fright
+var _reflexes: Reflexes
 var _rest := 1.0
 var _plan: EnemyAttack
 var _plan_left := 0.0
@@ -30,6 +32,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	_circle_direction = 1.0 if randf() < 0.5 else -1.0
 	if definition.fright:
 		_fright = Fright.new(definition.fright, actor, battle.registry)
+	_reflexes = Reflexes.new(definition.reflexes, actor)
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
@@ -48,6 +51,7 @@ func _exit_tree() -> void:
 func _physics_process(delta: float) -> void:
 	if _definition == null or not actor.combatant.is_alive():
 		return
+	_reflexes.advance(delta)
 	if actor.is_helpless() or actor.abilities.is_busy():
 		return
 	var target := _nearest_foe()
@@ -59,7 +63,9 @@ func _physics_process(delta: float) -> void:
 	if actor.panicking:
 		_flee_from(target, delta)
 		return
-	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE)
+	if _obey_reflexes(target):
+		return
+	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE) * _eagerness(target)
 	if _plan:
 		_pursue(target, delta)
 	else:
@@ -134,6 +140,19 @@ func _pursue(target: Combatant, delta: float) -> void:
 		var ability := _plan.ability
 		_plan = null
 		actor.use(ability, _toward(target), target)
+
+
+func _obey_reflexes(target: Combatant) -> bool:
+	var ability := _reflexes.due()
+	if ability == null:
+		return false
+	_take_rest()
+	actor.use(ability, _toward(target)) # it is not aimed at anyone, so nobody is warned of it
+	return true
+
+
+func _eagerness(target: Combatant) -> float:
+	return 1.0 + _definition.bloodthirst * (1.0 - target.health.ratio())
 
 
 func _flee_from(target: Combatant, delta: float) -> void:

@@ -94,6 +94,11 @@ func burn(_heat: float) -> void:
 	pass
 
 
+## All that has the emblem's colour shines of itself, from 0, as usual, to 1.
+func shine(_strength: float) -> void:
+	pass
+
+
 ## Loose clothes stream up as in a fall, as far as [param freed] says, and a cape that can opens
 ## like wings, as far as [param opened] says. Both from 0, as usual, to 1.
 func ride_wind(_opened: float, _freed: float) -> void:

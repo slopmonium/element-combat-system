@@ -20,6 +20,8 @@ uniform vec4 flash : source_color = vec4(0.0);
 uniform float sunlit = 1.0;
 // How strongly what burns in its own colour shines.
 uniform float heat = 1.0;
+// How strongly all that has the emblem's colour shines of itself, from 0 to 1.
+uniform float shine = 0.0;
 
 varying flat float kind;
 varying vec3 paint;
@@ -62,7 +64,8 @@ void fragment() {
 	ALBEDO = deepened(color);
 	SPECULAR = 0.0;
 	// A flash lights the figure up without hiding its drawing.
-	EMISSION = deepened(color * mix(kind < 0.5 ? 1.5 : 0.0, heat, burning) + (color * 0.8 + 0.25) * chosen(flash.rgb) * flash.a);
+	float glow = (kind < 0.5 ? 1.5 : 0.0) + (kind < 1.5 ? shine * 1.8 : 0.0);
+	EMISSION = deepened(color * mix(glow, heat, burning) + (color * 0.8 + 0.25) * chosen(flash.rgb) * flash.a);
 }
 
 vec3 level(vec3 way, vec3 above) {

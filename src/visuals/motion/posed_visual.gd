@@ -72,6 +72,10 @@ func burn(heat: float) -> void:
 	_material.burn(heat)
 
 
+func shine(strength: float) -> void:
+	_material.shine(strength)
+
+
 func sweeps() -> Array[Sweep]:
 	if _clip == null or _clip.beats.is_empty():
 		return []

@@ -22,7 +22,7 @@ func _warn_of(use: AbilityUse) -> void:
 	for cue in use.ability.cues:
 		var area := cue.danger(use.ability)
 		if area:
-			var mark := DangerMark.new(area, cue.time, func() -> Transform3D: return _in_front_of(use))
+			var mark := DangerMark.new(area, _time_to_leave(use.ability, cue), func() -> Transform3D: return _in_front_of(use))
 			use.ended.connect(mark.call_off)
 			use.user.body.tree_exiting.connect(mark.call_off)
 			add_child(mark)
@@ -44,6 +44,11 @@ func _encircle(causes: Array[Node], blast: BlastDefinition, delay: float, whence
 	for cause in causes:
 		cause.tree_exiting.connect(mark.call_off)
 	add_child(mark)
+
+
+## A mark lies where the attacker sets out from, so it is over once a leap begins.
+static func _time_to_leave(ability: AbilityDefinition, cue: AbilityCue) -> float:
+	return minf(cue.time, ability.lunge_start) if ability.lunge_distance > 0.0 else cue.time
 
 
 static func _in_front_of(use: AbilityUse) -> Transform3D:

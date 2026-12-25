@@ -225,7 +225,7 @@ func _lunge_velocity(performance: AbilityUse) -> Vector3:
 		return Vector3.ZERO
 	if ability.lunge_stops_at_target and performance.has_target():
 		var gap := CombatantRegistry.flat_distance(global_position, performance.target.position)
-		if gap <= combatant.radius + performance.target.radius + 0.5:
+		if gap <= combatant.radius + performance.target.radius + ability.lunge_gap:
 			return Vector3.ZERO
 	var speed := ability.lunge_distance / (ability.lunge_end - ability.lunge_start)
 	return performance.aim * speed * combatant.stats.value(Stat.Id.ATTACK_SPEED)

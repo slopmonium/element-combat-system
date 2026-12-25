@@ -9,6 +9,10 @@ extends Resource
 @export var poise_damage := 10.0
 @export var energy := 3.0
 @export var heavy := false
+## Extra damage for a victim that is all but defeated, as a share. The less it is hurt, the less extra.
+@export var savagery := 0.0
+## A condition for whoever it hits, or null.
+@export var inflicts: StatusDefinition
 @export_group("Shape")
 @export var reach := 2.4
 ## Full width of the arc in degrees. 360 is a circle.
@@ -24,6 +28,11 @@ extends Resource
 const HEIGHT := 3.0
 ## Metres a second that take whoever is pushed one metre further, before the ground stops them.
 const SPEED_FOR_A_METRE := 5.5
+
+
+## Its damage to somebody who has [param health_left] of their health, from 0 to 1.
+func damage_to(health_left: float) -> float:
+	return damage * (1.0 + savagery * (1.0 - health_left))
 
 
 ## How whoever stands [param away] from the attacker is thrown, in metres a second.

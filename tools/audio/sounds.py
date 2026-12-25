@@ -147,6 +147,11 @@ EFFECTS = {
     'squeal': [[layer('creatures', 'hurt_02', speed=0.82)], [layer('creatures', 'hurt_02', speed=0.92)]],
     'gibber': [[layer('creatures', 'burble_01', speed=0.95), layer('creatures', 'cute_09', -5, 1.1, 0.5), layer('creatures', 'burble_02', -3, 1.05, 1.1)]],
     'shriek': [[layer('creatures', 'scream_01', speed=1.2, length=0.75)]],
+    'cat_snarl': [[layer('dogs', 'dog-snarl', speed=0.8), layer('creatures', 'roar_03', -5, 0.8)], [layer('dogs', 'dog-growl', speed=0.85), layer('creatures', 'monster_03', -6, 0.8, 0.1)]],
+    'cat_hiss': [[layer('creatures', 'monster_02', speed=0.85), layer('creatures', 'breath', -3, 0.8, 0.05), layer('dogs', 'dog-snarl', -9, 1.1)]],
+    'cat_roar': [[layer('creatures', 'roar_02', speed=0.62), layer('dogs', 'dog-snarl', -4, 0.55, 0.05), layer('creatures', 'scream_02', -12, 0.62, 0.05)]],
+    'cat_yowl': [[layer('creatures', 'hurt_03', speed=0.62), layer('creatures', 'roar_03', -7, 0.8)], [layer('creatures', 'hurt_03', speed=0.7), layer('dogs', 'dog-snarl', -8, 0.9)]],
+    'cat_moan': [[layer('creatures', 'hurt_04', speed=0.5), layer('creatures', 'breath', -6, 0.5, 0.55)]],
     'hoofbeat': [[punch(21, length=0.4), layer('steps', 'StoneL1.ogg', -5, 0.6, length=0.3)], [punch(22, length=0.4), layer('steps', 'StoneR2.ogg', -5, 0.6, length=0.3)], [punch(33, length=0.4), layer('steps', 'StoneL3.ogg', -5, 0.6, length=0.3)]],
 
     'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),

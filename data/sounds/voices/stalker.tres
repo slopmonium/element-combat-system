@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_snarl_1.ogg" id="cat_snarl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_snarl_2.ogg" id="cat_snarl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_hiss_1.ogg" id="cat_hiss_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_roar_1.ogg" id="cat_roar_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_yowl_1.ogg" id="cat_yowl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_yowl_2.ogg" id="cat_yowl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_moan_1.ogg" id="cat_moan_1"]
+
+[sub_resource type="Resource" id="snarl"]
+script = ExtResource("cue")
+resource_name = "cat_snarl"
+variations = Array[AudioStream]([ExtResource("cat_snarl_1"), ExtResource("cat_snarl_2")])
+volume = -8.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="hiss"]
+script = ExtResource("cue")
+resource_name = "cat_hiss"
+variations = Array[AudioStream]([ExtResource("cat_hiss_1")])
+volume = -7.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="roar"]
+script = ExtResource("cue")
+resource_name = "cat_roar"
+variations = Array[AudioStream]([ExtResource("cat_roar_1")])
+volume = -5.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 16.0
+
+[sub_resource type="Resource" id="yowl"]
+script = ExtResource("cue")
+resource_name = "cat_yowl"
+variations = Array[AudioStream]([ExtResource("cat_yowl_1"), ExtResource("cat_yowl_2")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="moan"]
+script = ExtResource("cue")
+resource_name = "cat_moan"
+variations = Array[AudioStream]([ExtResource("cat_moan_1")])
+volume = -8.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="stalker_rake_snarl"]
+script = ExtResource("timed")
+time = 0.12
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="stalker_rake_call"]
+script = ExtResource("score")
+ability = &"stalker_rake"
+moments = Array[ExtResource("timed")]([SubResource("stalker_rake_snarl")])
+
+[sub_resource type="Resource" id="stalker_maul_snarl"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="stalker_maul_call"]
+script = ExtResource("score")
+ability = &"stalker_maul"
+moments = Array[ExtResource("timed")]([SubResource("stalker_maul_snarl")])
+
+[sub_resource type="Resource" id="stalker_pounce_snarl"]
+script = ExtResource("timed")
+time = 0.1
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="stalker_pounce_roar"]
+script = ExtResource("timed")
+time = 0.88
+cue = SubResource("roar")
+
+[sub_resource type="Resource" id="stalker_pounce_call"]
+script = ExtResource("score")
+ability = &"stalker_pounce"
+moments = Array[ExtResource("timed")]([SubResource("stalker_pounce_snarl"), SubResource("stalker_pounce_roar")])
+
+[sub_resource type="Resource" id="stalker_spring_hiss"]
+script = ExtResource("timed")
+time = 0.04
+cue = SubResource("hiss")
+
+[sub_resource type="Resource" id="stalker_spring_call"]
+script = ExtResource("score")
+ability = &"stalker_spring"
+moments = Array[ExtResource("timed")]([SubResource("stalker_spring_hiss")])
+
+[sub_resource type="Resource" id="stalker_rage_roar"]
+script = ExtResource("timed")
+time = 0.7
+cue = SubResource("roar")
+
+[sub_resource type="Resource" id="stalker_rage_call"]
+script = ExtResource("score")
+ability = &"stalker_rage"
+moments = Array[ExtResource("timed")]([SubResource("stalker_rage_roar")])
+
+[sub_resource type="Resource" id="rally_roar"]
+script = ExtResource("timed")
+time = 0.7
+cue = SubResource("roar")
+
+[sub_resource type="Resource" id="rally_call"]
+script = ExtResource("score")
+ability = &"rally"
+moments = Array[ExtResource("timed")]([SubResource("rally_roar")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"stalker"
+calls = Array[ExtResource("score")]([SubResource("stalker_rake_call"), SubResource("stalker_maul_call"), SubResource("stalker_pounce_call"), SubResource("stalker_spring_call"), SubResource("stalker_rage_call"), SubResource("rally_call")])
+hurt = SubResource("yowl")
+death = SubResource("moan")

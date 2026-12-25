@@ -11,6 +11,11 @@ extends ActorDefinition
 @export_group("Behaviour")
 ## For those who are only brave in company. Null never loses its courage.
 @export var fright: FrightDefinition
+## What it does without waiting for its turn. The first ones go first.
+@export var reflexes: Array[Reflex] = []
+## How much faster it comes back for more when its foe is all but defeated, as a share. The less the
+## foe is hurt, the less so.
+@export var bloodthirst := 0.0
 ## Distance it tries to keep while waiting for its turn.
 @export var preferred_distance := 4.0
 ## How fast it walks meanwhile, as a share of its speed.
@@ -26,6 +31,20 @@ extends ActorDefinition
 @export var leash := INF
 ## How far it strolls while nobody comes.
 @export var roam_radius := 0.0
+
+
+## Everything it can do.
+func abilities() -> Array[AbilityDefinition]:
+	var result: Array[AbilityDefinition] = []
+	for attack in attacks:
+		result.append(attack.ability)
+	for reflex in reflexes:
+		result.append(reflex.ability)
+	if rally:
+		result.append(rally)
+	if fright:
+		result.append(fright.giving_up)
+	return result
 
 
 ## The emblem it wears if [param wanted] is asked for.

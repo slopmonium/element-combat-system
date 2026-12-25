@@ -123,6 +123,15 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 - **The last one runs.** It holds out for half a second without company, runs for a few seconds, then crouches with its hands over its head and is an easy target. After that it runs again, or fights if others have come.
 - **The keg:** a defeated one is thrown further than others are, and goes off a second later where it lies. It hurts its own side almost three times as much as the player, so where one falls is worth a thought: two kegs are enough for a third Rabble. The choice is the player's, and nobody has to use it.
 
+**The Stalker** is done, all numbers in `data/enemies/stalker.tres`. It circles in plain sight at a walk and then is suddenly there.
+
+- **Rake:** one paw and then the other. The second leaves a wound that bleeds. Before the first one it can be parried.
+- **Maul:** it rises with an open jaw and bites. Up to 70 % harder the more its prey is hurt. It can be parried.
+- **Pounce:** up to seven metres. It sinks to the ground while its lane is marked, and stops aiming shortly before it leaps, so a step aside is enough. It can be parried in the air.
+- **It hunts whoever is hurt.** The less health its prey has left, the sooner it comes again, at most a little more than twice as soon. Swapping to a companion who is well calms it down: that is the choice it offers.
+- **It leaps away** backwards when it takes four blows in about two seconds, which it can do every eight seconds. Mostly a pounce follows.
+- **It rages** once it has lost half of its health: a roar with a bar above it, then thirteen seconds of greater strength and speed in which its stripes shine. Breaking its poise during the roar spares one the rage, until it tries again.
+
 **The Heirs** have a greatsword, a spear and a shield. Whoever wears the crown is larger and stronger, and orders the others to strike together, which can be seen coming. Staggering the wearer knocks the crown off (Torch does it fastest: this is the first "breakable belief"). It rolls away, and the nearest heir runs for it. The player can take it first: the team then hits harder for about ten seconds, but all heirs go after them. Each defeat makes the others stronger, and the last one keeps the crown.
 
 They took the place of a walking throne with decrees such as "do not strike". The owner liked how complex that was but found it annoying: **complexity should come from choices, never from forbidding the player to act.**

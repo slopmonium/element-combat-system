@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://src/visuals/effects/battle_vfx.gd" id="battle_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/blast_vfx.gd" id="blast_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/danger_marks.gd" id="danger_marks"]
+[ext_resource type="Script" path="res://src/visuals/effects/status_glow.gd" id="status_glow"]
 [ext_resource type="Script" path="res://src/visuals/effects/reaction_vfx.gd" id="reaction_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/impact_feel.gd" id="feel"]
 [ext_resource type="Script" path="res://src/visuals/effects/air_push.gd" id="air"]
@@ -167,6 +168,10 @@ effects = NodePath("..")
 
 [node name="DangerMarks" type="Node3D" parent="Effects" node_paths=PackedStringArray("battle")]
 script = ExtResource("danger_marks")
+battle = NodePath("../../Battle")
+
+[node name="StatusGlow" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
+script = ExtResource("status_glow")
 battle = NodePath("../../Battle")
 
 [node name="ReactionVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
