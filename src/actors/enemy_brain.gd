@@ -1,6 +1,6 @@
 class_name EnemyBrain
 extends Node
-## Decides what one enemy does: wait its turn, close in, attack, or rally.
+## Decides what one enemy does: wait its turn, close in, attack, rally, or run.
 
 const PATIENCE := 4.0
 const STROLLING_PACE := 0.4
@@ -15,6 +15,7 @@ var territory: Territory
 var _definition: EnemyDefinition
 var _battle: Battle
 var _tokens: AttackTokens
+var _fright: Fright
 var _rest := 1.0
 var _plan: EnemyAttack
 var _plan_left := 0.0
@@ -27,6 +28,8 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	_battle = battle
 	_tokens = tokens
 	_circle_direction = 1.0 if randf() < 0.5 else -1.0
+	if definition.fright:
+		_fright = Fright.new(definition.fright, actor, battle.registry)
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
@@ -51,6 +54,10 @@ func _physics_process(delta: float) -> void:
 	_mind(target)
 	if target == null or not _is_roused:
 		_go_about(delta)
+		return
+	actor.panicking = _fright != null and _fright.grips(delta)
+	if actor.panicking:
+		_flee_from(target, delta)
 		return
 	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE)
 	if _plan:
@@ -127,6 +134,18 @@ func _pursue(target: Combatant, delta: float) -> void:
 		var ability := _plan.ability
 		_plan = null
 		actor.use(ability, _toward(target), target)
+
+
+func _flee_from(target: Combatant, delta: float) -> void:
+	if _plan:
+		_take_rest()
+	if _fright.is_spent():
+		actor.use(_fright.give_up(), _toward(target))
+		return
+	var way := _fright.way_out(target, delta)
+	_walk(way)
+	if way.is_zero_approx():
+		actor.motor.face(_toward(target))
 
 
 func _wait_around(target: Combatant) -> void:

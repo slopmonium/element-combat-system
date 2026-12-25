@@ -1,10 +1,16 @@
 class_name EnemyDefinition
 extends ActorDefinition
-## An enemy archetype. Any emblem can be given to it when it is spawned.
+## An enemy archetype. One without an emblem of its own can be given any when it is spawned.
 
 @export var attacks: Array[EnemyAttack] = []
 @export var rally: AbilityDefinition
+## How many of them come at once.
+@export_range(1, 8) var pack := 1
+## What goes off after it has fallen, or null.
+@export var keg: FuseDefinition
 @export_group("Behaviour")
+## For those who are only brave in company. Null never loses its courage.
+@export var fright: FrightDefinition
 ## Distance it tries to keep while waiting for its turn.
 @export var preferred_distance := 4.0
 ## How fast it walks meanwhile, as a share of its speed.
@@ -20,3 +26,8 @@ extends ActorDefinition
 @export var leash := INF
 ## How far it strolls while nobody comes.
 @export var roam_radius := 0.0
+
+
+## The emblem it wears if [param wanted] is asked for.
+func emblem_for(wanted: Emblem.Id) -> Emblem.Id:
+	return wanted if emblem == Emblem.Id.NONE else emblem

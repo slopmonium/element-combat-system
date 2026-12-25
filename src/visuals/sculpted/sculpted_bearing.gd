@@ -34,6 +34,7 @@ func pose(speed: float, delta: float) -> JointPose:
 func _stride(speed: float, delta: float) -> JointPose:
 	var walk := _moves.find(&"walk")
 	var run := _moves.find(&"run")
+	var flight := _moves.find(&"flee") if _carriage.panicked > 0.0 and _moves.has(&"flee") else null
 	var running := smoothstep(Gait.WALK, Gait.RUN, speed)
 	var before := _phase
 	_phase = fposmod(_phase + delta * speed / lerpf(walk.stride, run.stride, running), 1.0)
@@ -41,9 +42,10 @@ func _stride(speed: float, delta: float) -> JointPose:
 		stepped.emit()
 	if running <= 0.0:
 		return walk.sample(_phase)
-	if running >= 1.0:
-		return run.sample(_phase)
-	return walk.sample(_phase).blended(run.sample(_phase), running)
+	var fast := run.sample(_phase) as JointPose
+	if flight:
+		fast = fast.blended(flight.sample(_phase), _carriage.panicked)
+	return fast if running >= 1.0 else walk.sample(_phase).blended(fast, running)
 
 
 func _round(title: StringName) -> JointPose:

@@ -49,6 +49,11 @@ func set_motion(_pace: float, _airborne: bool) -> void:
 	pass
 
 
+## Runs for its life instead of just running.
+func set_panicking(_panicking: bool) -> void:
+	pass
+
+
 func set_helpless(_helpless: bool) -> void:
 	pass
 
@@ -60,6 +65,11 @@ func play_defeat() -> void:
 ## Shows the body giving way to a blow. [param push] is its direction in the world, about 1
 ## long for an ordinary hit.
 func recoil(_push: Vector3) -> void:
+	pass
+
+
+## What it held in its right hand is gone, thrown away. It takes a new one by itself.
+func let_go() -> void:
 	pass
 
 

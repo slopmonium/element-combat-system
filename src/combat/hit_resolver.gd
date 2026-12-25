@@ -28,6 +28,13 @@ func strike(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: V
 	return reports
 
 
+## Lands [param hit] on everyone of the attacker's own side around [param origin].
+func strike_own(attacker: Combatant, hit: HitDefinition, origin: Vector3) -> void:
+	for victim in _registry.companions_of(attacker):
+		if victim.on_field and hit.contains(origin, Vector3.FORWARD, victim.position, victim.radius):
+			land(attacker, victim, hit, origin)
+
+
 ## Lands [param hit] on one victim. Returns null if it had no effect.
 func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> HitReport:
 	if not victim.is_alive() or victim.invulnerable:
@@ -44,7 +51,11 @@ func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Ve
 
 
 func _push(victim: Combatant, hit: HitDefinition, origin: Vector3) -> void:
-	if not victim.is_alive() or victim.steadfast:
+	if not victim.is_alive():
+		if victim.tumble > 0.0:
+			victim.launched.emit(hit.push_on(victim.position - origin) * victim.tumble)
+		return
+	if victim.steadfast:
 		return
 	if victim.poise.take(hit.poise_damage):
 		victim.poise_broken.emit()

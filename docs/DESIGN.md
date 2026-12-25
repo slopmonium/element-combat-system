@@ -84,7 +84,7 @@ One character per emblem, team of three.
 
 Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and **parry swap** (swap as an attack flashes gold).
 
-Enemies: grunt (melee), caster (ranged), heavy (slow and parryable), hound (small and fast: it circles slowly, bites up close and pounces from afar, and calls its emblem with a howl), behemoth (huge and slow). Any of them can hold any emblem.
+Enemies: grunt (melee), caster (ranged), heavy (slow and parryable), hound (small and fast: it circles slowly, bites up close and pounces from afar, and calls its emblem with a howl), behemoth (huge and slow). Any of these can hold any emblem. Others belong to one, see below.
 
 The Behemoth has more to learn than the others. Its swipe and its tusk toss flash gold and can be parried. The other two attacks flash red, show on the ground what they are about to strike, and have to be dodged:
 
@@ -114,6 +114,14 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 | 3 | Rumour    | Veil   | 1.8 m, floating | 1,700 | splits into three. Only the true one throws a shadow, and hitting a false one clouds the mind |
 | 2 | Harrier   | Swift  | a bird, 2 m from wing to wing | 800 | never lands. It dives along a line shown on the ground, and crashes if it misses or is parried |
 | 5 | Heirs     | Crown  | three knights of 2 m, 2.6 m with the crown | 2,800 each | a fight over one crown, see below |
+
+**The Rabble** is done, all numbers in `data/enemies/rabble.tres`. Five come at once.
+
+- **Firebomb:** a jug in a high arc. The ground it will hit is marked while it flies, so walking on is enough. It leaves a small fire.
+- **Swat:** a weak blow with the jug for whoever stands close. It flashes gold and can be parried.
+- **Jeering** is their rally for Torch.
+- **The last one runs.** It holds out for half a second without company, runs for a few seconds, then crouches with its hands over its head and is an easy target. After that it runs again, or fights if others have come.
+- **The keg:** a defeated one is thrown further than others are, and goes off a second later where it lies. It hurts its own side almost three times as much as the player, so where one falls is worth a thought: two kegs are enough for a third Rabble. The choice is the player's, and nobody has to use it.
 
 **The Heirs** have a greatsword, a spear and a shield. Whoever wears the crown is larger and stronger, and orders the others to strike together, which can be seen coming. Staggering the wearer knocks the crown off (Torch does it fastest: this is the first "breakable belief"). It rolls away, and the nearest heir runs for it. The player can take it first: the team then hits harder for about ten seconds, but all heirs go after them. Each defeat makes the others stronger, and the last one keeps the crown.
 

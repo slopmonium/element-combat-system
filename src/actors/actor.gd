@@ -30,6 +30,8 @@ const HEAD_ON := -0.6
 
 var definition: ActorDefinition
 var cooldowns := Cooldowns.new()
+## Runs for its life, which shows in how it runs.
+var panicking := false
 ## Cannot be hurt, whatever it is doing. For scripted moments.
 var protected := false
 
@@ -57,6 +59,7 @@ func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.I
 	combatant.power = definition.power
 	combatant.radius = definition.radius
 	combatant.height = definition.height
+	combatant.tumble = definition.tumble
 	combatant.setup(definition.max_health, definition.max_poise)
 	combatant.poise_broken.connect(stagger)
 	combatant.launched.connect(motor.push)

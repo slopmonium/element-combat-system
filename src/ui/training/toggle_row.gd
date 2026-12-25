@@ -1,16 +1,23 @@
 class_name ToggleRow
-extends HBoxContainer
-## Buttons next to each other, one of which is chosen.
+extends GridContainer
+## Buttons next to each other, one of which is chosen. More than fit into a row begin another.
 
 signal chosen(index: int)
+
+## How strongly a face shows that cannot be chosen.
+const PALE := 0.28
+const GAP := 6
 
 var current := 0
 
 var _buttons: Array[Button] = []
+var _pinned := -1
 
 
-func _init() -> void:
-	add_theme_constant_override(&"separation", 6)
+func _init(longest: int) -> void:
+	columns = longest
+	add_theme_constant_override(&"h_separation", GAP)
+	add_theme_constant_override(&"v_separation", GAP)
 
 
 ## What the button shows is [param words], or [param face] on top of it.
@@ -40,7 +47,24 @@ func fit(height: float, text: int) -> void:
 
 
 func choose(index: int) -> void:
+	if _pinned >= 0:
+		return
 	current = posmod(index, _buttons.size())
-	for other in _buttons.size():
-		_buttons[other].set_pressed_no_signal(other == current)
+	_show()
 	chosen.emit(current)
+
+
+## Leaves only one of them, whatever was chosen. -1 gives the choice back.
+func pin(index: int) -> void:
+	_pinned = index
+	_show()
+
+
+func _show() -> void:
+	var shown := current if _pinned < 0 else _pinned
+	for index in _buttons.size():
+		var button := _buttons[index]
+		button.set_pressed_no_signal(index == shown)
+		button.disabled = _pinned >= 0 and index != shown
+		for face: Control in button.get_children():
+			face.modulate.a = PALE if button.disabled else 1.0

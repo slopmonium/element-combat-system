@@ -8,6 +8,10 @@ const FOLDER := "res://data/enemies"
 const LIMIT := 8
 const CORPSE_TIME := 3.0
 const SPAWN_DISTANCE := 8.0
+## How far those of a pack stand from the first of them.
+const PACK_DISTANCE := 2.6
+## Nobody appears closer to anyone than this.
+const ELBOW_ROOM := 2.0
 
 @export var enemy_scene: PackedScene
 
@@ -32,13 +36,21 @@ func living_count() -> int:
 		return combatant.faction == Faction.Id.ENEMY and combatant.is_alive()).size()
 
 
-## Puts one a few steps away from [param near]. Returns null when there are enough already.
+## Puts one a few steps away from [param near]. Returns null when there are enough already. The
+## [param emblem] only counts for those who can wear any.
 func spawn(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -> Actor:
 	if living_count() >= LIMIT:
 		return null
-	var enemy := _place_at(_free_spot(near), definition, emblem)
-	enemy.motor.face_now(near - enemy.global_position)
-	return enemy
+	return _face(_place_at(_free_spot(near, SPAWN_DISTANCE), definition, emblem), near)
+
+
+## Puts as many as come at once side by side, or as many of them as there is room for.
+func spawn_pack(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -> void:
+	var first := spawn(definition, emblem, near)
+	for index in definition.pack - 1:
+		if first == null or living_count() >= LIMIT:
+			return
+		_face(_place_at(_free_spot(first.global_position, PACK_DISTANCE), definition, emblem), near)
 
 
 ## Puts everyone where they live.
@@ -51,11 +63,17 @@ func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> A
 	var enemy: Actor = enemy_scene.instantiate()
 	add_child(enemy)
 	enemy.global_position = at
-	enemy.setup(_battle, definition, Faction.Id.ENEMY, emblem)
+	enemy.setup(_battle, definition, Faction.Id.ENEMY, definition.emblem_for(emblem))
 	enemy.reset_physics_interpolation()
 	_brain_of(enemy).setup(definition, _battle, _tokens)
+	(enemy.get_node(^"Keg") as PowderKeg).setup(_battle, definition.keg)
 	enemy.fell.connect(_on_enemy_fell.bind(enemy))
 	count_changed.emit(living_count())
+	return enemy
+
+
+static func _face(enemy: Actor, toward: Vector3) -> Actor:
+	enemy.motor.face_now(toward - enemy.global_position)
 	return enemy
 
 
@@ -79,13 +97,13 @@ func _on_enemy_fell(enemy: Actor) -> void:
 		enemy.queue_free()
 
 
-func _free_spot(near: Vector3) -> Vector3:
+func _free_spot(near: Vector3, distance: float) -> Vector3:
 	for attempt in 12:
-		var offset := Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(0.75, 1.15) * SPAWN_DISTANCE
+		var offset := Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(0.75, 1.15) * distance
 		if not Ground.is_under(_place, near + offset, 2.0, 4.0):
 			continue
 		var spot := Ground.under(_place, near + offset, 2.0, 4.0)
 		if _place.has_room_at(spot) and _battle.registry.all().all(func(other: Combatant) -> bool:
-				return CombatantRegistry.flat_distance(other.position, spot) > 2.0):
+				return CombatantRegistry.flat_distance(other.position, spot) > minf(ELBOW_ROOM, distance * 0.5)):
 			return spot
 	return near

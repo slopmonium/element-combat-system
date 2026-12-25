@@ -18,3 +18,7 @@ script = ExtResource("1_visual")
 model = ExtResource("2_model")
 cloth = Array[ExtResource("3_fabric")]([SubResource("skirt")])
 even_weapon = true
+next_at_hand = 0.5
+strikers = Dictionary[StringName, float]({
+&"item_r": 0.3
+})

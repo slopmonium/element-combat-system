@@ -37,7 +37,7 @@ func test_steps_cover_ground_and_everything_else_does_not() -> void:
 	for definition in _sculpted():
 		var moves := _moves_of(definition)
 		for title in moves.titles():
-			check((moves.find(title).stride > 0.0) == (title in [&"walk", &"run", &"run_on_all_fours"]), "%s of %s" % [title, definition.id])
+			check((moves.find(title).stride > 0.0) == (title in [&"walk", &"run", &"run_on_all_fours", &"flee"]), "%s of %s" % [title, definition.id])
 
 
 func test_rounds_end_where_they_begin() -> void:

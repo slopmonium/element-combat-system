@@ -21,6 +21,8 @@ var power := 100.0
 var radius := 0.45
 ## How tall its body is, in metres.
 var height := 1.7
+## How much further than a living body the blow that fells it throws it. 0 drops where it stood.
+var tumble := 0.0
 ## False while waiting on the bench.
 var on_field := true
 var invulnerable := false

@@ -50,6 +50,10 @@ func set_motion(pace: float, airborne: bool) -> void:
 	_carriage.airborne = airborne
 
 
+func set_panicking(panicking: bool) -> void:
+	_carriage.panicking = panicking
+
+
 func set_helpless(helpless: bool) -> void:
 	_carriage.reeling = helpless
 

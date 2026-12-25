@@ -1,0 +1,208 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/cues/lob_cue.gd" id="lob_cue"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="rally"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/combat/blasts/lob_definition.gd" id="lob"]
+[ext_resource type="Script" path="res://src/combat/blasts/blast_definition.gd" id="blast"]
+[ext_resource type="Script" path="res://src/combat/blasts/fuse_definition.gd" id="fuse"]
+[ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="field"]
+[ext_resource type="Script" path="res://src/actors/fright/fright_definition.gd" id="fright"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/figures/rabble.tscn" id="visual"]
+
+[sub_resource type="Resource" id="splash"]
+script = ExtResource("hit")
+marks = true
+poise_damage = 14.0
+reach = 1.7
+arc = 360.0
+knockback = 2.5
+
+[sub_resource type="Resource" id="scorch"]
+script = ExtResource("hit")
+damage = 0.16
+poise_damage = 0.0
+energy = 0.0
+reach = 1.0
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="puddle"]
+script = ExtResource("field")
+style = 4
+duration = 2.4
+interval = 0.6
+hit = SubResource("scorch")
+
+[sub_resource type="Resource" id="firebomb_blast"]
+script = ExtResource("blast")
+hit = SubResource("splash")
+leftover = SubResource("puddle")
+
+[sub_resource type="Resource" id="firebomb_lob"]
+script = ExtResource("lob")
+blast = SubResource("firebomb_blast")
+flight = 0.95
+rise = 2.6
+
+[sub_resource type="Resource" id="firebomb_cue"]
+script = ExtResource("lob_cue")
+lob = SubResource("firebomb_lob")
+height = 1.05
+ahead = 0.25
+farthest = 12.0
+scatter = 0.5
+time = 0.74
+
+[sub_resource type="Resource" id="firebomb"]
+script = ExtResource("ability")
+id = &"rabble_firebomb"
+display_name = "Firebomb"
+animation = &"firebomb"
+duration = 1.5
+cancel_time = 1.4
+cues = Array[ExtResource("cue")]([SubResource("firebomb_cue")])
+cooldown = 3.0
+track_until = 0.62
+
+[sub_resource type="Resource" id="firebomb_attack"]
+script = ExtResource("attack")
+ability = SubResource("firebomb")
+minimum_distance = 4.0
+maximum_distance = 11.0
+weight = 1.6
+
+[sub_resource type="Resource" id="knock"]
+script = ExtResource("hit")
+damage = 0.8
+poise_damage = 10.0
+reach = 1.5
+arc = 130.0
+knockback = 2.5
+
+[sub_resource type="Resource" id="swat_cue"]
+script = ExtResource("strike")
+hit = SubResource("knock")
+time = 0.58
+
+[sub_resource type="Resource" id="swat"]
+script = ExtResource("ability")
+id = &"rabble_swat"
+display_name = "Swat"
+animation = &"swat"
+duration = 1.2
+cancel_time = 1.1
+cues = Array[ExtResource("cue")]([SubResource("swat_cue")])
+lunge_distance = 1.6
+lunge_start = 0.42
+lunge_end = 0.58
+track_until = 0.42
+parry_from = 0.26
+parry_until = 0.58
+
+[sub_resource type="Resource" id="swat_attack"]
+script = ExtResource("attack")
+ability = SubResource("swat")
+maximum_distance = 2.2
+
+[sub_resource type="Resource" id="jeer_cue"]
+script = ExtResource("rally")
+time = 1.97
+
+[sub_resource type="Resource" id="jeer"]
+script = ExtResource("ability")
+id = &"rabble_jeer"
+display_name = "Rallying"
+animation = &"jeer"
+announced = true
+duration = 2.4
+cancel_time = 2.3
+cues = Array[ExtResource("cue")]([SubResource("jeer_cue")])
+cooldown = 14.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="cower"]
+script = ExtResource("ability")
+id = &"rabble_cower"
+display_name = "Cowering"
+animation = &"cower"
+duration = 3.0
+cancel_time = 3.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="fright"]
+script = ExtResource("fright")
+company_range = 12.0
+holds_out = 0.5
+runs_for = 3.4
+safe_distance = 11.0
+giving_up = SubResource("cower")
+
+[sub_resource type="Resource" id="keg_hit"]
+script = ExtResource("hit")
+damage = 2.0
+marks = true
+poise_damage = 40.0
+heavy = true
+reach = 2.4
+arc = 360.0
+knockback = 8.0
+lift = 3.0
+
+[sub_resource type="Resource" id="keg_own_hit"]
+script = ExtResource("hit")
+damage = 5.5
+poise_damage = 60.0
+energy = 0.0
+heavy = true
+reach = 2.8
+arc = 360.0
+knockback = 8.0
+lift = 3.0
+
+[sub_resource type="Resource" id="keg_blast"]
+script = ExtResource("blast")
+hit = SubResource("keg_hit")
+own_hit = SubResource("keg_own_hit")
+
+[sub_resource type="Resource" id="keg"]
+script = ExtResource("fuse")
+blast = SubResource("keg_blast")
+burning = 1.1
+
+[sub_resource type="Resource" id="figure"]
+script = ExtResource("figure")
+weapon = 6
+masked = true
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("firebomb_attack"), SubResource("swat_attack")])
+rally = SubResource("jeer")
+pack = 5
+keg = SubResource("keg")
+fright = SubResource("fright")
+preferred_distance = 6.5
+waiting_pace = 0.42
+rest_minimum = 0.7
+rest_maximum = 1.8
+rally_chance = 0.1
+id = &"rabble"
+display_name = "Rabble"
+emblem = 3
+max_health = 350.0
+max_poise = 14.0
+power = 40.0
+move_speed = 4.7
+radius = 0.3
+height = 0.9
+stagger_duration = 1.0
+tumble = 1.7
+visual = ExtResource("visual")
+figure = SubResource("figure")

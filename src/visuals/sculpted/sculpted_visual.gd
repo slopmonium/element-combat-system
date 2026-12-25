@@ -18,6 +18,8 @@ const HEART := Vector3(0, 0.23, 0)
 @export var drapes: Array[DrapeFabric] = []
 ## Whether the weapon looks the same after half a turn about its length, as one with two edges does.
 @export var even_weapon := false
+## For whoever throws what is in the right hand: seconds until the next one is at hand.
+@export var next_at_hand := 0.5
 @export_group("Beasts")
 ## What it strikes with if it holds nothing: joints, and how far along each the part that hits is, in metres.
 @export var strikers: Dictionary[StringName, float] = {}
@@ -32,6 +34,7 @@ var _skeleton: Skeleton3D
 var _bearing: SculptedBearing
 var _give: JointGive
 var _sway: SculptedSway
+var _grip: SculptedGrip
 var _drapes: Array[SculptedDrape] = []
 var _look: FigureDefinition
 var _face: FaceShapes # null for a face that is drawn
@@ -62,6 +65,7 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 		shape.material_override = _material
 		_throw_shadow(shape)
 	_face = FaceShapes.found_in(_body)
+	_grip = SculptedGrip.new(_skeleton)
 	_shown = _moves.find(SculptedMoves.READY).sample(0.0)
 	_pose_skeleton(_shown as JointPose)
 	add_child(_body)
@@ -76,6 +80,10 @@ func moves() -> SculptedMoves:
 
 func pull_face(expression: StringName) -> void:
 	_asked = expression
+
+
+func let_go() -> void:
+	_grip.let_go(next_at_hand)
 
 
 func ride_wind(opened: float, freed: float) -> void:
@@ -147,6 +155,7 @@ func _idle(delta: float) -> Pose:
 func _show(pose: Pose, offset: Vector3, delta: float) -> void:
 	_pose_skeleton(_give.applied(pose as JointPose, _inertia))
 	_body.position = offset
+	_grip.advance(delta)
 	_sway.advance(delta)
 	if _face:
 		var expression := _expression()

@@ -80,7 +80,7 @@ func _field_team(definitions: Array[CharacterDefinition]) -> void:
 
 
 func _spawn(definition: EnemyDefinition, emblem: Emblem.Id) -> void:
-	spawner.spawn(definition, emblem, team.active.global_position)
+	spawner.spawn_pack(definition, emblem, team.active.global_position)
 
 
 func _travel(to: PlaceDefinition) -> void:

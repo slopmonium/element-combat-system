@@ -109,6 +109,11 @@ EFFECTS = {
     # Warnings: an attack that can be parried, and one that cannot
     'glint': [[layer('gongs', 'bell_02', speed=1.2), layer('rpg', 'metal-ringing', -8, 1.6, length=0.3)]],
     'danger': [[layer('rpg', 'metal-ringing', speed=0.45, length=0.7), layer('swords', 'sword.1.', -8, 0.7, length=0.5)]],
+    # What is thrown and what blows up
+    'lob': [[layer('swishes', 'swish-4', speed=0.7), layer('spells', 'spell_fire_07', -5, 1.1)]],
+    'fuse': [[layer('spells', 'spell_fire_02', speed=1.25), layer('spells', 'spell_fire_01', -3, 1.4, 0.3)]],
+    'jug': [[layer('breaking', 'bfh1_glass_breaking_01', speed=0.7), layer('spells', 'spell_fire_06', -2, 0.9), punch(21, -4, 0.3)], [layer('breaking', 'bfh1_glass_breaking_06', speed=0.7, length=0.6), layer('spells', 'spell_fire_06', -2, 1.0), punch(22, -4, 0.3)]],
+    'blast': [[layer('gongs', 'explosion', speed=0.62), layer('breaking', 'bfh1_hit_07', -2, 0.6), layer('magic', '04_Fire', -4, 0.9, length=1.1)]],
     # The three families of reactions
     'accord': [[layer('buffs', '16_Atk_buff', length=1.3), layer('interface', 'glass_004', -4, 0.75)]],
     'tension': [[layer('magic', '18_Thunder', length=1.1), punch(21, -3, 0.4)]],
@@ -137,6 +142,11 @@ EFFECTS = {
     'deep_roar': [[layer('creatures', 'roar_02', speed=0.42), layer('creatures', 'troll_02', -5, 0.45, 0.05), layer('creatures', 'roar_01', -3, 0.36, 0.75)]],
     'deep_groan': [[layer('creatures', 'troll_01', speed=0.55)], [layer('creatures', 'hurt_05', speed=0.55)]],
     'last_breath': [[layer('creatures', 'troll_01', speed=0.45), layer('creatures', 'breath', -4, 0.42, 0.9), layer('breaking', 'bfh1_hit_02', -4, 0.7, 0.85)]],
+    'cackle': [[layer('creatures', 'cute_04', speed=0.86), layer('creatures', 'cute_05', -2, 0.94, 0.30)], [layer('creatures', 'cute_05', speed=0.88), layer('creatures', 'cute_01', -2, 0.9, 0.34)]],
+    'jeer': [[layer('creatures', 'cute_06', speed=0.80), layer('creatures', 'grunt_04', -9, 1.2)], [layer('creatures', 'cute_07', speed=0.80), layer('creatures', 'grunt_04', -9, 1.3)]],
+    'squeal': [[layer('creatures', 'hurt_02', speed=0.82)], [layer('creatures', 'hurt_02', speed=0.92)]],
+    'gibber': [[layer('creatures', 'burble_01', speed=0.95), layer('creatures', 'cute_09', -5, 1.1, 0.5), layer('creatures', 'burble_02', -3, 1.05, 1.1)]],
+    'shriek': [[layer('creatures', 'scream_01', speed=1.2, length=0.75)]],
     'hoofbeat': [[punch(21, length=0.4), layer('steps', 'StoneL1.ogg', -5, 0.6, length=0.3)], [punch(22, length=0.4), layer('steps', 'StoneR2.ogg', -5, 0.6, length=0.3)], [punch(33, length=0.4), layer('steps', 'StoneL3.ogg', -5, 0.6, length=0.3)]],
 
     'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),

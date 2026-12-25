@@ -12,6 +12,8 @@ const LONGEST_TRACE := 4.0
 const FULL_SWING := 100.0
 ## The arc that a thrust is drawn for, if what it sets off hits all around.
 const SLENDER := 60.0
+## How large the warning over somebody of ordinary height is.
+const GLINT := 1.5
 
 @export var battle: Battle
 @export var effects: EffectFactory
@@ -54,7 +56,7 @@ func _flourish(combatant: Combatant) -> void:
 
 func _glint(actor: Actor, color: Color) -> void:
 	var at := actor.global_position + Vector3.UP * (actor.definition.height + 0.25)
-	effects.star(at, 1.5, color, 0.42)
+	effects.star(at, GLINT * clampf(actor.definition.height / 1.7, 0.6, 1.0), color, 0.42)
 
 
 func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3) -> void:
@@ -109,7 +111,7 @@ func _on_dealt(report: HitReport) -> void:
 
 
 func _on_projectile_launched(projectile: Projectile) -> void:
-	projectile.add_child(ProjectileLook.new(projectile))
+	projectile.add_child(ProjectileLook.new(projectile.definition.size, EmblemCatalog.color_of(projectile.owner_combatant.emblem)))
 	projectile.expired.connect(func(impact: bool) -> void:
 		if impact:
 			var color := EmblemCatalog.color_of(projectile.owner_combatant.emblem)

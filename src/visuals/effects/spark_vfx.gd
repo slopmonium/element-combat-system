@@ -22,6 +22,7 @@ func _ready() -> void:
 	battle.reactions.reacted.connect(_on_reacted)
 	battle.projectile_launched.connect(_on_projectile_launched)
 	battle.onslaught_begun.connect(_on_onslaught_begun)
+	battle.detonated.connect(_on_detonated)
 	battle.combatant_joined.connect(_on_joined)
 
 
@@ -89,6 +90,13 @@ func _on_onslaught_begun(onslaught: Onslaught) -> void:
 	sparks.dust_wanted.connect(func(at: Vector3) -> void: _kick_up_dust(at, 6, 3.4))
 	sparks.embers_wanted.connect(func(at: Vector3) -> void: _throw(ParticleBurst.embers(color, _count(9), 1.1, 0.9), at))
 	onslaught.add_child(sparks)
+
+
+func _on_detonated(by: Combatant, blast: BlastDefinition, at: Vector3) -> void:
+	var color := EmblemCatalog.color_of(by.emblem)
+	_throw(ParticleBurst.sparks(color, _count(roundi(12 * blast.reach())), 4.0 * blast.reach()), at + Vector3.UP * 0.4)
+	_kick_up_dust(at, roundi(6 * blast.reach()), 2.6 * blast.reach())
+	_shine(at + Vector3.UP, color, 2.6 * blast.reach(), 3.0 * blast.reach(), 0.45)
 
 
 func _erupt(at: Vector3, color: Color, strength: float) -> void:

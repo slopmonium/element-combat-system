@@ -48,6 +48,7 @@ func _process(_delta: float) -> void:
 	visual.set_motion(
 		actor.motor.walk_speed() / actor.definition.move_speed, not actor.motor.is_grounded()
 	)
+	visual.set_panicking(actor.panicking)
 	visual.set_helpless(actor.is_helpless() and actor.combatant.is_alive())
 
 
