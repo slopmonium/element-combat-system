@@ -129,6 +129,22 @@ func _check_bites(visual: SculptedVisual, definition: ActorDefinition) -> void:
 		check(not sweeps.is_empty(), "%s leaves a trace" % ability.id)
 		for sweep in sweeps:
 			check(sweep.middle.z < -0.3, "%s goes ahead (%s)" % [ability.id, sweep.middle])
+			_check_starts_in_body(visual, sweep, definition, ability)
+
+
+## The trace of a bite goes through the head, wherever the neck has put it, and not over it.
+func _check_starts_in_body(visual: SculptedVisual, sweep: Sweep, definition: ActorDefinition, ability: AbilityDefinition) -> void:
+	check(sweep.from.y > 0.0 and sweep.from.y < definition.height, "%s starts inside the body (%s)" % [ability.id, sweep.from])
+	if not sweep.is_thrust():
+		return
+	var clip := _moves_of(definition).find(ability.animation)
+	var joints := _moves_of(definition).joints
+	var nearest := INF
+	for part in visual.strikers:
+		var tip := visual._body.transform * (joints.place_of(clip.sample(clip.beats[0]), part) * Vector3(0, visual.strikers[part], 0))
+		var way := (visual._body.basis * sweep.middle).normalized()
+		nearest = minf(nearest, (tip - sweep.from).cross(way).length())
+	check(nearest < 0.1, "%s passes %.2f m beside what strikes" % [ability.id, nearest])
 
 
 ## A shield is pushed, not swung, and she goes along with it.

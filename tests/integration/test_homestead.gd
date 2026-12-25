@@ -233,3 +233,22 @@ func test_a_strand_leads_to_each_who_is_sheltered() -> void:
 
 func _count(under: Node, kind: Script) -> int:
 	return under.find_children("*", "", true, false).filter(func(node: Node) -> bool: return is_instance_of(node, kind)).size()
+
+
+func test_dust_comes_out_of_all_the_ground_it_shakes() -> void:
+	_fixture = BattleFixture.create(tree)
+	var beast := _tortoise(Vector3.ZERO)
+	var effects := EffectFactory.new()
+	var quakes := QuakeVfx.new()
+	quakes.battle = _fixture.battle
+	quakes.effects = effects
+	effects.add_child(quakes)
+	_fixture.add_child(effects)
+	for blow: Array in [[&"homestead_snap", 0], [&"homestead_stomp", 1], [&"homestead_withdraw", 1]]:
+		for cue in _ability(blow[0]).cues:
+			if cue is StrikeCue:
+				_fixture.battle.swing(beast.combatant, (cue as StrikeCue).hit, Vector3.FORWARD)
+		var bursts := effects.get_children().filter(func(child: Node) -> bool: return child is GroundBurst)
+		check_equal(bursts.size(), blow[1], "%s shakes the ground" % blow[0])
+		for burst: GroundBurst in bursts:
+			burst.free()

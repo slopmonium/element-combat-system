@@ -9,6 +9,9 @@ var axis: Vector3
 var middle: Vector3
 ## How far it turns, in degrees.
 var turn: float
+## Where the part of the body is that it starts from, as seen from the feet. Zero stands for the chest
+## of somebody upright.
+var from := Vector3.ZERO
 
 
 func _init(turning_about: Vector3, through: Vector3, degrees := 0.0) -> void:

@@ -216,7 +216,10 @@ func _sweep_of(part: StringName, reach: float, clip: SculptedClip, beat: float) 
 		var pose := clip.sample(beat + around * (float(step) / STEPS - 1.0)) as JointPose
 		var tip := _moves.joints.place_of(pose, part) * Vector3(0, reach, 0)
 		tips.append(tip - _moves.joints.place_of(pose, JointTree.TORSO) * HEART)
-	return SweepPath.read(tips)
+	var sweep := SweepPath.read(tips)
+	if strikers.has(part): # a beast's chest is not where that of somebody upright is
+		sweep.from = _body.transform * (_moves.joints.place_of(clip.sample(beat), JointTree.TORSO) * HEART)
+	return sweep
 
 
 func _pose_skeleton(pose: JointPose) -> void:

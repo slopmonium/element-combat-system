@@ -12,8 +12,9 @@ const LONGEST_TRACE := 4.0
 const FULL_SWING := 100.0
 ## The arc that a thrust is drawn for, if what it sets off hits all around.
 const SLENDER := 60.0
-## How large the warning over somebody of ordinary height is.
+## How large the warning over somebody of ordinary height is, and how far over the joint of their head.
 const GLINT := 1.5
+const OVER_HEAD := 0.45
 
 @export var battle: Battle
 @export var effects: EffectFactory
@@ -55,8 +56,8 @@ func _flourish(combatant: Combatant) -> void:
 
 
 func _glint(actor: Actor, color: Color) -> void:
-	var at := actor.global_position + Vector3.UP * (actor.definition.height + 0.25)
-	effects.star(at, GLINT * clampf(actor.definition.height / 1.7, 0.6, 1.0), color, 0.42)
+	var size := clampf(actor.definition.height / 1.7, 0.6, 1.0)
+	effects.star(ActorVisual.of(actor).joint(&"head").origin + Vector3.UP * OVER_HEAD * size, GLINT * size, color, 0.42)
 
 
 func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3) -> void:
@@ -68,9 +69,11 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 		effects.ring(centre, hit.reach, color, 0.5, 0.34)
 	elif sweeps.is_empty():
 		sweeps = [Sweep.new(Vector3.UP, Vector3.FORWARD)]
+	if hit.shakes_ground:
+		return # what comes out of the ground is seen instead
 	var facing := Basis.looking_at(forward)
 	for sweep in sweeps:
-		_trace(origin + attacker.heart - attacker.position, facing, sweep, hit, color)
+		_trace(attacker, origin, facing, sweep, hit, color)
 
 
 ## How the weapons travel right now. A staged ultimate may have better things to show.
@@ -85,11 +88,13 @@ static func _sweeps_of(attacker: Combatant) -> Array[Sweep]:
 
 ## The path of the weapon. A level cut covers what the hit covers, which is measured on the
 ## ground. The more upright the cut is, the more it keeps to how far the weapon turns.
-func _trace(at: Vector3, facing: Basis, sweep: Sweep, hit: HitDefinition, color: Color) -> void:
-	var reach := minf(hit.reach, LONGEST_TRACE)
+func _trace(attacker: Combatant, origin: Vector3, facing: Basis, sweep: Sweep, hit: HitDefinition, color: Color) -> void:
+	var with_body := sweep.from != Vector3.ZERO
+	var at := origin + (facing * sweep.from if with_body else attacker.heart - attacker.position)
+	var reach := minf(hit.reach + minf(sweep.from.z, 0.0), LONGEST_TRACE) # as far as the blow, which is measured from the feet
 	var all_around := hit.arc >= 360.0
 	if sweep.is_thrust():
-		effects.stab(at, facing * sweep.middle, reach, SLENDER if all_around else hit.arc, color)
+		effects.stab(at, facing * sweep.middle, reach, SLENDER if all_around else hit.arc, color, maxf(attacker.height / 1.7, 1.0) if with_body else 1.0)
 		return
 	if all_around and sweep.turn < FULL_SWING:
 		return # a gesture that calls something down, not a swing

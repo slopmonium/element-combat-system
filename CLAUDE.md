@@ -60,6 +60,8 @@ Dependencies point downward only.
 - What an enemy does for others of its side just by standing near them is a `ShelterDefinition`, which a `Shelter` in `scenes/enemy.tscn` carries out. `ShelterVfx` shows it. A status that lasts as long as an ability does is a `StanceCue`: it ends too if the ability is interrupted.
 - What a blast looks and sounds like depends on its `style`. A new one needs a shape in `LobLook`, a burst in `BlastVfx` and two cues in `combat_sounds.tres`.
 - A strike that reaches far around its attacker is `marked` (`StrikeCue`), so that the ground shows it.
+- A blow that `shakes_ground` (`HitDefinition`) throws dust out of all the ground it covers (`GroundBurst`), shakes the camera and gets no trace of its own.
+- The trace of a beast's blow starts in its body (`Sweep.from`) and goes through whatever strikes, and the glint that warns of a blow is over the head, wherever that is. Never place either by the height of the fighter: a Homestead bites far below its crystal.
 - Whoever is put into the world gets its place before it is added. Otherwise it stands in the middle for a moment and pushes others away.
 - A beast's neck can slide out of its trunk and into it: `nape` in its moves, in metres. The Homestead hides in its shell that way.
 - A status that has to be seen from afar is in `StatusGlow`: everything in the emblem's colour on the body shines.

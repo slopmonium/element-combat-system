@@ -9,6 +9,8 @@ extends Resource
 @export var poise_damage := 10.0
 @export var energy := 3.0
 @export var heavy := false
+## Whether it strikes the ground so hard that dust comes out of it, everywhere the blow reaches.
+@export var shakes_ground := false
 ## Extra damage for a victim that is all but defeated, as a share. The less it is hurt, the less extra.
 @export var savagery := 0.0
 ## A condition for whoever it hits, or null.

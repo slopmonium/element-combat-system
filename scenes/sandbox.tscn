@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://src/visuals/effects/battle_vfx.gd" id="battle_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/blast_vfx.gd" id="blast_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/danger_marks.gd" id="danger_marks"]
+[ext_resource type="Script" path="res://src/visuals/effects/quake_vfx.gd" id="quake_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/shelter/shelter_vfx.gd" id="shelter_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/status_glow.gd" id="status_glow"]
 [ext_resource type="Script" path="res://src/visuals/effects/reaction_vfx.gd" id="reaction_vfx"]
@@ -164,6 +165,11 @@ effects = NodePath("..")
 
 [node name="BlastVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
 script = ExtResource("blast_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="QuakeVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("quake_vfx")
 battle = NodePath("../../Battle")
 effects = NodePath("..")
 
