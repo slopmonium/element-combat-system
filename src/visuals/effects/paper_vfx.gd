@@ -4,13 +4,13 @@ extends Node
 
 const SCATTERED := 11
 const FORCE := 3.4
-## Seconds between two pages that a hollow one loses, and how near one has to be to see it.
+## Seconds between two pages that one made of paper loses, and how near one has to be to see it.
 const SHEDDING := Vector2(1.1, 2.4)
 const NEAR := 30.0
 
 @export var battle: Battle
 
-## Seconds until the next page, for each hollow one.
+## Seconds until the next page, for each of them.
 var _until: Dictionary[Combatant, float] = {}
 
 
@@ -25,7 +25,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	for combatant in battle.registry.all():
-		if not combatant.hollow or not combatant.on_field or not combatant.is_alive():
+		if not _is_paper(combatant) or not combatant.on_field or not combatant.is_alive():
 			continue
 		_until[combatant] = _until.get(combatant, randf() * SHEDDING.y) - delta
 		if _until[combatant] > 0.0:
@@ -33,6 +33,11 @@ func _process(delta: float) -> void:
 		_until[combatant] = randf_range(SHEDDING.x, SHEDDING.y)
 		if camera and camera.global_position.distance_to(combatant.position) < NEAR:
 			_let_fly(LoosePages.new(1, 1.5, 0.7), combatant.position)
+
+
+static func _is_paper(combatant: Combatant) -> bool:
+	var actor := combatant.body as Actor
+	return actor != null and actor.definition is EnemyDefinition and (actor.definition as EnemyDefinition).of_paper
 
 
 func _fly_apart(actor: Actor) -> void:

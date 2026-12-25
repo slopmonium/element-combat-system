@@ -3,7 +3,7 @@ as it is so that it can be updated."""
 from kit.project import Project
 
 ## FigurePaint in the game: the alpha of a vertex colour says what a surface is made of.
-KINDS = {"skin": 0.8, "hair": 0.6, "inner": 0.6, "metal": 0.4, "trim": 0.4, "blade": 0.4, "iron": 0.4, "accent": 0.2, "lining": 0.2, "glow": 0.0, "fire": 0.0}
+KINDS = {"skin": 0.8, "hair": 0.6, "inner": 0.6, "metal": 0.4, "trim": 0.4, "blade": 0.4, "iron": 0.4, "accent": 0.2, "lining": 0.2, "crystal": 0.2, "facet": 0.2, "gleam": 0.2, "glow": 0.0, "fire": 0.0}
 CLOTH = 1.0
 ## How much more alpha says that something shines in its own colour.
 SHINE = 0.08

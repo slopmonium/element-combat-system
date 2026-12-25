@@ -35,7 +35,7 @@ func advance(delta: float, is_fighting: bool) -> void:
 	if is_fighting:
 		_down_until = 0
 	if not is_down():
-		_actor.combatant.shelter.lower()
+		_actor.combatant.ward.lower()
 	var health := _actor.combatant.health
 	if not is_fighting and health.ratio() < 1.0 and Engine.get_physics_frames() - _struck_at > BREATH * Engine.physics_ticks_per_second:
 		health.heal(health.maximum * MENDING * delta)
@@ -45,4 +45,4 @@ func _duck() -> void:
 	if _actor.is_helpless() or not _actor.combatant.calm:
 		return
 	_down_until = Engine.get_physics_frames() + roundi(DOWN_FOR * Engine.physics_ticks_per_second)
-	_actor.combatant.shelter.raise(front())
+	_actor.combatant.ward.raise(front())

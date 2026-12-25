@@ -169,6 +169,7 @@ static func _settled(member: CampMember, camp: CampDefinition) -> EnemyDefinitio
 	result.roam_radius = camp.roam
 	result.by_ear = camp.by_ear
 	result.hollow = member.hollow
+	result.of_paper = member.hollow
 	result.sleep = member.sleep
 	result.stays = member.keeps_kin
 	result.duck = camp.duck

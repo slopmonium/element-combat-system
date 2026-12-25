@@ -131,7 +131,7 @@ func test_a_false_copyist_bursts_and_the_others_change_places() -> void:
 	var desks := _camp(1)
 	var false_one := desks.left.filter(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.hollow)[0].brain.actor as Actor
 	var stood := writer.global_position
-	_strike(false_one)
+	_commons.game.battle.hits.land(_commons.walker.combatant, false_one.combatant, BattleFixture.touch(), _commons.walker.global_position)
 	check(not false_one.combatant.is_alive(), "it falls apart")
 	await tree.process_frame
 	check_equal(_commons.game.battle.find_children("*", "Projectile", true, false).size(), Masquerade.SHOTS, "it shoots")

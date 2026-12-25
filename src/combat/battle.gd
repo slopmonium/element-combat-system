@@ -9,7 +9,14 @@ signal projectile_launched(projectile: Projectile)
 signal field_placed(field: LingeringField)
 signal pack_called(pack: HuntingPack)
 signal onslaught_begun(onslaught: Onslaught)
+signal lobbed(lob: Lob)
+signal fuse_lit(fuse: Fuse)
+signal detonated(by: Combatant, blast: BlastDefinition, at: Vector3)
+## Somebody wants to hide among false copies of itself, by this ability.
+signal divided(who: Combatant, by: AbilityDefinition)
 signal rallied(combatant: Combatant)
+## Somebody has got this far with something. See [SignCue].
+signal sign_given(who: Combatant, title: StringName)
 signal parried(by: Combatant, attacker: Combatant)
 
 var rules := BattleRules.from_data()
@@ -48,6 +55,7 @@ func leave(combatant: Combatant) -> void:
 ## An attack swung from where the attacker stands.
 func swing(attacker: Combatant, hit: HitDefinition, forward: Vector3) -> Array[HitReport]:
 	var origin := attacker.position
+	hit = hit.grown(attacker.growth)
 	attack_swung.emit(attacker, hit, origin, forward)
 	return hits.strike(attacker, hit, origin, forward)
 
@@ -98,16 +106,51 @@ func unleash(attacker: Combatant, definition: OnslaughtDefinition, aim: Vector3)
 	return onslaught
 
 
+## Throws something in an arc that goes off where it lands.
+func lob(thrower: Combatant, definition: LobDefinition, from: Vector3, to: Vector3) -> void:
+	var thrown := Lob.new()
+	thrown.launch(self, thrower, definition, from, to)
+	add_child(thrown)
+	thrown.global_position = from
+	lobbed.emit(thrown)
+
+
+## Lights the fuse of what somebody carries who has just fallen.
+func light(carrier: Combatant, definition: FuseDefinition) -> void:
+	var fuse := Fuse.new()
+	fuse.light(self, carrier, definition)
+	add_child(fuse)
+	fuse.global_position = carrier.position
+	fuse_lit.emit(fuse)
+
+
+func detonate(by: Combatant, blast: BlastDefinition, at: Vector3) -> void:
+	detonated.emit(by, blast, at)
+	hits.strike(by, blast.hit, at, Vector3.FORWARD)
+	if blast.own_hit:
+		hits.strike_own(by, blast.own_hit, at)
+	if blast.leftover:
+		place_field(by, blast.leftover, at)
+
+
 func rally(combatant: Combatant, amount: float) -> void:
 	compass.push(combatant.emblem, amount, combatant.allegiance())
 	rallied.emit(combatant)
+
+
+func divide(who: Combatant, by: AbilityDefinition) -> void:
+	divided.emit(who, by)
+
+
+func give_sign(who: Combatant, title: StringName) -> void:
+	sign_given.emit(who, title)
 
 
 ## Drops everything still in flight, for when the fighters are replaced.
 func clear_leftovers() -> void:
 	scheduler.clear()
 	for child in get_children():
-		if child is Projectile or child is LingeringField or child is Onslaught or child is HuntingPack:
+		if child is Projectile or child is LingeringField or child is Onslaught or child is Lob or child is Fuse or child is HuntingPack:
 			child.queue_free()
 
 

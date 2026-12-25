@@ -49,6 +49,11 @@ func set_motion(_pace: float, _airborne: bool) -> void:
 	pass
 
 
+## Runs for its life instead of just running.
+func set_panicking(_panicking: bool) -> void:
+	pass
+
+
 func set_helpless(_helpless: bool) -> void:
 	pass
 
@@ -65,6 +70,11 @@ func play_defeat() -> void:
 ## Shows the body giving way to a blow. [param push] is its direction in the world, about 1
 ## long for an ordinary hit.
 func recoil(_push: Vector3) -> void:
+	pass
+
+
+## What it held in its right hand is gone, thrown away. It takes a new one by itself.
+func let_go() -> void:
 	pass
 
 
@@ -89,6 +99,11 @@ func burn(_heat: float) -> void:
 	pass
 
 
+## All that has the emblem's colour shines of itself, from 0, as usual, to 1.
+func shine(_strength: float) -> void:
+	pass
+
+
 ## Loose clothes stream up as in a fall, as far as [param freed] says, and a cape that can opens
 ## like wings, as far as [param opened] says. Both from 0, as usual, to 1.
 func ride_wind(_opened: float, _freed: float) -> void:
@@ -97,6 +112,16 @@ func ride_wind(_opened: float, _freed: float) -> void:
 
 ## A face for a scene to ask for, as [FaceShapes] knows them. Empty gives the face back.
 func pull_face(_expression: StringName) -> void:
+	pass
+
+
+## Whoever is not really there throws no shadow.
+func throw_no_shadow() -> void:
+	pass
+
+
+## Becomes this many times as large as usual.
+func grow(_factor: float) -> void:
 	pass
 
 

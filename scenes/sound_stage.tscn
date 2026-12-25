@@ -18,6 +18,16 @@
 [ext_resource type="Resource" path="res://data/sounds/combat/pack_farewell.tres" id="cue_farewell"]
 [ext_resource type="Script" path="res://src/audio/effects/voice_sounds.gd" id="voices"]
 [ext_resource type="Script" path="res://src/audio/effects/movement_sounds.gd" id="movement"]
+[ext_resource type="Script" path="res://src/audio/effects/doubles_sounds.gd" id="doubles"]
+[ext_resource type="Script" path="res://src/audio/effects/downfall_sounds.gd" id="downfall"]
+[ext_resource type="Resource" path="res://data/sounds/combat/downfall.tres" id="cue_downfall"]
+[ext_resource type="Script" path="res://src/audio/effects/crown_sounds.gd" id="crown"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crown_fall.tres" id="cue_crown_fall"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crown_take.tres" id="cue_crown_take"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crown_on.tres" id="cue_crown_on"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crown_stolen.tres" id="cue_crown_stolen"]
+[ext_resource type="Resource" path="res://data/sounds/combat/summons.tres" id="cue_summons"]
+[ext_resource type="Resource" path="res://data/sounds/combat/smoke.tres" id="cue_smoke"]
 [ext_resource type="Script" path="res://src/audio/effects/team_sounds.gd" id="team"]
 [ext_resource type="Script" path="res://src/audio/effects/menu_sounds.gd" id="menu"]
 [ext_resource type="Script" path="res://src/audio/effects/wind_sound.gd" id="wind"]
@@ -39,7 +49,7 @@
 [ext_resource type="Resource" path="res://data/sounds/press.tres" id="cue_press"]
 [ext_resource type="Resource" path="res://data/sounds/focus.tres" id="cue_focus"]
 
-[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "bursts", "pack", "voices", "movement", "team_sounds", "menu_sounds", "wind", "reading")]
+[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "bursts", "pack", "voices", "movement", "doubles", "downfall", "crown", "team_sounds", "menu_sounds", "wind", "reading")]
 script = ExtResource("stage")
 mixer = NodePath("Mixer")
 watch = NodePath("Music/FightWatch")
@@ -51,6 +61,9 @@ bursts = NodePath("Effects/Bursts")
 pack = NodePath("Effects/Pack")
 voices = NodePath("Effects/Voices")
 movement = NodePath("Effects/Movement")
+doubles = NodePath("Effects/Doubles")
+downfall = NodePath("Effects/Downfall")
+crown = NodePath("Effects/Crown")
 team_sounds = NodePath("Effects/Team")
 menu_sounds = NodePath("Effects/Menu")
 wind = NodePath("Effects/Wind")
@@ -115,6 +128,25 @@ farewell = ExtResource("cue_farewell")
 [node name="Voices" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
 script = ExtResource("voices")
 world = NodePath("../World")
+
+[node name="Doubles" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("doubles")
+world = NodePath("../World")
+smoke = ExtResource("cue_smoke")
+
+[node name="Crown" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("crown")
+world = NodePath("../World")
+falling = ExtResource("cue_crown_fall")
+taken = ExtResource("cue_crown_take")
+worn = ExtResource("cue_crown_on")
+stolen = ExtResource("cue_crown_stolen")
+summons = ExtResource("cue_summons")
+
+[node name="Downfall" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("downfall")
+world = NodePath("../World")
+thud = ExtResource("cue_downfall")
 
 [node name="Movement" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
 script = ExtResource("movement")

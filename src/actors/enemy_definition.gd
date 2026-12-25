@@ -1,10 +1,31 @@
 class_name EnemyDefinition
 extends ActorDefinition
-## An enemy archetype. Any emblem can be given to it when it is spawned.
+## An enemy archetype. One without an emblem of its own can be given any when it is spawned.
 
 @export var attacks: Array[EnemyAttack] = []
 @export var rally: AbilityDefinition
+## How many of them come at once.
+@export_range(1, 8) var pack := 1
+## Others who come along with it.
+@export var companions: Array[EnemyDefinition] = []
+## What all of them are called together, if that is not its own name.
+@export var company := ""
+## What goes off after it has fallen, or null.
+@export var keg: FuseDefinition
+## How it protects the others of its side, or null.
+@export var shelter: ShelterDefinition
+## How it hides among false copies of itself, or null.
+@export var doubles: DoublesDefinition
+## What it does as one of several who fight over a crown, or null.
+@export var claim: ClaimDefinition
 @export_group("Behaviour")
+## For those who are only brave in company. Null never loses its courage.
+@export var fright: FrightDefinition
+## What it does without waiting for its turn. The first ones go first.
+@export var reflexes: Array[Reflex] = []
+## How much faster it comes back for more when its foe is all but defeated, as a share. The less the
+## foe is hurt, the less so.
+@export var bloodthirst := 0.0
 ## Distance it tries to keep while waiting for its turn.
 @export var preferred_distance := 4.0
 ## How fast it walks meanwhile, as a share of its speed.
@@ -35,5 +56,37 @@ extends ActorDefinition
 ## Whether it fights from where it lives, and never leaves the spot.
 @export var stays := false
 @export_group("Nature")
-## Only looks like somebody, see [Masquerade].
-@export var hollow := false
+## Is made of paper and loses a page now and then, as the hollow ones of a [Masquerade] do.
+@export var of_paper := false
+
+
+## Everything it can do, each once.
+func abilities() -> Array[AbilityDefinition]:
+	var known: Dictionary[AbilityDefinition, bool] = {}
+	for attack in attacks:
+		known[attack.ability] = true
+	for reflex in reflexes:
+		known[reflex.ability] = true
+	if rally:
+		known[rally] = true
+	if fright:
+		known[fright.giving_up] = true
+	if claim:
+		for ability in claim.abilities():
+			known[ability] = true
+	return known.keys()
+
+
+## How many come at once.
+func numbers() -> int:
+	return pack + companions.size()
+
+
+## What it is called when it is called up, with everybody who comes along.
+func called() -> String:
+	return company if company else display_name
+
+
+## The emblem it wears if [param wanted] is asked for.
+func emblem_for(wanted: Emblem.Id) -> Emblem.Id:
+	return wanted if emblem == Emblem.Id.NONE else emblem

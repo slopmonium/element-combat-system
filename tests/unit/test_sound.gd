@@ -107,10 +107,9 @@ func test_every_voice_belongs_to_a_creature_and_goes_with_what_it_does() -> void
 		var owners := EnemySpawner.archetypes().filter(func(enemy: EnemyDefinition) -> bool: return enemy.id == voice.creature)
 		check_equal(owners.size(), 1, "%s exists" % voice.creature)
 		var enemy: EnemyDefinition = owners[0]
-		var abilities := enemy.attacks.map(func(attack: EnemyAttack) -> AbilityDefinition: return attack.ability) + [enemy.rally]
-		abilities.append_array(_sleeping(enemy))
+		var abilities := enemy.abilities() + _sleeping(enemy)
 		for score in voice.calls:
-			var ability: Array = abilities.filter(func(each: AbilityDefinition) -> bool: return each and each.id == score.ability)
+			var ability := abilities.filter(func(each: AbilityDefinition) -> bool: return each.id == score.ability)
 			check_equal(ability.size(), 1, "%s does %s" % [voice.creature, score.ability])
 			for moment in score.moments:
 				check(moment.time < ability[0].duration and _sounds(moment.cue), "%s sounds in time" % score.ability)

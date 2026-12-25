@@ -31,15 +31,30 @@ func add_character(id: String, at: Vector3) -> Actor:
 	return _add(definition, Faction.Id.PLAYER, definition.emblem, at)
 
 
-func add_enemy(id: String, emblem: Emblem.Id, at: Vector3) -> Actor:
-	return _add(load("res://data/enemies/%s.tres" % id), Faction.Id.ENEMY, emblem, at)
+func add_enemy(id: String, emblem: Emblem.Id, at: Vector3, scene := ACTOR) -> Actor:
+	return _add(load("res://data/enemies/%s.tres" % id), Faction.Id.ENEMY, emblem, at, scene)
 
 
 ## A creature with a mind of its own.
 func add_creature(id: String, at: Vector3) -> Actor:
 	var creature := _add(load("res://data/creatures/%s.tres" % id), Faction.Id.ENEMY, Emblem.Id.NONE, at, ENEMY)
-	(creature.get_node(^"Brain") as EnemyBrain).setup(creature.definition as EnemyDefinition, battle, AttackTokens.new())
-	return creature
+	return _wake(creature)
+
+
+## An enemy with a mind of its own.
+func add_minded(id: String, emblem: Emblem.Id, at: Vector3) -> Actor:
+	return _wake(_add(load("res://data/enemies/%s.tres" % id), Faction.Id.ENEMY, emblem, at, ENEMY))
+
+
+func _wake(enemy: Actor) -> Actor:
+	(enemy.get_node(^"Brain") as EnemyBrain).setup(enemy.definition as EnemyDefinition, battle, AttackTokens.new())
+	(enemy.get_node(^"Shelter") as Shelter).setup(battle, (enemy.definition as EnemyDefinition).shelter)
+	(enemy.get_node(^"Doubles") as Doubles).setup(battle, (enemy.definition as EnemyDefinition).doubles, _make_double)
+	return enemy
+
+
+func _make_double(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> Actor:
+	return _wake(_add(definition, Faction.Id.ENEMY, emblem, at, ENEMY))
 
 
 func pass_time(seconds: float) -> void:
@@ -59,7 +74,7 @@ static func touch() -> HitDefinition:
 
 func _add(definition: ActorDefinition, faction: Faction.Id, emblem: Emblem.Id, at: Vector3, scene := ACTOR) -> Actor:
 	var actor: Actor = scene.instantiate()
+	actor.position = at # before it is there, or it bumps into whoever stands in the middle
 	add_child(actor)
-	actor.global_position = at
 	actor.setup(battle, definition, faction, emblem)
 	return actor

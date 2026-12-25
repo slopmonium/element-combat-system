@@ -1,6 +1,6 @@
 class_name ProjectileLook
 extends MeshInstance3D
-## A comet in the shooter's colour, pointing where it flies.
+## A comet that points where it flies. Put it into whatever is flying.
 
 const COMET := preload("res://assets/shaders/effects/comet.gdshader")
 const LENGTH := 6.5
@@ -12,13 +12,12 @@ var _tail: float
 var _flown := 0.0
 
 
-func _init(projectile: Projectile) -> void:
-	var size := projectile.definition.size
+func _init(size: float, color: Color) -> void:
 	_tail = size * LENGTH
 	mesh = ribbon(size * 1.1, _tail)
 	var material := ShaderMaterial.new()
 	material.shader = COMET
-	material.set_shader_parameter(&"color", EmblemCatalog.color_of(projectile.owner_combatant.emblem))
+	material.set_shader_parameter(&"color", color)
 	material.set_shader_parameter(&"noise", EffectFactory.NOISE)
 	material_override = material
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

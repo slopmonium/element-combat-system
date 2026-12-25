@@ -11,6 +11,8 @@ var user: Combatant
 var battle: Battle
 var aim: Vector3
 var target: Combatant ## May be null.
+## It has struck somebody.
+var landed := false
 
 
 func has_target() -> bool:

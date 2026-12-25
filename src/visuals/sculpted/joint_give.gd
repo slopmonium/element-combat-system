@@ -1,7 +1,7 @@
 class_name JointGive
 extends RefCounted
 ## Lets a sculpted body lean, sink and buckle with its inertia, while its feet stay where the
-## move puts them. A beast keeps its front paws there as well.
+## move puts them. A beast keeps its front paws there as well, and what floats nothing.
 
 const LEGS := [[&"leg_l", &"shin_l", &"foot_l"], [&"leg_r", &"shin_r", &"foot_r"]]
 const FORELEGS := [[&"arm_l", &"fore_l", &"hand_l"], [&"arm_r", &"fore_r", &"hand_r"]]
@@ -11,23 +11,26 @@ const NOTHING := 0.0005
 const SLACK := 0.004
 
 var _joints: JointTree
-var _planted := LEGS
+var _planted: Array
+var _share: float
 
 
-func _init(joints: JointTree, on_all_fours := false) -> void:
+## [param planted] are the limbs that stand on the ground, as in [constant LEGS]. [param share] says
+## how much of it shows: less on a heavy body.
+func _init(joints: JointTree, planted := LEGS, share := 1.0) -> void:
 	_joints = joints
-	if on_all_fours:
-		_planted = LEGS + FORELEGS
+	_share = share
+	_planted = planted
 
 
 func applied(pose: JointPose, inertia: Inertia) -> JointPose:
 	if inertia.hips_shift().length() + inertia.chest_tilt().length() < NOTHING:
 		return pose
 	var result := pose.copy()
-	var hips := _tilted(inertia.hips_tilt())
-	var chest := _tilted(inertia.chest_tilt())
-	var head := _tilted(inertia.head_tilt())
-	result.hips += _joints.facing.inverse() * inertia.hips_shift()
+	var hips := _tilted(inertia.hips_tilt() * _share)
+	var chest := _tilted(inertia.chest_tilt() * _share)
+	var head := _tilted(inertia.head_tilt() * _share)
+	result.hips += _joints.facing.inverse() * inertia.hips_shift() * _share
 	var before := Quaternion.IDENTITY
 	for bend: Array in [[JointTree.HIPS, hips], [JointTree.WAIST, hips.slerp(chest, 0.5)], [JointTree.TORSO, chest], [JointTree.NECK, chest.slerp(head, 0.5)], [JointTree.HEAD, head]]:
 		_bend(result, pose, bend[0], before, bend[1])

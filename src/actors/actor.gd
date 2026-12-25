@@ -33,11 +33,14 @@ const HEAD_ON := -0.6
 
 var definition: ActorDefinition
 var cooldowns := Cooldowns.new()
+## Runs for its life, which shows in how it runs.
+var panicking := false
 ## Cannot be hurt, whatever it is doing. For scripted moments.
 var protected := false
 
 var _battle: Battle
 var _stagger_left := 0.0
+var _growing: Tween
 
 @onready var combatant: Combatant = $Combatant
 @onready var motor: ActorMotor = $Motor
@@ -60,8 +63,12 @@ func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.I
 	combatant.power = definition.power
 	combatant.radius = definition.radius
 	combatant.height = definition.height
+	combatant.fallen_height = definition.fallen_height
+	combatant.tumble = definition.tumble
+	combatant.hollow = definition.hollow
 	combatant.setup(definition.max_health, definition.max_poise)
 	combatant.poise_broken.connect(stagger)
+	combatant.overreached.connect(stagger)
 	combatant.launched.connect(motor.push)
 	combatant.cooldowns_shortened.connect(cooldowns.advance)
 	combatant.defeated.connect(_on_defeated)
@@ -76,7 +83,8 @@ func _physics_process(delta: float) -> void:
 	if not combatant.on_field:
 		return
 	_advance_stagger(delta)
-	if is_helpless():
+	combatant.helpless = is_helpless()
+	if combatant.helpless:
 		abilities.interrupt()
 	abilities.advance(delta * combatant.stats.value(Stat.Id.ATTACK_SPEED))
 	_apply_ability_state()
@@ -159,6 +167,24 @@ func climb(direction: Vector3) -> void:
 	climbed.emit(seconds)
 
 
+## Becomes this many times as large as usual, over [param seconds].
+func grow(factor: float, seconds: float) -> void:
+	if _growing:
+		_growing.kill()
+	_growing = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_growing.tween_method(_be_as_large_as, combatant.growth, factor, seconds).set_trans(Tween.TRANS_SINE)
+
+
+func _be_as_large_as(factor: float) -> void:
+	combatant.growth = factor
+	combatant.radius = definition.radius * factor
+	combatant.height = definition.height * factor
+	var capsule := _shape.shape as CapsuleShape3D
+	capsule.radius = combatant.radius
+	capsule.height = combatant.height
+	_shape.position.y = combatant.height / 2.0
+
+
 func stagger(duration := -1.0) -> void:
 	if not combatant.is_alive():
 		return
@@ -225,7 +251,7 @@ func _lunge_velocity(performance: AbilityUse) -> Vector3:
 		return Vector3.ZERO
 	if ability.lunge_stops_at_target and performance.has_target():
 		var gap := CombatantRegistry.flat_distance(global_position, performance.target.position)
-		if gap <= combatant.radius + performance.target.radius + 0.5:
+		if gap <= combatant.radius + performance.target.radius + ability.lunge_gap:
 			return Vector3.ZERO
 	var speed := ability.lunge_distance / (ability.lunge_end - ability.lunge_start)
 	return performance.aim * speed * combatant.stats.value(Stat.Id.ATTACK_SPEED)

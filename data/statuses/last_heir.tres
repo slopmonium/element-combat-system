@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="status"]
+
+[resource]
+script = ExtResource("status")
+id = &"last_heir"
+display_name = "Last heir"
+beneficial = true
+duration = inf
+modifiers = Dictionary[int, float]({
+0: 0.3,
+2: 0.12,
+4: 0.5
+})

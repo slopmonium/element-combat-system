@@ -122,10 +122,9 @@ func advance(delta: float) -> void:
 	_turn(delta)
 
 
-## Whoever is beyond the limit already, as after a push, may lunge as they like.
+## Whoever was pushed beyond the limit has to walk back first.
 func _lunge_within_limits(delta: float) -> Vector3:
-	var here := body.global_position
-	var is_held: bool = off_limits.is_valid() and off_limits.call(here + lunge * delta) and not off_limits.call(here)
+	var is_held: bool = off_limits.is_valid() and off_limits.call(body.global_position + lunge * delta)
 	return Vector3.ZERO if is_held else lunge
 
 

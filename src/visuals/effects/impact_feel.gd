@@ -12,6 +12,10 @@ const FREEZE_SCHISM := 0.110
 const FREEZE_PARRY := 0.120
 ## Light blows closer together than this freeze it only once, so that a flurry keeps its pace.
 const BREATH := 0.14
+## Something that goes off is felt this far away, in metres.
+const FELT := 14.0
+## How hard the camera shakes beside a blow that shakes the ground.
+const QUAKE := 1.6
 
 @export var battle: Battle
 @export var clock: BattleClock
@@ -24,6 +28,8 @@ func _ready() -> void:
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.reactions.reacted.connect(_on_reacted)
 	battle.parried.connect(_on_parried)
+	battle.detonated.connect(_on_detonated)
+	battle.attack_swung.connect(_on_attack_swung)
 	battle.combatant_joined.connect(_on_joined)
 	battle.compass.regime_changed.connect(func(_change: RegimeChange) -> void: camera.shake(1.0))
 
@@ -85,6 +91,20 @@ func _on_parried(by: Combatant, attacker: Combatant) -> void:
 	camera.punch(0.12)
 	camera.shake(0.8)
 	camera.shove(attacker.position - by.position, 1.0)
+
+
+func _on_detonated(_by: Combatant, blast: BlastDefinition, at: Vector3) -> void:
+	camera.shake(0.28 * blast.reach() * _nearness(at))
+
+
+func _on_attack_swung(_attacker: Combatant, hit: HitDefinition, origin: Vector3, _forward: Vector3) -> void:
+	if hit.shakes_ground:
+		camera.shake(QUAKE * _nearness(origin))
+
+
+## 1 right beside the player, and 0 where nothing is felt any more.
+func _nearness(at: Vector3) -> float:
+	return 1.0 - clampf(camera.target.global_position.distance_to(at) / FELT, 0.0, 1.0) if camera.target else 0.0
 
 
 func _shake(report: HitReport, rumble: float, shove: float) -> void:

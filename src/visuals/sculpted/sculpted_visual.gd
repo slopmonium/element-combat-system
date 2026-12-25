@@ -6,7 +6,12 @@ extends PosedVisual
 ##
 ## The figure in the actor's definition still says which weapon it holds, its eyes and size.
 
+const DEFEAT := &"defeat"
+## Instead of that for whoever already lies on the ground, which only those have who fly.
+const DEFEAT_LYING := &"defeat_lying"
 const STEPS := 6
+## How wide the dark spot under a body is that floats, in radii.
+const SHADE_WIDTH := 3.6
 ## How much of a weapon's path around a blow counts, in seconds either way.
 const AROUND := 0.04
 ## From the chest's joint to the middle of the chest.
@@ -18,24 +23,34 @@ const HEART := Vector3(0, 0.23, 0)
 @export var drapes: Array[DrapeFabric] = []
 ## Whether the weapon looks the same after half a turn about its length, as one with two edges does.
 @export var even_weapon := false
+## For whoever throws what is in the right hand: seconds until the next one is at hand.
+@export var next_at_hand := 0.5
+## It never touches the ground: nobody hears it walk, and there is a dark spot underneath it.
+@export var floats := false
 @export_group("Beasts")
 ## What it strikes with if it holds nothing: joints, and how far along each the part that hits is, in metres.
 @export var strikers: Dictionary[StringName, float] = {}
 @export var on_all_fours := false
+## How much its body gives way to blows and sudden stops. A heavy one with short legs gives less, or its feet
+## would leave the ground.
+@export_range(0.0, 1.0) var give := 1.0
 ## Where the lips meet while the mouth is shut, on the body as it was modelled. Its lower half belongs to
 ## the joint "jaw".
 @export var lips := Vector3.ZERO
 
 var _moves: SculptedMoves
+var _growth := 1.0
 var _body: Node3D
 var _skeleton: Skeleton3D
 var _bearing: SculptedBearing
 var _give: JointGive
 var _sway: SculptedSway
+var _grip: SculptedGrip
 var _drapes: Array[SculptedDrape] = []
 var _look: FigureDefinition
 var _face: FaceShapes # null for a face that is drawn
 var _asked: StringName # an expression somebody asked for
+var _shade: GroundShade # null for whoever stands on the ground
 var _away: Array[int] = [] # joints that are not in their place now
 
 
@@ -51,17 +66,22 @@ func prepare() -> void:
 func configure(definition: ActorDefinition, tint: Color) -> void:
 	_look = definition.figure if definition.figure else FigureDefinition.new()
 	_moves = moves()
-	_give = JointGive.new(_moves.joints, on_all_fours)
+	_give = JointGive.new(_moves.joints, planted(), give)
 	_bearing = SculptedBearing.new(_moves, _carriage)
-	_bearing.stepped.connect(stepped.emit)
+	if not floats:
+		_bearing.stepped.connect(stepped.emit)
+	else:
+		_shade = GroundShade.new(definition.radius * SHADE_WIDTH)
+		add_child(_shade)
 	_material = FigureMaterial.new(_look, tint)
 	_body = model.instantiate()
-	_body.scale = Vector3.ONE * _look.size
+	grow(1.0)
 	_skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
 	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		shape.material_override = _material
 		_throw_shadow(shape)
 	_face = FaceShapes.found_in(_body)
+	_grip = SculptedGrip.new(_skeleton)
 	_shown = _moves.find(SculptedMoves.READY).sample(0.0)
 	_pose_skeleton(_shown as JointPose)
 	add_child(_body)
@@ -70,12 +90,37 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_drape_over(_skeleton)
 
 
+func grow(factor: float) -> void:
+	_growth = factor
+	_body.scale = Vector3.ONE * _look.size * factor
+
+
+## The limbs that it stands on.
+func planted() -> Array:
+	if floats:
+		return []
+	return JointGive.LEGS + JointGive.FORELEGS if on_all_fours else JointGive.LEGS
+
+
 func moves() -> SculptedMoves:
 	return SculptedMoves.of(model, _swinging(), even_weapon)
 
 
 func pull_face(expression: StringName) -> void:
 	_asked = expression
+
+
+func let_go() -> void:
+	_grip.let_go(next_at_hand)
+
+
+func throw_no_shadow() -> void:
+	if _shade:
+		_shade.hide()
+	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
+		if shape.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			shape.hide()
+		shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func ride_wind(opened: float, freed: float) -> void:
@@ -136,17 +181,20 @@ static func _title_of(fabric: Resource) -> StringName:
 
 
 func _find(animation: StringName) -> Clip:
+	if animation == DEFEAT and _carriage.reeled > 0.5 and _moves.has(DEFEAT_LYING):
+		return _moves.find(DEFEAT_LYING)
 	return _moves.find(animation)
 
 
 func _idle(delta: float) -> Pose:
-	var velocity := _inertia.velocity / _look.size
+	var velocity := _inertia.velocity / (_look.size * _growth)
 	return _bearing.pose(Vector2(velocity.x, velocity.z).length(), delta)
 
 
 func _show(pose: Pose, offset: Vector3, delta: float) -> void:
 	_pose_skeleton(_give.applied(pose as JointPose, _inertia))
 	_body.position = offset
+	_grip.advance(delta)
 	_sway.advance(delta)
 	if _face:
 		var expression := _expression()
@@ -204,7 +252,10 @@ func _sweep_of(part: StringName, reach: float, clip: SculptedClip, beat: float) 
 		var pose := clip.sample(beat + around * (float(step) / STEPS - 1.0)) as JointPose
 		var tip := _moves.joints.place_of(pose, part) * Vector3(0, reach, 0)
 		tips.append(tip - _moves.joints.place_of(pose, JointTree.TORSO) * HEART)
-	return SweepPath.read(tips)
+	var sweep := SweepPath.read(tips)
+	if strikers.has(part): # a beast's chest is not where that of somebody upright is
+		sweep.from = _body.transform * (_moves.joints.place_of(clip.sample(beat), JointTree.TORSO) * HEART)
+	return sweep
 
 
 func _pose_skeleton(pose: JointPose) -> void:

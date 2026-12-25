@@ -1,0 +1,145 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/whispers_1.ogg" id="whispers_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/whispers_2.ogg" id="whispers_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ghost_hiss_1.ogg" id="ghost_hiss_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wail_1.ogg" id="wail_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/babble_1.ogg" id="babble_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ghost_moan_1.ogg" id="ghost_moan_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ghost_sigh_1.ogg" id="ghost_sigh_1"]
+
+[sub_resource type="Resource" id="whisper"]
+script = ExtResource("cue")
+resource_name = "whispers"
+variations = Array[AudioStream]([ExtResource("whispers_1"), ExtResource("whispers_2")])
+volume = -7.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 8.0
+
+[sub_resource type="Resource" id="hiss"]
+script = ExtResource("cue")
+resource_name = "ghost_hiss"
+variations = Array[AudioStream]([ExtResource("ghost_hiss_1")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 8.0
+
+[sub_resource type="Resource" id="wail"]
+script = ExtResource("cue")
+resource_name = "wail"
+variations = Array[AudioStream]([ExtResource("wail_1")])
+volume = -5.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 15.0
+
+[sub_resource type="Resource" id="babble"]
+script = ExtResource("cue")
+resource_name = "babble"
+variations = Array[AudioStream]([ExtResource("babble_1")])
+volume = -7.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="moan"]
+script = ExtResource("cue")
+resource_name = "ghost_moan"
+variations = Array[AudioStream]([ExtResource("ghost_moan_1")])
+volume = -8.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="sigh"]
+script = ExtResource("cue")
+resource_name = "ghost_sigh"
+variations = Array[AudioStream]([ExtResource("ghost_sigh_1")])
+volume = -7.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="rumour_whisper_0"]
+script = ExtResource("timed")
+time = 0.35
+cue = SubResource("whisper")
+
+[sub_resource type="Resource" id="rumour_whisper_call"]
+script = ExtResource("score")
+ability = &"rumour_whisper"
+moments = Array[ExtResource("timed")]([SubResource("rumour_whisper_0")])
+
+[sub_resource type="Resource" id="rumour_scratch_0"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("hiss")
+
+[sub_resource type="Resource" id="rumour_scratch_call"]
+script = ExtResource("score")
+ability = &"rumour_scratch"
+moments = Array[ExtResource("timed")]([SubResource("rumour_scratch_0")])
+
+[sub_resource type="Resource" id="rumour_wail_0"]
+script = ExtResource("timed")
+time = 0.15
+cue = SubResource("moan")
+
+[sub_resource type="Resource" id="rumour_wail_1"]
+script = ExtResource("timed")
+time = 1.22
+cue = SubResource("wail")
+
+[sub_resource type="Resource" id="rumour_wail_call"]
+script = ExtResource("score")
+ability = &"rumour_wail"
+moments = Array[ExtResource("timed")]([SubResource("rumour_wail_0"), SubResource("rumour_wail_1")])
+
+[sub_resource type="Resource" id="rumour_hearsay_0"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("babble")
+
+[sub_resource type="Resource" id="rumour_hearsay_call"]
+script = ExtResource("score")
+ability = &"rumour_hearsay"
+moments = Array[ExtResource("timed")]([SubResource("rumour_hearsay_0")])
+
+[sub_resource type="Resource" id="rally_0"]
+script = ExtResource("timed")
+time = 0.35
+cue = SubResource("whisper")
+
+[sub_resource type="Resource" id="rally_1"]
+script = ExtResource("timed")
+time = 1.15
+cue = SubResource("moan")
+
+[sub_resource type="Resource" id="rally_2"]
+script = ExtResource("timed")
+time = 2.2
+cue = SubResource("whisper")
+
+[sub_resource type="Resource" id="rally_call"]
+script = ExtResource("score")
+ability = &"rally"
+moments = Array[ExtResource("timed")]([SubResource("rally_0"), SubResource("rally_1"), SubResource("rally_2")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"rumour"
+calls = Array[ExtResource("score")]([SubResource("rumour_whisper_call"), SubResource("rumour_scratch_call"), SubResource("rumour_wail_call"), SubResource("rumour_hearsay_call"), SubResource("rally_call")])
+hurt = SubResource("moan")
+death = SubResource("sigh")

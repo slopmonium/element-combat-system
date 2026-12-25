@@ -43,11 +43,12 @@ func slash(at: Vector3, axis: Vector3, middle: Vector3, reach: float, arc_degree
 
 
 ## A straight stroke along [param way], wider for a blow that hits a wider arc. It bursts
-## through a ring, which is what a camera behind the fighter sees of it.
-func stab(at: Vector3, way: Vector3, reach: float, arc_degrees: float, color: Color) -> void:
+## through a ring, which is what a camera behind the fighter sees of it. [param girth] is how much
+## thicker it is than one of a weapon.
+func stab(at: Vector3, way: Vector3, reach: float, arc_degrees: float, color: Color, girth := 1.0) -> void:
 	var effect := OneShotEffect.new(_streak, SLASH, 0.28).with(&"color", color).with(&"noise", NOISE).with(&"straight", true).begun(TRACE_LEAD)
 	add_child(effect)
-	var width := lerpf(0.35, 1.3, clampf(arc_degrees / 180.0, 0.0, 1.0))
+	var width := lerpf(0.35, 1.3, clampf(arc_degrees / 180.0, 0.0, 1.0)) * girth
 	var facing := Basis.looking_at(way)
 	effect.global_transform = Transform3D(facing.scaled_local(Vector3(width, width, reach)), at)
 	var burst := OneShotEffect.new(_plane, RING, 0.32).with(&"color", color).with(&"noise", NOISE).with(&"thickness", 0.3).begun(TRACE_LEAD)

@@ -35,7 +35,9 @@ func _init(wanted: int, shot: ProjectileDefinition) -> void:
 
 
 func enlist(actor: Actor, battle: Battle) -> void:
-	_battle = battle
+	if _battle == null:
+		_battle = battle
+		battle.hits.went_through.connect(_on_went_through)
 	actor.tree_exiting.connect(_strike_off.bind(actor))
 	if not actor.combatant.hollow:
 		_writer = actor
@@ -44,17 +46,18 @@ func enlist(actor: Actor, battle: Battle) -> void:
 		actor.fell.connect(_undo_copies)
 		return
 	_copies.append(actor)
-	actor.combatant.hit_taken.connect(_on_copy_struck.bind(actor))
 	if _is_gathering:
 		actor.set_on_field(false)
 		if _copies.size() >= _wanted:
 			_appear.call_deferred()
 
 
-func _on_copy_struck(report: HitReport, copy: Actor) -> void:
-	_copies.erase(copy)
-	copy.scattered.emit()
-	_struck[copy] = report.attacker
+func _on_went_through(attacker: Combatant, victim: Combatant) -> void:
+	var copy := victim.body as Actor
+	if not copy in _copies:
+		return
+	_undo(copy)
+	_struck[copy] = attacker
 	_settle_soon()
 
 
@@ -95,9 +98,13 @@ func _on_found() -> void:
 
 func _undo_copies() -> void:
 	for copy in _copies.duplicate():
-		copy.scattered.emit()
-		_copies.erase(copy)
-		copy.combatant.health.take(INF)
+		_undo(copy)
+
+
+func _undo(copy: Actor) -> void:
+	_copies.erase(copy)
+	copy.scattered.emit()
+	copy.combatant.health.take(INF)
 
 
 func _shoot_from(copy: Actor, striker: Combatant) -> void:

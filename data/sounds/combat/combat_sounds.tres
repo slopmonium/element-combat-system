@@ -31,6 +31,12 @@
 [ext_resource type="Resource" path="res://data/sounds/combat/tied.tres" id="29_tied"]
 [ext_resource type="Resource" path="res://data/sounds/combat/torn.tres" id="30_torn"]
 [ext_resource type="Resource" path="res://data/sounds/combat/bite.tres" id="27_bite"]
+[ext_resource type="Resource" path="res://data/sounds/combat/lob.tres" id="lob"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crystal_lob.tres" id="crystal_lob"]
+[ext_resource type="Resource" path="res://data/sounds/combat/crystal_break.tres" id="crystal_break"]
+[ext_resource type="Resource" path="res://data/sounds/combat/fuse.tres" id="fuse"]
+[ext_resource type="Resource" path="res://data/sounds/combat/jug.tres" id="jug"]
+[ext_resource type="Resource" path="res://data/sounds/combat/blast.tres" id="blast"]
 
 [resource]
 script = ExtResource("21_65c6u")
@@ -65,6 +71,16 @@ pages = ExtResource("28_pages")
 tied = ExtResource("29_tied")
 torn = ExtResource("30_torn")
 shot = ExtResource("22_1js26")
+lobs = Dictionary[int, ExtResource("1_byk77")]({
+0: ExtResource("lob"),
+1: ExtResource("crystal_lob")
+})
+fuse = ExtResource("fuse")
+blasts = Dictionary[int, ExtResource("1_byk77")]({
+0: ExtResource("jug"),
+1: ExtResource("crystal_break")
+})
+heavy_blast = ExtResource("blast")
 parry = ExtResource("16_1pol6")
 stagger = ExtResource("23_eq8mj")
 defeat = ExtResource("7_irvst")

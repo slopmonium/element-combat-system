@@ -23,7 +23,7 @@ func _draw() -> void:
 
 func _draw_plate(camera: Camera3D, combatant: Combatant) -> void:
 	var actor := combatant.body as Actor
-	var above := actor.get_global_transform_interpolated().origin + Vector3.UP * (actor.definition.height + 0.45)
+	var above := actor.get_global_transform_interpolated().origin + Vector3.UP * (combatant.stature() + 0.45)
 	if camera.is_position_behind(above) or camera.global_position.distance_to(above) > FADE_DISTANCE:
 		return
 	var at := camera.unproject_position(above)

@@ -4,7 +4,7 @@ shapes that can be told apart by their outline. A whole enemy has at most LIMIT 
 Lengths are for a bulk of 1 and grow with it, apart from what sits on the head or in the hands."""
 import numpy as np
 
-from kit.body.skin import ANKLE_CLOTH, HAND, HEAD, ITEM, LEG, NECK, PAULDRON, SHOE, SLEEVE, SPINE, TORSO, hanging, smooth
+from kit.body.skin import ANKLE_CLOTH, FORE, HAND, HEAD, ITEM, LEG, NECK, PAULDRON, SHIN_PLATE, SHOE, SLEEVE, SPINE, TORSO, hanging, smooth
 from kit.body.standard import HIP_HEIGHT, Sheet
 from kit.shapes.form import Form, around, sweep
 from kit.shapes.patch import Pattern, wrap
@@ -107,6 +107,18 @@ def shoulder_caps(rows, stuff, columns=7, finish="cut", tilt=16.0):
     return pair(Piece(tube(rows, stuff, columns, (False, True)).moved(turn=lean), "arm_r", PAULDRON, finish))
 
 
+def bracers(b):
+    """Plates on the forearms."""
+    form = tube([(-0.075, 0.072 * b, 0.076 * b), (-0.105, 0.076 * b, 0.080 * b), (-0.205, 0.052 * b, 0.056 * b)], ("trim", "metal"), 7)
+    return pair(Piece(form, "fore_r", FORE, "cut"))
+
+
+def greaves(b):
+    """Plates on the shins, with a cup for the knee."""
+    form = tube([(0.045, 0.040 * b, 0.048 * b, -0.020), (-0.030, 0.082 * b, 0.092 * b, -0.008), (-0.075, 0.078 * b, 0.088 * b), (-0.350, 0.068 * b, 0.076 * b)], ("trim", "trim", "metal"), 7)
+    return pair(Piece(form, "shin_r", SHIN_PLATE, "cut"))
+
+
 # Cloth
 
 def skirt_sheet(b, outline, columns=6):
@@ -128,22 +140,23 @@ def skirt(b, sheet, rows, stuff, columns=10, ragged=0.0, inside="inner"):
     return Piece(lined(form, inside, below=rows[1][0] + 0.001), "hips", hanging(sheet))
 
 
-def cape_sheet(b, length=1.0):
+def cape_sheet(b, length=1.0, columns=(120.0, 180.0, 240.0)):
     rows = [(0.40, 0.160, 0.160, 0.04), (0.40 - 0.34 * length, 0.215, 0.205, 0.05), (0.40 - 0.68 * length, 0.255, 0.230, 0.06), (0.40 - 1.02 * length, 0.280, 0.250, 0.06)]
-    return Sheet("cape", "torso", [120.0, 180.0, 240.0], [(HIP_HEIGHT + 0.05 + h, w * b, d * b, back) for h, w, d, back in rows])
+    return Sheet("cape", "torso", list(columns), [(HIP_HEIGHT + 0.05 + h, w * b, d * b, back) for h, w, d, back in rows])
 
 
-def cape(b, sheet, ragged=0.05, folds=6, stuff="accent", border="trim"):
-    """Folds are a zigzag around the back, and the hem has points."""
+def cape(b, sheet, ragged=0.05, folds=6, stuff="accent", border="trim", start=104, end=256, torn=0.0, deep=0.06):
+    """Folds are a zigzag around the back, from [start] to [end] in degrees, and the hem has points. It is shorter
+    by [torn] at its end, and has a border [deep] metres high."""
     outline = np.array(sheet.outline) - (HIP_HEIGHT + 0.05, 0, 0, 0)
     top, low = outline[0, 0] + 0.05, outline[-1, 0]
 
     def surface(degrees, height):
         width, depth, back = (np.interp(height, outline[::-1, 0], outline[::-1, i]) for i in (1, 2, 3))
         hang = np.clip((top - height) / (top - low), 0, 1)
-        fold = np.where(np.round((degrees - 104) / 152 * folds) % 2 == 0, 1.0, -1.0)
-        return around(degrees, width * (1 + 0.09 * fold * hang), depth * (1 + 0.09 * fold * hang), height - ragged * fold * hang ** 6, back)
-    pattern = Pattern(np.linspace(104, 256, folds + 1), np.array([low, low + 0.06, low + (top - low) * 0.36, low + (top - low) * 0.70, top]), lambda _u, v: border if v < low + 0.06 else stuff)
+        fold = np.where(np.round((degrees - start) / (end - start) * folds) % 2 == 0, 1.0, -1.0)
+        return around(degrees, width * (1 + 0.09 * fold * hang), depth * (1 + 0.09 * fold * hang), height - (ragged * fold - torn * (degrees - start) / (end - start)) * hang ** 6, back)
+    pattern = Pattern(np.linspace(start, end, folds + 1), np.array([low, low + deep, low + (top - low) * 0.36, low + (top - low) * 0.70, top]), lambda _u, v: border if v < low + deep else stuff)
     return Piece(wrap(pattern, surface, 0.020, "lining"), "torso", hanging(sheet))
 
 

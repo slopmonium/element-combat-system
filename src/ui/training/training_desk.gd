@@ -26,11 +26,11 @@ var is_log_open: bool:
 		return _log_page.visible
 
 var _is_tight := false
-var _is_full := false
+var _room := EnemySpawner.LIMIT
 var _archetypes := EnemySpawner.archetypes()
 var _top := HBoxContainer.new()
-var _kinds := ToggleRow.new()
-var _emblems := ToggleRow.new()
+var _kinds := KindChooser.new(_archetypes.map(func(kind: EnemyDefinition) -> String: return kind.called()))
+var _emblems := ToggleRow.new(Emblem.COUNT)
 var _add := Button.new()
 var _care := HBoxContainer.new()
 var _charge := Button.new()
@@ -73,8 +73,8 @@ func fit(is_tight: bool) -> void:
 	for button in _buttons:
 		button.custom_minimum_size.y = height
 		button.add_theme_font_size_override(&"font_size", text if is_tight else 15)
-	for row: ToggleRow in [_kinds, _emblems]:
-		row.fit(height, text)
+	_kinds.fit(is_tight, height, text)
+	_emblems.fit(height, text)
 	_top.visible = is_tight
 	_count_row.visible = not is_tight
 	_make_way()
@@ -83,7 +83,7 @@ func fit(is_tight: bool) -> void:
 func show_count(count: int) -> void:
 	for label in _counts:
 		label.text = "%d / %d" % [count, EnemySpawner.LIMIT]
-	_is_full = count >= EnemySpawner.LIMIT
+	_room = EnemySpawner.LIMIT - count
 	_name_offer()
 
 
@@ -128,13 +128,14 @@ func _add_top() -> void:
 
 
 func _add_choices() -> void:
-	for archetype in _archetypes:
-		_kinds.add_choice(archetype.display_name)
 	for emblem in Emblem.ALL:
 		_emblems.add_choice(EmblemCatalog.name_of(emblem), EmblemIcon.new(emblem))
-	for row: ToggleRow in [_kinds, _emblems]:
-		row.chosen.connect(func(_index: int) -> void: _name_offer())
-		_add_row(row, func(step: int) -> void: row.choose(row.current + step))
+	_kinds.chosen.connect(func(_index: int) -> void:
+		_emblems.pin(Emblem.ALL.find(_kind().emblem))
+		_name_offer())
+	_emblems.chosen.connect(func(_index: int) -> void: _name_offer())
+	_add_row(_kinds, _kinds.step)
+	_add_row(_emblems, func(step: int) -> void: _emblems.choose(_emblems.current + step))
 
 
 func _add_care() -> void:
@@ -178,10 +179,20 @@ func _prepare(button: Button, words: String, icon: Texture2D, on_pressed: Callab
 
 
 func _request() -> void:
-	if not _is_full:
-		spawn_requested.emit(_archetypes[_kinds.current], Emblem.ALL[_emblems.current])
+	if _room > 0:
+		spawn_requested.emit(_kind(), _emblem())
+
+
+func _kind() -> EnemyDefinition:
+	return _archetypes[_kinds.current]
+
+
+func _emblem() -> Emblem.Id:
+	return _kind().emblem_for(Emblem.ALL[_emblems.current])
 
 
 func _name_offer() -> void:
-	_add.disabled = _is_full
-	_add.text = "No room for more" if _is_full else "Add %s of %s" % [_archetypes[_kinds.current].display_name, EmblemCatalog.name_of(Emblem.ALL[_emblems.current])]
+	_add.disabled = _room <= 0
+	var many := mini(_kind().numbers(), _room)
+	var who := _kind().called() if many == 1 else "%d %s" % [many, _kind().called()]
+	_add.text = "No room for more" if _add.disabled else "Add %s of %s" % [who, EmblemCatalog.name_of(_emblem())]

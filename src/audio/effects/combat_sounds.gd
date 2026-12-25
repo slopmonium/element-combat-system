@@ -14,6 +14,10 @@ func _ready() -> void:
 	battle.attack_swung.connect(_on_attack_swung)
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.projectile_launched.connect(_on_projectile_launched)
+	battle.lobbed.connect(func(lob: Lob) -> void: world.play(sounds.lobs.get(lob.definition.blast.style), lob.global_position))
+	battle.fuse_lit.connect(func(fuse: Fuse) -> void: world.play(sounds.fuse, fuse.global_position))
+	battle.detonated.connect(func(_by: Combatant, blast: BlastDefinition, at: Vector3) -> void:
+		world.play(sounds.heavy_blast if blast.hit.heavy else sounds.blasts.get(blast.style), at + CHEST))
 	battle.field_placed.connect(func(field: LingeringField) -> void:
 		world.play(sounds.emblems.get(field.owner_combatant.emblem), field.global_position))
 	battle.onslaught_begun.connect(func(onslaught: Onslaught) -> void:
@@ -30,8 +34,8 @@ func _on_joined(combatant: Combatant) -> void:
 	var actor := combatant.body as Actor
 	if actor == null:
 		return
-	combatant.shelter.changed.connect(func(is_up: bool) -> void:
-		if combatant.shelter.holder:
+	combatant.ward.changed.connect(func(is_up: bool) -> void:
+		if combatant.ward.holder:
 			world.play(sounds.tied if is_up else sounds.torn, actor.global_position + CHEST))
 	actor.staggered.connect(func() -> void: world.play(sounds.stagger, actor.global_position + CHEST))
 	actor.scattered.connect(func() -> void: world.play(sounds.pages, actor.global_position + CHEST))
@@ -63,7 +67,7 @@ func _on_projectile_launched(projectile: Projectile) -> void:
 
 ## Reactions have a sound of their own, and burning or shared pain would only be noise.
 func _on_dealt(report: HitReport) -> void:
-	if report.sheltered:
+	if report.warded:
 		world.play(sounds.held, report.position + CHEST)
 	elif report.kind == HitReport.Kind.HIT or report.kind == HitReport.Kind.ECHO:
 		world.play(sounds.blow_of(_weapon_of(report.attacker), report.heavy), report.position + CHEST)

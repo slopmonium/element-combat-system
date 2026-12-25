@@ -22,6 +22,8 @@ extends Resource
 @export var lunge_end := 0.15
 ## Stop lunging in front of the target instead of passing through.
 @export var lunge_stops_at_target := true
+## Metres that it leaves between itself and the target then. Whoever has a long neck needs more.
+@export var lunge_gap := 0.5
 ## Runs through others while it lunges, instead of bumping into them.
 @export var barges := false
 ## Seconds that it is dazed if it lunges into a wall. 0 does nothing.

@@ -13,21 +13,21 @@ func _init(truce := Truce.new()) -> void:
 
 ## Returns null if the victim could not be hurt.
 func deal(
-	attacker: Combatant, victim: Combatant, amount: float, kind: HitReport.Kind, heavy := false, sheltered := false
+	attacker: Combatant, victim: Combatant, amount: float, kind: HitReport.Kind, heavy := false, warded := false
 ) -> HitReport:
-	if not victim.is_alive() or victim.invulnerable or _truce.covers(victim.position):
+	if not victim.is_alive() or victim.invulnerable or victim.hollow or _truce.covers(victim.position):
 		return null
 	var report := HitReport.new()
 	report.attacker = attacker
 	report.victim = victim
 	report.kind = kind
 	report.heavy = heavy
-	report.sheltered = sheltered
+	report.warded = warded
 	report.emblem = attacker.emblem if attacker else Emblem.Id.NONE
 	report.position = victim.position
 	report.amount = amount * victim.stats.value(Stat.Id.DAMAGE_TAKEN)
-	victim.health.take(INF if victim.hollow else report.amount)
-	report.defeated = not victim.is_alive() and not victim.hollow
+	victim.health.take(report.amount)
+	report.defeated = not victim.is_alive()
 	victim.hit_taken.emit(report)
 	dealt.emit(report)
 	return report

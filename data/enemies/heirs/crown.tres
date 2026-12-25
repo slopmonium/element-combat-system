@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CrownDefinition" format=3]
+
+[ext_resource type="Resource" path="res://data/statuses/crowned.tres" id="crowned"]
+[ext_resource type="Resource" path="res://data/statuses/stolen_crown.tres" id="stolen_crown"]
+[ext_resource type="Resource" path="res://data/statuses/robbed.tres" id="robbed"]
+[ext_resource type="Resource" path="res://data/statuses/bereaved.tres" id="bereaved"]
+[ext_resource type="Resource" path="res://data/statuses/last_heir.tres" id="last_heir"]
+[ext_resource type="Script" path="res://src/combat/status_definition.gd" id="status"]
+[ext_resource type="Script" path="res://src/actors/crown/crown_definition.gd" id="crowndef"]
+
+[resource]
+script = ExtResource("crowndef")
+worn = ExtResource("crowned")
+shaken_by = Dictionary[int, float]({
+3: 2.0
+})
+stolen = ExtResource("stolen_crown")
+robbed = ExtResource("robbed")
+inheritance = Array[ExtResource("status")]([ExtResource("bereaved"), ExtResource("last_heir")])

@@ -24,5 +24,10 @@ static func moving_under(anyone: Node3D, at: Vector3) -> AnimatableBody3D:
 	return found.collider as AnimatableBody3D if found else null
 
 
+## Whether no wall stands between two places on the ground.
+static func is_clear(anyone: Node3D, from: Vector3, to: Vector3) -> bool:
+	return _look(anyone, from + Vector3.UP, to + Vector3.UP).is_empty()
+
+
 static func _look(anyone: Node3D, from: Vector3, to: Vector3) -> Dictionary:
 	return anyone.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, SOLID))

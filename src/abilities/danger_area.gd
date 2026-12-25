@@ -17,6 +17,12 @@ static func fan(reach: float, degrees: float) -> DangerArea:
 	return area
 
 
+## For somebody who is this many times as large as usual. A lane is as long as a leap, which stays the same.
+func widen(factor: float) -> void:
+	if arc > 0.0:
+		length *= factor
+
+
 static func lane(reach: float, metres: float) -> DangerArea:
 	var area := DangerArea.new()
 	area.length = reach

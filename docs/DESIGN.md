@@ -84,7 +84,7 @@ One character per emblem, team of three.
 
 Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and **parry swap** (swap as an attack flashes gold).
 
-Enemies: grunt (melee), caster (ranged), heavy (slow and parryable), hound (small and fast: it circles slowly, bites up close and pounces from afar, and calls its emblem with a howl), behemoth (huge and slow). Any of them can hold any emblem.
+Enemies: grunt (melee), caster (ranged), heavy (slow and parryable), hound (small and fast: it circles slowly, bites up close and pounces from afar, and calls its emblem with a howl), behemoth (huge and slow). Any of these can hold any emblem. Others belong to one, see below.
 
 The Behemoth has more to learn than the others. Its swipe and its tusk toss flash gold and can be parried. The other two attacks flash red, show on the ground what they are about to strike, and have to be dodged:
 
@@ -101,6 +101,74 @@ The owner chose these two, and wanted the breath to do something different for e
 | Torch | leaves burning ground |
 | Swift | slows down |
 | Veil | clouds the mind: skills come back later and less energy is gained |
+
+### Enemies of one emblem
+
+There are six more enemies, one for each emblem, which never hold another. Emblems that are opposite have enemies that are opposites. The owner approved all six, and they were made in this order. The numbers are those of the plan, and the data has what became of them.
+
+| Threat | Enemy | Emblem | Size | Health | What it is about |
+|---|---|---|---|---|---|
+| 1 | Rabble    | Torch  | 0.9 m, four to six at once | 350 | a mob without a leader: they throw fire and are bold together, but the last one runs. A defeated one explodes and hurts other enemies too |
+| 3 | Stalker   | Fang   | a lean cat, 1.5 m at the shoulder | 2,800 | hunts in the open, harder the more its prey is hurt. It bleeds its prey, leaps away when pressed, and grows fiercer when wounded |
+| 4 | Homestead | Cradle | a tortoise with a dark pink crystal on its back, 3.2 m | 6,500 | shelters every enemy near it, hides in its shell, and gets angry when a companion falls |
+| 3 | Rumour    | Veil   | 2 m, floating | 1,700 | splits into three. Only the true one throws a shadow, and hitting a false one clouds the mind |
+| 2 | Harrier   | Swift  | a bird, 2 m from wing to wing | 800 | never lands. It dives along a line shown on the ground, and crashes if it misses or is parried |
+| 5 | Heirs     | Crown  | three knights of 2 m, 2.6 m with the crown | 2,800 each | a fight over one crown, see below |
+
+**The Rabble** is done, all numbers in `data/enemies/rabble.tres`. Five come at once.
+
+- **Firebomb:** a jug in a high arc. The ground it will hit is marked while it flies, so walking on is enough. It leaves a small fire.
+- **Swat:** a weak blow with the jug for whoever stands close. It flashes gold and can be parried.
+- **Jeering** is their rally for Torch.
+- **The last one runs.** It holds out for half a second without company, runs for a few seconds, then crouches with its hands over its head and is an easy target. After that it runs again, or fights if others have come.
+- **The keg:** a defeated one is thrown further than others are, and goes off a second later where it lies. It hurts its own side almost three times as much as the player, so where one falls is worth a thought: two kegs are enough for a third Rabble. The choice is the player's, and nobody has to use it.
+
+**The Stalker** is done, all numbers in `data/enemies/stalker.tres`. It circles in plain sight at a walk and then is suddenly there.
+
+- **Rake:** one paw and then the other. The second leaves a wound that bleeds. Before the first one it can be parried.
+- **Maul:** it rises with an open jaw and bites. Up to 70 % harder the more its prey is hurt. It can be parried.
+- **Pounce:** up to seven metres. It sinks to the ground while its lane is marked, and stops aiming shortly before it leaps, so a step aside is enough. It can be parried in the air.
+- **It hunts whoever is hurt.** The less health its prey has left, the sooner it comes again, at most a little more than twice as soon. Swapping to a companion who is well calms it down: that is the choice it offers.
+- **It leaps away** backwards when it takes four blows in about two seconds, which it can do every eight seconds. Mostly a pounce follows.
+- **It rages** once it has lost half of its health: a roar with a bar above it, then thirteen seconds of greater strength and speed in which its stripes shine. Breaking its poise during the roar spares one the rage, until it tries again.
+
+**The Homestead** is done, all numbers in `data/enemies/homestead.tres`. It is slow and hardly ever alone, and every one of its habits asks the player whom to go for.
+
+- **Its shelter:** companions within eight metres are hurt half as much. The ground shows how far it reaches, and a strand of light leads from the crystal to each who is sheltered. Luring them away ends it, and so does breaking the tortoise's poise. Two Homesteads do not shelter each other, or they would never fall.
+- **It loses its temper** when a companion falls near it: a bellow with a bar above it, then twelve seconds in which its crystal shines, and it hits harder and trots. It forgets to shelter the others meanwhile. So whoever wants the shelter gone can slay a companion first, and has an angry tortoise to deal with. Breaking its poise during the bellow spares one that.
+- **It hides in its shell** when it takes seven blows in three seconds. Blows then do less than a third of their damage, but its poise still breaks as ever, which opens the shell for a long while. After four seconds it bursts out and throws back whoever stands near. The ground is marked all that time, so one can also just leave, or see to the others.
+- **Snap:** its neck shoots out of the shell. It can be parried.
+- **Stomp:** it rears up and comes down. The ground is marked all around it.
+- **Shards:** three splinters fly off its crystal in high arcs, and crystals shoot up where they come down. The first one is aimed, the others scatter.
+
+**The Rumour** is done, all numbers in `data/enemies/rumour.tres`. It drifts about at a distance, turns the face forward that has something to say, and does not stay alone for long.
+
+- **Hearsay:** it wraps itself in its sleeves and its head spins faster and faster, with a bar above it. Then three of them stand around the player, and which one is true is up to chance. Whoever breaks its poise before that is spared it. It also does this when it takes five blows in short time.
+- **Only the true one throws a shadow:** that of the sun, and a dark spot right underneath it that is seen in the shade too. Everything else is alike, health and attacks included, and what was seen on it before (marks, conditions) is gone.
+- **Striking a false one** does nothing but make it vanish in smoke, and clouds the mind of whoever struck: skills come back later and less energy is gained.
+- **Striking the true one** sends the others away at once, and it reels for more than two seconds. So looking first is worth it, and striking at all of them at once has its price.
+- **Parrying a false one** makes it vanish too, and deceives nobody. False ones strike less than half as hard. After fourteen seconds they go by themselves.
+- **Whisper:** three words that fly apart and then turn toward the player. **Scratch:** a sweep of its long fingers, which can be parried. **Wail:** a scream all around it, marked on the ground.
+
+**The Harrier** is done, all numbers in `data/enemies/harrier.tres`. It is quick, has little health and never touches the ground by its own will. The choice it offers is whether to chase it, or to let it come and bring it down.
+
+- **Dive:** it climbs with a scream while its line is marked, stops aiming, folds its wings and shoots eleven metres along it. If it strikes, it swings up again behind its prey.
+- **If it strikes nobody it crashes,** and lies there for more than three seconds, low on the ground and unable to do a thing. A step out of the line is enough, a dodge through it works too, and so does a parry. So does anything else that breaks its poise, which takes little.
+- **Clutch:** it throws itself back and strikes with both feet. It can be parried.
+- **Gust:** two beats of its wings blow whoever stands before it away, and slow them down. The ground is marked. It does hardly any harm, but it buys the bird the distance for a dive.
+- **It soars away** backwards when it takes five blows in about two seconds, at most every eight seconds.
+- **Screeching** is its rally for Swift.
+
+**The Heirs** are done, all numbers in `data/enemies/heirs.tres` and `data/enemies/heirs`. The eldest has a greatsword, the second a spear, the youngest a shield. They always come together, and the choice they offer is what to do about the crown.
+
+- **The crown** makes whoever wears it a third larger and stronger. It falls off when the wearer's poise breaks, and Torch breaks that twice as fast: this is the first "breakable belief".
+- **It rolls away** and lies in a beam of light. The nearest heir runs for it, and it comes to rest a little nearer to that one than to the player, who is faster. Picking it up takes the heir half a second and putting it on another, with a bar above it. Whoever is stopped meanwhile drops it again.
+- **The player can take it first** by walking over it. It floats above whoever is on the field, and the whole team hits a third harder for ten seconds. But all heirs are faster and hardly rest as long as it is gone. If they make the player reel, or the time is over, it rolls back to them.
+- **The order to strike together:** the wearer raises its weapon with a bar above it, and strands of light lead to the others, who take their places around the player. When it points, both leap at once, along lanes that are marked. Each can be parried or stepped aside from. Whoever breaks the wearer's poise before that has stopped them all.
+- **Each defeat makes the others stronger.** The last one keeps the crown whatever happens, so the last fight is against the heir whom the player has left for it. That is up to the player as well.
+- **Their blows:** the eldest cleaves around itself and splits the ground before it. The second thrusts twice and sweeps wide. The youngest cuts, and slams its shield on the ground, which is marked all around it. All but the slam can be parried.
+
+They took the place of a walking throne with decrees such as "do not strike". The owner liked how complex that was but found it annoying: **complexity should come from choices, never from forbidding the player to act.**
 
 ## Places
 
@@ -256,6 +324,10 @@ The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and 
 - **Enemies are light and bold:** at most 1,500 triangles each, a sixth of before, because eight of them are on screen at once and mostly far away. They keep their roles and what they hold, but hoods, masks, horns and weapons are larger, so that each is known by its outline. Up close they look angular, which was accepted. Their limbs are separate from the trunk, unlike other bodies, because one skin takes more triangles than that. Caps, plates and skirts cover the joints. Their moves are those they had, so blows land at the same moments.
 - **The Hound is a beast, not a costume:** on the owner's wish it has no crest, no skull and no mask, a long body, and a head of the same colour as the rest. Only its eyes and the tips of its mane and tail have the emblem's colour. It moves on four legs, with key poses of its own.
 - **The Behemoth is built like the Hound, but like a boar and a bear at once:** two and a half metres tall, with tusks, a mane like slate and forelegs heavier than its hind legs. Everything it does begins slowly, so that one can see it coming.
+- **The Rabble are goblins of a riot,** 0.9 m tall: a large head behind a grinning mask made of scrap, with one round eye and one that squints, hair like a flame, large ears, a jug of burning oil in the hand and a powder keg on the back, which tells what happens when one falls. The hair blows to one side: standing up evenly it looked like a crown, and in two parts like horns.
+- **The Stalker is a cat, where the Hound is a dog:** long, narrow and high on its legs, a metre and a half at the shoulder. It carries its head below its shoulder blades. It has sabre teeth and a tail as long as its trunk, and stripes instead of a mane, which hold the emblem's colour.
+- **The Homestead is a tortoise that carries a crystal:** three metres tall with it. A patch of meadow grows on its shell, and the crystal in it is dark pink. It was a small house at first, which gave it its name, and the owner preferred a crystal. The crystal shines when it is angry.
+- **The Rumour is a shroud with nobody in it:** a tall hood, long sleeves, a tail instead of legs, and one blindfold with a painted eye around three faces that smile, whisper and wail. Its head can turn all the way around, and does.
 - **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
 - **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
 - **Ember is a smith of barricades.** She was redesigned more boldly too: a split leather apron, one large shoulder guard, and hair with tips like embers. Her body is one piece like the others', solid and curvy, with a wider waist.

@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cackle_1.ogg" id="cackle_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cackle_2.ogg" id="cackle_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/jeer_1.ogg" id="jeer_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/jeer_2.ogg" id="jeer_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/squeal_1.ogg" id="squeal_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/squeal_2.ogg" id="squeal_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/gibber_1.ogg" id="gibber_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/shriek_1.ogg" id="shriek_1"]
+
+[sub_resource type="Resource" id="cackle"]
+script = ExtResource("cue")
+resource_name = "cackle"
+variations = Array[AudioStream]([ExtResource("cackle_1"), ExtResource("cackle_2")])
+volume = -11.0
+pitch_spread = 0.12
+gap = 0.2
+voices = 3
+
+[sub_resource type="Resource" id="jeer"]
+script = ExtResource("cue")
+resource_name = "jeer"
+variations = Array[AudioStream]([ExtResource("jeer_1"), ExtResource("jeer_2")])
+volume = -11.0
+pitch_spread = 0.12
+gap = 0.06
+voices = 3
+
+[sub_resource type="Resource" id="squeal"]
+script = ExtResource("cue")
+resource_name = "squeal"
+variations = Array[AudioStream]([ExtResource("squeal_1"), ExtResource("squeal_2")])
+volume = -11.0
+pitch_spread = 0.12
+gap = 0.1
+voices = 3
+
+[sub_resource type="Resource" id="gibber"]
+script = ExtResource("cue")
+resource_name = "gibber"
+variations = Array[AudioStream]([ExtResource("gibber_1")])
+volume = -12.0
+pitch_spread = 0.12
+gap = 0.3
+voices = 3
+
+[sub_resource type="Resource" id="shriek"]
+script = ExtResource("cue")
+resource_name = "shriek"
+variations = Array[AudioStream]([ExtResource("shriek_1")])
+volume = -11.0
+pitch_spread = 0.12
+gap = 0.12
+voices = 3
+
+[sub_resource type="Resource" id="firebomb_0"]
+script = ExtResource("timed")
+cue = SubResource("cackle")
+time = 0.30
+
+[sub_resource type="Resource" id="firebomb_call"]
+script = ExtResource("score")
+ability = &"rabble_firebomb"
+moments = Array[ExtResource("timed")]([SubResource("firebomb_0")])
+
+[sub_resource type="Resource" id="swat_0"]
+script = ExtResource("timed")
+cue = SubResource("cackle")
+time = 0.42
+
+[sub_resource type="Resource" id="swat_call"]
+script = ExtResource("score")
+ability = &"rabble_swat"
+moments = Array[ExtResource("timed")]([SubResource("swat_0")])
+
+[sub_resource type="Resource" id="jeer_0"]
+script = ExtResource("timed")
+cue = SubResource("jeer")
+time = 0.33
+
+[sub_resource type="Resource" id="jeer_1"]
+script = ExtResource("timed")
+cue = SubResource("jeer")
+time = 0.76
+
+[sub_resource type="Resource" id="jeer_2"]
+script = ExtResource("timed")
+cue = SubResource("jeer")
+time = 1.20
+
+[sub_resource type="Resource" id="jeer_3"]
+script = ExtResource("timed")
+cue = SubResource("jeer")
+time = 1.63
+
+[sub_resource type="Resource" id="jeer_call"]
+script = ExtResource("score")
+ability = &"rabble_jeer"
+moments = Array[ExtResource("timed")]([SubResource("jeer_0"), SubResource("jeer_1"), SubResource("jeer_2"), SubResource("jeer_3")])
+
+[sub_resource type="Resource" id="cower_0"]
+script = ExtResource("timed")
+cue = SubResource("gibber")
+time = 0.25
+
+[sub_resource type="Resource" id="cower_call"]
+script = ExtResource("score")
+ability = &"rabble_cower"
+moments = Array[ExtResource("timed")]([SubResource("cower_0")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"rabble"
+calls = Array[ExtResource("score")]([SubResource("firebomb_call"), SubResource("swat_call"), SubResource("jeer_call"), SubResource("cower_call")])
+hurt = SubResource("squeal")
+death = SubResource("shriek")

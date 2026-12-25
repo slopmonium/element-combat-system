@@ -27,14 +27,23 @@
 [ext_resource type="Script" path="res://src/input/device_monitor.gd" id="devices"]
 [ext_resource type="Script" path="res://src/visuals/effects/effect_factory.gd" id="effects"]
 [ext_resource type="Script" path="res://src/visuals/effects/battle_vfx.gd" id="battle_vfx"]
-[ext_resource type="Script" path="res://src/visuals/effects/shelter_vfx.gd" id="shelter_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/ward_vfx.gd" id="ward_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/paper_vfx.gd" id="paper_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/thread_vfx.gd" id="thread_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/blast_vfx.gd" id="blast_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/danger_marks.gd" id="danger_marks"]
+[ext_resource type="Script" path="res://src/visuals/effects/quake_vfx.gd" id="quake_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/shelter/shelter_vfx.gd" id="shelter_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/doubles/doubles_vfx.gd" id="doubles_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/scream_vfx.gd" id="scream_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/downfall_vfx.gd" id="downfall_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/status_glow.gd" id="status_glow"]
 [ext_resource type="Script" path="res://src/visuals/effects/reaction_vfx.gd" id="reaction_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/impact_feel.gd" id="feel"]
 [ext_resource type="Script" path="res://src/visuals/effects/air_push.gd" id="air"]
 [ext_resource type="Script" path="res://src/ui/ui_scale.gd" id="ui_scale"]
+[ext_resource type="Script" path="res://src/actors/crown/succession.gd" id="succession"]
+[ext_resource type="Script" path="res://src/visuals/effects/crown/crown_vfx.gd" id="crown_vfx"]
 [ext_resource type="Script" path="res://src/visuals/lineup/lineup.gd" id="lineup"]
 [ext_resource type="PackedScene" path="res://scenes/figure_visual.tscn" id="figure"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
@@ -43,7 +52,7 @@
 [ext_resource type="Resource" path="res://data/statuses/awe.tres" id="awe"]
 [ext_resource type="Resource" path="res://data/statuses/overthrown.tres" id="overthrown"]
 
-[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "team", "controller", "chain_attack", "rewards", "spawner", "camera", "hud", "sound", "sparks", "graphics", "footing", "lineup")]
+[node name="Sandbox" type="Node3D" node_paths=PackedStringArray("battle", "team", "controller", "chain_attack", "rewards", "spawner", "succession", "camera", "hud", "sound", "sparks", "graphics", "footing", "lineup")]
 script = ExtResource("sandbox")
 battle = NodePath("Battle")
 team = NodePath("Team")
@@ -51,6 +60,7 @@ controller = NodePath("Controller")
 chain_attack = NodePath("ChainAttack")
 rewards = NodePath("RegimeRewards")
 spawner = NodePath("Enemies")
+succession = NodePath("Succession")
 camera = NodePath("Camera")
 hud = NodePath("Hud")
 sound = NodePath("Sound")
@@ -108,6 +118,9 @@ team = NodePath("../Team")
 script = ExtResource("spawner")
 enemy_scene = ExtResource("enemy")
 
+[node name="Succession" type="Node3D" parent="."]
+script = ExtResource("succession")
+
 [node name="ChainAttack" type="Node" parent="." node_paths=PackedStringArray("team", "controller", "clock")]
 script = ExtResource("chain")
 team = NodePath("../Team")
@@ -162,8 +175,46 @@ script = ExtResource("battle_vfx")
 battle = NodePath("../../Battle")
 effects = NodePath("..")
 
+[node name="BlastVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("blast_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="QuakeVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("quake_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="ScreamVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("scream_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="DoublesVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("doubles_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="DownfallVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("downfall_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="ShelterVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
+script = ExtResource("shelter_vfx")
+battle = NodePath("../../Battle")
+
 [node name="DangerMarks" type="Node3D" parent="Effects" node_paths=PackedStringArray("battle")]
 script = ExtResource("danger_marks")
+battle = NodePath("../../Battle")
+
+[node name="CrownVfx" type="Node" parent="Effects" node_paths=PackedStringArray("succession", "effects")]
+script = ExtResource("crown_vfx")
+succession = NodePath("../../Succession")
+effects = NodePath("..")
+
+[node name="StatusGlow" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
+script = ExtResource("status_glow")
 battle = NodePath("../../Battle")
 
 [node name="ReactionVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
@@ -175,8 +226,8 @@ effects = NodePath("..")
 script = ExtResource("sparks")
 battle = NodePath("../../Battle")
 
-[node name="ShelterVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
-script = ExtResource("shelter_vfx")
+[node name="WardVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
+script = ExtResource("ward_vfx")
 battle = NodePath("../../Battle")
 
 [node name="PaperVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
@@ -230,10 +281,11 @@ look = NodePath("../Input/Look")
 mouse = NodePath("../Input/Mouse")
 player_input = NodePath("../Input/Player")
 
-[node name="Sound" parent="." node_paths=PackedStringArray("volume", "battle", "team", "chain_attack", "hud", "attention") instance=ExtResource("sound")]
+[node name="Sound" parent="." node_paths=PackedStringArray("volume", "battle", "team", "succession", "chain_attack", "hud", "attention") instance=ExtResource("sound")]
 attention = NodePath("../Attention")
 volume = NodePath("../Volume")
 battle = NodePath("../Battle")
 team = NodePath("../Team")
+succession = NodePath("../Succession")
 chain_attack = NodePath("../ChainAttack")
 hud = NodePath("../Hud")

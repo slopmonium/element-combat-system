@@ -1,5 +1,5 @@
 extends TestCase
-## Places of peace, shelters that somebody else holds up, and borders that nobody crosses.
+## Places of peace, wards that somebody else holds up, and borders that nobody crosses.
 
 const F := Faction.Id
 
@@ -49,17 +49,17 @@ func test_nobody_is_hurt_in_a_truce_nor_out_of_it() -> void:
 	check_equal(_battle.swing(hero, _blow(), Vector3.LEFT).size(), 1, "but outside of it")
 
 
-func test_a_shelter_that_somebody_holds_covers_every_side() -> void:
+func test_a_ward_that_somebody_holds_covers_every_side() -> void:
 	_open()
 	var keeper := _fighter(F.ENEMY, Vector3(30, 0, 0))
 	var kin := _fighter(F.ENEMY, Vector3.ZERO)
-	kin.shelter.surround(keeper)
+	kin.ward.surround(keeper)
 	for side: Vector3 in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]:
-		check(kin.shelter.covers(Vector3.ZERO, side), "from %s" % side)
-	kin.shelter.lower()
-	check(not kin.shelter.covers(Vector3.ZERO, Vector3.FORWARD), "until it is let go")
-	kin.shelter.raise(Vector3.FORWARD)
-	check(not kin.shelter.covers(Vector3.ZERO, Vector3.BACK), "and one's own has a front again")
+		check(kin.ward.covers(Vector3.ZERO, side), "from %s" % side)
+	kin.ward.lower()
+	check(not kin.ward.covers(Vector3.ZERO, Vector3.FORWARD), "until it is let go")
+	kin.ward.raise(Vector3.FORWARD)
+	check(not kin.ward.covers(Vector3.ZERO, Vector3.BACK), "and one's own has a front again")
 
 
 func test_some_never_cross_their_border() -> void:

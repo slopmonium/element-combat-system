@@ -1,0 +1,233 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/cues/empower_cue.gd" id="empower"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="rally"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+[ext_resource type="Script" path="res://src/actors/reflexes/reflex.gd" id="reflex"]
+[ext_resource type="Script" path="res://src/actors/reflexes/pressed_reflex.gd" id="pressed"]
+[ext_resource type="Script" path="res://src/actors/reflexes/wounded_reflex.gd" id="wounded"]
+[ext_resource type="Resource" path="res://data/statuses/bleeding.tres" id="bleeding"]
+[ext_resource type="Resource" path="res://data/statuses/fury.tres" id="fury"]
+[ext_resource type="PackedScene" path="res://scenes/figures/stalker.tscn" id="visual"]
+
+[sub_resource type="Resource" id="rake_first_hit"]
+script = ExtResource("hit")
+damage = 0.75
+poise_damage = 14.0
+reach = 2.6
+arc = 120.0
+knockback = 1.0
+
+[sub_resource type="Resource" id="rake_first"]
+script = ExtResource("strike")
+hit = SubResource("rake_first_hit")
+time = 0.55
+
+[sub_resource type="Resource" id="rake_second_hit"]
+script = ExtResource("hit")
+damage = 0.85
+poise_damage = 16.0
+inflicts = ExtResource("bleeding")
+reach = 2.6
+arc = 120.0
+knockback = 2.5
+
+[sub_resource type="Resource" id="rake_second"]
+script = ExtResource("strike")
+hit = SubResource("rake_second_hit")
+time = 0.95
+
+[sub_resource type="Resource" id="rake"]
+script = ExtResource("ability")
+id = &"stalker_rake"
+display_name = "Rake"
+animation = &"rake"
+duration = 1.6
+cancel_time = 1.4
+cues = Array[ExtResource("cue")]([SubResource("rake_first"), SubResource("rake_second")])
+lunge_distance = 2.2
+lunge_gap = 1.0
+lunge_start = 0.42
+lunge_end = 0.92
+track_until = 0.45
+parry_from = 0.24
+parry_until = 0.55
+
+[sub_resource type="Resource" id="raking"]
+script = ExtResource("attack")
+ability = SubResource("rake")
+maximum_distance = 3.0
+weight = 1.6
+
+[sub_resource type="Resource" id="maul_hit"]
+script = ExtResource("hit")
+damage = 1.5
+savagery = 0.7
+marks = true
+poise_damage = 34.0
+heavy = true
+reach = 2.7
+arc = 70.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="maul_cue"]
+script = ExtResource("strike")
+hit = SubResource("maul_hit")
+time = 0.85
+
+[sub_resource type="Resource" id="maul"]
+script = ExtResource("ability")
+id = &"stalker_maul"
+display_name = "Maul"
+animation = &"maul"
+duration = 1.8
+cancel_time = 1.6
+cues = Array[ExtResource("cue")]([SubResource("maul_cue")])
+lunge_distance = 1.8
+lunge_gap = 1.0
+lunge_start = 0.66
+lunge_end = 0.85
+track_until = 0.62
+parry_from = 0.46
+parry_until = 0.85
+
+[sub_resource type="Resource" id="mauling"]
+script = ExtResource("attack")
+ability = SubResource("maul")
+maximum_distance = 3.0
+weight = 1.0
+
+[sub_resource type="Resource" id="pounce_hit"]
+script = ExtResource("hit")
+damage = 1.4
+savagery = 0.4
+inflicts = ExtResource("bleeding")
+marks = true
+poise_damage = 40.0
+heavy = true
+reach = 2.6
+arc = 110.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="pounce_cue"]
+script = ExtResource("strike")
+hit = SubResource("pounce_hit")
+lane = 2.6
+time = 1.3
+
+[sub_resource type="Resource" id="pounce"]
+script = ExtResource("ability")
+id = &"stalker_pounce"
+display_name = "Pounce"
+animation = &"pounce"
+duration = 2.2
+cancel_time = 1.95
+cues = Array[ExtResource("cue")]([SubResource("pounce_cue")])
+cooldown = 5.0
+lunge_distance = 7.0
+lunge_gap = 1.0
+lunge_start = 0.9
+lunge_end = 1.28
+track_until = 0.72
+parry_from = 0.86
+parry_until = 1.3
+
+[sub_resource type="Resource" id="pouncing"]
+script = ExtResource("attack")
+ability = SubResource("pounce")
+minimum_distance = 4.0
+maximum_distance = 8.5
+weight = 2.2
+
+[sub_resource type="Resource" id="spring"]
+script = ExtResource("ability")
+id = &"stalker_spring"
+display_name = "Leap away"
+animation = &"spring"
+duration = 1.0
+cancel_time = 0.85
+cooldown = 8.0
+lunge_distance = -6.0
+lunge_start = 0.18
+lunge_end = 0.6
+lunge_stops_at_target = false
+barges = true
+track_until = 0.18
+
+[sub_resource type="Resource" id="leaping_away"]
+script = ExtResource("pressed")
+ability = SubResource("spring")
+hits = 4
+within = 2.2
+
+[sub_resource type="Resource" id="fury_cue"]
+script = ExtResource("empower")
+status = ExtResource("fury")
+time = 1.5
+
+[sub_resource type="Resource" id="rage"]
+script = ExtResource("ability")
+id = &"stalker_rage"
+display_name = "Raging"
+animation = &"roar"
+announced = true
+duration = 2.2
+cancel_time = 2.1
+cues = Array[ExtResource("cue")]([SubResource("fury_cue")])
+cooldown = 26.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="raging"]
+script = ExtResource("wounded")
+ability = SubResource("rage")
+health = 0.5
+
+[sub_resource type="Resource" id="roar_cue"]
+script = ExtResource("rally")
+time = 1.5
+
+[sub_resource type="Resource" id="roar"]
+script = ExtResource("ability")
+id = &"rally"
+display_name = "Roaring"
+animation = &"roar"
+announced = true
+duration = 2.2
+cancel_time = 2.1
+cues = Array[ExtResource("cue")]([SubResource("roar_cue")])
+cooldown = 30.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 9
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("raking"), SubResource("mauling"), SubResource("pouncing")])
+rally = SubResource("roar")
+reflexes = Array[ExtResource("reflex")]([SubResource("raging"), SubResource("leaping_away")])
+bloodthirst = 1.2
+preferred_distance = 5.6
+waiting_pace = 0.34
+rest_minimum = 1.0
+rest_maximum = 2.2
+rally_chance = 0.08
+id = &"stalker"
+display_name = "Stalker"
+emblem = 2
+max_health = 2800.0
+max_poise = 85.0
+power = 70.0
+move_speed = 6.6
+radius = 0.6
+height = 1.6
+stagger_duration = 2.2
+visual = ExtResource("visual")
+figure = SubResource("look")

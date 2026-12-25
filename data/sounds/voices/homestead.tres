@@ -1,0 +1,171 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/shell_hiss_1.ogg" id="shell_hiss_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/shell_shut_1.ogg" id="shell_shut_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/shell_shake_1.ogg" id="shell_shake_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/quake_1.ogg" id="quake_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/old_bellow_1.ogg" id="old_bellow_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/old_snort_1.ogg" id="old_snort_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/old_snort_2.ogg" id="old_snort_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/old_groan_1.ogg" id="old_groan_1"]
+
+[sub_resource type="Resource" id="hiss"]
+script = ExtResource("cue")
+resource_name = "shell_hiss"
+variations = Array[AudioStream]([ExtResource("shell_hiss_1")])
+volume = -8.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="shut"]
+script = ExtResource("cue")
+resource_name = "shell_shut"
+variations = Array[AudioStream]([ExtResource("shell_shut_1")])
+volume = -6.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="shake"]
+script = ExtResource("cue")
+resource_name = "shell_shake"
+variations = Array[AudioStream]([ExtResource("shell_shake_1")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 11.0
+
+[sub_resource type="Resource" id="quake"]
+script = ExtResource("cue")
+resource_name = "quake"
+variations = Array[AudioStream]([ExtResource("quake_1")])
+volume = -4.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 16.0
+
+[sub_resource type="Resource" id="bellow"]
+script = ExtResource("cue")
+resource_name = "old_bellow"
+variations = Array[AudioStream]([ExtResource("old_bellow_1")])
+volume = -4.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 18.0
+
+[sub_resource type="Resource" id="snort"]
+script = ExtResource("cue")
+resource_name = "old_snort"
+variations = Array[AudioStream]([ExtResource("old_snort_1"), ExtResource("old_snort_2")])
+volume = -8.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="groan"]
+script = ExtResource("cue")
+resource_name = "old_groan"
+variations = Array[AudioStream]([ExtResource("old_groan_1")])
+volume = -7.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="homestead_snap_0"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("hiss")
+
+[sub_resource type="Resource" id="homestead_snap_call"]
+script = ExtResource("score")
+ability = &"homestead_snap"
+moments = Array[ExtResource("timed")]([SubResource("homestead_snap_0")])
+
+[sub_resource type="Resource" id="homestead_stomp_0"]
+script = ExtResource("timed")
+time = 0.45
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="homestead_stomp_1"]
+script = ExtResource("timed")
+time = 1.35
+cue = SubResource("quake")
+
+[sub_resource type="Resource" id="homestead_stomp_call"]
+script = ExtResource("score")
+ability = &"homestead_stomp"
+moments = Array[ExtResource("timed")]([SubResource("homestead_stomp_0"), SubResource("homestead_stomp_1")])
+
+[sub_resource type="Resource" id="homestead_shards_0"]
+script = ExtResource("timed")
+time = 0.35
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="homestead_shards_call"]
+script = ExtResource("score")
+ability = &"homestead_shards"
+moments = Array[ExtResource("timed")]([SubResource("homestead_shards_0")])
+
+[sub_resource type="Resource" id="homestead_withdraw_0"]
+script = ExtResource("timed")
+time = 0.05
+cue = SubResource("hiss")
+
+[sub_resource type="Resource" id="homestead_withdraw_1"]
+script = ExtResource("timed")
+time = 0.36
+cue = SubResource("shut")
+
+[sub_resource type="Resource" id="homestead_withdraw_2"]
+script = ExtResource("timed")
+time = 2.3
+cue = SubResource("shake")
+
+[sub_resource type="Resource" id="homestead_withdraw_3"]
+script = ExtResource("timed")
+time = 4.2
+cue = SubResource("quake")
+
+[sub_resource type="Resource" id="homestead_withdraw_call"]
+script = ExtResource("score")
+ability = &"homestead_withdraw"
+moments = Array[ExtResource("timed")]([SubResource("homestead_withdraw_0"), SubResource("homestead_withdraw_1"), SubResource("homestead_withdraw_2"), SubResource("homestead_withdraw_3")])
+
+[sub_resource type="Resource" id="homestead_grief_0"]
+script = ExtResource("timed")
+time = 0.75
+cue = SubResource("bellow")
+
+[sub_resource type="Resource" id="homestead_grief_call"]
+script = ExtResource("score")
+ability = &"homestead_grief"
+moments = Array[ExtResource("timed")]([SubResource("homestead_grief_0")])
+
+[sub_resource type="Resource" id="rally_0"]
+script = ExtResource("timed")
+time = 0.75
+cue = SubResource("bellow")
+
+[sub_resource type="Resource" id="rally_call"]
+script = ExtResource("score")
+ability = &"rally"
+moments = Array[ExtResource("timed")]([SubResource("rally_0")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"homestead"
+calls = Array[ExtResource("score")]([SubResource("homestead_snap_call"), SubResource("homestead_stomp_call"), SubResource("homestead_shards_call"), SubResource("homestead_withdraw_call"), SubResource("homestead_grief_call"), SubResource("rally_call")])
+hurt = SubResource("groan")
+death = SubResource("groan")

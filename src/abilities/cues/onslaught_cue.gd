@@ -7,6 +7,7 @@ extends AbilityCue
 
 func fire(use: AbilityUse) -> void:
 	var begun := use.battle.unleash(use.user, onslaught, use.aim)
+	begun.struck.connect(func(_victim: Combatant) -> void: use.landed = true)
 	use.ended.connect(begun.stop, CONNECT_ONE_SHOT)
 
 

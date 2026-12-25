@@ -1,6 +1,6 @@
 class_name KinThread
 extends Node
-## Ties somebody to the keeper of a [Kinship], and shelters them on every side for as long as it
+## Ties somebody to the keeper of a [Kinship], and wards them on every side for as long as it
 ## holds. Whoever steps or strikes through it cuts it for a while. It holds near both of its ends:
 ## one has to get in between. All of them are cut once the keeper loses their balance.
 
@@ -35,11 +35,11 @@ func _init(kin: Kinship, actor: Actor, battle: Battle) -> void:
 
 
 func holds() -> bool:
-	return _actor.combatant.shelter.is_up
+	return _actor.combatant.ward.is_up
 
 
 func cut() -> void:
-	_actor.combatant.shelter.lower()
+	_actor.combatant.ward.lower()
 	_left = CUT_FOR
 
 
@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 		cut()
 		return
 	if CombatantRegistry.flat_distance(keeper.global_position, _actor.global_position) > LONGEST:
-		_actor.combatant.shelter.lower()
+		_actor.combatant.ward.lower()
 		return
 	if holds():
 		if _is_walked_through() or _is_shot_through():
@@ -57,7 +57,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_left -= delta
 	if _left <= 0.0:
-		_actor.combatant.shelter.surround(keeper.combatant)
+		_actor.combatant.ward.surround(keeper.combatant)
 
 
 func _is_walked_through() -> bool:

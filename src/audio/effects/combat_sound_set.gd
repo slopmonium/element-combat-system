@@ -15,6 +15,13 @@ extends Resource
 ## Somebody is tied to whoever shelters them, and that thread is cut.
 @export var tied: SoundCue
 @export var torn: SoundCue
+@export_group("Blasts")
+## When something is thrown, by what it is.
+@export var lobs: Dictionary[BlastDefinition.Style, SoundCue] = {}
+## Burning down on somebody who has fallen.
+@export var fuse: SoundCue
+@export var blasts: Dictionary[BlastDefinition.Style, SoundCue] = {}
+@export var heavy_blast: SoundCue
 @export_group("Turning points")
 @export var parry: SoundCue
 @export var stagger: SoundCue

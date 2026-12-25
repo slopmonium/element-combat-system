@@ -28,6 +28,8 @@ func _on_prepared() -> void:
 	actor.add_child(visual)
 	visual.global_transform = actor.global_transform
 	visual.configure(actor.definition, EmblemCatalog.color_of(actor.combatant.emblem))
+	if not actor.definition.throws_shadow:
+		visual.throw_no_shadow()
 	visual.stepped.connect(actor.stepped.emit)
 	actor.abilities.started.connect(_on_ability_started)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())
@@ -44,10 +46,12 @@ func _process(_delta: float) -> void:
 	visual.global_transform = actor.get_global_transform_interpolated()
 	if not actor.combatant.on_field:
 		return
+	visual.grow(actor.combatant.growth)
 	visual.set_action_speed(actor.combatant.stats.value(Stat.Id.ATTACK_SPEED))
 	visual.set_motion(
 		actor.motor.walk_speed() / actor.definition.move_speed, not actor.motor.is_grounded()
 	)
+	visual.set_panicking(actor.panicking)
 	visual.set_helpless(actor.is_helpless() and actor.combatant.is_alive())
 	visual.set_asleep(actor.combatant.asleep)
 

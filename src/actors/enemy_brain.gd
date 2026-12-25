@@ -1,6 +1,7 @@
 class_name EnemyBrain
 extends Node
-## Decides what one enemy does: wait its turn, close in, attack, or rally.
+## Decides what one enemy does: wait its turn, close in, attack, rally, run, or
+## follow a reflex.
 
 const PATIENCE := 4.0
 ## How far ahead there has to be ground for whoever keeps to a place.
@@ -19,10 +20,21 @@ var sleep: LightSleep:
 	set(value):
 		sleep = value
 		sleep.woke.connect(_on_woke)
+## What comes before its own plans, or null.
+var duty: Duty:
+	set(value):
+		duty = value
+		if value:
+			_plan = null
+			_tokens.release(self)
+## Does not wait until it is its turn.
+var impatient := false
 
 var _definition: EnemyDefinition
 var _battle: Battle
 var _tokens: AttackTokens
+var _fright: Fright
+var _reflexes: Reflexes
 var _rest := 1.0
 var _plan: EnemyAttack
 var _plan_left := 0.0
@@ -32,12 +44,18 @@ var _wants_to_roar := false
 var _pastime: Pastime
 
 
+static func of(enemy: Actor) -> EnemyBrain:
+	return enemy.get_node(^"Brain")
+
+
 func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) -> void:
 	_definition = definition
 	_battle = battle
 	_tokens = tokens
 	_circle_direction = 1.0 if randf() < 0.5 else -1.0
-	actor.combatant.hollow = definition.hollow
+	if definition.fright:
+		_fright = Fright.new(definition.fright, actor, battle.registry)
+	_reflexes = Reflexes.new(definition.reflexes, actor, battle.dealer)
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
@@ -48,6 +66,9 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
 	actor.combatant.hit_taken.connect(_on_hit_taken)
 	actor.combatant.defeated.connect(func() -> void: _tokens.release(self))
+	battle.combatant_left.connect(func(who: Combatant) -> void:
+		if who == actor.combatant:
+			_tokens.release(self))
 
 
 func _exit_tree() -> void:
@@ -61,6 +82,7 @@ func _physics_process(delta: float) -> void:
 	if sleep and sleep.is_asleep():
 		sleep.advance(delta, _nearest_foe())
 		return
+	_reflexes.advance(delta)
 	if actor.is_helpless() or (actor.abilities.is_busy() and not _is_passing_time()):
 		return
 	var target := _nearest_foe()
@@ -72,11 +94,20 @@ func _physics_process(delta: float) -> void:
 			actor.abilities.interrupt()
 		return
 	if target == null or not _is_roused:
+		actor.panicking = false
 		_go_about(target, delta)
+		return
+	actor.panicking = _fright != null and _fright.grips(delta)
+	if actor.panicking:
+		_flee_from(target, delta)
+		return
+	if _obey_reflexes(target):
+		return
+	if duty and duty.fulfil(actor, target):
 		return
 	if line and line.is_led_by(actor):
 		line.march(target.position, delta)
-	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE)
+	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE) * _eagerness(target)
 	if line and line.holds(actor):
 		_hold(line.way_of(actor), line.facing, target, delta)
 	elif _definition.stays:
@@ -213,7 +244,7 @@ func _choose_next(target: Combatant) -> void:
 	if _wants_to_roar or _definition.rally and _wants_to_rally():
 		_wants_to_roar = false
 		actor.use(_definition.rally, _toward(target))
-	elif _tokens.request(self):
+	elif impatient or _tokens.request(self):
 		_plan = _pick_attack(_distance_to(target))
 		_plan_left = PATIENCE
 
@@ -258,6 +289,31 @@ func _hold(way: Vector3, facing: Vector3, target: Combatant, delta: float) -> vo
 			_strike(target)
 	elif _rest <= 0.0 and _definition.attacks.any(func(attack: EnemyAttack) -> bool: return distance <= attack.maximum_distance):
 		_choose_next(target)
+
+
+func _obey_reflexes(target: Combatant) -> bool:
+	var ability := _reflexes.due()
+	if ability == null:
+		return false
+	_take_rest()
+	actor.use(ability, _toward(target)) # it is not aimed at anyone, so nobody is warned of it
+	return true
+
+
+func _eagerness(target: Combatant) -> float:
+	return 1.0 + _definition.bloodthirst * (1.0 - target.health.ratio())
+
+
+func _flee_from(target: Combatant, delta: float) -> void:
+	if _plan:
+		_take_rest()
+	if _fright.is_spent():
+		actor.use(_fright.give_up(), _toward(target))
+		return
+	var way := _fright.way_out(target, delta)
+	_walk(way)
+	if way.is_zero_approx():
+		actor.motor.face(_toward(target))
 
 
 func _wait_around(target: Combatant) -> void:

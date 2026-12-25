@@ -1,7 +1,7 @@
 class_name Formation
 extends RefCounted
 ## Several fighters side by side behind their leader's word. While they stand in line each is
-## sheltered toward the front. The line turns slowly, and once its leader loses their
+## warded toward the front. The line turns slowly, and once its leader loses their
 ## balance it falls apart for a while.
 
 ## Metres between two of them.
@@ -62,7 +62,7 @@ func march(foe: Vector3, delta: float) -> void:
 	if toward.dot(facing) > DISTANCE and CombatantRegistry.flat_distance(_leader.global_position, place_of(_leader)) < STRAGGLING:
 		_middle += facing * PACE * delta
 	for actor in _row:
-		_shelter(actor)
+		_ward(actor)
 
 
 ## Where [param actor] belongs, seen from above.
@@ -80,7 +80,7 @@ func way_of(actor: Actor) -> Vector3:
 func stand_down() -> void:
 	_is_drawn_up = false
 	for actor in _row:
-		actor.combatant.shelter.lower()
+		actor.combatant.ward.lower()
 
 
 func fall_apart() -> void:
@@ -108,11 +108,11 @@ func _along() -> Vector3:
 	return facing.cross(Vector3.UP)
 
 
-func _shelter(actor: Actor) -> void:
+func _ward(actor: Actor) -> void:
 	if _is_fit(actor) and CombatantRegistry.flat_distance(actor.global_position, place_of(actor)) < LOOSE:
-		actor.combatant.shelter.raise(facing)
+		actor.combatant.ward.raise(facing)
 	else:
-		actor.combatant.shelter.lower()
+		actor.combatant.ward.lower()
 
 
 func _leave(actor: Actor) -> void:
@@ -129,7 +129,7 @@ func _strike_off(actor: Actor) -> void:
 		stand_down()
 		_leader = null
 	_row.erase(actor)
-	actor.combatant.shelter.lower()
+	actor.combatant.ward.lower()
 
 
 ## Able to stand in line, and on their side.

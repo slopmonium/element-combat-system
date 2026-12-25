@@ -45,6 +45,11 @@ func dim(dimmed: bool) -> void:
 	set_shader_parameter(&"dimmed", float(dimmed))
 
 
+## How strongly all that has the emblem's colour shines, from 0, as usual, to 1.
+func shine(strength: float) -> void:
+	set_shader_parameter(&"shine", strength)
+
+
 ## Whether the sun shines on the figure, from 0 to 1.
 func light_up(sunlit: float) -> void:
 	set_shader_parameter(&"sunlit", sunlit)

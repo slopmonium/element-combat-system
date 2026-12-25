@@ -9,8 +9,9 @@ const VANISHING := 0.22
 ## Above the ground, clear of what else is painted on it.
 const LIFT := 0.07
 
-var _use: AbilityUse
 var _area: DangerArea
+## Gives a Transform3D: where the attack begins, on the ground, and which way it looks (-Z).
+var _whence: Callable
 var _delay: float
 var _age := 0.0
 var _left := 1.0
@@ -18,11 +19,10 @@ var _over := false
 var _paint := ShaderMaterial.new()
 
 
-func _init(use: AbilityUse, area: DangerArea, delay: float) -> void:
-	_use = use
+func _init(area: DangerArea, delay: float, whence: Callable) -> void:
 	_area = area
+	_whence = whence
 	_delay = delay
-	use.ended.connect(func() -> void: _over = true)
 	var plane := PlaneMesh.new()
 	plane.size = _size()
 	mesh = plane
@@ -41,13 +41,18 @@ static func materials() -> Array[Material]:
 	return EffectSamples.of_shaders([DANGER])
 
 
+## The blow does not come after all.
+func call_off() -> void:
+	_over = true
+
+
 func _ready() -> void:
 	_follow()
 
 
 func _process(delta: float) -> void:
 	_age += delta
-	if _over or _age >= _delay or not is_instance_valid(_use.user):
+	if _over or _age >= _delay:
 		_left -= delta / VANISHING
 		if _left <= 0.0:
 			queue_free()
@@ -58,11 +63,10 @@ func _process(delta: float) -> void:
 	_paint.set_shader_parameter(&"strength", minf(_age / APPEARING, 1.0) * _left)
 
 
-## It turns along for as long as the attacker still aims.
+## It goes along for as long as the attacker still aims.
 func _follow() -> void:
 	var ahead := 0.0 if _area.arc > 0.0 else _area.length / 2.0
-	var facing := Basis.looking_at(_use.aim)
-	global_transform = Transform3D(facing, _use.user.position + Vector3.UP * LIFT + _use.aim * ahead)
+	global_transform = (_whence.call() as Transform3D).translated_local(Vector3(0.0, LIFT, -ahead))
 
 
 func _size() -> Vector2:

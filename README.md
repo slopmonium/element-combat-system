@@ -104,7 +104,7 @@ On a phone, add the page to the home screen to play it as an app. It then covers
 Content is data. Files placed in these folders are picked up without code changes.
 
 - **A character:** duplicate a file in `data/characters/`, then change its `id`, `emblem`, abilities and figure. It appears in the menu's Team page. Each emblem has one character, who stands in its place on the wheel. Their face there comes from `tools/portraits.gd`.
-- **An enemy type:** the same in `data/enemies/`. Any emblem can be given to it when it is spawned. If it has a voice, that is a file in `data/sounds/voices/`.
+- **An enemy type:** the same in `data/enemies/`. Any emblem can be given to it when it is spawned, unless it has one of its own. If it has a voice, that is a file in `data/sounds/voices/`.
 - **An ability:** a list of timed cues (strike, shoot, leave a field, mend, empower, rally) plus its duration, movement and cost. For something new, extend `AbilityCue`.
 - **A reaction:** each file in `data/reactions/` is a list of effects. Reorder them, retune them, or extend `ReactionEffect`.
 - **Balance of the arena:** `data/tuning/compass.tres`.

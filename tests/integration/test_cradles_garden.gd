@@ -103,7 +103,7 @@ func _come_to_the_circle() -> Camp:
 
 
 func _tied(camp: Camp) -> int:
-	return camp.left.filter(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.shelter.is_up).size()
+	return camp.left.filter(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.ward.is_up).size()
 
 
 func test_one_holds_all_the_others_until_a_thread_is_cut() -> void:
@@ -119,13 +119,13 @@ func test_one_holds_all_the_others_until_a_thread_is_cut() -> void:
 		actor.set_physics_process(false) # they stay where they are
 	var between := keeper.global_position.lerp(kin.global_position, 0.5)
 	await _commons.put(between + Vector3.UP * 0.1)
-	check(not kin.combatant.shelter.is_up, "whoever walks through cuts it")
+	check(not kin.combatant.ward.is_up, "whoever walks through cuts it")
 	before = kin.combatant.health.current
 	_commons.game.battle.hits.land(_commons.walker.combatant, kin.combatant, blow, kin.global_position + Vector3.FORWARD)
 	check(before - kin.combatant.health.current > held * 2.5, "then blows count")
 	await _commons.put(_on(32.0, 84.0))
 	await _commons.pass_time(KinThread.CUT_FOR + 0.5)
-	check(kin.combatant.shelter.is_up, "a new one is spun after a while")
+	check(kin.combatant.ward.is_up, "a new one is spun after a while")
 
 
 func test_a_blow_cuts_a_thread_only_between_the_two() -> void:
@@ -142,12 +142,12 @@ func test_a_blow_cuts_a_thread_only_between_the_two() -> void:
 	blow.reach = 2.0
 	await _commons.put(kin.global_position + way * 1.4)
 	_commons.game.battle.swing(_commons.walker.combatant, blow, -way)
-	check(kin.combatant.shelter.is_up, "not from outside")
+	check(kin.combatant.ward.is_up, "not from outside")
 	var aside := way.cross(Vector3.UP)
 	await _commons.put(keeper.global_position + way * 2.4 + aside * 1.6)
-	check(kin.combatant.shelter.is_up, "nor by standing beside it")
+	check(kin.combatant.ward.is_up, "nor by standing beside it")
 	_commons.game.battle.swing(_commons.walker.combatant, blow, -aside)
-	check(not kin.combatant.shelter.is_up, "but across it")
+	check(not kin.combatant.ward.is_up, "but across it")
 
 
 func test_everybody_stands_alone_once_the_keeper_reels() -> void:
@@ -189,14 +189,14 @@ func test_guards_duck_and_recover_instead_of_coming_out() -> void:
 	_strike(guard, guard.combatant.health.maximum * 0.3)
 	await _commons.pass_time(0.4)
 	check(_is_calm(fence), "nobody comes out")
-	check(fence.left.all(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.shelter.is_up), "all of them duck")
+	check(fence.left.all(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.ward.is_up), "all of them duck")
 	check_equal(guard.abilities.current.ability.id, &"duck", "and look like it")
-	check(guard.combatant.shelter.covers(guard.global_position, _commons.walker.global_position), "behind the fence")
+	check(guard.combatant.ward.covers(guard.global_position, _commons.walker.global_position), "behind the fence")
 	await _commons.pass_time(2.0)
 	check_near(guard.combatant.health.ratio(), 0.7, "still hurt", 0.02)
 	await _commons.pass_time(5.0)
 	check(guard.combatant.health.ratio() > 0.95, "recovered")
-	check(not guard.combatant.shelter.is_up, "and up again")
+	check(not guard.combatant.ward.is_up, "and up again")
 
 
 func test_guards_fight_inside_and_let_go_of_whoever_leaves() -> void:
@@ -218,9 +218,11 @@ func test_no_lunge_carries_a_guard_through_the_gate() -> void:
 	await _commons.put(_on(-44.0, 147.0))
 	var out := _on(-44.0, 147.0) - _on(-44.0, 155.0)
 	for who in fence.left:
-		var guard := who.brain.actor
 		who.brain.set_physics_process(false)
-		guard.abilities.interrupt()
+		who.brain.actor.abilities.interrupt()
+		who.brain.actor.global_position = _on(-58.0 + 3.0 * fence.left.find(who), 166.0) + Vector3.UP * 0.1 # out of each other's way
+	for who in fence.left:
+		var guard := who.brain.actor
 		for attack in (guard.definition as EnemyDefinition).attacks:
 			guard.global_position = _on(-44.0, 153.6) + Vector3.UP * 0.1
 			guard.cooldowns.clear()
@@ -228,7 +230,7 @@ func test_no_lunge_carries_a_guard_through_the_gate() -> void:
 			await _commons.pass_time(attack.ability.duration + 0.1)
 			var at := guard.global_position
 			check(CommonsPlan.within(E.CRADLE, Vector2(at.x, at.z)).y > 152.9, "%s ends at %.1f" % [attack.ability.id, CommonsPlan.within(E.CRADLE, Vector2(at.x, at.z)).y])
-		guard.global_position = _on(-30.0, 160.0)
+		guard.global_position = _on(-30.0 + 2.0 * fence.left.find(who), 166.0) + Vector3.UP * 0.1
 
 
 func test_over_the_fence_through_the_gate_and_around_the_end() -> void:

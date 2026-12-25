@@ -12,8 +12,16 @@ extends Resource
 @export var move_speed := 5.5
 @export var radius := 0.45
 @export var height := 1.7
+## For whoever flies: how tall it still is when it has been brought down. 0 for whoever keeps standing.
+@export var fallen_height := 0.0
+## How much further than a living body the blow that fells it throws it. 0 drops where it stood.
+@export var tumble := 0.0
 ## Seconds of helplessness when its poise breaks.
 @export var stagger_duration := 0.5
+## Only looks as if somebody were there: nothing can hurt it.
+@export var hollow := false
+## Whether the sun sees it.
+@export var throws_shadow := true
 @export_group("Looks")
 ## A scene whose root extends ActorVisual, for whoever is not built in code.
 @export var visual: PackedScene

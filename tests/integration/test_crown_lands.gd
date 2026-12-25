@@ -131,7 +131,7 @@ func test_the_line_shelters_itself_until_its_leader_loses_their_balance() -> voi
 	check(line.is_led_by(leader), "the heavy leads")
 	var most := 0 # whoever strikes steps out for a moment
 	for look in 60:
-		most = maxi(most, yard.left.filter(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.shelter.is_up).size())
+		most = maxi(most, yard.left.filter(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.ward.is_up).size())
 		if most == 5:
 			break
 		await _commons.pass_time(0.15)
@@ -139,7 +139,7 @@ func test_the_line_shelters_itself_until_its_leader_loses_their_balance() -> voi
 	var toward := (_commons.walker.global_position - leader.global_position) * Vector3(1, 0, 1)
 	check(line.facing.dot(toward.normalized()) > 0.8, "and face whoever comes")
 	leader.stagger()
-	check(yard.left.all(func(who: Inhabitant) -> bool: return not who.brain.actor.combatant.shelter.is_up), "nobody is sheltered")
+	check(yard.left.all(func(who: Inhabitant) -> bool: return not who.brain.actor.combatant.ward.is_up), "nobody is warded")
 	check(yard.left.all(func(who: Inhabitant) -> bool: return who.brain.actor.is_helpless()), "everybody reels")
 	await _commons.pass_time(4.0)
 	check(not line.holds(leader), "they fight alone for a while")

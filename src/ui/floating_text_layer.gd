@@ -24,6 +24,8 @@ var _entries: Array[Entry] = []
 func _ready() -> void:
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.reactions.reacted.connect(_on_reacted)
+	battle.hits.went_through.connect(func(_attacker: Combatant, victim: Combatant) -> void:
+		_add("False", victim.heart, EmblemCatalog.color_of(victim.emblem).lightened(0.35), 34, Arcane.DISPLAY, 1.1))
 	battle.parried.connect(func(by: Combatant, _attacker: Combatant) -> void:
 		_add("Parry", by.position + Vector3.UP * 2.2, Arcane.PRIMARY.lightened(0.25), 38, Arcane.DISPLAY, 0.9))
 
@@ -65,7 +67,7 @@ func _on_dealt(report: HitReport) -> void:
 		_:
 			if report.heavy:
 				number_size = 29
-			elif report.sheltered:
+			elif report.warded:
 				color = Arcane.MUTED_FOREGROUND
 				number_size = 17
 	var at := report.position + Vector3(randf_range(-0.5, 0.5), randf_range(1.2, 1.8), randf_range(-0.5, 0.5))

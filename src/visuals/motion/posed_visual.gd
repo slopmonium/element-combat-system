@@ -50,6 +50,10 @@ func set_motion(pace: float, airborne: bool) -> void:
 	_carriage.airborne = airborne
 
 
+func set_panicking(panicking: bool) -> void:
+	_carriage.panicking = panicking
+
+
 func set_helpless(helpless: bool) -> void:
 	_carriage.reeling = helpless
 
@@ -72,6 +76,10 @@ func flash(color: Color, seconds: float) -> void:
 
 func burn(heat: float) -> void:
 	_material.burn(heat)
+
+
+func shine(strength: float) -> void:
+	_material.shine(strength)
 
 
 func sweeps() -> Array[Sweep]:

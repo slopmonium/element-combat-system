@@ -1,0 +1,267 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/cues/stance_cue.gd" id="stance"]
+[ext_resource type="Script" path="res://src/abilities/cues/empower_cue.gd" id="empower"]
+[ext_resource type="Script" path="res://src/abilities/cues/lob_cue.gd" id="lob_cue"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="rally"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/combat/blasts/lob_definition.gd" id="lob"]
+[ext_resource type="Script" path="res://src/combat/blasts/blast_definition.gd" id="blast"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+[ext_resource type="Script" path="res://src/actors/reflexes/reflex.gd" id="reflex"]
+[ext_resource type="Script" path="res://src/actors/reflexes/pressed_reflex.gd" id="pressed"]
+[ext_resource type="Script" path="res://src/actors/reflexes/bereaved_reflex.gd" id="bereaved"]
+[ext_resource type="Script" path="res://src/actors/shelter/shelter_definition.gd" id="shelter"]
+[ext_resource type="Resource" path="res://data/statuses/sheltered.tres" id="sheltered"]
+[ext_resource type="Resource" path="res://data/statuses/shelled.tres" id="shelled"]
+[ext_resource type="Resource" path="res://data/statuses/wrath.tres" id="wrath"]
+[ext_resource type="PackedScene" path="res://scenes/figures/homestead.tscn" id="visual"]
+
+[sub_resource type="Resource" id="snap_hit"]
+script = ExtResource("hit")
+damage = 1.0
+poise_damage = 36.0
+heavy = true
+reach = 3.9
+arc = 70.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="snap_cue"]
+script = ExtResource("strike")
+hit = SubResource("snap_hit")
+time = 0.75
+
+[sub_resource type="Resource" id="snap"]
+script = ExtResource("ability")
+id = &"homestead_snap"
+display_name = "Snap"
+animation = &"snap"
+duration = 1.5
+cancel_time = 1.35
+cues = Array[ExtResource("cue")]([SubResource("snap_cue")])
+track_until = 0.55
+parry_from = 0.38
+parry_until = 0.75
+
+[sub_resource type="Resource" id="snapping"]
+script = ExtResource("attack")
+ability = SubResource("snap")
+maximum_distance = 3.8
+weight = 1.8
+
+[sub_resource type="Resource" id="stomp_hit"]
+script = ExtResource("hit")
+damage = 1.5
+marks = true
+poise_damage = 60.0
+heavy = true
+shakes_ground = true
+reach = 5.5
+arc = 360.0
+knockback = 4.0
+lift = 7.5
+
+[sub_resource type="Resource" id="stomp_cue"]
+script = ExtResource("strike")
+hit = SubResource("stomp_hit")
+marked = true
+time = 1.35
+
+[sub_resource type="Resource" id="stomp"]
+script = ExtResource("ability")
+id = &"homestead_stomp"
+display_name = "Stomp"
+animation = &"stomp"
+duration = 2.4
+cancel_time = 2.2
+cues = Array[ExtResource("cue")]([SubResource("stomp_cue")])
+cooldown = 7.0
+track_until = 0.6
+
+[sub_resource type="Resource" id="stomping"]
+script = ExtResource("attack")
+ability = SubResource("stomp")
+maximum_distance = 4.6
+weight = 1.4
+
+[sub_resource type="Resource" id="splinters"]
+script = ExtResource("hit")
+damage = 0.6
+marks = true
+poise_damage = 18.0
+reach = 1.8
+arc = 360.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="shard_blast"]
+script = ExtResource("blast")
+style = 1
+hit = SubResource("splinters")
+
+[sub_resource type="Resource" id="shard_lob"]
+script = ExtResource("lob")
+blast = SubResource("shard_blast")
+flight = 1.05
+rise = 3.4
+
+[sub_resource type="Resource" id="shard_1"]
+script = ExtResource("lob_cue")
+lob = SubResource("shard_lob")
+height = 2.9
+ahead = 0.0
+farthest = 15.0
+scatter = 0.3
+time = 0.9
+
+[sub_resource type="Resource" id="shard_2"]
+script = ExtResource("lob_cue")
+lob = SubResource("shard_lob")
+height = 2.9
+ahead = 0.0
+farthest = 15.0
+scatter = 1.8
+time = 1.15
+
+[sub_resource type="Resource" id="shard_3"]
+script = ExtResource("lob_cue")
+lob = SubResource("shard_lob")
+height = 2.9
+ahead = 0.0
+farthest = 15.0
+scatter = 1.8
+time = 1.4
+
+[sub_resource type="Resource" id="shards"]
+script = ExtResource("ability")
+id = &"homestead_shards"
+display_name = "Shards"
+animation = &"shards"
+duration = 2.3
+cancel_time = 2.1
+cues = Array[ExtResource("cue")]([SubResource("shard_1"), SubResource("shard_2"), SubResource("shard_3")])
+cooldown = 6.0
+track_until = 0.8
+
+[sub_resource type="Resource" id="throwing"]
+script = ExtResource("attack")
+ability = SubResource("shards")
+minimum_distance = 4.0
+maximum_distance = 14.0
+weight = 2.0
+
+[sub_resource type="Resource" id="shell_cue"]
+script = ExtResource("stance")
+status = ExtResource("shelled")
+time = 0.4
+
+[sub_resource type="Resource" id="burst_hit"]
+script = ExtResource("hit")
+damage = 1.4
+marks = true
+poise_damage = 60.0
+heavy = true
+shakes_ground = true
+reach = 6.0
+arc = 360.0
+knockback = 10.0
+lift = 5.0
+
+[sub_resource type="Resource" id="burst_cue"]
+script = ExtResource("strike")
+hit = SubResource("burst_hit")
+marked = true
+time = 4.2
+
+[sub_resource type="Resource" id="withdraw"]
+script = ExtResource("ability")
+id = &"homestead_withdraw"
+display_name = "In its shell"
+animation = &"withdraw"
+announced = true
+duration = 5.0
+cancel_time = 4.8
+cues = Array[ExtResource("cue")]([SubResource("shell_cue"), SubResource("burst_cue")])
+cooldown = 18.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="withdrawing"]
+script = ExtResource("pressed")
+ability = SubResource("withdraw")
+hits = 7
+within = 3.0
+
+[sub_resource type="Resource" id="wrath_cue"]
+script = ExtResource("empower")
+status = ExtResource("wrath")
+time = 1.7
+
+[sub_resource type="Resource" id="grief"]
+script = ExtResource("ability")
+id = &"homestead_grief"
+display_name = "Losing its temper"
+animation = &"bellow"
+announced = true
+duration = 2.6
+cancel_time = 2.5
+cues = Array[ExtResource("cue")]([SubResource("wrath_cue")])
+cooldown = 16.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="grieving"]
+script = ExtResource("bereaved")
+ability = SubResource("grief")
+
+[sub_resource type="Resource" id="bellow_cue"]
+script = ExtResource("rally")
+time = 1.7
+
+[sub_resource type="Resource" id="bellow"]
+script = ExtResource("ability")
+id = &"rally"
+display_name = "Bellowing"
+animation = &"bellow"
+announced = true
+duration = 2.6
+cancel_time = 2.5
+cues = Array[ExtResource("cue")]([SubResource("bellow_cue")])
+cooldown = 30.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="home"]
+script = ExtResource("shelter")
+status = ExtResource("sheltered")
+reach = 8.0
+broken_by = ExtResource("wrath")
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 9
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("snapping"), SubResource("stomping"), SubResource("throwing")])
+rally = SubResource("bellow")
+reflexes = Array[ExtResource("reflex")]([SubResource("grieving"), SubResource("withdrawing")])
+shelter = SubResource("home")
+preferred_distance = 5.0
+waiting_pace = 0.45
+rest_minimum = 1.4
+rest_maximum = 2.6
+rally_chance = 0.1
+id = &"homestead"
+display_name = "Homestead"
+emblem = 1
+max_health = 6500.0
+max_poise = 170.0
+power = 90.0
+move_speed = 2.4
+radius = 1.15
+height = 3.2
+stagger_duration = 3.2
+visual = ExtResource("visual")
+figure = SubResource("look")
