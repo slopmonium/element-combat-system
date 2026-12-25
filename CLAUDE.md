@@ -69,6 +69,12 @@ Dependencies point downward only.
 - A bird (`harrier`) is a beast whose front legs are wings (`bird_parts.py`). Its moves are written with `characters/bird_moves.py`: what the wings, tips and talons do, from which `flown` works out the keys. It hangs in the air by its moves, and its actor stays on the ground.
 - Whoever flies has a `fallen_height` (`ActorDefinition`): how tall it is while helpless. `Combatant.stature` and `heart` follow it, so ask those instead of `height`. `DownfallVfx` and `DownfallSounds` show how it hits the ground, `DiveLook` its dive. Such a figure needs a move `defeat_lying` beginning where `dazed` lies.
 - An `OverreachCue` brings its user to grief if the ability has struck nobody until then (`AbilityUse.landed`). A dodge counts as a miss.
+- Enemies that always come together name each other in `EnemyDefinition.companions`, and `company` is what the training panel calls them. `EnemySpawner.arrived` tells of everyone who has come.
+- What an enemy has to do before its own plans is a `Duty` (`src/actors/duties`). Whoever gives it to an `EnemyBrain` takes it away again.
+- A moment in an ability that somebody else waits for, such as grasping something or giving an order, is a `SignCue`. `Battle.sign_given` passes it on, so combat does not know what it is for.
+- The Heirs' crown (`src/actors/crown`) is up to the `Succession` alone: `Crown` only knows where it is, `Heirs` who is left, `RoyalOrders` when they strike together, `CrownCourse` where it can roll to. What an heir needs for it is its `ClaimDefinition`. `CrownVfx` and `CrownSounds` listen.
+- Whoever changes size does so through `Actor.grow`. `Combatant.growth` makes its blows reach further, and `DangerMarks` follows it. `Combatant.shaken_by` says which emblems break its poise faster.
+- The Heirs share the moves in `characters/heir_moves.py`. A `Bearing` holds what differs: how each stands, how its weapon hangs, and where it lies.
 - A status that has to be seen from afar is in `StatusGlow`: everything in the emblem's colour on the body shines.
 - What a figure throws leaves its hand (`ActorVisual.let_go`), and the next is there after `next_at_hand` seconds. One that panics runs with its move `flee`, if it has one.
 - In the training panel the kinds of foes are buttons, and on small screens two arrows (`KindChooser`): another row does not fit on a phone.

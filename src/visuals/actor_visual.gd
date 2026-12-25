@@ -115,6 +115,11 @@ func throw_no_shadow() -> void:
 	pass
 
 
+## Becomes this many times as large as usual.
+func grow(_factor: float) -> void:
+	pass
+
+
 ## Tints the whole body briefly.
 func flash(_color: Color, _seconds: float) -> void:
 	pass

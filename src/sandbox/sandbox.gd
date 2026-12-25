@@ -10,6 +10,7 @@ const REVIVE_DELAY := 1.5
 @export var chain_attack: ChainAttack
 @export var rewards: RegimeRewards
 @export var spawner: EnemySpawner
+@export var succession: Succession
 @export var camera: OrbitCamera
 @export var hud: Hud
 @export var sound: SoundStage
@@ -48,7 +49,9 @@ func _ready() -> void:
 	controller.setup(battle)
 	chain_attack.setup(battle)
 	rewards.setup(battle)
+	succession.setup(battle)
 	spawner.setup(battle, place)
+	spawner.arrived.connect(succession.welcome)
 	team.assembled.connect(_follow_active)
 	team.swapped.connect(func(_from: Actor, _to: Actor) -> void: _follow_active())
 	team.wiped.connect(_on_team_wiped)

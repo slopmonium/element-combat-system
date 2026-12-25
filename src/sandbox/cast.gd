@@ -5,7 +5,7 @@ class_name Cast
 static func everyone() -> Array[ActorDefinition]:
 	var result: Array[ActorDefinition] = []
 	result.append_array(Roster.all())
-	result.append_array(EnemySpawner.archetypes())
+	result.append_array(EnemySpawner.everyone())
 	return result
 
 

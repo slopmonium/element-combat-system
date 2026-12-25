@@ -6,12 +6,18 @@ extends ActorDefinition
 @export var rally: AbilityDefinition
 ## How many of them come at once.
 @export_range(1, 8) var pack := 1
+## Others who come along with it.
+@export var companions: Array[EnemyDefinition] = []
+## What all of them are called together, if that is not its own name.
+@export var company := ""
 ## What goes off after it has fallen, or null.
 @export var keg: FuseDefinition
 ## How it protects the others of its side, or null.
 @export var shelter: ShelterDefinition
 ## How it hides among false copies of itself, or null.
 @export var doubles: DoublesDefinition
+## What it does as one of several who fight over a crown, or null.
+@export var claim: ClaimDefinition
 @export_group("Behaviour")
 ## For those who are only brave in company. Null never loses its courage.
 @export var fright: FrightDefinition
@@ -48,7 +54,20 @@ func abilities() -> Array[AbilityDefinition]:
 		known[rally] = true
 	if fright:
 		known[fright.giving_up] = true
+	if claim:
+		for ability in claim.abilities():
+			known[ability] = true
 	return known.keys()
+
+
+## How many come at once.
+func numbers() -> int:
+	return pack + companions.size()
+
+
+## What it is called when it is called up, with everybody who comes along.
+func called() -> String:
+	return company if company else display_name
 
 
 ## The emblem it wears if [param wanted] is asked for.

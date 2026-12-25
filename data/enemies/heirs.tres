@@ -1,0 +1,161 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/crown.tres" id="crown"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/taking.tres" id="taking"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/order.tres" id="order"]
+[ext_resource type="Script" path="res://src/actors/crown/claim_definition.gd" id="claim"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/spear.tres" id="heir_spear"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/shield.tres" id="heir_shield"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/figures/heir_sword.tscn" id="visual"]
+
+[sub_resource type="Resource" id="cleave_hit_0"]
+script = ExtResource("hit")
+damage = 1.15
+poise_damage = 35.0
+reach = 3.3
+arc = 200.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="cleave_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("cleave_hit_0")
+time = 0.93
+
+[sub_resource type="Resource" id="cleave"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("cleave_blow_0")])
+id = &"heir_cleave"
+display_name = "Cleave"
+animation = &"cleave"
+duration = 1.9
+cancel_time = 1.7
+lunge_distance = 1.4
+lunge_start = 0.75
+lunge_end = 0.93
+track_until = 0.7
+parry_from = 0.48
+parry_until = 0.93
+
+[sub_resource type="Resource" id="choose_cleave"]
+script = ExtResource("attack")
+ability = SubResource("cleave")
+minimum_distance = 0.0
+maximum_distance = 3.7
+weight = 1.0
+
+[sub_resource type="Resource" id="sunder_hit_0"]
+script = ExtResource("hit")
+damage = 1.7
+marks = true
+poise_damage = 70.0
+heavy = true
+shakes_ground = true
+reach = 1.8
+arc = 360.0
+forward_offset = 2.3
+knockback = 7.0
+
+[sub_resource type="Resource" id="sunder_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("sunder_hit_0")
+time = 1.2
+
+[sub_resource type="Resource" id="sunder"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("sunder_blow_0")])
+id = &"heir_sunder"
+display_name = "Sunder"
+animation = &"sunder"
+duration = 2.37
+cancel_time = 2.17
+lunge_distance = 2.2
+lunge_start = 0.95
+lunge_end = 1.2
+track_until = 0.9
+parry_from = 0.72
+parry_until = 1.2
+
+[sub_resource type="Resource" id="choose_sunder"]
+script = ExtResource("attack")
+ability = SubResource("sunder")
+minimum_distance = 0.0
+maximum_distance = 4.6
+weight = 0.8
+
+[sub_resource type="Resource" id="leap_hit_0"]
+script = ExtResource("hit")
+damage = 1.5
+marks = true
+poise_damage = 60.0
+heavy = true
+reach = 2.7
+arc = 110.0
+knockback = 7.0
+
+[sub_resource type="Resource" id="leap_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("leap_hit_0")
+lane = 1.9
+time = 1.4
+
+[sub_resource type="Resource" id="leap"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("leap_blow_0")])
+id = &"heir_leap"
+display_name = "Leap"
+animation = &"leap"
+duration = 2.5
+cancel_time = 2.3
+lunge_distance = 5.4
+lunge_start = 0.98
+lunge_end = 1.4
+track_until = 0.9
+steadfast = true
+parry_from = 0.98
+parry_until = 1.4
+
+[sub_resource type="Resource" id="claim"]
+script = ExtResource("claim")
+crown = ExtResource("crown")
+taking = ExtResource("taking")
+order = ExtResource("order")
+joint_strike = SubResource("leap")
+
+[sub_resource type="Resource" id="figure"]
+script = ExtResource("figure")
+masked = true
+cape = true
+weapon = 0
+size = 1.13
+bulk = 1.1
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("choose_cleave"), SubResource("choose_sunder")])
+claim = SubResource("claim")
+companions = Array[ExtResource("enemy")]([ExtResource("heir_spear"), ExtResource("heir_shield")])
+company = "Heirs"
+id = &"heir_sword"
+emblem = 0
+visual = ExtResource("visual")
+figure = SubResource("figure")
+display_name = "Eldest heir"
+preferred_distance = 4.4
+move_speed = 3.7
+radius = 0.5
+height = 2.0
+rally_chance = 0.0
+rest_minimum = 1.4
+rest_maximum = 2.8
+waiting_pace = 0.42
+max_health = 2800.0
+max_poise = 100.0
+power = 80.0
+stagger_duration = 2.4

@@ -24,6 +24,8 @@ var power := 100.0
 var radius := 0.45
 ## How tall its body is, in metres.
 var height := 1.7
+## How much larger it is than usual right now. Its radius and height already contain it.
+var growth := 1.0
 ## How tall it still is while it lies on the ground, for whoever flies. 0 for whoever keeps standing.
 var fallen_height := 0.0
 ## Cannot act. Its body keeps this up to date.
@@ -39,6 +41,8 @@ var hollow := false
 var calm := false
 ## Keeps poise damage from interrupting it.
 var steadfast := false
+## How much harder than usual the blows of some emblems shake its poise.
+var shaken_by: Dictionary[Emblem.Id, float] = {}
 ## Set by a dodge or swap, spent by the next hit.
 var opening_ready := false
 

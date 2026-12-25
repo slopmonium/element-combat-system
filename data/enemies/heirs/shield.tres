@@ -1,0 +1,157 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/crown.tres" id="crown"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/taking.tres" id="taking"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/order.tres" id="order"]
+[ext_resource type="Script" path="res://src/actors/crown/claim_definition.gd" id="claim"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="PackedScene" path="res://scenes/figures/heir_shield.tscn" id="visual"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="cut_hit_0"]
+script = ExtResource("hit")
+damage = 0.95
+marks = true
+poise_damage = 25.0
+reach = 2.8
+arc = 150.0
+knockback = 4.0
+
+[sub_resource type="Resource" id="cut_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("cut_hit_0")
+time = 0.77
+
+[sub_resource type="Resource" id="cut"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("cut_blow_0")])
+id = &"heir_cut"
+display_name = "Cut"
+animation = &"cut"
+duration = 1.67
+cancel_time = 1.47
+lunge_distance = 1.5
+lunge_start = 0.6
+lunge_end = 0.77
+track_until = 0.55
+parry_from = 0.36
+parry_until = 0.77
+
+[sub_resource type="Resource" id="choose_cut"]
+script = ExtResource("attack")
+ability = SubResource("cut")
+minimum_distance = 0.0
+maximum_distance = 3.3
+weight = 1.2
+
+[sub_resource type="Resource" id="slam_hit_0"]
+script = ExtResource("hit")
+damage = 1.3
+poise_damage = 60.0
+heavy = true
+shakes_ground = true
+reach = 4.0
+arc = 360.0
+knockback = 8.0
+lift = 5.0
+
+[sub_resource type="Resource" id="slam_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("slam_hit_0")
+marked = true
+time = 1.3
+
+[sub_resource type="Resource" id="slam"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("slam_blow_0")])
+id = &"heir_slam"
+display_name = "Shield slam"
+animation = &"slam"
+duration = 2.33
+cancel_time = 2.13
+track_until = 0.3
+steadfast = true
+
+[sub_resource type="Resource" id="choose_slam"]
+script = ExtResource("attack")
+ability = SubResource("slam")
+minimum_distance = 0.0
+maximum_distance = 3.6
+weight = 0.7
+
+[sub_resource type="Resource" id="rush_hit_0"]
+script = ExtResource("hit")
+damage = 1.2
+marks = true
+poise_damage = 70.0
+heavy = true
+reach = 2.3
+arc = 100.0
+knockback = 11.0
+
+[sub_resource type="Resource" id="rush_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("rush_hit_0")
+lane = 1.9
+time = 1.4
+
+[sub_resource type="Resource" id="rush"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("rush_blow_0")])
+id = &"heir_rush"
+display_name = "Shield rush"
+animation = &"rush"
+duration = 2.37
+cancel_time = 2.17
+lunge_distance = 5.6
+lunge_start = 0.98
+lunge_end = 1.4
+track_until = 0.9
+steadfast = true
+parry_from = 0.98
+parry_until = 1.4
+
+[sub_resource type="Resource" id="claim"]
+script = ExtResource("claim")
+crown = ExtResource("crown")
+taking = ExtResource("taking")
+order = ExtResource("order")
+joint_strike = SubResource("rush")
+held_by = &"item_r"
+held_at = Vector3(0, 0.24, 0)
+held_upright = false
+
+[sub_resource type="Resource" id="figure"]
+script = ExtResource("figure")
+masked = true
+cape = true
+weapon = 6
+size = 1.13
+bulk = 1.1
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("choose_cut"), SubResource("choose_slam")])
+claim = SubResource("claim")
+id = &"heir_shield"
+emblem = 0
+visual = ExtResource("visual")
+figure = SubResource("figure")
+display_name = "Youngest heir"
+preferred_distance = 3.8
+move_speed = 3.5
+radius = 0.52
+height = 1.85
+rally_chance = 0.0
+rest_minimum = 1.4
+rest_maximum = 2.8
+waiting_pace = 0.42
+max_health = 2800.0
+max_poise = 100.0
+power = 80.0
+stagger_duration = 2.4

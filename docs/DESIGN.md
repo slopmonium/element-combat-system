@@ -159,7 +159,14 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 - **It soars away** backwards when it takes five blows in about two seconds, at most every eight seconds.
 - **Screeching** is its rally for Swift.
 
-**The Heirs** have a greatsword, a spear and a shield. Whoever wears the crown is larger and stronger, and orders the others to strike together, which can be seen coming. Staggering the wearer knocks the crown off (Torch does it fastest: this is the first "breakable belief"). It rolls away, and the nearest heir runs for it. The player can take it first: the team then hits harder for about ten seconds, but all heirs go after them. Each defeat makes the others stronger, and the last one keeps the crown.
+**The Heirs** are done, all numbers in `data/enemies/heirs.tres` and `data/enemies/heirs`. The eldest has a greatsword, the second a spear, the youngest a shield. They always come together, and the choice they offer is what to do about the crown.
+
+- **The crown** makes whoever wears it a third larger and stronger. It falls off when the wearer's poise breaks, and Torch breaks that twice as fast: this is the first "breakable belief".
+- **It rolls away** and lies in a beam of light. The nearest heir runs for it, and it comes to rest a little nearer to that one than to the player, who is faster. Picking it up takes the heir half a second and putting it on another, with a bar above it. Whoever is stopped meanwhile drops it again.
+- **The player can take it first** by walking over it. It floats above whoever is on the field, and the whole team hits a third harder for ten seconds. But all heirs are faster and hardly rest as long as it is gone. If they make the player reel, or the time is over, it rolls back to them.
+- **The order to strike together:** the wearer raises its weapon with a bar above it, and strands of light lead to the others, who take their places around the player. When it points, both leap at once, along lanes that are marked. Each can be parried or stepped aside from. Whoever breaks the wearer's poise before that has stopped them all.
+- **Each defeat makes the others stronger.** The last one keeps the crown whatever happens, so the last fight is against the heir whom the player has left for it. That is up to the player as well.
+- **Their blows:** the eldest cleaves around itself and splits the ground before it. The second thrusts twice and sweeps wide. The youngest cuts, and slams its shield on the ground, which is marked all around it. All but the slam can be parried.
 
 They took the place of a walking throne with decrees such as "do not strike". The owner liked how complex that was but found it annoying: **complexity should come from choices, never from forbidding the player to act.**
 

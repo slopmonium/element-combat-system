@@ -50,7 +50,7 @@ func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Ve
 	victim.statuses.break_on_hit()
 	attacker.energy.gain(hit.energy * attacker.stats.value(Stat.Id.ENERGY_GAIN))
 	_perks.apply(report)
-	_push(victim, hit, origin)
+	_push(attacker, victim, hit, origin)
 	if hit.inflicts and victim.is_alive():
 		victim.statuses.apply(hit.inflicts, attacker)
 	if hit.marks:
@@ -58,13 +58,13 @@ func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Ve
 	return report
 
 
-func _push(victim: Combatant, hit: HitDefinition, origin: Vector3) -> void:
+func _push(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> void:
 	if not victim.is_alive():
 		if victim.tumble > 0.0:
 			victim.launched.emit(hit.push_on(victim.position - origin) * victim.tumble)
 		return
 	if victim.steadfast:
 		return
-	if victim.poise.take(hit.poise_damage):
+	if victim.poise.take(hit.poise_damage * victim.shaken_by.get(attacker.emblem, 1.0)):
 		victim.poise_broken.emit()
 	victim.launched.emit(hit.push_on(victim.position - origin))

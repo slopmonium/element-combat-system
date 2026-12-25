@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/crown.tres" id="crown"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/taking.tres" id="taking"]
+[ext_resource type="Resource" path="res://data/enemies/heirs/order.tres" id="order"]
+[ext_resource type="Script" path="res://src/actors/crown/claim_definition.gd" id="claim"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="PackedScene" path="res://scenes/figures/heir_spear.tscn" id="visual"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="thrust_hit_0"]
+script = ExtResource("hit")
+damage = 0.7
+poise_damage = 20.0
+reach = 3.5
+arc = 34.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="thrust_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("thrust_hit_0")
+time = 0.67
+
+[sub_resource type="Resource" id="thrust_hit_1"]
+script = ExtResource("hit")
+damage = 0.9
+marks = true
+poise_damage = 30.0
+reach = 4.0
+arc = 34.0
+knockback = 6.0
+
+[sub_resource type="Resource" id="thrust_blow_1"]
+script = ExtResource("strike")
+hit = SubResource("thrust_hit_1")
+time = 1.13
+
+[sub_resource type="Resource" id="thrust"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("thrust_blow_0"), SubResource("thrust_blow_1")])
+id = &"heir_thrust"
+display_name = "Twin thrust"
+animation = &"thrust"
+duration = 1.87
+cancel_time = 1.67
+lunge_distance = 2.0
+lunge_start = 0.5
+lunge_end = 1.13
+track_until = 0.95
+parry_from = 0.3
+parry_until = 0.67
+
+[sub_resource type="Resource" id="choose_thrust"]
+script = ExtResource("attack")
+ability = SubResource("thrust")
+minimum_distance = 0.0
+maximum_distance = 4.6
+weight = 1.2
+
+[sub_resource type="Resource" id="round_hit_0"]
+script = ExtResource("hit")
+damage = 1.0
+poise_damage = 35.0
+reach = 3.7
+arc = 230.0
+knockback = 7.0
+
+[sub_resource type="Resource" id="round_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("round_hit_0")
+time = 0.97
+
+[sub_resource type="Resource" id="round"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("round_blow_0")])
+id = &"heir_round"
+display_name = "Wide sweep"
+animation = &"round"
+duration = 2.0
+cancel_time = 1.8
+track_until = 0.7
+parry_from = 0.52
+parry_until = 0.97
+
+[sub_resource type="Resource" id="choose_round"]
+script = ExtResource("attack")
+ability = SubResource("round")
+minimum_distance = 0.0
+maximum_distance = 3.6
+weight = 0.8
+
+[sub_resource type="Resource" id="charge_hit_0"]
+script = ExtResource("hit")
+damage = 1.4
+marks = true
+poise_damage = 60.0
+heavy = true
+reach = 3.2
+arc = 50.0
+knockback = 9.0
+
+[sub_resource type="Resource" id="charge_blow_0"]
+script = ExtResource("strike")
+hit = SubResource("charge_hit_0")
+lane = 1.4
+time = 1.4
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("ability")
+cues = Array[ExtResource("cue")]([SubResource("charge_blow_0")])
+id = &"heir_charge"
+display_name = "Charge"
+animation = &"charge"
+duration = 2.37
+cancel_time = 2.17
+lunge_distance = 6.0
+lunge_start = 0.98
+lunge_end = 1.4
+track_until = 0.9
+steadfast = true
+parry_from = 0.98
+parry_until = 1.4
+
+[sub_resource type="Resource" id="claim"]
+script = ExtResource("claim")
+crown = ExtResource("crown")
+taking = ExtResource("taking")
+order = ExtResource("order")
+joint_strike = SubResource("charge")
+
+[sub_resource type="Resource" id="figure"]
+script = ExtResource("figure")
+masked = true
+cape = true
+weapon = 4
+size = 1.13
+bulk = 1.1
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("choose_thrust"), SubResource("choose_round")])
+claim = SubResource("claim")
+id = &"heir_spear"
+emblem = 0
+visual = ExtResource("visual")
+figure = SubResource("figure")
+display_name = "Second heir"
+preferred_distance = 5.2
+move_speed = 3.9
+radius = 0.48
+height = 2.05
+rally_chance = 0.0
+rest_minimum = 1.4
+rest_maximum = 2.8
+waiting_pace = 0.42
+max_health = 2800.0
+max_poise = 100.0
+power = 80.0
+stagger_duration = 2.4

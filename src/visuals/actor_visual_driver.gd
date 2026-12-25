@@ -46,6 +46,7 @@ func _process(_delta: float) -> void:
 	visual.global_transform = actor.get_global_transform_interpolated()
 	if not actor.combatant.on_field:
 		return
+	visual.grow(actor.combatant.growth)
 	visual.set_action_speed(actor.combatant.stats.value(Stat.Id.ATTACK_SPEED))
 	visual.set_motion(
 		actor.motor.walk_speed() / actor.definition.move_speed, not actor.motor.is_grounded()

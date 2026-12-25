@@ -22,6 +22,7 @@ func _warn_of(use: AbilityUse) -> void:
 	for cue in use.ability.cues:
 		var area := cue.danger(use.ability)
 		if area:
+			area.widen(use.user.growth)
 			var mark := DangerMark.new(area, _time_to_leave(use.ability, cue), func() -> Transform3D: return _in_front_of(use))
 			use.ended.connect(mark.call_off)
 			use.user.body.tree_exiting.connect(mark.call_off)

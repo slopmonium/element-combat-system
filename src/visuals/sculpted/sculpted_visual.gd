@@ -39,6 +39,7 @@ const HEART := Vector3(0, 0.23, 0)
 @export var lips := Vector3.ZERO
 
 var _moves: SculptedMoves
+var _growth := 1.0
 var _body: Node3D
 var _skeleton: Skeleton3D
 var _bearing: SculptedBearing
@@ -74,7 +75,7 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 		add_child(_shade)
 	_material = FigureMaterial.new(_look, tint)
 	_body = model.instantiate()
-	_body.scale = Vector3.ONE * _look.size
+	grow(1.0)
 	_skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
 	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		shape.material_override = _material
@@ -87,6 +88,11 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_sway = SculptedSway.new(_skeleton, cloth, _look)
 	_skeleton.add_child(_sway)
 	_drape_over(_skeleton)
+
+
+func grow(factor: float) -> void:
+	_growth = factor
+	_body.scale = Vector3.ONE * _look.size * factor
 
 
 ## The limbs that it stands on.
@@ -181,7 +187,7 @@ func _find(animation: StringName) -> Clip:
 
 
 func _idle(delta: float) -> Pose:
-	var velocity := _inertia.velocity / _look.size
+	var velocity := _inertia.velocity / (_look.size * _growth)
 	return _bearing.pose(Vector2(velocity.x, velocity.z).length(), delta)
 
 

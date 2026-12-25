@@ -28,7 +28,7 @@ var _is_tight := false
 var _room := EnemySpawner.LIMIT
 var _archetypes := EnemySpawner.archetypes()
 var _top := HBoxContainer.new()
-var _kinds := KindChooser.new(_archetypes.map(func(kind: EnemyDefinition) -> String: return kind.display_name))
+var _kinds := KindChooser.new(_archetypes.map(func(kind: EnemyDefinition) -> String: return kind.called()))
 var _emblems := ToggleRow.new(Emblem.COUNT)
 var _add := Button.new()
 var _care := HBoxContainer.new()
@@ -189,6 +189,6 @@ func _emblem() -> Emblem.Id:
 
 func _name_offer() -> void:
 	_add.disabled = _room <= 0
-	var many := mini(_kind().pack, _room)
-	var who := _kind().display_name if many == 1 else "%d %s" % [many, _kind().display_name]
+	var many := mini(_kind().numbers(), _room)
+	var who := _kind().called() if many == 1 else "%d %s" % [many, _kind().called()]
 	_add.text = "No room for more" if _add.disabled else "Add %s of %s" % [who, EmblemCatalog.name_of(_emblem())]

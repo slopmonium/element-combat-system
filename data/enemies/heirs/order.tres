@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/cues/sign_cue.gd" id="sign"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+
+[sub_resource type="Resource" id="sign_"]
+script = ExtResource("sign")
+title = &"strike"
+time = 1.23
+
+[resource]
+script = ExtResource("ability")
+id = &"heir_order"
+display_name = "Strike together"
+animation = &"command"
+announced = true
+duration = 2.1
+cancel_time = 2.0
+cues = Array[ExtResource("cue")]([SubResource("sign_")])
+track_until = 1.1

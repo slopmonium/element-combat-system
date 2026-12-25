@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/cues/sign_cue.gd" id="sign"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+
+[sub_resource type="Resource" id="grasped"]
+script = ExtResource("sign")
+title = &"crown_grasped"
+time = 0.5
+
+[sub_resource type="Resource" id="donned"]
+script = ExtResource("sign")
+title = &"crown_donned"
+time = 1.47
+
+[resource]
+script = ExtResource("ability")
+id = &"heir_taking"
+display_name = "Taking the crown"
+animation = &"taking"
+announced = true
+duration = 2.0
+cancel_time = 1.9
+cues = Array[ExtResource("cue")]([SubResource("grasped"), SubResource("donned")])
+track_until = 0.0

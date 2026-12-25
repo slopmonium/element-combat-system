@@ -12,6 +12,15 @@ const LOST := 14.0
 @export var actor: Actor
 
 var territory: Territory
+## What comes before its own plans, or null.
+var duty: Duty:
+	set(value):
+		duty = value
+		if value:
+			_plan = null
+			_tokens.release(self)
+## Does not wait until it is its turn.
+var impatient := false
 
 var _definition: EnemyDefinition
 var _battle: Battle
@@ -23,6 +32,10 @@ var _plan: EnemyAttack
 var _plan_left := 0.0
 var _circle_direction := 1.0
 var _is_roused := false
+
+
+static func of(enemy: Actor) -> EnemyBrain:
+	return enemy.get_node(^"Brain")
 
 
 func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) -> void:
@@ -67,6 +80,8 @@ func _physics_process(delta: float) -> void:
 		_flee_from(target, delta)
 		return
 	if _obey_reflexes(target):
+		return
+	if duty and duty.fulfil(actor, target):
 		return
 	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE) * _eagerness(target)
 	if _plan:
@@ -119,7 +134,7 @@ func _nearest_foe() -> Combatant:
 func _choose_next(target: Combatant) -> void:
 	if _definition.rally and _wants_to_rally():
 		actor.use(_definition.rally, _toward(target))
-	elif _tokens.request(self):
+	elif impatient or _tokens.request(self):
 		_plan = _pick_attack(_distance_to(target))
 		_plan_left = PATIENCE
 

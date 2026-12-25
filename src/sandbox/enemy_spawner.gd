@@ -3,6 +3,8 @@ extends Node3D
 ## Puts enemies into the world and clears them away.
 
 signal count_changed(count: int)
+## Somebody has come who is not a false copy of anybody.
+signal arrived(enemy: Actor)
 
 const FOLDER := "res://data/enemies"
 const LIMIT := 8
@@ -28,6 +30,14 @@ static func archetypes() -> Array[EnemyDefinition]:
 	return result
 
 
+## Those who only come along with others, too.
+static func everyone() -> Array[EnemyDefinition]:
+	var result := archetypes()
+	for kind in archetypes():
+		result.append_array(kind.companions)
+	return result
+
+
 func setup(battle: Battle, place: Place) -> void:
 	_battle = battle
 	_place = place
@@ -49,16 +59,19 @@ func spawn(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -> Act
 ## Puts as many as come at once side by side, or as many of them as there is room for.
 func spawn_pack(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -> void:
 	var first := spawn(definition, emblem, near)
-	for index in definition.pack - 1:
+	var others: Array[EnemyDefinition] = []
+	others.resize(definition.pack - 1)
+	others.fill(definition)
+	for other in others + definition.companions:
 		if first == null or living_count() >= LIMIT:
 			return
-		_face(_place_at(_free_spot(first.global_position, PACK_DISTANCE), definition, emblem), near)
+		_face(_place_at(_free_spot(first.global_position, PACK_DISTANCE), other, emblem), near)
 
 
 ## Puts everyone where they live.
 func settle(inhabitants: Array[Inhabitant]) -> void:
 	for inhabitant in inhabitants:
-		inhabitant.brain = _brain_of(_place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem))
+		inhabitant.brain = EnemyBrain.of(_place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem))
 
 
 func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> Actor:
@@ -67,12 +80,14 @@ func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> A
 	add_child(enemy)
 	enemy.setup(_battle, definition, Faction.Id.ENEMY, definition.emblem_for(emblem))
 	enemy.reset_physics_interpolation()
-	_brain_of(enemy).setup(definition, _battle, _tokens)
+	EnemyBrain.of(enemy).setup(definition, _battle, _tokens)
 	(enemy.get_node(^"Keg") as PowderKeg).setup(_battle, definition.keg)
 	(enemy.get_node(^"Shelter") as Shelter).setup(_battle, definition.shelter)
 	(enemy.get_node(^"Doubles") as Doubles).setup(_battle, definition.doubles, _add_double)
 	enemy.fell.connect(_on_enemy_fell.bind(enemy))
 	count_changed.emit(living_count())
+	if not definition.hollow:
+		arrived.emit(enemy)
 	return enemy
 
 
@@ -85,10 +100,6 @@ func _add_double(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) ->
 static func _face(enemy: Actor, toward: Vector3) -> Actor:
 	enemy.motor.face_now(toward - enemy.global_position)
 	return enemy
-
-
-static func _brain_of(enemy: Actor) -> EnemyBrain:
-	return enemy.get_node(^"Brain")
 
 
 func clear() -> void:

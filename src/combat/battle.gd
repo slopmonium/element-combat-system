@@ -14,6 +14,8 @@ signal detonated(by: Combatant, blast: BlastDefinition, at: Vector3)
 ## Somebody wants to hide among false copies of itself, by this ability.
 signal divided(who: Combatant, by: AbilityDefinition)
 signal rallied(combatant: Combatant)
+## Somebody has got this far with something. See [SignCue].
+signal sign_given(who: Combatant, title: StringName)
 signal parried(by: Combatant, attacker: Combatant)
 
 var rules := BattleRules.from_data()
@@ -50,6 +52,7 @@ func leave(combatant: Combatant) -> void:
 ## An attack swung from where the attacker stands.
 func swing(attacker: Combatant, hit: HitDefinition, forward: Vector3) -> Array[HitReport]:
 	var origin := attacker.position
+	hit = hit.grown(attacker.growth)
 	attack_swung.emit(attacker, hit, origin, forward)
 	return hits.strike(attacker, hit, origin, forward)
 
@@ -123,6 +126,10 @@ func rally(combatant: Combatant, amount: float) -> void:
 
 func divide(who: Combatant, by: AbilityDefinition) -> void:
 	divided.emit(who, by)
+
+
+func give_sign(who: Combatant, title: StringName) -> void:
+	sign_given.emit(who, title)
 
 
 ## Drops everything still in flight, for when the fighters are replaced.

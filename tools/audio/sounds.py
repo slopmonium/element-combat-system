@@ -120,6 +120,12 @@ EFFECTS = {
     'accord': [[layer('buffs', '16_Atk_buff', length=1.3), layer('interface', 'glass_004', -4, 0.75)]],
     'tension': [[layer('magic', '18_Thunder', length=1.1), punch(21, -3, 0.4)]],
     'schism': [[layer('magic', '30_Earth', length=1.4, at=0.02), layer('magic', '04_Fire', -3, 0.8, length=1.4)]],
+    # The crown of the Heirs: it falls and bounces twice, is picked up, put on and stolen. A bell calls to strike
+    'crown_fall': [[layer('breaking', 'bfh1_metal_hit_02', at=0.27, speed=1.5, length=0.6), layer('rpg', 'metal-ringing', -4, 1.5, 0.27, length=0.5), layer('breaking', 'bfh1_metal_hit_04', -5, 1.7, 0.61, length=0.4), layer('rpg', 'metal-ringing', -9, 1.7, 0.61, length=0.4), layer('things', 'metalPot1', -9, 1.7, 0.95), layer('things', 'metalPot2', -12, 1.9, 1.08)]],
+    'crown_take': [[layer('rpg', 'metal-ringing', speed=1.3, length=0.5), layer('rpg', 'metal-small1', -4)]],
+    'crown_on': [[layer('gongs', 'gong_02', speed=0.95, length=1.8), layer('gongs', 'bell_01', -5, 0.6), layer('rpg', 'chainmail1', -6)]],
+    'crown_stolen': [[layer('buffs', '16_Atk_buff', length=1.4), layer('gongs', 'bell_02', -3, 0.9), layer('rpg', 'metal-ringing', -6, 1.2, length=0.5)]],
+    'summons': [[layer('gongs', 'bell_01', speed=0.62), layer('gongs', 'bell_01', -3, 0.62, 0.42), layer('swords', 'sword.1.', -6, 0.8, length=0.5)]],
     # What an emblem's power sounds like
     'crown': [[layer('buffs', '17_Def_buff', length=1.5), layer('gongs', 'bell_01', -12, 0.5)]],
     'cradle': [[layer('buffs', '02_Heal')]],

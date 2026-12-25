@@ -37,6 +37,7 @@ var protected := false
 
 var _battle: Battle
 var _stagger_left := 0.0
+var _growing: Tween
 
 @onready var combatant: Combatant = $Combatant
 @onready var motor: ActorMotor = $Motor
@@ -161,6 +162,24 @@ func climb(direction: Vector3) -> void:
 	var seconds := 0.26 + height * 0.14
 	motor.haul(foothold, seconds)
 	climbed.emit(seconds)
+
+
+## Becomes this many times as large as usual, over [param seconds].
+func grow(factor: float, seconds: float) -> void:
+	if _growing:
+		_growing.kill()
+	_growing = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_growing.tween_method(_be_as_large_as, combatant.growth, factor, seconds).set_trans(Tween.TRANS_SINE)
+
+
+func _be_as_large_as(factor: float) -> void:
+	combatant.growth = factor
+	combatant.radius = definition.radius * factor
+	combatant.height = definition.height * factor
+	var capsule := _shape.shape as CapsuleShape3D
+	capsule.radius = combatant.radius
+	capsule.height = combatant.height
+	_shape.position.y = combatant.height / 2.0
 
 
 func stagger(duration := -1.0) -> void:

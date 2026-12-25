@@ -10,6 +10,7 @@ const SILENCE := 70.0
 @export var volume: VolumeSettings
 @export var battle: Battle
 @export var team: Team
+@export var succession: Succession
 @export var chain_attack: ChainAttack
 @export var hud: Hud
 @export var attention: Attention
@@ -33,6 +34,7 @@ var voice: PlaceVoice:
 @export var movement: MovementSounds
 @export var doubles: DoublesSounds
 @export var downfall: DownfallSounds
+@export var crown: CrownSounds
 @export var team_sounds: TeamSounds
 @export var menu_sounds: MenuSounds
 @export var wind: WindSound
@@ -45,6 +47,7 @@ func _enter_tree() -> void:
 	reading.attention = attention
 	for part: Node in [watch, fanfare, combat, bursts, voices, movement, doubles, downfall]:
 		part.set(&"battle", battle)
+	crown.succession = succession
 	team_sounds.team = team
 	team_sounds.chain_attack = chain_attack
 	menu_sounds.menu = hud.menu

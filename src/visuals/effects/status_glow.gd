@@ -3,7 +3,7 @@ extends Node
 ## Lets the emblem's colour on a body shine while a status holds that everybody should see from afar.
 
 ## How strongly, by the status's id. Statuses that are not listed do not show like this.
-const STRENGTHS: Dictionary[StringName, float] = {&"fury": 1.0, &"wrath": 1.0}
+const STRENGTHS: Dictionary[StringName, float] = {&"fury": 1.0, &"wrath": 1.0, &"crowned": 0.7, &"robbed": 1.0, &"stolen_crown": 0.35}
 const SECONDS := 0.45
 
 @export var battle: Battle

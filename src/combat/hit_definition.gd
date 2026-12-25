@@ -47,6 +47,16 @@ func push_on(away: Vector3) -> Vector3:
 	return flat.normalized() * knockback + Vector3.UP * lift
 
 
+## The same blow by somebody who is this many times as large as usual, and reaches further.
+func grown(factor: float) -> HitDefinition:
+	if is_equal_approx(factor, 1.0):
+		return self
+	var larger: HitDefinition = duplicate()
+	larger.reach *= factor
+	larger.forward_offset *= factor
+	return larger
+
+
 func contains(origin: Vector3, forward: Vector3, target: Vector3, target_radius: float) -> bool:
 	if absf(target.y - origin.y) > HEIGHT:
 		return false
