@@ -174,7 +174,7 @@ func test_the_crowd_chants_until_somebody_comes() -> void:
 	var chants := [0]
 	for who in camp.left:
 		who.brain.actor.abilities.started.connect(func(use: AbilityUse) -> void: chants[0] += 1 if use.ability.id == &"chant" else 0)
-	await _commons.pass_time(6.0)
+	await _commons.pass_time(12.0) # each of them waits for up to five seconds in between
 	check(chants[0] >= 3, "they chant")
 	check(_calm(), "and mind nobody")
 	check(_commons.game.battle.compass.position.is_zero_approx(), "the compass does not move")
