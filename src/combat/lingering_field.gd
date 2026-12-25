@@ -20,6 +20,9 @@ func begin(battle: Battle, creator: Combatant, field: LingeringFieldDefinition) 
 
 
 func _physics_process(delta: float) -> void:
+	if not is_instance_valid(owner_combatant): # they were taken out of the world meanwhile
+		queue_free()
+		return
 	var ally := _battle.registry.fielded_ally_of(owner_combatant)
 	if definition.follows_ally and ally:
 		global_position = ally.position

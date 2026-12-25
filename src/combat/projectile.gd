@@ -25,6 +25,9 @@ func launch(
 
 
 func _physics_process(delta: float) -> void:
+	if not is_instance_valid(owner_combatant): # they were taken out of the world meanwhile
+		_expire(false)
+		return
 	_steer(delta)
 	global_position += _velocity * delta
 	for foe in _battle.registry.hostile_to(owner_combatant, global_position, definition.size):
