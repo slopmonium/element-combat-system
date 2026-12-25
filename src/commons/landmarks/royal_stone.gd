@@ -27,6 +27,20 @@ static func throne_crest(m: Masonry, moved: Transform3D) -> void:
 		seal(m, 0.42, Transform3D(Basis.IDENTITY, Vector3(0, 0.45, 0.28))))
 
 
+## Bits of the king along a road between two places, given as how far out they are.
+static func chips(m: Masonry, land: Emblem.Id, from: float, to: float, seed: int) -> void:
+	const COUNT := 34
+	var chance := RandomNumberGenerator.new()
+	chance.seed = seed
+	m.up_close(func() -> void:
+		for chip in COUNT:
+			var out := lerpf(from, to, chip / (COUNT - 1.0))
+			var beside := (1.0 if chance.randf() < 0.5 else -1.0) * chance.randf_range(2.2, 4.0)
+			var at := CommonsPlan.spot(land, CommonsRelief.bend(minf(out, CommonsRelief.ROADS_END)) + beside, out)
+			var tone := GOLD if chance.randf() < 0.2 else BODY.lerp(ROBE, chance.randf())
+			Boulder.raise(m, CommonsStonework.on_ground(at, 0.06), Vector3.ONE * chance.randf_range(0.25, 0.6), chip, tone))
+
+
 ## An emblem, flat and facing +Z, one unit to each side.
 static func emblem(which: Emblem.Id, color: Color) -> PartMesh:
 	return flat(EmblemGlyph.mesh(which), color)

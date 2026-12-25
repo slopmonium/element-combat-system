@@ -74,6 +74,12 @@ static func _turned(where: Vector3, degrees: Vector3) -> Transform3D:
 	return Transform3D(Basis.from_euler(degrees * PI / 180.0), where)
 
 
+## Any other shape that is seen and solid.
+func body(other: PartMesh, moved := Transform3D.IDENTITY) -> void:
+	solid(other, moved)
+	shape(other, moved)
+
+
 ## Makes a shape solid without showing it.
 func solid(other: PartMesh, moved := Transform3D.IDENTITY) -> void:
 	var to := place * moved
