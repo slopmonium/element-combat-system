@@ -12,6 +12,9 @@ extends Node
 @export var lid_shut: SoundCue
 @export var pebble: SoundCue
 @export var mending: SoundCue
+@export var gust: SoundCue
+@export var ribbon: SoundCue
+@export var bell: SoundCue
 
 
 func listen_to(strikable: Strikable) -> void:
@@ -33,6 +36,21 @@ func listen_to_refuge(refuge: Refuge) -> void:
 	refuge.soothed.connect(func(at: Vector3) -> void: world.play(mending, at))
 
 
+func listen_to_masts(wind: MastWind) -> void:
+	wind.blew.connect(func(at: Vector3) -> void: world.play(gust, at))
+
+
+func listen_to_run(run: RibbonRun) -> void:
+	run.blew.connect(func(at: Vector3) -> void: world.play(gust, at))
+	run.passed.connect(func(at: Vector3) -> void: world.play(ribbon, at))
+	run.finished.connect(func(at: Vector3) -> void: world.play(bell, at))
+
+
+func listen_to_caravan(caravan: Caravan) -> void:
+	for wagon in caravan.wagons():
+		wagon.rang.connect(func() -> void: world.play(bell, wagon.global_position))
+
+
 ## Everything that may be heard.
 func all_streams() -> Array[AudioStream]:
-	return drum.variations + crack.variations + crash.variations + lid_open.variations + lid_shut.variations + pebble.variations + mending.variations
+	return drum.variations + crack.variations + crash.variations + lid_open.variations + lid_shut.variations + pebble.variations + mending.variations + gust.variations + ribbon.variations + bell.variations

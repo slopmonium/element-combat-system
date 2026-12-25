@@ -21,12 +21,17 @@ var walk := Vector3.ZERO
 ## Horizontal velocity that overrides walking while an ability moves the body.
 var lunge := Vector3.ZERO
 var heading := Vector3.FORWARD
+## What the air does to it while it is off the ground: how fast it takes it along, and which
+## share of its weight it bears.
+var drift := Vector3.ZERO
+var lift := 0.0
 
 var _walk_velocity := Vector3.ZERO
 var _push_velocity := Vector3.ZERO
 var _fall_velocity := 0.0
 var _haul_from := Vector3.ZERO
 var _haul_to := Vector3.ZERO
+var _haul_on: Node3D # what moves on underneath, if it does
 var _haul_length := 0.0
 var _haul_time := 0.0
 
@@ -43,11 +48,13 @@ func jump(speed: float) -> void:
 	_fall_velocity = speed
 
 
-## Pulls the body up to [param foothold], past the edge in between.
-func haul(foothold: Vector3, seconds: float) -> void:
+## Pulls the body up to [param foothold], past the edge in between. [param moving] is what the
+## edge belongs to, if that may move meanwhile.
+func haul(foothold: Vector3, seconds: float, moving: Node3D = null) -> void:
 	stop()
-	_haul_from = body.global_position
-	_haul_to = foothold
+	_haul_on = moving
+	_haul_from = moving.to_local(body.global_position) if moving else body.global_position
+	_haul_to = moving.to_local(foothold) if moving else foothold
 	_haul_length = seconds
 	_haul_time = 0.0
 
@@ -99,8 +106,10 @@ func advance(delta: float) -> void:
 		return
 	_walk_velocity = _walk_velocity.move_toward(walk, ACCELERATION * delta)
 	_push_velocity *= exp(-PUSH_FRICTION * delta)
-	_fall_velocity = maxf(_fall_velocity + body.get_gravity().y * delta, -TERMINAL_SPEED)
+	_fall_velocity = maxf(_fall_velocity + body.get_gravity().y * (1.0 - lift) * delta, -TERMINAL_SPEED)
 	var ground := lunge if not lunge.is_zero_approx() else _walk_velocity
+	if not is_grounded():
+		ground += drift
 	body.velocity = ground + _push_velocity + Vector3.UP * _fall_velocity
 	var was_airborne := not is_grounded()
 	body.move_and_slide()
@@ -117,7 +126,8 @@ func _advance_haul(delta: float) -> void:
 	var share := minf(_haul_time / _haul_length, 1.0)
 	var up := 1.0 - pow(1.0 - minf(share / 0.75, 1.0), 2.0)
 	var over := smoothstep(0.45, 1.0, share)
-	body.global_position = Vector3(lerpf(_haul_from.x, _haul_to.x, over), lerpf(_haul_from.y, _haul_to.y, up), lerpf(_haul_from.z, _haul_to.z, over))
+	var at := Vector3(lerpf(_haul_from.x, _haul_to.x, over), lerpf(_haul_from.y, _haul_to.y, up), lerpf(_haul_from.z, _haul_to.z, over))
+	body.global_position = _haul_on.to_global(at) if is_instance_valid(_haul_on) else at
 	_turn(delta)
 	if share >= 1.0:
 		stop()

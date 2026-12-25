@@ -405,6 +405,27 @@ def threads():
         write(OUT_DIR / f'effects/mending_{number}.ogg', levelled(faded((breath * np.sin(np.pi * time / 1.5) ** 1.5)[:, None], 0.05, 0.4)), 3)
 
 
+def downs():
+    """A gust that sweeps by, a ribbon that snaps in it, and the bell of a wagon."""
+    chance = np.random.default_rng(23)
+    for number, seconds in enumerate((2.3, 2.6), 1):
+        time = np.arange(int(seconds * RATE)) / RATE
+        air = chance.standard_normal(len(time))
+        low, high = softened(air, 90), softened(air, 26)
+        swell = np.interp(time / seconds, [0, 0.22, 0.4, 1], [0, 1, 0.75, 0]) ** 1.6
+        whistle = 0.05 * np.sin(2 * np.pi * np.cumsum(430 + 160 * swell + 12 * softened(chance.standard_normal(len(time)), 6000)) / RATE)
+        write(OUT_DIR / f'effects/gust_{number}.ogg', levelled(((low * (1 - 0.5 * swell) + high * 0.8 * swell + whistle) * swell)[:, None]), 3)
+    for number, beats in enumerate(((0.0, 0.07, 0.15), (0.0, 0.09, 0.16)), 1):
+        time = np.arange(int(0.34 * RATE)) / RATE
+        cloth = softened(chance.standard_normal(len(time)), 9)
+        flaps = sum((time >= at) * np.exp(-np.maximum(time - at, 0) / 0.022) * size for at, size in zip(beats, (1.0, 0.75, 0.5)))
+        write(OUT_DIR / f'effects/ribbon_{number}.ogg', levelled(faded((cloth * flaps)[:, None], 0.002, 0.05)), 3)
+    for number, pitch in enumerate((1318.5, 1480.0, 1174.7), 1):
+        time = np.arange(int(1.1 * RATE)) / RATE
+        ring = sum(size * np.sin(2 * np.pi * pitch * part * time) * np.exp(-time / fades) for part, size, fades in ((1.0, 1.0, 0.34), (2.41, 0.5, 0.16), (3.9, 0.28, 0.08), (0.5, 0.3, 0.4)))
+        write(OUT_DIR / f'effects/bell_{number}.ogg', levelled(faded(ring[:, None], 0.001, 0.3)), 3)
+
+
 def softened(noise, width):
     """Noise without what is higher than a few samples can hold."""
     soft = np.convolve(noise, np.hanning(width + 2)[1:-1], 'same')
@@ -442,7 +463,7 @@ def wind():
     write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
 
 
-SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'threads': threads, 'takeover': takeover, 'wind': wind}
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'threads': threads, 'downs': downs, 'takeover': takeover, 'wind': wind}
 
 
 def effect(name):

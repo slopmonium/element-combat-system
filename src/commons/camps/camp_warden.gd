@@ -11,6 +11,8 @@ const WAKE := 60.0
 const SLEEP := 78.0
 ## So many are out at once at most, in all camps together.
 const LIMIT := 8
+## Beyond this distance those who travel make room for others.
+const OUT_OF_THE_WAY := 25.0
 ## How far away an alarm is heard.
 const EARSHOT := 95.0
 const SECONDS_BETWEEN := 0.12
@@ -36,20 +38,31 @@ func look_from(walker: Vector3) -> void:
 	for camp in camps:
 		if camp.away(walker) > SLEEP:
 			_send_home(camp)
+			camp.slept.emit()
 		elif camp.away(walker) < WAKE and camp.next_missing() and (nearest == null or camp.away(walker) < nearest.away(walker)):
 			nearest = camp
 		out += camp.count_out()
-	if nearest and out < LIMIT:
+	if nearest and out >= LIMIT:
+		_make_room(nearest.away(walker), walker)
+	elif nearest:
 		var who := nearest.next_missing()
 		called_up.emit(who)
 		nearest.send(who)
 
 
-## The nearest camp that still has someone in it comes running to [param at].
+## Those who travel climb into their wagons, if nobody is near them and others need the room.
+func _make_room(nearer: float, walker: Vector3) -> void:
+	for camp in camps:
+		if not camp.wagons.is_empty() and camp.is_calm() and camp.away(walker) > maxf(nearer, OUT_OF_THE_WAY):
+			_send_home(camp)
+
+
+## The nearest camp that still has someone in it comes running to [param at]. Those who travel
+## have other things to do.
 func raise_alarm(at: Vector3) -> void:
 	var nearest: Camp = null
 	for camp in camps:
-		if not camp.is_cleared() and camp.away(at) < (nearest.away(at) if nearest else EARSHOT):
+		if not camp.is_cleared() and camp.wagons.is_empty() and camp.away(at) < (nearest.away(at) if nearest else EARSHOT):
 			nearest = camp
 	if nearest:
 		nearest.call_to(at)

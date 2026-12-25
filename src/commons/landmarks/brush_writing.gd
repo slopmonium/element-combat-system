@@ -1,5 +1,5 @@
 class_name BrushWriting
-## Capital letters painted with a broad brush, each a few strokes.
+## Capital letters and numbers painted with a broad brush, each a few strokes.
 
 ## The corners of the strokes, on a grid of three across (0 to 2) and five up (0 to 4).
 const LETTERS: Dictionary[String, String] = {
@@ -8,6 +8,8 @@ const LETTERS: Dictionary[String, String] = {
 	"J": "24 21 10 01", "K": "00 04,24 02 20", "L": "04 00 20", "M": "00 04 12 24 20", "N": "00 04 20 24", "O": "10 01 03 14 23 21 10",
 	"P": "00 04 14 23 12 02", "Q": "10 01 03 14 23 21 10,11 20", "R": "00 04 14 23 12 02,12 20", "S": "23 14 03 21 10 01",
 	"T": "04 24,14 10", "U": "04 01 10 21 24", "V": "04 10 24", "W": "04 00.5 12 20.5 24", "X": "04 20,00 24", "Y": "04 12 24,12 10", "Z": "04 24 00 20",
+	"0": "10 01 03 14 23 21 10", "1": "03 14 10", "2": "03 14 23 22 00 20", "3": "03 14 23 12 21 10 01", "4": "04 01.5 21.5,1.54 1.50", "5": "24 04 02 12 21 10 00",
+	"6": "24 03 01 10 21 12 02", "7": "04 24 10", "8": "12 03 14 23 12 01 10 21 12", "9": "22 12 03 14 23 22 10", ".": "0.50 0.50.5",
 }
 const GAP := 0.9
 const ADVANCE := 2.0 + GAP
@@ -38,7 +40,7 @@ static func _width(line: String) -> float:
 
 
 static func _advance(letter: String) -> float:
-	return SPACE if letter == " " else GAP if letter == "I" else ADVANCE
+	return SPACE if letter == " " else 1.0 + GAP if letter == "." else GAP if letter == "I" else ADVANCE
 
 
 static func _letter(part: PartMesh, strokes: String, at: Vector2, size: float, color: Color, chance: RandomNumberGenerator) -> void:

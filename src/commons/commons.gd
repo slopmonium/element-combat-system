@@ -17,6 +17,8 @@ extends Place
 @export var hearth: HearthTree
 @export var crown: GreatCrown
 @export var cairns: Cairns
+@export var mast_wind: MastWind
+@export var run: RibbonRun
 @export var sounds: CommonsSounds
 
 ## Who holds the lands. Nothing follows from it yet but the signs: whatever is to come of a
@@ -37,6 +39,9 @@ func _ready() -> void:
 	sounds.listen_to_lid(eye.lid)
 	sounds.listen_to_cairns(cairns)
 	sounds.listen_to_refuge(hearth.refuge)
+	sounds.listen_to_masts(mast_wind)
+	sounds.listen_to_run(run)
+	sounds.listen_to_caravan(occupation.caravan())
 
 
 func _process(delta: float) -> void:
@@ -58,6 +63,8 @@ func welcome(team: Team) -> void:
 	warden.team = team
 	eye.team = team
 	hearth.refuge.team = team
+	mast_wind.rider.team = team
+	run.team = team
 
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:

@@ -7,11 +7,16 @@ signal cleared
 ## They have somebody against them now, or nobody any more. Only of those who keep watch
 ## together.
 signal alarmed(is_alarmed: bool)
+## Nobody is anywhere near any more.
+signal slept
 
 var emblem: Emblem.Id
 var middle: Vector3
 ## Those who were not defeated yet, whether they are out or not.
 var left: Array[Inhabitant] = []
+
+## What they travel with, wherever that is by now. Empty for those who stay in one place.
+var wagons: Array[Node3D] = []
 
 ## Where they were called to. INF while they keep to their camp.
 var _called_to := Vector3.INF
@@ -63,6 +68,8 @@ func next_missing() -> Inhabitant:
 
 ## How far away [param walker] is, seen from above, from where they live or were called to.
 func away(walker: Vector3) -> float:
+	if not wagons.is_empty():
+		return wagons.map(func(wagon: Node3D) -> float: return CombatantRegistry.flat_distance(wagon.global_position, walker)).min()
 	var from_home := CombatantRegistry.flat_distance(middle, walker)
 	return from_home if _called_to == Vector3.INF else minf(from_home, CombatantRegistry.flat_distance(_called_to, walker))
 
@@ -78,6 +85,11 @@ func call_to(at: Vector3) -> void:
 func send(who: Inhabitant) -> void:
 	if who.brain and _called_to != Vector3.INF:
 		who.brain.territory.call_to(_called_to + (who.at - middle) * Vector3(0.5, 0, 0.5))
+
+
+## Whether none of them has anybody against them.
+func is_calm() -> bool:
+	return left.all(func(who: Inhabitant) -> bool: return who.brain == null or who.brain.actor.combatant.calm)
 
 
 func calm_down() -> void:

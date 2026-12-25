@@ -31,6 +31,10 @@ func height(at: Vector2) -> float:
 
 
 func turf() -> ArrayMesh:
+	return turf_part().mesh()
+
+
+func turf_part() -> PartMesh:
 	const ROWS := 10
 	var part := PartMesh.new()
 	for row in ROWS + 1:
@@ -41,8 +45,12 @@ func turf() -> ArrayMesh:
 	return _finish(part, ROWS + 1)
 
 
-## Hanging rock below the turf: strata that step inward to ragged points.
 func rock() -> ArrayMesh:
+	return rock_part().mesh()
+
+
+## Hanging rock below the turf: strata that step inward to ragged points.
+func rock_part() -> PartMesh:
 	const ROWS := 11
 	var part := PartMesh.new()
 	for row in ROWS + 1:
@@ -55,11 +63,10 @@ func rock() -> ArrayMesh:
 			var spike := 1.0 + 0.55 * _noise.get_noise_2d(cos(angle) * 3.0 + 9.0, sin(angle) * 3.0)
 			part.vertices.append(Vector3(cos(angle) * reach, -0.7 - down * depth * spike, sin(angle) * reach))
 			part.colors.append(WorldMaterial.WORN.lerp(Color("5d5070"), down).lightened(0.1 * (row % 3)))
-	var shaped := _finish(part, ROWS + 1, true)
-	return shaped
+	return _finish(part, ROWS + 1, true)
 
 
-func _finish(part: PartMesh, rows: int, faceted := false) -> ArrayMesh:
+func _finish(part: PartMesh, rows: int, faceted := false) -> PartMesh:
 	if part.colors.is_empty():
 		part.colors.resize(part.vertices.size())
 		part.colors.fill(Color.WHITE)
@@ -72,6 +79,6 @@ func _finish(part: PartMesh, rows: int, faceted := false) -> ArrayMesh:
 	if not faceted:
 		for index in part.vertices.size():
 			part.normals.append(Vector3.UP)
-		return part.mesh()
+		return part
 	part.normals.resize(part.vertices.size())
-	return part.faceted().mesh()
+	return part.faceted()

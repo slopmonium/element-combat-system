@@ -5,6 +5,9 @@ extends Resource
 @export var definition: EnemyDefinition
 ## From the middle of the camp: how far to the right, and how far out.
 @export var offset := Vector2.ZERO
+## Which wagon of a caravan they belong to. Their place is measured from it then: to its right,
+## and toward its rear.
+@export var wagon := 0
 ## How high above the ground, for whoever stands on something.
 @export var up := 0.0
 @export_group("Habits")

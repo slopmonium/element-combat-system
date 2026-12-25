@@ -146,12 +146,12 @@ func climb(direction: Vector3) -> void:
 		return
 	var height := foothold.y - global_position.y
 	if walking:
-		motor.haul(foothold, 0.08 + height * 0.12)
+		motor.haul(foothold, 0.08 + height * 0.12, Ground.moving_under(self, foothold))
 		return
 	abilities.interrupt()
 	motor.face(direction)
 	var seconds := 0.26 + height * 0.14
-	motor.haul(foothold, seconds)
+	motor.haul(foothold, seconds, Ground.moving_under(self, foothold))
 	climbed.emit(seconds)
 
 

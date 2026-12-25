@@ -8,6 +8,8 @@ signal broke
 ## How much poise damage it bears.
 @export var toughness := 100.0
 
+var _borne := 0.0
+
 
 func _init(made_of := Stuff.WOOD, wide := 1.0, bears := 100.0) -> void:
 	super(made_of, wide)
@@ -16,7 +18,13 @@ func _init(made_of := Stuff.WOOD, wide := 1.0, bears := 100.0) -> void:
 
 func take(hit: HitDefinition) -> void:
 	super(hit)
-	toughness -= hit.poise_damage
-	if toughness <= 0.0 and available:
+	_borne += hit.poise_damage
+	if _borne >= toughness and available:
 		available = false
 		broke.emit()
+
+
+## Somebody mended it.
+func restore() -> void:
+	_borne = 0.0
+	available = true

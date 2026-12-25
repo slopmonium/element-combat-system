@@ -11,8 +11,20 @@ const ORBIT := 2.4
 const LURED_REACH := 16.0
 ## Seconds after which it gives up on getting somewhere.
 const PATIENCE := 5.0
+## How near it stays to a place that moves, and how far behind it runs at its full pace.
+const CLOSE := 0.2
+const BEHIND := 1.2
+const FASTEST := 2.3
+## Whose place is this much higher and this near climbs up to it.
+const HIGH := 0.7
+const ARM := 2.2
+const STROLLING_PACE := 0.4
 
-var home: Vector3
+var home: Vector3:
+	get: return berth.global_position if berth else home
+## A place that moves on, such as beside a wagon. It is at home there, wherever that is. Null for
+## whoever keeps to one spot.
+var berth: Node3D
 ## Something it would rather be near than fight. INF for nothing.
 var lure := Vector3.INF
 ## What it looks at while it is at home. INF for nothing.
@@ -71,6 +83,9 @@ func is_lured(at: Vector3) -> bool:
 func way_to_go(at: Vector3, delta: float) -> Vector3:
 	if not is_bound():
 		return Vector3.ZERO
+	if berth:
+		var behind := (home - at) * Vector3(1, 0, 1)
+		return behind.normalized() if behind.length() > CLOSE else Vector3.ZERO
 	if is_lured(at):
 		return _around(lure, at)
 	if is_called:
@@ -85,6 +100,33 @@ func way_to_go(at: Vector3, delta: float) -> Vector3:
 		_under_way = 0.0
 		_goal = home + Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf() * _roam
 	return Vector3.ZERO
+
+
+## How fast it goes there, as a share of its own speed.
+func pace(at: Vector3) -> float:
+	if berth:
+		return clampf(_flat(home, at) / BEHIND, 0.1, FASTEST)
+	return 1.0 if is_called else STROLLING_PACE
+
+
+## Which way it looks from [param at] while nothing happens. ZERO if that is all the same to it.
+func view_from(at: Vector3) -> Vector3:
+	if berth:
+		return (-berth.global_basis.z * Vector3(1, 0, 1)).normalized()
+	return Vector3.ZERO if outlook == Vector3.INF else ((outlook - at) * Vector3(1, 0, 1)).normalized()
+
+
+## Whether its place is right above, so that it has to climb up from [param at].
+func is_above(at: Vector3) -> bool:
+	return berth != null and home.y - at.y > HIGH and _flat(home, at) < ARM
+
+
+## It gets off, and keeps to wherever that is.
+func leave_berth() -> void:
+	var here := home
+	berth = null
+	home = here
+	_goal = here
 
 
 ## From now on it keeps to another place, and hurries there.

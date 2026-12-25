@@ -8,7 +8,10 @@ signal fell
 
 var definition: EnemyDefinition
 var emblem: Emblem.Id
-var at: Vector3
+var at: Vector3:
+	get: return berth.global_position if berth else at
+## A place that moves on, in which they live. Null for whoever lives in one spot.
+var berth: Node3D
 ## What they look at while nothing happens. INF for nothing.
 var toward := Vector3.INF
 ## What they mind together with others, and the line they fight in. Null for neither.

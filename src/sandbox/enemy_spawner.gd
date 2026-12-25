@@ -46,6 +46,7 @@ func settle(inhabitants: Array[Inhabitant]) -> void:
 	for inhabitant in inhabitants:
 		var enemy := _place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem)
 		inhabitant.brain = _brain_of(enemy)
+		inhabitant.brain.territory.berth = inhabitant.berth
 		inhabitant.brain.territory.outlook = inhabitant.toward
 		inhabitant.brain.territory.watch = inhabitant.watch
 		if inhabitant.line:

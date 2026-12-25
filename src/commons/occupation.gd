@@ -4,6 +4,7 @@ extends Node3D
 ## and lets both show what [Liberation] knows.
 
 var _camps: Array[Camp] = []
+var _caravan: Caravan
 
 
 func begin(lands: Array[LandDefinition], liberation: Liberation) -> void:
@@ -25,13 +26,22 @@ func camps() -> Array[Camp]:
 	return _camps
 
 
+## The one that travels.
+func caravan() -> Caravan:
+	return _caravan
+
+
 func _put_up(land: LandDefinition, index: int) -> Camp:
 	var camp := Camp.new(land.emblem, land.camps[index])
+	_camps.append(camp)
+	if land.camps[index].travels:
+		_caravan = Caravan.new(camp, land.camps[index])
+		add_child(_caravan)
+		return camp
 	var site := CampSites.of("commons_camp_%d_%d" % [land.emblem, index], land.emblem, land.camps[index])
 	site.position = camp.middle
 	site.rotation.y = Court.yaw_of(land.emblem) + PI # its way in faces the court
 	add_child(site)
 	camp.cleared.connect(site.show_cleared)
 	camp.alarmed.connect(site.show_alarmed)
-	_camps.append(camp)
 	return camp

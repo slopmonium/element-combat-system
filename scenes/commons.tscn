@@ -1,5 +1,12 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/commons/landmarks/wind_masts.gd" id="wind_masts"]
+[ext_resource type="Script" path="res://src/commons/wind/mast_wind.gd" id="mast_wind"]
+[ext_resource type="Script" path="res://src/commons/wind/ribbon_run.gd" id="ribbon_run"]
+[ext_resource type="Script" path="res://src/commons/landmarks/leap_stones.gd" id="leap_stones"]
+[ext_resource type="Resource" path="res://data/sounds/commons/gust.tres" id="gust"]
+[ext_resource type="Resource" path="res://data/sounds/commons/ribbon.tres" id="ribbon"]
+[ext_resource type="Resource" path="res://data/sounds/commons/bell.tres" id="bell"]
 [ext_resource type="Script" path="res://src/arena/ruler_signs.gd" id="signs"]
 [ext_resource type="Script" path="res://src/arena/regime_mood.gd" id="mood"]
 [ext_resource type="Script" path="res://src/arena/scenery/court_floor.gd" id="floor"]
@@ -74,7 +81,7 @@ fog_light_color = Color(1, 0.83, 0.72, 1)
 fog_density = 0.0021
 fog_sky_affect = 0.0
 
-[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "hearth", "crown", "cairns", "sounds")]
+[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "hearth", "crown", "cairns", "mast_wind", "run", "sounds")]
 script = ExtResource("commons")
 atmosphere = NodePath("Atmosphere")
 signs = NodePath("Signs")
@@ -90,6 +97,8 @@ eye = NodePath("ClosedEye")
 hearth = NodePath("HearthTree")
 crown = NodePath("GreatCrown")
 cairns = NodePath("Cairns")
+mast_wind = NodePath("MastWind")
+run = NodePath("RibbonRun")
 sounds = NodePath("Sounds")
 arrival = Vector3(0, 14, 6)
 arrival_yaw = -120.0
@@ -221,6 +230,18 @@ script = ExtResource("laid_table")
 [node name="Foundling" type="StaticBody3D" parent="."]
 script = ExtResource("foundling")
 
+[node name="WindMasts" type="StaticBody3D" parent="."]
+script = ExtResource("wind_masts")
+
+[node name="MastWind" type="Node3D" parent="."]
+script = ExtResource("mast_wind")
+
+[node name="RibbonRun" type="StaticBody3D" parent="."]
+script = ExtResource("ribbon_run")
+
+[node name="LeapStones" type="StaticBody3D" parent="."]
+script = ExtResource("leap_stones")
+
 [node name="Occupation" type="Node3D" parent="."]
 script = ExtResource("occupation")
 
@@ -237,6 +258,9 @@ lid_open = ExtResource("lid_open")
 lid_shut = ExtResource("lid_shut")
 pebble = ExtResource("pebble")
 mending = ExtResource("mending")
+gust = ExtResource("gust")
+ribbon = ExtResource("ribbon")
+bell = ExtResource("bell")
 
 [node name="World" type="Node3D" parent="Sounds"]
 script = ExtResource("world_sounds")

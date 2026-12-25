@@ -4,7 +4,6 @@ extends Node
 
 const PATIENCE := 4.0
 const WAITING_PACE := 0.45
-const STROLLING_PACE := 0.4
 ## How far ahead there has to be ground for whoever keeps to a place.
 const CARE := 0.9
 const LOST := 14.0
@@ -133,27 +132,31 @@ func _go_about(target: Combatant, delta: float) -> void:
 			actor.use(_definition.duck, cover.front())
 		return
 	var way := territory.way_to_go(actor.global_position, delta)
-	_walk(way, 1.0 if territory.is_called else STROLLING_PACE)
+	_walk(way, territory.pace(actor.global_position))
+	_climb_home(way)
 	if way.is_zero_approx() and territory.is_home(actor.global_position):
 		_be_at_home(target, delta)
+
+
+## Back onto a wagon, for whoever fell off.
+func _climb_home(way: Vector3) -> void:
+	if way.is_zero_approx() or not territory.is_above(actor.global_position):
+		return
+	if actor.motor.is_grounded():
+		actor.jump()
+	actor.climb(way)
 
 
 func _be_at_home(target: Combatant, delta: float) -> void:
 	if target and territory.is_wary_of(target.position, actor.global_position):
 		actor.motor.face(_toward(target))
 		return
-	var outlook := _way_to_look()
+	var outlook := territory.view_from(actor.global_position)
 	if outlook:
 		actor.motor.face(outlook)
 	actor.combatant.engrossed = _definition.by_ear
 	if _pastime.is_due(delta) and actor.can_use(_pastime.ability):
 		actor.use(_pastime.ability, outlook if outlook else actor.motor.heading)
-
-
-func _way_to_look() -> Vector3:
-	if territory.outlook == Vector3.INF:
-		return Vector3.ZERO
-	return ((territory.outlook - actor.global_position) * Vector3(1, 0, 1)).normalized()
 
 
 func _is_passing_time() -> bool:
@@ -222,6 +225,7 @@ func _strike(target: Combatant) -> void:
 ## Goes [param way] to its place, and leaves that only for a blow that reaches from there.
 func _hold(way: Vector3, facing: Vector3, target: Combatant, delta: float) -> void:
 	_walk(way)
+	_climb_home(way)
 	actor.motor.face(facing)
 	var distance := _distance_to(target)
 	if _plan:
