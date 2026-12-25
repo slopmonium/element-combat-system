@@ -2,6 +2,7 @@
 game and takes pictures of it."""
 import math
 
+import bmesh
 import bpy
 import numpy as np
 
@@ -33,16 +34,31 @@ def carve(name, statue):
     fewer.ratio = min(1.0, statue.triangles / (2 * len(faces)))
     fewer.use_collapse_triangulate = True
     bpy.ops.object.modifier_apply(modifier=fewer.name)
-    _finish(thing.data, statue)
+    _without_slivers(thing.data, statue.cell)
+    thing.data = _finished(thing.data, statue)
     return thing
 
 
-def _finish(mesh, statue):
-    """Light and tones come from the volume itself, so that few triangles look like many."""
-    points = np.empty(len(mesh.vertices) * 3)
-    mesh.vertices.foreach_get("co", points)
+def _without_slivers(mesh, cell):
+    """Triangles without a face to speak of, which thinning leaves here and there."""
+    whole = bmesh.new()
+    whole.from_mesh(mesh)
+    bmesh.ops.dissolve_degenerate(whole, dist=cell * 0.12, edges=whole.edges)
+    bmesh.ops.triangulate(whole, faces=[face for face in whole.faces if len(face.verts) > 3])
+    whole.to_mesh(mesh)
+    whole.free()
+
+
+def _finished(thinned, statue):
+    """Light and tones come from the volume itself, so that few triangles look like many. They go onto a
+    new mesh without triangles that are there twice. Writing it for the game would drop those, and then
+    each normal after them would belong to the wrong corner: that shows as dark flakes."""
+    points = np.empty(len(thinned.vertices) * 3)
+    thinned.vertices.foreach_get("co", points)
     points = skin.settled(statue.volume, _back(points.reshape(-1, 3)), statue.cell)
-    mesh.vertices.foreach_set("co", _turned(points).ravel())
+    mesh = bpy.data.meshes.new(thinned.name)
+    mesh.from_pydata(_turned(points).tolist(), [], [tuple(face.vertices) for face in thinned.polygons])
+    mesh.validate()
     ways = skin.slope(statue.volume, points, statue.cell * 0.8)
     tones = statue.volume.seen(points, 4 * statue.cell)[1]
     dark = skin.shade(statue.volume, points, ways, statue.reach)
@@ -52,9 +68,11 @@ def _finish(mesh, statue):
     mesh.color_attributes.render_color_index = 0
     mesh.polygons.foreach_set("use_smooth", np.ones(len(mesh.polygons), bool))
     mesh.use_auto_smooth = True
+    mesh.auto_smooth_angle = math.pi # or each side of a fold gets a normal of its own, and one of them is wrong
     mesh.normals_split_custom_set_from_vertices(_turned(ways).tolist())
     mesh.materials.append(_material())
     mesh.update()
+    return mesh
 
 
 def _material():
