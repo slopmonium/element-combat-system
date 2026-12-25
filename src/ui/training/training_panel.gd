@@ -8,6 +8,7 @@ extends Control
 signal spawn_requested(definition: EnemyDefinition, emblem: Emblem.Id)
 signal clear_requested
 signal restore_requested
+signal charge_requested
 signal opened
 signal closed
 
@@ -107,6 +108,7 @@ func _add_window() -> void:
 	_desk.spawn_requested.connect(spawn_requested.emit)
 	_desk.clear_requested.connect(clear_requested.emit)
 	_desk.restore_requested.connect(restore_requested.emit)
+	_desk.charge_requested.connect(charge_requested.emit)
 	_desk.close_requested.connect(close)
 	_desk.log_toggled.connect(_fit)
 	_window.add_child(_desk)

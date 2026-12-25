@@ -55,7 +55,7 @@ The menu pauses the fight. Its Team page lines the team up where you are and sho
 | Undo | Z | Y | button |
 | Turn the page | Q, E | LT, RT | tap |
 
-The training panel calls up enemies, heals the team and lists past reactions while the fight goes on. The menu's Codex explains every emblem, and Settings holds graphics, sound, controls and credits.
+The training panel calls up enemies, heals the team, charges its ultimates and lists past reactions while the fight goes on. The menu's Codex explains every emblem, and Settings holds graphics, sound, controls and credits.
 
 The full design and the reasons behind it are in [docs/DESIGN.md](docs/DESIGN.md).
 

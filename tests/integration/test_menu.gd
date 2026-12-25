@@ -234,6 +234,27 @@ func test_training_goes_on_during_a_fight() -> void:
 	check(not training.is_open and not _sandbox.hud.menu.visible, "Escape closes it, and nothing else")
 
 
+func test_ultimates_are_charged_apart_from_healing() -> void:
+	await _begin()
+	var training := _sandbox.hud.training
+	var bodies := _sandbox.team.members.map(func(member: Actor) -> Combatant: return member.combatant)
+	await _press(JOY_BUTTON_BACK)
+	for body: Combatant in bodies:
+		body.energy.drain(1000.0)
+		body.health.take(10.0)
+	for step in 4:
+		await _press(JOY_BUTTON_DPAD_DOWN)
+	await _press(JOY_BUTTON_DPAD_RIGHT)
+	for body: Combatant in bodies:
+		check(body.energy.can_afford(body.energy.maximum), "%s is charged" % body.display_name)
+		check(body.health.current < body.health.maximum, "%s is not healed" % body.display_name)
+		body.energy.drain(1000.0)
+	training.restore_requested.emit()
+	for body: Combatant in bodies:
+		check_equal(body.health.current, body.health.maximum, "%s is healed" % body.display_name)
+		check_equal(body.energy.current, 0.0, "%s is not charged" % body.display_name)
+
+
 func test_the_pad_calls_up_foes_while_the_buttons_fight() -> void:
 	await _begin()
 	await _press(JOY_BUTTON_BACK)
