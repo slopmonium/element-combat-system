@@ -129,8 +129,10 @@ func _on_field_placed(field: LingeringField) -> void:
 
 
 func _on_onslaught_begun(onslaught: Onslaught) -> void:
-	var color := EmblemCatalog.color_of(onslaught.attacker.emblem)
-	effects.ring(onslaught.attacker.position, 3.2, color, 0.5)
+	if onslaught.definition.kind == OnslaughtDefinition.Kind.TRAMPLE and onslaught.attacker.fallen_height > 0.0:
+		effects.add_child(DiveLook.new(onslaught))
+		return # it flies, so there is nothing to push off from
+	effects.ring(onslaught.attacker.position, 3.2, EmblemCatalog.color_of(onslaught.attacker.emblem), 0.5)
 	if onslaught.definition.kind == OnslaughtDefinition.Kind.BREATH:
 		effects.add_child(BreathLook.new(onslaught))
 

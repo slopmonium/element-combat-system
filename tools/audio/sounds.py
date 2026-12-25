@@ -169,6 +169,14 @@ EFFECTS = {
     'ghost_moan': [[layer('creatures', 'ooh', speed=0.6), layer('creatures', 'breath', -6, 0.6, 0.2)]],
     'ghost_sigh': [[layer('creatures', 'howl.', speed=0.42), layer('creatures', 'breath', -3, 0.42, 0.7), layer('things', 'cloth3', -6, 0.7, 0.9)]],
     'smoke': [[layer('magic', '25_Wind', speed=1.3, length=0.9), layer('things', 'cloth2', -5, 0.8, length=0.5)], [layer('magic', '25_Wind', speed=1.15, length=0.9), layer('things', 'cloth1', -5, 0.8, length=0.5)]],
+    # The Harrier: short harsh cries that fall in pitch, and a lot of air
+    'hawk_cry': [[layer('creatures', 'hurt_02', speed=1.38), layer('creatures', 'scream_01', -7, 1.6, 0.04)], [layer('creatures', 'hurt_02', speed=1.5), layer('creatures', 'misc_01', -6, 1.25, 0.03)]],
+    'hawk_screech': [[layer('creatures', 'hurt_02', speed=1.3), layer('creatures', 'scream_01', -3, 1.3, 0.02), layer('creatures', 'hurt_02', -1, 1.18, 0.32), layer('creatures', 'scream_02', -7, 1.25, 0.34)]],
+    'hawk_squawk': [[layer('creatures', 'misc_01', speed=1.0), layer('creatures', 'hurt_02', -3, 1.05, 0.02)], [layer('creatures', 'misc_01', speed=1.12), layer('creatures', 'hurt_02', -3, 1.15, 0.02)]],
+    'hawk_death': [[layer('creatures', 'hurt_02', speed=0.98), layer('creatures', 'scream_01', -6, 1.0, 0.05), layer('creatures', 'misc_03', -9, 0.8, 0.62)]],
+    'wingbeat': [[layer('swishes', 'swish-12', speed=0.42), layer('things', 'cloth3', -3, 0.7, length=0.5)], [layer('swishes', 'swish-13', speed=0.4), layer('things', 'cloth1', -3, 0.7, length=0.5)]],
+    'swoop': [[layer('magic', '25_Wind', speed=1.7, length=0.9), layer('swishes', 'swish-7', -2, 0.38, 0.04), layer('things', 'cloth3', -10, 1.1, length=0.5)]],
+    'downfall': [[punch(33, length=0.45), layer('things', 'cloth3', -4, 0.8, 0.05, length=0.6), layer('breaking', 'bfh1_rock_falling_03', -10, 1.2, 0.08, length=0.6), layer('things', 'cloth1', -7, 1.2, 0.3, length=0.4)]],
     'hoofbeat': [[punch(21, length=0.4), layer('steps', 'StoneL1.ogg', -5, 0.6, length=0.3)], [punch(22, length=0.4), layer('steps', 'StoneR2.ogg', -5, 0.6, length=0.3)], [punch(33, length=0.4), layer('steps', 'StoneL3.ogg', -5, 0.6, length=0.3)]],
 
     'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),

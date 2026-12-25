@@ -9,6 +9,9 @@ const HEART := 0.65
 signal hit_taken(report: HitReport)
 signal poise_broken
 signal launched(impulse: Vector3)
+## Its attack met nobody, and it is helpless for this many seconds.
+@warning_ignore("unused_signal")
+signal overreached(seconds: float)
 signal cooldowns_shortened(seconds: float)
 signal defeated
 
@@ -21,6 +24,10 @@ var power := 100.0
 var radius := 0.45
 ## How tall its body is, in metres.
 var height := 1.7
+## How tall it still is while it lies on the ground, for whoever flies. 0 for whoever keeps standing.
+var fallen_height := 0.0
+## Cannot act. Its body keeps this up to date.
+var helpless := false
 ## How much further than a living body the blow that fells it throws it. 0 drops where it stood.
 var tumble := 0.0
 ## False while waiting on the bench.
@@ -52,13 +59,18 @@ var position: Vector3:
 ## The middle of its chest, where blows are seen and heard to land.
 var heart: Vector3:
 	get:
-		return position + Vector3.UP * height * HEART
+		return position + Vector3.UP * stature() * HEART
 
 
 func setup(maximum_health: float, maximum_poise: float) -> void:
 	health = Health.new(maximum_health)
 	poise = Poise.new(maximum_poise)
 	health.emptied.connect(_on_health_emptied)
+
+
+## How tall it is right now.
+func stature() -> float:
+	return fallen_height if helpless and fallen_height > 0.0 else height
 
 
 func is_alive() -> bool:

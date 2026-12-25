@@ -3,6 +3,7 @@ extends Node3D
 ## Runs one strike that goes on for a while. It stands where the attacker stands and looks where it
 ## strikes right now. Its looks are added by whoever listens to Battle.
 
+signal struck(victim: Combatant)
 signal ended
 
 var definition: OnslaughtDefinition
@@ -75,6 +76,7 @@ func _strike() -> void:
 			continue
 		if _battle.hits.land(attacker, victim, definition.hit, global_position):
 			_struck.append(victim)
+			struck.emit(victim)
 			if element:
 				element.touch(self, victim)
 	if element:

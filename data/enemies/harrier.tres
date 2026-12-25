@@ -1,0 +1,213 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/cues/onslaught_cue.gd" id="unleash"]
+[ext_resource type="Script" path="res://src/abilities/cues/overreach_cue.gd" id="overreach"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="rally"]
+[ext_resource type="Script" path="res://src/combat/onslaught/onslaught_definition.gd" id="onslaught"]
+[ext_resource type="Script" path="res://src/combat/onslaught/elemental_effect.gd" id="element"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+[ext_resource type="Script" path="res://src/actors/reflexes/reflex.gd" id="reflex"]
+[ext_resource type="Script" path="res://src/actors/reflexes/pressed_reflex.gd" id="pressed"]
+[ext_resource type="Resource" path="res://data/elements/swift_calm.tres" id="swift_calm"]
+[ext_resource type="PackedScene" path="res://scenes/figures/harrier.tscn" id="visual"]
+
+[sub_resource type="Resource" id="dive_hit"]
+script = ExtResource("hit")
+damage = 1.7
+marks = true
+poise_damage = 36.0
+heavy = true
+reach = 1.1
+arc = 360.0
+knockback = 7.0
+lift = 4.0
+
+[sub_resource type="Resource" id="diving"]
+script = ExtResource("onslaught")
+kind = 1
+duration = 0.6
+hit = SubResource("dive_hit")
+interval = 0.0
+once_each = true
+
+[sub_resource type="Resource" id="dive_cue"]
+script = ExtResource("unleash")
+onslaught = SubResource("diving")
+time = 0.95
+
+[sub_resource type="Resource" id="crash_cue"]
+script = ExtResource("overreach")
+helpless_for = 3.2
+time = 1.57
+
+[sub_resource type="Resource" id="dive"]
+script = ExtResource("ability")
+id = &"harrier_dive"
+display_name = "Dive"
+animation = &"dive"
+duration = 2.5
+cancel_time = 2.3
+cues = Array[ExtResource("cue")]([SubResource("dive_cue"), SubResource("crash_cue")])
+cooldown = 5.0
+lunge_distance = 11.0
+lunge_start = 0.95
+lunge_end = 1.55
+lunge_stops_at_target = false
+barges = true
+crash_stagger = 3.2
+track_until = 0.8
+parry_from = 0.8
+parry_until = 1.55
+
+[sub_resource type="Resource" id="dive_choice"]
+script = ExtResource("attack")
+ability = SubResource("dive")
+minimum_distance = 4.5
+maximum_distance = 8.5
+weight = 2.4
+
+[sub_resource type="Resource" id="clutch_hit"]
+script = ExtResource("hit")
+damage = 1.1
+poise_damage = 20.0
+reach = 1.8
+arc = 90.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="clutch_cue"]
+script = ExtResource("strike")
+hit = SubResource("clutch_hit")
+time = 0.65
+
+[sub_resource type="Resource" id="clutch"]
+script = ExtResource("ability")
+id = &"harrier_clutch"
+display_name = "Clutch"
+animation = &"clutch"
+duration = 1.3
+cancel_time = 1.15
+cues = Array[ExtResource("cue")]([SubResource("clutch_cue")])
+lunge_distance = 2.6
+lunge_gap = 0.5
+lunge_start = 0.4
+lunge_end = 0.63
+track_until = 0.45
+parry_from = 0.3
+parry_until = 0.65
+
+[sub_resource type="Resource" id="clutch_choice"]
+script = ExtResource("attack")
+ability = SubResource("clutch")
+maximum_distance = 3.4
+weight = 1.8
+
+[sub_resource type="Resource" id="gust_hit"]
+script = ExtResource("hit")
+damage = 0.22
+marks = true
+poise_damage = 8.0
+reach = 6.0
+arc = 80.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="blowing"]
+script = ExtResource("onslaught")
+duration = 0.7
+hit = SubResource("gust_hit")
+interval = 0.2
+elements = Dictionary[int, ExtResource("element")]({
+4: ExtResource("swift_calm")
+})
+
+[sub_resource type="Resource" id="gust_cue"]
+script = ExtResource("unleash")
+onslaught = SubResource("blowing")
+time = 1.0
+
+[sub_resource type="Resource" id="gust"]
+script = ExtResource("ability")
+id = &"harrier_gust"
+display_name = "Gust"
+animation = &"gust"
+duration = 2.0
+cancel_time = 1.85
+cues = Array[ExtResource("cue")]([SubResource("gust_cue")])
+cooldown = 9.0
+track_until = 0.7
+
+[sub_resource type="Resource" id="gust_choice"]
+script = ExtResource("attack")
+ability = SubResource("gust")
+maximum_distance = 5.4
+weight = 1.2
+
+[sub_resource type="Resource" id="soar"]
+script = ExtResource("ability")
+id = &"harrier_soar"
+display_name = "Soar away"
+animation = &"soar"
+duration = 1.0
+cancel_time = 0.85
+cooldown = 8.0
+lunge_distance = -7.0
+lunge_start = 0.16
+lunge_end = 0.66
+lunge_stops_at_target = false
+barges = true
+track_until = 0.16
+
+[sub_resource type="Resource" id="soaring_away"]
+script = ExtResource("pressed")
+ability = SubResource("soar")
+hits = 5
+within = 2.2
+
+[sub_resource type="Resource" id="screech_cue"]
+script = ExtResource("rally")
+time = 1.3
+
+[sub_resource type="Resource" id="screech"]
+script = ExtResource("ability")
+id = &"rally"
+display_name = "Screeching"
+animation = &"screech"
+announced = true
+duration = 2.1
+cancel_time = 2.0
+cues = Array[ExtResource("cue")]([SubResource("screech_cue")])
+cooldown = 24.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 9
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("dive_choice"), SubResource("clutch_choice"), SubResource("gust_choice")])
+rally = SubResource("screech")
+reflexes = Array[ExtResource("reflex")]([SubResource("soaring_away")])
+preferred_distance = 6.0
+waiting_pace = 0.45
+rest_minimum = 0.9
+rest_maximum = 2.0
+rally_chance = 0.1
+id = &"harrier"
+display_name = "Harrier"
+emblem = 4
+max_health = 800.0
+max_poise = 32.0
+power = 56.0
+move_speed = 7.0
+radius = 0.5
+height = 2.2
+fallen_height = 0.6
+stagger_duration = 2.6
+visual = ExtResource("visual")
+figure = SubResource("look")

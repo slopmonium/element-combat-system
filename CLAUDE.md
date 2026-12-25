@@ -66,6 +66,9 @@ Dependencies point downward only.
 - A beast's neck can slide out of its trunk and into it: `nape` in its moves, in metres. The Homestead hides in its shell that way.
 - An enemy that hides among copies of itself has a `DoublesDefinition`, which a `Doubles` in `scenes/enemy.tscn` carries out when `Battle.divided` is announced (`DivideCue`). The copies are ordinary enemies with a `hollow` definition: hits go through them (`HitResolver.went_through`), nothing can hurt them, and they throw no shadow. Nothing else may tell them apart, so whatever is shown on an enemy has to be shown on a hollow one too.
 - A figure that `floats` is not heard walking and has a dark spot underneath it (`GroundShade`). A hit that `is_scream` shows rings instead of the trace of a blow (`ScreamVfx`).
+- A bird (`harrier`) is a beast whose front legs are wings (`bird_parts.py`). Its moves are written with `characters/bird_moves.py`: what the wings, tips and talons do, from which `flown` works out the keys. It hangs in the air by its moves, and its actor stays on the ground.
+- Whoever flies has a `fallen_height` (`ActorDefinition`): how tall it is while helpless. `Combatant.stature` and `heart` follow it, so ask those instead of `height`. `DownfallVfx` and `DownfallSounds` show how it hits the ground, `DiveLook` its dive. Such a figure needs a move `defeat_lying` beginning where `dazed` lies.
+- An `OverreachCue` brings its user to grief if the ability has struck nobody until then (`AbilityUse.landed`). A dodge counts as a miss.
 - A status that has to be seen from afar is in `StatusGlow`: everything in the emblem's colour on the body shines.
 - What a figure throws leaves its hand (`ActorVisual.let_go`), and the next is there after `next_at_hand` seconds. One that panics runs with its move `flee`, if it has one.
 - In the training panel the kinds of foes are buttons, and on small screens two arrows (`KindChooser`): another row does not fit on a phone.

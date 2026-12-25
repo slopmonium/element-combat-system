@@ -10,7 +10,8 @@ extends AbilityCue
 
 
 func fire(use: AbilityUse) -> void:
-	use.battle.swing(use.user, hit, use.aim)
+	if not use.battle.swing(use.user, hit, use.aim).is_empty():
+		use.landed = true
 
 
 func danger(ability: AbilityDefinition) -> DangerArea:

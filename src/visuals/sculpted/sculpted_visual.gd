@@ -6,6 +6,9 @@ extends PosedVisual
 ##
 ## The figure in the actor's definition still says which weapon it holds, its eyes and size.
 
+const DEFEAT := &"defeat"
+## Instead of that for whoever already lies on the ground, which only those have who fly.
+const DEFEAT_LYING := &"defeat_lying"
 const STEPS := 6
 ## How wide the dark spot under a body is that floats, in radii.
 const SHADE_WIDTH := 3.6
@@ -62,7 +65,7 @@ func prepare() -> void:
 func configure(definition: ActorDefinition, tint: Color) -> void:
 	_look = definition.figure if definition.figure else FigureDefinition.new()
 	_moves = moves()
-	_give = JointGive.new(_moves.joints, on_all_fours, give)
+	_give = JointGive.new(_moves.joints, planted(), give)
 	_bearing = SculptedBearing.new(_moves, _carriage)
 	if not floats:
 		_bearing.stepped.connect(stepped.emit)
@@ -84,6 +87,13 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_sway = SculptedSway.new(_skeleton, cloth, _look)
 	_skeleton.add_child(_sway)
 	_drape_over(_skeleton)
+
+
+## The limbs that it stands on.
+func planted() -> Array:
+	if floats:
+		return []
+	return JointGive.LEGS + JointGive.FORELEGS if on_all_fours else JointGive.LEGS
 
 
 func moves() -> SculptedMoves:
@@ -165,6 +175,8 @@ static func _title_of(fabric: Resource) -> StringName:
 
 
 func _find(animation: StringName) -> Clip:
+	if animation == DEFEAT and _carriage.reeled > 0.5 and _moves.has(DEFEAT_LYING):
+		return _moves.find(DEFEAT_LYING)
 	return _moves.find(animation)
 
 

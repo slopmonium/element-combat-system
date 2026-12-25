@@ -150,6 +150,15 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 - **Parrying a false one** makes it vanish too, and deceives nobody. False ones strike less than half as hard. After fourteen seconds they go by themselves.
 - **Whisper:** three words that fly apart and then turn toward the player. **Scratch:** a sweep of its long fingers, which can be parried. **Wail:** a scream all around it, marked on the ground.
 
+**The Harrier** is done, all numbers in `data/enemies/harrier.tres`. It is quick, has little health and never touches the ground by its own will. The choice it offers is whether to chase it, or to let it come and bring it down.
+
+- **Dive:** it climbs with a scream while its line is marked, stops aiming, folds its wings and shoots eleven metres along it. If it strikes, it swings up again behind its prey.
+- **If it strikes nobody it crashes,** and lies there for more than three seconds, low on the ground and unable to do a thing. A step out of the line is enough, a dodge through it works too, and so does a parry. So does anything else that breaks its poise, which takes little.
+- **Clutch:** it throws itself back and strikes with both feet. It can be parried.
+- **Gust:** two beats of its wings blow whoever stands before it away, and slow them down. The ground is marked. It does hardly any harm, but it buys the bird the distance for a dive.
+- **It soars away** backwards when it takes five blows in about two seconds, at most every eight seconds.
+- **Screeching** is its rally for Swift.
+
 **The Heirs** have a greatsword, a spear and a shield. Whoever wears the crown is larger and stronger, and orders the others to strike together, which can be seen coming. Staggering the wearer knocks the crown off (Torch does it fastest: this is the first "breakable belief"). It rolls away, and the nearest heir runs for it. The player can take it first: the team then hits harder for about ten seconds, but all heirs go after them. Each defeat makes the others stronger, and the last one keeps the crown.
 
 They took the place of a walking throne with decrees such as "do not strike". The owner liked how complex that was but found it annoying: **complexity should come from choices, never from forbidding the player to act.**

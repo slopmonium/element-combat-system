@@ -11,5 +11,5 @@ strikers = Dictionary[StringName, float]({
 &"toes_l": 0.1,
 &"toes_r": 0.1
 })
-on_all_fours = true
 floats = true
+lips = Vector3(0, 1.505, -0.6)

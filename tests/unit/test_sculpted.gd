@@ -4,7 +4,6 @@ extends TestCase
 const W := FigureDefinition.Weapon
 const HAND := &"hand_r"
 const FEET: Array[StringName] = [&"foot_l", &"foot_r"]
-const PAWS: Array[StringName] = [&"hand_l", &"hand_r"]
 const BOOK := &"item_l"
 const STEPS := 40
 const IN_BLOW := 0.06 ## seconds around a beat
@@ -336,8 +335,8 @@ func test_feet_stay_planted_when_the_body_gives_way() -> void:
 	for definition in _sculpted():
 		var moves := _moves_of(definition)
 		var visual := _visual_of(definition)
-		var on_all_fours := visual.on_all_fours
-		var give := JointGive.new(moves.joints, on_all_fours, visual.give)
+		var planted := visual.planted()
+		var give := JointGive.new(moves.joints, planted, visual.give)
 		visual.free()
 		var inertia := Inertia.new()
 		inertia.observe(Transform3D.IDENTITY, 1.0 / 60.0)
@@ -348,7 +347,8 @@ func test_feet_stay_planted_when_the_body_gives_way() -> void:
 		var struck := give.applied(pose, inertia)
 		check(moves.joints.place_of(struck, JointTree.HEAD).origin.distance_to(moves.joints.place_of(pose, JointTree.HEAD).origin) > 0.05, "the head is thrown back")
 		check(moves.joints.place_of(struck, JointTree.HEAD).origin.z > moves.joints.place_of(pose, JointTree.HEAD).origin.z, "with the blow")
-		for foot in FEET + PAWS if on_all_fours else FEET:
+		for limb: Array in planted:
+			var foot: StringName = limb[2]
 			var gap := moves.joints.place_of(struck, foot).origin.distance_to(moves.joints.place_of(pose, foot).origin)
 			check(gap < 0.02, "%s moves %.3f m" % [foot, gap])
 

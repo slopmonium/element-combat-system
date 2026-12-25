@@ -1,7 +1,7 @@
 class_name JointGive
 extends RefCounted
 ## Lets a sculpted body lean, sink and buckle with its inertia, while its feet stay where the
-## move puts them. A beast keeps its front paws there as well.
+## move puts them. A beast keeps its front paws there as well, and what floats nothing.
 
 const LEGS := [[&"leg_l", &"shin_l", &"foot_l"], [&"leg_r", &"shin_r", &"foot_r"]]
 const FORELEGS := [[&"arm_l", &"fore_l", &"hand_l"], [&"arm_r", &"fore_r", &"hand_r"]]
@@ -11,16 +11,16 @@ const NOTHING := 0.0005
 const SLACK := 0.004
 
 var _joints: JointTree
-var _planted := LEGS
+var _planted: Array
 var _share: float
 
 
-## [param share] says how much of it shows: less on a heavy body.
-func _init(joints: JointTree, on_all_fours := false, share := 1.0) -> void:
+## [param planted] are the limbs that stand on the ground, as in [constant LEGS]. [param share] says
+## how much of it shows: less on a heavy body.
+func _init(joints: JointTree, planted := LEGS, share := 1.0) -> void:
 	_joints = joints
 	_share = share
-	if on_all_fours:
-		_planted = LEGS + FORELEGS
+	_planted = planted
 
 
 func applied(pose: JointPose, inertia: Inertia) -> JointPose:

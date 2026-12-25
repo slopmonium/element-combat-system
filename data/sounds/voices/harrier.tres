@@ -1,0 +1,203 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hawk_cry_1.ogg" id="hawk_cry_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hawk_cry_2.ogg" id="hawk_cry_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hawk_screech_1.ogg" id="hawk_screech_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hawk_squawk_1.ogg" id="hawk_squawk_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hawk_squawk_2.ogg" id="hawk_squawk_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hawk_death_1.ogg" id="hawk_death_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wingbeat_1.ogg" id="wingbeat_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wingbeat_2.ogg" id="wingbeat_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/swoop_1.ogg" id="swoop_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/breath_blast_1.ogg" id="breath_blast_1"]
+
+[sub_resource type="Resource" id="cry"]
+script = ExtResource("cue")
+resource_name = "hawk_cry"
+variations = Array[AudioStream]([ExtResource("hawk_cry_1"), ExtResource("hawk_cry_2")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 11.0
+
+[sub_resource type="Resource" id="screech"]
+script = ExtResource("cue")
+resource_name = "hawk_screech"
+variations = Array[AudioStream]([ExtResource("hawk_screech_1")])
+volume = -6.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 18.0
+
+[sub_resource type="Resource" id="squawk"]
+script = ExtResource("cue")
+resource_name = "hawk_squawk"
+variations = Array[AudioStream]([ExtResource("hawk_squawk_1"), ExtResource("hawk_squawk_2")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="death"]
+script = ExtResource("cue")
+resource_name = "hawk_death"
+variations = Array[AudioStream]([ExtResource("hawk_death_1")])
+volume = -7.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 11.0
+
+[sub_resource type="Resource" id="beat"]
+script = ExtResource("cue")
+resource_name = "wingbeat"
+variations = Array[AudioStream]([ExtResource("wingbeat_1"), ExtResource("wingbeat_2")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 8.0
+
+[sub_resource type="Resource" id="swoop"]
+script = ExtResource("cue")
+resource_name = "swoop"
+variations = Array[AudioStream]([ExtResource("swoop_1")])
+volume = -6.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="gust"]
+script = ExtResource("cue")
+resource_name = "breath_blast"
+variations = Array[AudioStream]([ExtResource("breath_blast_1")])
+volume = -9.0
+pitch_spread = 0.06
+gap = 0.1
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="harrier_dive_0"]
+script = ExtResource("timed")
+time = 0.26
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_dive_1"]
+script = ExtResource("timed")
+time = 0.42
+cue = SubResource("screech")
+
+[sub_resource type="Resource" id="harrier_dive_2"]
+script = ExtResource("timed")
+time = 0.93
+cue = SubResource("swoop")
+
+[sub_resource type="Resource" id="harrier_dive_3"]
+script = ExtResource("timed")
+time = 1.72
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_dive_4"]
+script = ExtResource("timed")
+time = 2.15
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_dive_call"]
+script = ExtResource("score")
+ability = &"harrier_dive"
+moments = Array[ExtResource("timed")]([SubResource("harrier_dive_0"), SubResource("harrier_dive_1"), SubResource("harrier_dive_2"), SubResource("harrier_dive_3"), SubResource("harrier_dive_4")])
+
+[sub_resource type="Resource" id="harrier_clutch_0"]
+script = ExtResource("timed")
+time = 0.08
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_clutch_1"]
+script = ExtResource("timed")
+time = 0.42
+cue = SubResource("cry")
+
+[sub_resource type="Resource" id="harrier_clutch_call"]
+script = ExtResource("score")
+ability = &"harrier_clutch"
+moments = Array[ExtResource("timed")]([SubResource("harrier_clutch_0"), SubResource("harrier_clutch_1")])
+
+[sub_resource type="Resource" id="harrier_gust_0"]
+script = ExtResource("timed")
+time = 0.14
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_gust_1"]
+script = ExtResource("timed")
+time = 0.85
+cue = SubResource("cry")
+
+[sub_resource type="Resource" id="harrier_gust_2"]
+script = ExtResource("timed")
+time = 0.95
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_gust_3"]
+script = ExtResource("timed")
+time = 1.35
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_gust_call"]
+script = ExtResource("score")
+ability = &"harrier_gust"
+moments = Array[ExtResource("timed")]([SubResource("harrier_gust_0"), SubResource("harrier_gust_1"), SubResource("harrier_gust_2"), SubResource("harrier_gust_3")])
+
+[sub_resource type="Resource" id="harrier_soar_0"]
+script = ExtResource("timed")
+time = 0.1
+cue = SubResource("cry")
+
+[sub_resource type="Resource" id="harrier_soar_1"]
+script = ExtResource("timed")
+time = 0.16
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_soar_2"]
+script = ExtResource("timed")
+time = 0.52
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="harrier_soar_call"]
+script = ExtResource("score")
+ability = &"harrier_soar"
+moments = Array[ExtResource("timed")]([SubResource("harrier_soar_0"), SubResource("harrier_soar_1"), SubResource("harrier_soar_2")])
+
+[sub_resource type="Resource" id="rally_0"]
+script = ExtResource("timed")
+time = 0.15
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="rally_1"]
+script = ExtResource("timed")
+time = 0.62
+cue = SubResource("beat")
+
+[sub_resource type="Resource" id="rally_2"]
+script = ExtResource("timed")
+time = 1.2
+cue = SubResource("screech")
+
+[sub_resource type="Resource" id="rally_call"]
+script = ExtResource("score")
+ability = &"rally"
+moments = Array[ExtResource("timed")]([SubResource("rally_0"), SubResource("rally_1"), SubResource("rally_2")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"harrier"
+calls = Array[ExtResource("score")]([SubResource("harrier_dive_call"), SubResource("harrier_clutch_call"), SubResource("harrier_gust_call"), SubResource("harrier_soar_call"), SubResource("rally_call")])
+hurt = SubResource("squawk")
+death = SubResource("death")

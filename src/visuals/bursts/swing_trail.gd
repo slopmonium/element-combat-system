@@ -30,8 +30,8 @@ func _init() -> void:
 	min_section_length = SECTION
 	tiling_mode = TILING_MODE_TILE
 	pin_uv = true
-	width_curve = _taper()
-	color_gradient = _ages()
+	width_curve = taper()
+	color_gradient = ages()
 	material_mode = MATERIAL_MODE_CUSTOM
 	_paint.shader = FIRE
 	_paint.set_shader_parameter(&"noise", ShowPiece.NOISE)
@@ -85,7 +85,7 @@ static func materials() -> Array[Material]:
 
 
 ## Wide behind the weapon, and pointed at its end.
-static func _taper() -> Curve:
+static func taper() -> Curve:
 	var curve := Curve.new()
 	curve.add_point(Vector2(0.0, 0.55), 0.0, 3.0)
 	curve.add_point(Vector2(0.18, 1.0))
@@ -94,7 +94,7 @@ static func _taper() -> Curve:
 
 
 ## The shader reads from the opacity how fresh the fire is: 1 at the weapon, 0 at the end.
-static func _ages() -> Gradient:
+static func ages() -> Gradient:
 	var ages := Gradient.new()
 	ages.set_color(0, Color.WHITE)
 	ages.set_color(1, Color(1.0, 1.0, 1.0, 0.0))

@@ -59,10 +59,12 @@ func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.I
 	combatant.power = definition.power
 	combatant.radius = definition.radius
 	combatant.height = definition.height
+	combatant.fallen_height = definition.fallen_height
 	combatant.tumble = definition.tumble
 	combatant.hollow = definition.hollow
 	combatant.setup(definition.max_health, definition.max_poise)
 	combatant.poise_broken.connect(stagger)
+	combatant.overreached.connect(stagger)
 	combatant.launched.connect(motor.push)
 	combatant.cooldowns_shortened.connect(cooldowns.advance)
 	combatant.defeated.connect(_on_defeated)
@@ -77,7 +79,8 @@ func _physics_process(delta: float) -> void:
 	if not combatant.on_field:
 		return
 	_advance_stagger(delta)
-	if is_helpless():
+	combatant.helpless = is_helpless()
+	if combatant.helpless:
 		abilities.interrupt()
 	abilities.advance(delta * combatant.stats.value(Stat.Id.ATTACK_SPEED))
 	_apply_ability_state()
