@@ -30,6 +30,8 @@ var _reflexes: Reflexes
 var _rest := 1.0
 var _plan: EnemyAttack
 var _plan_left := 0.0
+## The attack to go on with after a reflex, or null.
+var _next: EnemyAttack
 var _circle_direction := 1.0
 var _is_roused := false
 
@@ -49,7 +51,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
-	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
+	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _go_on())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
 	actor.combatant.hit_taken.connect(func(_report: HitReport) -> void: _rouse(true))
@@ -161,12 +163,22 @@ func _pursue(target: Combatant, delta: float) -> void:
 
 
 func _obey_reflexes(target: Combatant) -> bool:
-	var ability := _reflexes.due()
-	if ability == null:
+	var reflex := _reflexes.due()
+	if reflex == null:
 		return false
 	_take_rest()
-	actor.use(ability, _toward(target)) # it is not aimed at anyone, so nobody is warned of it
+	actor.use(reflex.ability, _toward(target)) # it is not aimed at anyone, so nobody is warned of it
+	_next = reflex.followed_by
 	return true
+
+
+## Rests after what it has done, unless something follows on it and it is its turn.
+func _go_on() -> void:
+	var next := _next
+	_take_rest()
+	if next and duty == null and actor.cooldowns.is_ready(next.ability) and (impatient or _tokens.request(self)):
+		_plan = next
+		_plan_left = PATIENCE
 
 
 func _eagerness(target: Combatant) -> float:
@@ -210,6 +222,7 @@ func _pick_attack(distance: float) -> EnemyAttack:
 
 func _take_rest() -> void:
 	_plan = null
+	_next = null
 	_rest = randf_range(_definition.rest_minimum, _definition.rest_maximum)
 	_tokens.release(self)
 

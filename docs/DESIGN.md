@@ -104,7 +104,7 @@ The owner chose these two, and wanted the breath to do something different for e
 
 ### Enemies of one emblem
 
-There are six more enemies, one for each emblem, which never hold another. Emblems that are opposite have enemies that are opposites. The owner approved all six, and they were made in this order. The numbers are those of the plan, and the data has what became of them.
+There are six more enemies, one for each emblem, which never hold another. Emblems that are opposite have enemies that are opposites. The owner approved all six, and they were made in this order. The numbers are those of the plan, and the data has what became of them. After simulated fights the owner had all six given 1.6 times the health, 2.5 times the poise and 1.4 times the power, because even somebody who never defended won without a loss. Poise matters most: health alone only makes the same fight longer. The older enemies were left as they were.
 
 | Threat | Enemy | Emblem | Size | Health | What it is about |
 |---|---|---|---|---|---|
@@ -143,7 +143,7 @@ There are six more enemies, one for each emblem, which never hold another. Emble
 
 **The Rumour** is done, all numbers in `data/enemies/rumour.tres`. It drifts about at a distance, turns the face forward that has something to say, and does not stay alone for long.
 
-- **Hearsay:** it wraps itself in its sleeves and its head spins faster and faster, with a bar above it. Then three of them stand around the player, and which one is true is up to chance. Whoever breaks its poise before that is spared it. It also does this when it takes five blows in short time.
+- **Hearsay:** it wraps itself in its sleeves and its head spins faster and faster, with a bar above it. Then three of them stand around the player, and which one is true is up to chance. Whoever breaks its poise before that is spared it. It also does this as soon as it is struck, if it has not done so in the last 24 seconds.
 - **Only the true one throws a shadow:** that of the sun, and a dark spot right underneath it that is seen in the shade too. Everything else is alike, health and attacks included, and what was seen on it before (marks, conditions) is gone.
 - **Striking a false one** does nothing but make it vanish in smoke, and clouds the mind of whoever struck: skills come back later and less energy is gained.
 - **Striking the true one** sends the others away at once, and it reels for more than two seconds. So looking first is worth it, and striking at all of them at once has its price.
@@ -153,10 +153,10 @@ There are six more enemies, one for each emblem, which never hold another. Emble
 **The Harrier** is done, all numbers in `data/enemies/harrier.tres`. It is quick, has little health and never touches the ground by its own will. The choice it offers is whether to chase it, or to let it come and bring it down.
 
 - **Dive:** it climbs with a scream while its line is marked, stops aiming, folds its wings and shoots eleven metres along it. If it strikes, it swings up again behind its prey.
-- **If it strikes nobody it crashes,** and lies there for more than three seconds, low on the ground and unable to do a thing. A step out of the line is enough, a dodge through it works too, and so does a parry. So does anything else that breaks its poise, which takes little.
+- **If it strikes nobody it crashes,** and lies there for more than three seconds, low on the ground and unable to do a thing. A step out of the line is enough, a dodge through it works too, and so does a parry. So does anything else that breaks its poise.
 - **Clutch:** it throws itself back and strikes with both feet. It can be parried.
 - **Gust:** two beats of its wings blow whoever stands before it away, and slow them down. The ground is marked. It does hardly any harm, but it buys the bird the distance for a dive.
-- **It soars away** backwards when it takes five blows in about two seconds, at most every eight seconds.
+- **It soars away** backwards when it takes three blows in about two seconds, at most every eight seconds, and dives from there at once. Before that rule it hardly ever dived, because a dive needs room and nobody gave it any.
 - **Screeching** is its rally for Swift.
 
 **The Heirs** are done, all numbers in `data/enemies/heirs.tres` and `data/enemies/heirs`. The eldest has a greatsword, the second a spear, the youngest a shield. They always come together, and the choice they offer is what to do about the crown.

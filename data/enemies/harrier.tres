@@ -165,7 +165,8 @@ track_until = 0.16
 [sub_resource type="Resource" id="soaring_away"]
 script = ExtResource("pressed")
 ability = SubResource("soar")
-hits = 5
+followed_by = SubResource("dive_choice")
+hits = 3
 within = 2.2
 
 [sub_resource type="Resource" id="screech_cue"]
@@ -201,9 +202,9 @@ rally_chance = 0.1
 id = &"harrier"
 display_name = "Harrier"
 emblem = 4
-max_health = 800.0
-max_poise = 32.0
-power = 56.0
+max_health = 1300.0
+max_poise = 80.0
+power = 78.0
 move_speed = 7.0
 radius = 0.5
 height = 2.2

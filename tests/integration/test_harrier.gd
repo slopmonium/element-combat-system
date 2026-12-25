@@ -101,6 +101,19 @@ func test_pressed_hard_it_soars_away() -> void:
 	check(not bird.is_helpless(), "and still in the air")
 
 
+func test_what_it_soars_away_for_is_a_dive() -> void:
+	_fixture = BattleFixture.create(tree)
+	var bird := _fixture.add_minded(HARRIER, Emblem.Id.SWIFT, Vector3(0, 0, -2.5))
+	var hero := _fixture.add_character("oma", Vector3.ZERO)
+	var begun: Array[StringName] = []
+	bird.abilities.started.connect(func(use: AbilityUse) -> void: begun.append(use.ability.id))
+	await _fixture.pass_time(0.1)
+	for index in 3:
+		_fixture.battle.hits.land(hero.combatant, bird.combatant, BattleFixture.touch(), hero.global_position)
+	await _fixture.pass_time(1.6)
+	check_equal(begun, [&"harrier_soar", &"harrier_dive"] as Array[StringName], "at once, without a rest")
+
+
 func test_whoever_falls_from_the_ground_lies_there_already() -> void:
 	var visual: SculptedVisual = _definition().visual.instantiate()
 	var moves := visual.moves()
