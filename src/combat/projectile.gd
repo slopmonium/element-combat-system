@@ -47,6 +47,11 @@ func _steer(delta: float) -> void:
 		_velocity = current.slerp(wanted, step) * definition.speed
 
 
+## It struck something that is no fighter.
+func stop() -> void:
+	_expire(true)
+
+
 func _expire(impact: bool) -> void:
 	set_physics_process(false)
 	expired.emit(impact)

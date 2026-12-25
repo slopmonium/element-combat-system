@@ -1,6 +1,79 @@
 [gd_resource type="Resource" script_class="LandDefinition" format=3]
 
 [ext_resource type="Script" path="res://src/commons/land_definition.gd" id="land"]
+[ext_resource type="Script" path="res://src/commons/camps/camp_definition.gd" id="camp"]
+[ext_resource type="Script" path="res://src/commons/camps/camp_member.gd" id="member"]
+[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
+[ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
+[ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/commons/camps/chant.tres" id="chant"]
+
+[sub_resource type="Resource" id="member_0_0"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(-3.2, -2.4)
+
+[sub_resource type="Resource" id="member_0_1"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(3.4, -2.0)
+
+[sub_resource type="Resource" id="member_0_2"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-1.2, 2.6)
+
+[sub_resource type="Resource" id="member_0_3"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(2.4, 3.2)
+
+[sub_resource type="Resource" id="member_1_0"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(0, 4.6)
+up = 1.0
+rally_chance = 1.0
+pastime = ExtResource("chant")
+
+[sub_resource type="Resource" id="member_1_1"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-3.0, -0.6)
+pastime = ExtResource("chant")
+
+[sub_resource type="Resource" id="member_1_2"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(3.1, -0.8)
+pastime = ExtResource("chant")
+
+[sub_resource type="Resource" id="member_1_3"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-1.3, -3.6)
+pastime = ExtResource("chant")
+
+[sub_resource type="Resource" id="member_1_4"]
+script = ExtResource("member")
+definition = ExtResource("heavy")
+offset = Vector2(1.6, -3.4)
+pastime = ExtResource("chant")
+
+[sub_resource type="Resource" id="camp_0"]
+script = ExtResource("camp")
+at = Vector2(-4, 104)
+wide = 11.0
+look = 1
+members = Array[ExtResource("member")]([SubResource("member_0_0"), SubResource("member_0_1"), SubResource("member_0_2"), SubResource("member_0_3")])
+
+[sub_resource type="Resource" id="camp_1"]
+script = ExtResource("camp")
+at = Vector2(-44, 154)
+wide = 9.0
+look = 2
+members = Array[ExtResource("member")]([SubResource("member_1_0"), SubResource("member_1_1"), SubResource("member_1_2"), SubResource("member_1_3"), SubResource("member_1_4")])
+roam = 0.0
 
 [resource]
 script = ExtResource("land")
@@ -11,3 +84,6 @@ leaf_shade = Color(0.52, 0.2, 0.22, 1)
 leaf_bright = Color(0.96, 0.44, 0.28, 1)
 flowers = 0.06
 tall_grass = 0.0
+sign_at = Vector3(0, 19, 150)
+camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1")])
+clearings = Array[Vector3]([Vector3(-4, 126, 11), Vector3(-6, 142, 16), Vector3(-14, 152, 14), Vector3(8, 150, 14), Vector3(34, 110, 11)])

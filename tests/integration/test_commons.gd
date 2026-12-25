@@ -85,7 +85,7 @@ func test_a_camp_comes_out_goes_home_and_is_cleared_for_good() -> void:
 	await _open(true)
 	var spawner := _commons.game.spawner
 	check_equal(spawner.living_count(), 0, "nobody at the court")
-	var camps := _place().occupation.camps()
+	var camps := _place().occupation.camps().filter(func(camp: Camp) -> bool: return camp.emblem == E.FANG)
 	var near := _on(E.FANG, 8.0, 80.0)
 	await _commons.put(near)
 	await _commons.pass_time(2.0)
@@ -94,18 +94,115 @@ func test_a_camp_comes_out_goes_home_and_is_cleared_for_good() -> void:
 	await _commons.put(Vector3(0, 14, 0))
 	await _commons.pass_time(0.5)
 	check_equal(spawner.living_count(), 0, "home again")
-	for camp in camps:
+	for camp: Camp in camps:
 		await _commons.put(camp.middle + Vector3.UP * 0.3)
 		await _commons.pass_time(1.5)
 		check(not _calm(), "they mind whoever stands among them")
-		check(not _place().occupation.is_free(E.FANG), "not free yet")
+		check(not _place().liberation.is_free(E.FANG), "not free yet")
 		for who: Inhabitant in camp.left.duplicate():
 			who.brain.actor.combatant.health.take(99999.0)
 		await _commons.pass_time(0.3)
 		check(camp.is_cleared(), "cleared")
-	check(_place().occupation.is_free(E.FANG), "free")
+	check(_place().liberation.is_free(E.FANG), "free")
 	await _commons.pass_time(4.0)
 	check_equal(spawner.living_count(), 0, "and nobody comes back")
+
+
+func test_up_the_arm_through_the_crown_and_over_the_chest() -> void:
+	await _open()
+	var ways: Array[Vector3] = []
+	for at: Vector2 in [Vector2(-7.4, 32.5), Vector2(-7.0, 28.2), Vector2(-6.4, 24.0), Vector2(-5.7, 18.6), Vector2(-3.0, 14.0), Vector2(-3.9, 10.3), Vector2(-4.1, 8.7), Vector2(-3.4, 5.2), Vector2(-1.5, 1.0), Vector2(4.0, 0.0)]:
+		ways.append(_top(_on(E.TORCH, at.x, ToppledKing.OUT - at.y)))
+	check(ways[-1].y - _ground(ways[-1]).y > 3.0, "high above the ground")
+	check_equal(await _commons.walk(ways), "", "arrived")
+
+
+func test_over_the_barricade_and_through_it() -> void:
+	await _open()
+	var camp := _torch_camp(0)
+	var ahead := _flat(E.TORCH, 0.0, 1.0)
+	for index in BarricadeCamp.PIECES:
+		var piece := _pieces()[index]
+		var out := piece.global_basis.z
+		var ways: Array[Vector3] = [_ground(piece.global_position + out * 3.0), _top(piece.to_global(Vector3(0.9, 0, -0.2))), _ground(piece.global_position - out * 3.0)]
+		check_equal(await _commons.walk(ways), "", "over piece %d" % index)
+	var middle := _pieces()[2]
+	await _commons.put(_ground(middle.global_position - ahead * 2.4) + Vector3.UP * 0.2)
+	var hit := HitDefinition.new()
+	hit.poise_damage = 60.0
+	hit.reach = 3.0
+	for blow in 2:
+		check(middle.is_standing(), "stands before blow %d" % blow)
+		_commons.game.battle.swing(_commons.walker.combatant, hit, ahead)
+	check(not middle.is_standing(), "broken")
+	await _commons.pass_time(0.2)
+	_commons.walker.walk(ahead)
+	await _commons.pass_time(1.4)
+	check(_commons.walker.global_position.distance_to(camp.middle) < 8.0, "one can simply walk through")
+
+
+func test_the_drums_call_the_nearest_camp() -> void:
+	await _open(true)
+	var drums := _place().drums
+	var top := WarDrums._place()
+	var steps: Array[Vector3] = [_ground(top * Vector3(8.0, 0, 1.0)), top * Vector3(5.2, -WarDrums.HIGH / 2.0, 0.6), top * Vector3(3.6, 0, 1.3), top * Vector3(0, 0, 1.4)]
+	check_equal(await _commons.walk(steps), "", "up to the drums")
+	await _commons.pass_time(1.5)
+	var beaten := [0]
+	drums.beaten.connect(func(_at: Vector3) -> void: beaten[0] += 1)
+	for index in 2: # the barricade is nearer than the assembly
+		var camp := _torch_camp(index)
+		beaten[0] = 0
+		_commons.game.battle.swing(_commons.walker.combatant, HitDefinition.new(), -top.basis.z)
+		check(beaten[0] >= 1, "heard")
+		await _commons.pass_time(18.0)
+		var come := camp.left.filter(func(who: Inhabitant) -> bool:
+			return who.brain and CombatantRegistry.flat_distance(who.brain.actor.global_position, top.origin) < 16.0)
+		check_equal(come.size(), camp.left.size(), "all of camp %d came running" % index)
+		for who: Inhabitant in camp.left.duplicate():
+			who.brain.actor.combatant.health.take(99999.0)
+		await _commons.put(top * Vector3(0, 0.2, 1.4))
+
+
+func test_the_crowd_chants_until_somebody_comes() -> void:
+	await _open(true)
+	var camp := _torch_camp(1)
+	await _commons.put(_on(E.TORCH, -44.0, 120.0))
+	await _commons.pass_time(3.0)
+	var speaker := camp.left[0].brain.actor
+	check(speaker.global_position.y > _ground(speaker.global_position).y + 0.6, "the speaker stands on the crate")
+	var chants := [0]
+	for who in camp.left:
+		who.brain.actor.abilities.started.connect(func(use: AbilityUse) -> void: chants[0] += 1 if use.ability.id == &"chant" else 0)
+	await _commons.pass_time(6.0)
+	check(chants[0] >= 3, "they chant")
+	check(_calm(), "and mind nobody")
+	check(_commons.game.battle.compass.position.is_zero_approx(), "the compass does not move")
+	var rallied := [0]
+	_commons.game.battle.rallied.connect(func(_by: Combatant) -> void: rallied[0] += 1)
+	await _commons.put(_on(E.TORCH, -44.0, 146.0))
+	await _commons.pass_time(12.0)
+	check(not _calm(), "now they do")
+	check(rallied[0] >= 1, "and the speaker rallies")
+
+
+func _torch_camp(index: int) -> Camp:
+	return _place().occupation.camps().filter(func(camp: Camp) -> bool: return camp.emblem == E.TORCH)[index]
+
+
+func _pieces() -> Array[BarricadePiece]:
+	var result: Array[BarricadePiece] = []
+	result.assign(_place().find_children("*", "BarricadePiece", true, false))
+	return result
+
+
+## Where one stands when one comes from above.
+func _top(at: Vector3) -> Vector3:
+	return Ground.under(_place(), at, 14.0, 20.0)
+
+
+func _ground(at: Vector3) -> Vector3:
+	return CommonsStonework.on_ground(Vector2(at.x, at.z))
 
 
 func test_every_fight_starts_from_the_centre_of_the_compass() -> void:
@@ -126,3 +223,11 @@ func _calm() -> bool:
 func _flat(land: Emblem.Id, across: float, out: float) -> Vector3:
 	var at := CommonsPlan.spot(land, across, out)
 	return Vector3(at.x, 0, at.y)
+
+
+## The first coins lie at the wagon, and they pass in front of the wall.
+func test_the_heath_lies_as_it_was_drawn() -> void:
+	await _open()
+	check(_torch_camp(1).middle.x > 30.0, "the assembly is in the east, near the drums")
+	var wall := CommonsPlan.spot(E.TORCH, WallOfDemands.AT.x, WallOfDemands.AT.y)
+	check(wall.x < -30.0 and wall.distance_to(TaxWagon.place()) < 35.0, "the wall is in the west, near the wagon")

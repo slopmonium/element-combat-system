@@ -11,6 +11,8 @@ const WAKE := 60.0
 const SLEEP := 78.0
 ## So many are out at once at most, in all camps together.
 const LIMIT := 8
+## How far away an alarm is heard.
+const EARSHOT := 95.0
 const SECONDS_BETWEEN := 0.12
 
 var team: Team
@@ -32,20 +34,30 @@ func look_from(walker: Vector3) -> void:
 	var out := 0
 	var nearest: Camp = null
 	for camp in camps:
-		if _away(camp, walker) > SLEEP:
+		if camp.away(walker) > SLEEP:
 			_send_home(camp)
-		elif _away(camp, walker) < WAKE and camp.next_missing() and (nearest == null or _away(camp, walker) < _away(nearest, walker)):
+		elif camp.away(walker) < WAKE and camp.next_missing() and (nearest == null or camp.away(walker) < nearest.away(walker)):
 			nearest = camp
 		out += camp.count_out()
 	if nearest and out < LIMIT:
-		called_up.emit(nearest.next_missing())
+		var who := nearest.next_missing()
+		called_up.emit(who)
+		nearest.send(who)
+
+
+## The nearest camp that still has someone in it comes running to [param at].
+func raise_alarm(at: Vector3) -> void:
+	var nearest: Camp = null
+	for camp in camps:
+		if not camp.is_cleared() and camp.away(at) < (nearest.away(at) if nearest else EARSHOT):
+			nearest = camp
+	if nearest:
+		nearest.call_to(at)
 
 
 func _send_home(camp: Camp) -> void:
+	camp.calm_down()
 	for who in camp.left:
 		if who.brain:
 			sent_home.emit(who)
 
-
-static func _away(camp: Camp, walker: Vector3) -> float:
-	return CombatantRegistry.flat_distance(camp.middle, walker)

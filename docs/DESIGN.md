@@ -102,10 +102,15 @@ An island 400 metres across: small enough to stay in memory as a whole, so nothi
 - **One world, six accents.** The light, the stone and the shaders are the same everywhere. Each emblem's land has its own leaves, tint of the grass and plants, and is to have ruins and one large landmark. A look is a file in `data/commons`.
 - **The compass counts only in fights.** It is hidden while one explores, and every fight starts from its centre.
 - **Camps stay cleared for the visit.** A cleared camp loses its fire and its banner. Once all camps of a land are cleared, the emblem over its landmark turns to gold. Everything is back when one returns to the island: there is no save file.
+- **Freed lands are only kept track of.** `Liberation` knows which lands are held and which are free, and tells whoever listens. Nothing follows from it yet but the golden sign: the owner wants it to stay open for later.
+- **Places hint at each other, and nothing explains it.** One can see a connection, but is never told of it. A stone king sits without a seat, and bits of him lie along the road from the court. The well at the wall of demands has no rope, and he was pulled down with ropes. Coins lead from the Crown's wagon to the barricade, in which the top of a throne is stuck. The Crown's land will show where the king sat.
+- **A land is about as full as the Torch's Heath:** a landmark, two camps and one or two things to find, five to ten seconds of sprinting apart. Where two lands meet, something stands for the reaction of their emblems.
+- **The camps differ in how one fights there.** The barricade can be broken, climbed or walked around. At the assembly a speaker keeps rallying for the Torch until somebody stops them.
+- **Drums call the nearest camp.** Whoever strikes them gets a fight at a place of their own choosing.
 - **Camps sleep.** An enemy costs a phone time in every picture, however far away it is. So they come out when the team is within 60 metres and go home beyond 78, and at most eight are out at once.
 - **It may cost a phone about what Tarry does, or a little more,** which the owner measured to be near the limit of theirs. The first land leaves room for the others.
 - **No threads.** The browser build stays single-threaded: threads need headers that GitHub Pages does not send.
-- **Finished so far:** all of the ground, and the Fang's Wilds with two camps and the bones of a beast. The other five lands have their colours and groves, but no camps and no landmarks yet.
+- **Finished so far:** all of the ground, the Fang's Wilds with two camps and the bones of a beast, and the Torch's Heath with two camps, the toppled king, the wall of demands, the war drums and the lost tax wagon. The other four lands have their colours and groves, but no camps and no landmarks yet.
 - **Borrowed for now:** the court's calm track.
 
 ### Not Yet

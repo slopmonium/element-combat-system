@@ -11,6 +11,8 @@ extends ActorDefinition
 @export var rest_maximum := 2.2
 ## Chance to rally instead of attacking, when its emblem does not rule.
 @export_range(0.0, 1.0) var rally_chance := 0.2
+## What it does now and then while nobody comes.
+@export var pastime: AbilityDefinition
 @export_group("Territory")
 ## How near anyone may come before it minds. Without a limit it is always looking for a fight.
 @export var notice_range := INF

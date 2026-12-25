@@ -320,6 +320,50 @@ def hum():
     write(OUT_DIR / 'effects/hum.ogg', levelled(sound[:, None], -20), 3)
 
 
+def drum(pitch, chance):
+    """A great drum of hide: its tone sinks as the skin comes to rest, after the slap of a hand."""
+    time = np.arange(int(2.2 * RATE)) / RATE
+    turns = 2 * np.pi * np.cumsum(pitch * (1 + 0.55 * np.exp(-time / 0.045))) / RATE
+    skin = sum(size * np.sin(turns * ratio) * np.exp(-time / ring) for ratio, size, ring in [(1, 1.0, 0.55), (1.59, 0.45, 0.28), (2.14, 0.3, 0.2), (2.65, 0.16, 0.13)])
+    slap = softened(chance.standard_normal(len(time)), 24) * np.exp(-time / 0.018) * 2.2
+    return faded((skin + slap)[:, None], 0.001, 0.6)
+
+
+def knock(pitch, chance, seconds=0.22):
+    """A plank that strikes something: a few short tones that do not fit each other."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    tones = sum(np.sin(2 * np.pi * pitch * ratio * time + chance.random() * 6) * np.exp(-time * (18 + 9 * ratio)) for ratio in (1.0, 1.83, 2.71, 4.4))
+    return (tones + softened(chance.standard_normal(len(time)), 7) * np.exp(-time / 0.012) * 1.5)[:, None]
+
+
+def crash():
+    """A pile of wood gives way: a splintering blow, then planks that come down one by one."""
+    chance = np.random.default_rng(6)
+    time = np.arange(int(0.5 * RATE)) / RATE
+    splinter = softened(chance.standard_normal(len(time)), 5) * np.exp(-time / 0.09) * (chance.random(len(time)) > 0.35)
+    parts = [splinter[:, None] * 2.4, knock(95, chance, 0.5) * 1.3]
+    for at in np.sort(chance.random(15) ** 1.4) * 1.05 + 0.04:
+        plank = knock(chance.uniform(170, 520), chance) * chance.uniform(0.35, 0.9) * (1.2 - at * 0.6)
+        parts.append(np.concatenate([np.zeros((int(at * RATE), 1)), plank]))
+    return faded(mixed(parts), 0.001, 0.25)
+
+
+def softened(noise, width):
+    """Noise without what is higher than a few samples can hold."""
+    soft = np.convolve(noise, np.hanning(width + 2)[1:-1], 'same')
+    return soft / np.abs(soft).max()
+
+
+def drums():
+    chance = np.random.default_rng(3)
+    for number, pitch in enumerate((62.0, 55.0), 1):
+        write(OUT_DIR / f'effects/drum_{number}.ogg', levelled(drum(pitch, chance)), 3)
+
+
+def crashes():
+    write(OUT_DIR / 'effects/crash_1.ogg', levelled(crash()), 3)
+
+
 def takeover():
     """An ideology takes over the arena: the battle track's last chord over a gong."""
     chord = read(find('battle', ''), 2)[int(223.99 * RATE):int(228.2 * RATE)]
@@ -341,7 +385,7 @@ def wind():
     write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
 
 
-SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'takeover': takeover, 'wind': wind}
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'takeover': takeover, 'wind': wind}
 
 
 def effect(name):

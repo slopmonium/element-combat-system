@@ -28,6 +28,11 @@ signal sent_home(inhabitant: Inhabitant)
 @export var lowest := -30.0
 
 
+## Lets what stands here notice the fight.
+func host(_battle: Battle) -> void:
+	pass
+
+
 ## Lets the scenery show who rules, where it cares.
 func watch(_compass: Compass) -> void:
 	pass

@@ -43,6 +43,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	place.host(battle)
 	place.watch(battle.compass)
 	place.welcome(team)
 	if not Journey.destination().political:

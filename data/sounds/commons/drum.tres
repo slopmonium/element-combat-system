@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/drum_1.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/drum_2.ogg" id="3"]
+
+[resource]
+script = ExtResource("1")
+variations = Array[AudioStream]([ExtResource("2"), ExtResource("3")])
+volume = 0.0
+pitch = 1.0
+pitch_spread = 0.03
+gap = 0.12
+voices = 4
+carry = 30.0

@@ -17,6 +17,12 @@ func _mossiness() -> float:
 	return 0.5
 
 
+## Works at a place in a land with -Z leading out, +Z to the court, and the ground at 0.
+static func at_spot(m: Masonry, land: Emblem.Id, across: float, out: float, work: Callable) -> void:
+	var ahead := Emblem.direction(land)
+	m.at(on_ground(CommonsPlan.spot(land, across, out)), rad_to_deg(atan2(-ahead.x, -ahead.y)), work)
+
+
 ## A place on the ground, from how it looks from above.
 static func on_ground(at: Vector2, up := 0.0) -> Vector3:
 	return Vector3(at.x, CommonsRelief.height(at) + up, at.y)

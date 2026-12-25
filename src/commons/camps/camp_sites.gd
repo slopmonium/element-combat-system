@@ -1,0 +1,12 @@
+class_name CampSites
+## Which scenery belongs to which look of a camp.
+
+
+## [param title] names it for [ReadyMade].
+static func of(title: String, emblem: Emblem.Id, definition: CampDefinition) -> CampSite:
+	match definition.look:
+		CampDefinition.Look.BARRICADE:
+			return BarricadeCamp.new(title, emblem, definition)
+		CampDefinition.Look.ASSEMBLY:
+			return AssemblyCamp.new(title, emblem, definition)
+	return TentCamp.new(title, emblem, definition)

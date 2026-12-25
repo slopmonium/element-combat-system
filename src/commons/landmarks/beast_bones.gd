@@ -32,10 +32,8 @@ func _raise(m: Masonry) -> void:
 	_at(m, SNOUT, _skull.bind(m))
 
 
-## Works at a point of the land's middle line, with -Z leading out and the ground at 0.
 func _at(m: Masonry, out: float, work: Callable) -> void:
-	var ahead := Emblem.direction(LAND)
-	m.at(on_ground(CommonsPlan.spot(LAND, 0.0, out)), rad_to_deg(atan2(-ahead.x, -ahead.y)), work)
+	at_spot(m, LAND, 0.0, out, work)
 
 
 ## [param kept] is how much of it still stands.

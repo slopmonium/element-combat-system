@@ -8,6 +8,8 @@ const STROLLING_PACE := 0.4
 ## How far ahead there has to be ground for whoever keeps to a place.
 const CARE := 0.9
 const LOST := 14.0
+## Seconds between two rounds of what it does while nobody comes.
+const IDLENESS := Vector2(1.5, 5.0)
 
 @export var actor: Actor
 
@@ -21,6 +23,7 @@ var _plan: EnemyAttack
 var _plan_left := 0.0
 var _circle_direction := 1.0
 var _is_roused := false
+var _until_pastime := 0.0
 
 
 func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) -> void:
@@ -31,6 +34,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
+	_until_pastime = randf_range(0.0, IDLENESS.y)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
@@ -46,10 +50,14 @@ func _exit_tree() -> void:
 func _physics_process(delta: float) -> void:
 	if _definition == null or not actor.combatant.is_alive():
 		return
-	if actor.is_helpless() or actor.abilities.is_busy():
+	if actor.is_helpless() or (actor.abilities.is_busy() and not _is_passing_time()):
 		return
 	var target := _nearest_foe()
 	_mind(target)
+	if _is_passing_time():
+		if _is_roused:
+			actor.abilities.interrupt()
+		return
 	if target == null or not _is_roused:
 		_go_about(delta)
 		return
@@ -82,7 +90,30 @@ func _go_about(delta: float) -> void:
 		actor.global_position = territory.home
 		actor.motor.stop()
 		actor.reset_physics_interpolation()
-	_walk(territory.way_to_go(actor.global_position, delta), STROLLING_PACE)
+	var way := territory.way_to_go(actor.global_position, delta)
+	_walk(way, 1.0 if territory.is_called else STROLLING_PACE)
+	if way.is_zero_approx() and territory.is_home(actor.global_position):
+		_be_at_home(delta)
+
+
+func _be_at_home(delta: float) -> void:
+	var outlook := _way_to_look()
+	if outlook:
+		actor.motor.face(outlook)
+	_until_pastime -= delta
+	if _definition.pastime and _until_pastime <= 0.0 and actor.can_use(_definition.pastime):
+		_until_pastime = randf_range(IDLENESS.x, IDLENESS.y)
+		actor.use(_definition.pastime, outlook if outlook else -actor.global_basis.z)
+
+
+func _way_to_look() -> Vector3:
+	if territory.outlook == Vector3.INF:
+		return Vector3.ZERO
+	return ((territory.outlook - actor.global_position) * Vector3(1, 0, 1)).normalized()
+
+
+func _is_passing_time() -> bool:
+	return actor.abilities.is_busy() and actor.abilities.current.ability == _definition.pastime
 
 
 ## Whoever keeps to a place does not walk over its edge.

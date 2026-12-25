@@ -20,6 +20,15 @@
 [ext_resource type="Script" path="res://src/commons/landmarks/rocks.gd" id="rocks"]
 [ext_resource type="Script" path="res://src/commons/landmarks/ridge_steps.gd" id="steps"]
 [ext_resource type="Script" path="res://src/commons/landmarks/beast_bones.gd" id="bones"]
+[ext_resource type="Script" path="res://src/commons/landmarks/toppled_king.gd" id="king"]
+[ext_resource type="Script" path="res://src/commons/landmarks/wall_of_demands.gd" id="wall"]
+[ext_resource type="Script" path="res://src/commons/landmarks/war_drums.gd" id="drums"]
+[ext_resource type="Script" path="res://src/commons/landmarks/tax_wagon.gd" id="wagon"]
+[ext_resource type="Script" path="res://src/commons/sound/commons_sounds.gd" id="sounds"]
+[ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world_sounds"]
+[ext_resource type="Resource" path="res://data/sounds/commons/drum.tres" id="drum"]
+[ext_resource type="Resource" path="res://data/sounds/commons/crack.tres" id="crack"]
+[ext_resource type="Resource" path="res://data/sounds/commons/crash.tres" id="crash"]
 [ext_resource type="Shader" path="res://assets/shaders/world/sky.gdshader" id="sky_shader"]
 [ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise"]
 
@@ -50,7 +59,7 @@ fog_light_color = Color(1, 0.83, 0.72, 1)
 fog_density = 0.0021
 fog_sky_affect = 0.0
 
-[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation")]
+[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "sounds")]
 script = ExtResource("commons")
 atmosphere = NodePath("Atmosphere")
 signs = NodePath("Signs")
@@ -61,6 +70,8 @@ petals = NodePath("Petals")
 motes = NodePath("Court/Motes")
 warden = NodePath("Warden")
 occupation = NodePath("Occupation")
+drums = NodePath("WarDrums")
+sounds = NodePath("Sounds")
 arrival = Vector3(0, 14, 6)
 arrival_yaw = -120.0
 gathering = Vector3(0, 14, 0)
@@ -146,8 +157,30 @@ script = ExtResource("steps")
 [node name="BeastBones" type="StaticBody3D" parent="."]
 script = ExtResource("bones")
 
+[node name="ToppledKing" type="StaticBody3D" parent="."]
+script = ExtResource("king")
+
+[node name="WallOfDemands" type="StaticBody3D" parent="."]
+script = ExtResource("wall")
+
+[node name="WarDrums" type="StaticBody3D" parent="."]
+script = ExtResource("drums")
+
+[node name="TaxWagon" type="StaticBody3D" parent="."]
+script = ExtResource("wagon")
+
 [node name="Occupation" type="Node3D" parent="."]
 script = ExtResource("occupation")
 
 [node name="Warden" type="Node" parent="."]
 script = ExtResource("warden")
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("world")]
+script = ExtResource("sounds")
+world = NodePath("World")
+drum = ExtResource("drum")
+crack = ExtResource("crack")
+crash = ExtResource("crash")
+
+[node name="World" type="Node3D" parent="Sounds"]
+script = ExtResource("world_sounds")

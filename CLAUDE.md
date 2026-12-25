@@ -89,6 +89,10 @@ Dependencies point downward only.
 - Measurements that several parts of Tarry share are in `TownPlan` and `Hollow`. Routes in `tests/tarry_ways.gd` are walked by a test: after moving anything one can stand on, run `test_tarry`.
 - The ground of the Commons is asked for its height in `CommonsRelief`, where things stand is said as across and out in a land (`CommonsPlan.spot`), and what grows there in `CommonsGrowth`. `HeightGrid` measures all of it once, and what is seen, what is solid and the grass read the same grid. Tiles with less detail keep their borders, or gaps would open between them.
 - A land of the Commons is a `LandDefinition` in `data/commons`, with its camps. Its landmark is a `CommonsStonework` in `src/commons/landmarks`, and keeps groves and boulders away through `clearings`. After moving anything run `test_commons`, which walks the roads, passes and ledges.
+- What a camp looks like is a `CampSite` (`TentCamp`, `BarricadeCamp`, `AssemblyCamp`), which `CampSites` picks by the camp's `look`. What somebody does while nobody comes is a `pastime`: an ability without cues, or it would move the compass.
+- What answers to blows without being a fighter is a `Strikable`, or a `Breakable` if it gives way. A place hands them the battle in `host`, and `CommonsSounds` lets them be heard.
+- Whatever is to come of a freed land listens to `Commons.liberation`. Hints between lands are seen, never explained: see `docs/DESIGN.md`.
+- Words painted in the world are `BrushWriting`. `TextMesh` cannot build the game's fonts, whose outlines overlap.
 - Enemies that are far away still cost time in every picture. In a large place they sleep: `Place.called_up` and `sent_home` ask the sandbox to bring them and take them away, as `CampWarden` does.
 - What a place shows only further on needs its shaders during loading too. The leaves' shadow had none until trees stood around the court of the Commons. Count `linkProgram` while walking after adding a new kind of thing.
 - A tint that multiplies a material's colour goes through `tinting()`, or it is stronger in Compatibility.

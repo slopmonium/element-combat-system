@@ -1,7 +1,14 @@
 class_name CampMember
 extends Resource
-## Someone who lives in a camp, and where they stand in it.
+## Someone who lives in a camp, and where they stand in it. They look at its middle.
 
 @export var definition: EnemyDefinition
-## From the middle of the camp, in x and z.
+## From the middle of the camp: how far to the right, and how far out.
 @export var offset := Vector2.ZERO
+## How high above the ground, for whoever stands on something.
+@export var up := 0.0
+@export_group("Habits")
+## Their chance to rally instead of attacking, if it is not the usual one of their kind.
+@export_range(-1.0, 1.0) var rally_chance := -1.0
+## What they do now and then while nobody comes.
+@export var pastime: AbilityDefinition

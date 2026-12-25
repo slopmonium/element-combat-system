@@ -6,6 +6,7 @@ extends RefCounted
 ## Whoever is this much higher or lower is somewhere else.
 const STOREY := 4.5
 const ARRIVED := 0.7
+const NEAR_HOME := 1.6
 const ORBIT := 2.4
 const LURED_REACH := 16.0
 ## Seconds after which it gives up on getting somewhere.
@@ -14,7 +15,12 @@ const PATIENCE := 5.0
 var home: Vector3
 ## Something it would rather be near than fight. INF for nothing.
 var lure := Vector3.INF
+## What it looks at while it is at home. INF for nothing.
+var outlook := Vector3.INF
+## Whether it was called somewhere and runs there.
+var is_called := false
 
+var _run: Errand
 var _notice: float
 var _leash: float
 var _roam: float
@@ -55,6 +61,9 @@ func way_to_go(at: Vector3, delta: float) -> Vector3:
 		return Vector3.ZERO
 	if is_lured(at):
 		return _around(lure, at)
+	if is_called:
+		is_called = not is_home(at)
+		return _run.way(at, home, delta) if is_called else Vector3.ZERO
 	_under_way += delta
 	if _flat(_goal, at) > ARRIVED and _under_way < PATIENCE:
 		return ((_goal - at) * Vector3(1, 0, 1)).normalized()
@@ -64,6 +73,18 @@ func way_to_go(at: Vector3, delta: float) -> Vector3:
 		_under_way = 0.0
 		_goal = home + Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf() * _roam
 	return Vector3.ZERO
+
+
+## From now on it keeps to another place, and hurries there.
+func call_to(place: Vector3) -> void:
+	home = place
+	_goal = place
+	is_called = true
+	_run = Errand.new()
+
+
+func is_home(at: Vector3) -> bool:
+	return _flat(home, at) <= NEAR_HOME
 
 
 ## Gives up a goal that cannot be reached.

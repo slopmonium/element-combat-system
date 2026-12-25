@@ -12,6 +12,12 @@ extends Place
 @export var motes: Motes
 @export var warden: CampWarden
 @export var occupation: Occupation
+@export var drums: WarDrums
+@export var sounds: CommonsSounds
+
+## Who holds the lands. Nothing follows from it yet but the signs: whatever is to come of a
+## freed land can listen here.
+var liberation := Liberation.new()
 
 
 func _ready() -> void:
@@ -19,14 +25,21 @@ func _ready() -> void:
 	land.raise(CommonsGrowth.new(lands))
 	pasture.dress(land.pasture_ground())
 	woods.plant(lands)
-	occupation.begin(lands)
+	occupation.begin(lands, liberation)
 	warden.camps = occupation.camps()
 	warden.called_up.connect(called_up.emit)
 	warden.sent_home.connect(sent_home.emit)
+	drums.beaten.connect(warden.raise_alarm)
 
 
 func _process(delta: float) -> void:
 	Wind.advance(delta)
+
+
+func host(battle: Battle) -> void:
+	for strikable: Strikable in get_tree().get_nodes_in_group(Strikable.GROUP):
+		strikable.watch(battle)
+		sounds.listen_to(strikable)
 
 
 func watch(compass: Compass) -> void:
@@ -45,3 +58,7 @@ func show_quality(quality: GraphicsQuality, advanced: bool) -> void:
 	land.show_distance(quality.view_distance)
 	woods.show_distance(quality.view_distance)
 	WorldMaterial.show_detail(quality.surface_detail, quality.reflections != GraphicsQuality.Reflections.OFF)
+
+
+func streams() -> Array[AudioStream]:
+	return sounds.all_streams()

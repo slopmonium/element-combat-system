@@ -10,15 +10,16 @@ var middle: Vector3
 ## Those who were not defeated yet, whether they are out or not.
 var left: Array[Inhabitant] = []
 
+## Where they were called to. INF while they keep to their camp.
+var _called_to := Vector3.INF
+
 
 func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 	emblem = land
 	middle = _on_ground(definition.at)
-	var kinds: Dictionary[EnemyDefinition, EnemyDefinition] = {}
 	for member in definition.members:
-		if not kinds.has(member.definition):
-			kinds[member.definition] = _settled(member.definition, definition)
-		var who := Inhabitant.new(kinds[member.definition], land, _on_ground(definition.at + member.offset) + Vector3.UP * 0.15)
+		var who := Inhabitant.new(_settled(member, definition), land, _on_ground(definition.at + member.offset) + Vector3.UP * (member.up + 0.15))
+		who.toward = middle
 		who.fell.connect(_on_fell.bind(who))
 		left.append(who)
 
@@ -39,6 +40,29 @@ func next_missing() -> Inhabitant:
 	return null
 
 
+## How far away [param walker] is, seen from above, from where they live or were called to.
+func away(walker: Vector3) -> float:
+	var from_home := CombatantRegistry.flat_distance(middle, walker)
+	return from_home if _called_to == Vector3.INF else minf(from_home, CombatantRegistry.flat_distance(_called_to, walker))
+
+
+## Everyone runs to [param at], and stays there until they go home unseen.
+func call_to(at: Vector3) -> void:
+	_called_to = at
+	for who in left:
+		send(who)
+
+
+## Tells one who is out where the others were called to.
+func send(who: Inhabitant) -> void:
+	if who.brain and _called_to != Vector3.INF:
+		who.brain.territory.call_to(_called_to + (who.at - middle) * Vector3(0.5, 0, 0.5))
+
+
+func calm_down() -> void:
+	_called_to = Vector3.INF
+
+
 func _on_fell(who: Inhabitant) -> void:
 	left.erase(who)
 	if is_cleared():
@@ -50,8 +74,11 @@ func _on_ground(at: Vector2) -> Vector3:
 
 
 ## The same kind of foe, but one who keeps to the camp.
-static func _settled(kind: EnemyDefinition, camp: CampDefinition) -> EnemyDefinition:
-	var result := kind.duplicate() as EnemyDefinition
+static func _settled(member: CampMember, camp: CampDefinition) -> EnemyDefinition:
+	var result := member.definition.duplicate() as EnemyDefinition
+	result.pastime = member.pastime
+	if member.rally_chance >= 0.0:
+		result.rally_chance = member.rally_chance
 	result.notice_range = camp.notice
 	result.leash = camp.leash
 	result.roam_radius = camp.roam

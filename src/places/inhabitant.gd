@@ -9,6 +9,8 @@ signal fell
 var definition: EnemyDefinition
 var emblem: Emblem.Id
 var at: Vector3
+## What they look at while nothing happens. INF for nothing.
+var toward := Vector3.INF
 ## Set while it is there.
 var brain: EnemyBrain
 
