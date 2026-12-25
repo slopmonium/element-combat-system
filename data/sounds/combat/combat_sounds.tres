@@ -28,6 +28,8 @@
 [ext_resource type="Resource" path="res://data/sounds/combat/ultimate.tres" id="26_msjtc"]
 [ext_resource type="Resource" path="res://data/sounds/combat/held.tres" id="27_held"]
 [ext_resource type="Resource" path="res://data/sounds/combat/pages.tres" id="28_pages"]
+[ext_resource type="Resource" path="res://data/sounds/combat/tied.tres" id="29_tied"]
+[ext_resource type="Resource" path="res://data/sounds/combat/torn.tres" id="30_torn"]
 
 [resource]
 script = ExtResource("21_65c6u")
@@ -57,6 +59,8 @@ blows = Dictionary[int, ExtResource("1_byk77")]({
 heavy_blow = ExtResource("4_agu3e")
 held = ExtResource("27_held")
 pages = ExtResource("28_pages")
+tied = ExtResource("29_tied")
+torn = ExtResource("30_torn")
 shot = ExtResource("22_1js26")
 parry = ExtResource("16_1pol6")
 stagger = ExtResource("23_eq8mj")

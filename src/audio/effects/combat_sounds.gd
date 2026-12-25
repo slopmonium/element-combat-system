@@ -27,6 +27,9 @@ func _on_joined(combatant: Combatant) -> void:
 	var actor := combatant.body as Actor
 	if actor == null:
 		return
+	combatant.shelter.changed.connect(func(is_up: bool) -> void:
+		if combatant.shelter.holder:
+			world.play(sounds.tied if is_up else sounds.torn, actor.global_position + CHEST))
 	actor.staggered.connect(func() -> void: world.play(sounds.stagger, actor.global_position + CHEST))
 	actor.scattered.connect(func() -> void: world.play(sounds.pages, actor.global_position + CHEST))
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:

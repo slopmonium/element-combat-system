@@ -1,5 +1,5 @@
-"""What the Orator does while nobody comes, beyond the moves that were carried over from the game. Both
-begin and end bowed over the page, because one round follows the other."""
+"""What the Orator does while nobody comes, beyond the moves that were carried over from the game. Each
+begins and ends in the same pose, because one round follows the other."""
 from kit.moves.poses import Keyed, by
 
 ## The staff stands upright beside them.
@@ -43,4 +43,21 @@ WRITE = Keyed(300, STAFF | LEFT | {
     "left": _scribble(),
 })
 
-MOVES = {"read": READ, "write": WRITE}
+def _reel(rounds, each):
+    """A hand that winds a thread, round after round, in front of the heart."""
+    keys = []
+    for step in range(rounds * 4 + 1):
+        x, y = ((0.0, 1.0), (1.0, 0.0), (0.0, -1.0), (-1.0, 0.0))[step % 4]
+        keys.append((step * each // 4, (-0.08 + 0.085 * x, 1.24 + 0.075 * y, -0.40 - 0.03 * x)))
+    return keys
+
+
+## Winds the threads that run from their heart to everybody else, and looks from one to the next: 5 seconds.
+WEAVE = Keyed(300, STAFF | {
+    "hips": [(0, by(-0.012, 0, 0)), (150, by(0.016, -0.008, 0)), (300, by(-0.012, 0, 0))],
+    "chest": [(0, (-3, 7, 1)), (150, (-4, -7, -1)), (300, (-3, 7, 1))],
+    "head": [(0, (-13, 14, 3)), (70, (-11, 18, 3)), (110, (-20, 0, 0)), (170, (-11, -20, -3)), (220, (-12, -16, -3)), (260, (-20, 0, 0)), (300, (-13, 14, 3))],
+    "left": _reel(5, 60), "left_aim": [(0, (0.80, 0.25, -0.55))], "left_flat": [(0, (0.20, 0.55, 0.80))], "elbow_l": [(0, (-0.85, -0.45, 0.20))], "left_curl": [(0, 0.55)],
+})
+
+MOVES = {"read": READ, "write": WRITE, "weave": WEAVE}

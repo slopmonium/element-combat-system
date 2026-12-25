@@ -53,6 +53,10 @@ func settle(inhabitants: Array[Inhabitant]) -> void:
 			inhabitant.brain.line = inhabitant.line
 		if inhabitant.masquerade:
 			inhabitant.masquerade.enlist(enemy, _battle)
+		if inhabitant.kin:
+			inhabitant.kin.enlist(enemy, inhabitant.keeps_kin, _battle)
+		if inhabitant.definition.duck:
+			inhabitant.brain.cover = Cover.new(enemy, inhabitant.watch)
 		if inhabitant.toward != Vector3.INF:
 			enemy.motor.face_now(inhabitant.toward - inhabitant.at)
 		enemy.fell.connect(inhabitant.fell.emit)

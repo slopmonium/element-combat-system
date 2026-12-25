@@ -11,6 +11,7 @@ extends Node
 @export var lid_open: SoundCue
 @export var lid_shut: SoundCue
 @export var pebble: SoundCue
+@export var mending: SoundCue
 
 
 func listen_to(strikable: Strikable) -> void:
@@ -28,6 +29,10 @@ func listen_to_cairns(cairns: Cairns) -> void:
 	cairns.laid.connect(func(at: Vector3) -> void: world.play(pebble, at))
 
 
+func listen_to_refuge(refuge: Refuge) -> void:
+	refuge.soothed.connect(func(at: Vector3) -> void: world.play(mending, at))
+
+
 ## Everything that may be heard.
 func all_streams() -> Array[AudioStream]:
-	return drum.variations + crack.variations + crash.variations + lid_open.variations + lid_shut.variations + pebble.variations
+	return drum.variations + crack.variations + crash.variations + lid_open.variations + lid_shut.variations + pebble.variations + mending.variations

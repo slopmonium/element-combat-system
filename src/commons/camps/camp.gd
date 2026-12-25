@@ -26,6 +26,7 @@ func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 	_watch = _make_watch(definition)
 	var line := Formation.new() if definition.in_line else null
 	var masquerade := _make_masquerade(definition)
+	var kin := _make_kinship(definition)
 	for member in definition.members:
 		var who := Inhabitant.new(_settled(member, definition), land, _on_ground(definition.at + member.offset) + Vector3.UP * (member.up + 0.15))
 		who.toward = _outlook(definition, who.at)
@@ -33,6 +34,8 @@ func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 		who.line = line
 		who.leads = member.leads
 		who.masquerade = masquerade
+		who.kin = kin
+		who.keeps_kin = member.keeps_kin
 		if member.hollow:
 			_hollow.append(who)
 		who.fell.connect(_on_fell.bind(who))
@@ -114,9 +117,13 @@ func _make_watch(definition: CampDefinition) -> Watch:
 	var watch := Watch.new()
 	if definition.border != INF:
 		var out := Emblem.direction(emblem)
-		watch.draw_border(_on_ground(Vector2(0, definition.border)), Vector3(out.x, 0, out.y))
+		watch.draw_border(_on_ground(Vector2(0, definition.border)), Vector3(out.x, 0, out.y), definition.keeps_behind)
 	watch.changed.connect(alarmed.emit)
 	return watch
+
+
+static func _make_kinship(definition: CampDefinition) -> Kinship:
+	return Kinship.new() if definition.members.any(func(member: CampMember) -> bool: return member.keeps_kin) else null
 
 
 static func _hollow_in(definition: CampDefinition) -> int:
@@ -147,4 +154,6 @@ static func _settled(member: CampMember, camp: CampDefinition) -> EnemyDefinitio
 	result.roam_radius = camp.roam
 	result.by_ear = camp.by_ear
 	result.hollow = member.hollow
+	result.stays = member.keeps_kin
+	result.duck = camp.duck
 	return result

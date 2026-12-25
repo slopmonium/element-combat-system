@@ -382,6 +382,29 @@ def stones():
         write(OUT_DIR / f'effects/pebble_{number}.ogg', levelled(mixed([clack(pitch, chance), settles])), 3)
 
 
+def string(pitch, chance, seconds, damped):
+    """A thread that somebody plucks: its high tones fade first."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    tones = sum(np.sin(2 * np.pi * pitch * part * (1 + 0.0004 * part * part) * time) / part ** 1.1 * np.exp(-time * (damped + 2.6 * part)) for part in range(1, 9))
+    return (tones + softened(chance.standard_normal(len(time)), 6) * np.exp(-time / 0.003) * 0.5)[:, None]
+
+
+def threads():
+    """A thread is tied, a thread is cut, and what it sounds like to recover beside a fire."""
+    chance = np.random.default_rng(11)
+    later = lambda sound, at: np.concatenate([np.zeros((int(at * RATE), 1)), sound])
+    for number, pitch in enumerate((392.0, 440.0), 1):
+        write(OUT_DIR / f'effects/tied_{number}.ogg', levelled(mixed([string(pitch, chance, 0.7, 4), later(string(pitch * 1.5, chance, 0.6, 5) * 0.6, 0.09)])), 3)
+        time = np.arange(int(0.12 * RATE)) / RATE
+        snap = softened(chance.standard_normal(len(time)), 3) * np.exp(-time / 0.012)
+        sinks = string(pitch * 1.34, chance, 0.35, 14) * 0.7
+        write(OUT_DIR / f'effects/torn_{number}.ogg', levelled(mixed([snap[:, None] * 1.6, sinks, later(string(pitch * 0.67, chance, 0.4, 11) * 0.5, 0.05)])), 3)
+    for number, (low, high) in enumerate(((294.0, 440.0), (330.0, 494.0), (294.0, 370.0)), 1):
+        time = np.arange(int(1.5 * RATE)) / RATE
+        breath = sum(size * np.sin(2 * np.pi * tone * time + 0.25 * np.sin(2 * np.pi * 4.6 * time)) for tone, size in ((low, 1.0), (high, 0.6), (low * 2, 0.16)))
+        write(OUT_DIR / f'effects/mending_{number}.ogg', levelled(faded((breath * np.sin(np.pi * time / 1.5) ** 1.5)[:, None], 0.05, 0.4)), 3)
+
+
 def softened(noise, width):
     """Noise without what is higher than a few samples can hold."""
     soft = np.convolve(noise, np.hanning(width + 2)[1:-1], 'same')
@@ -419,7 +442,7 @@ def wind():
     write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
 
 
-SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'takeover': takeover, 'wind': wind}
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'threads': threads, 'takeover': takeover, 'wind': wind}
 
 
 def effect(name):

@@ -14,6 +14,8 @@ extends Place
 @export var occupation: Occupation
 @export var drums: WarDrums
 @export var eye: ClosedEye
+@export var hearth: HearthTree
+@export var crown: GreatCrown
 @export var cairns: Cairns
 @export var sounds: CommonsSounds
 
@@ -34,6 +36,7 @@ func _ready() -> void:
 	drums.beaten.connect(warden.raise_alarm)
 	sounds.listen_to_lid(eye.lid)
 	sounds.listen_to_cairns(cairns)
+	sounds.listen_to_refuge(hearth.refuge)
 
 
 func _process(delta: float) -> void:
@@ -41,6 +44,7 @@ func _process(delta: float) -> void:
 
 
 func host(battle: Battle) -> void:
+	hearth.refuge.host(battle)
 	for strikable: Strikable in get_tree().get_nodes_in_group(Strikable.GROUP):
 		strikable.watch(battle)
 		sounds.listen_to(strikable)
@@ -53,6 +57,7 @@ func watch(compass: Compass) -> void:
 func welcome(team: Team) -> void:
 	warden.team = team
 	eye.team = team
+	hearth.refuge.team = team
 
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:
@@ -60,6 +65,8 @@ func show_quality(quality: GraphicsQuality, advanced: bool) -> void:
 	pasture.show_foliage(quality.foliage)
 	petals.show_foliage(quality.foliage)
 	motes.show_effects(quality.effects)
+	hearth.show_effects(quality.effects)
+	crown.show_distance(quality.view_distance)
 	land.show_distance(quality.view_distance)
 	woods.show_distance(quality.view_distance)
 	WorldMaterial.show_detail(quality.surface_detail, quality.reflections != GraphicsQuality.Reflections.OFF)

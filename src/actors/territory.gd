@@ -60,7 +60,7 @@ func is_wary_of(foe: Vector3, at: Vector3) -> bool:
 
 ## Whether [param foe] got far enough away to be forgotten.
 func is_left_by(foe: Vector3) -> bool:
-	return is_bound() and (_flat(foe, home) > _leash or absf(foe.y - home.y) > STOREY * 2.0)
+	return is_bound() and (watch != null and watch.gives_up_on(foe) or _flat(foe, home) > _leash or absf(foe.y - home.y) > STOREY * 2.0)
 
 
 func is_lured(at: Vector3) -> bool:
@@ -93,6 +93,12 @@ func call_to(place: Vector3) -> void:
 	_goal = place
 	is_called = true
 	_run = Errand.new()
+
+
+## Back to the very spot where it lives. ZERO for whoever stands there.
+func way_home(at: Vector3) -> Vector3:
+	var way := (home - at) * Vector3(1, 0, 1)
+	return way.normalized() if way.length() > ARRIVED else Vector3.ZERO
 
 
 func is_home(at: Vector3) -> bool:

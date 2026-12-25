@@ -2,7 +2,7 @@ class_name CampDefinition
 extends Resource
 ## A camp in one of the lands: where it lies, what it looks like, and who lives there.
 
-enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD, READING, COPYISTS }
+enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD, READING, COPYISTS, HUTS, FENCE }
 
 ## How far to the right of the land's middle, looking out from the court, and how far out.
 @export var at := Vector2.ZERO
@@ -25,3 +25,6 @@ enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD, READING, COPYISTS }
 @export var roam := 2.5
 ## How far out nobody may come unasked. Whoever stays on the court's side of it is left alone.
 @export var border := INF
+## Whether they never cross that border either, and how they duck behind it.
+@export var keeps_behind := false
+@export var duck: AbilityDefinition

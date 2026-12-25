@@ -12,6 +12,9 @@ extends Resource
 @export var shot: SoundCue
 ## Somebody turns into loose pages, or comes out of them.
 @export var pages: SoundCue
+## Somebody is tied to whoever shelters them, and that thread is cut.
+@export var tied: SoundCue
+@export var torn: SoundCue
 @export_group("Turning points")
 @export var parry: SoundCue
 @export var stagger: SoundCue

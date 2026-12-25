@@ -4,12 +4,18 @@ extends RefCounted
 
 signal dealt(report: HitReport)
 
+var _truce: Truce
+
+
+func _init(truce := Truce.new()) -> void:
+	_truce = truce
+
 
 ## Returns null if the victim could not be hurt.
 func deal(
 	attacker: Combatant, victim: Combatant, amount: float, kind: HitReport.Kind, heavy := false, sheltered := false
 ) -> HitReport:
-	if not victim.is_alive() or victim.invulnerable:
+	if not victim.is_alive() or victim.invulnerable or _truce.covers(victim.position):
 		return null
 	var report := HitReport.new()
 	report.attacker = attacker

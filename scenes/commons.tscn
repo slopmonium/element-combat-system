@@ -31,6 +31,10 @@
 [ext_resource type="Script" path="res://src/commons/landmarks/closed_eye.gd" id="closed_eye"]
 [ext_resource type="Script" path="res://src/commons/landmarks/aligned_stones.gd" id="aligned_stones"]
 [ext_resource type="Script" path="res://src/commons/landmarks/cairns.gd" id="cairns"]
+[ext_resource type="Script" path="res://src/commons/landmarks/hearth_tree.gd" id="hearth_tree"]
+[ext_resource type="Script" path="res://src/commons/greenery/great_crown.gd" id="great_crown"]
+[ext_resource type="Script" path="res://src/commons/landmarks/laid_table.gd" id="laid_table"]
+[ext_resource type="Script" path="res://src/commons/landmarks/foundling.gd" id="foundling"]
 [ext_resource type="Script" path="res://src/commons/sound/commons_sounds.gd" id="sounds"]
 [ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world_sounds"]
 [ext_resource type="Resource" path="res://data/sounds/commons/drum.tres" id="drum"]
@@ -39,6 +43,7 @@
 [ext_resource type="Resource" path="res://data/sounds/commons/lid_open.tres" id="lid_open"]
 [ext_resource type="Resource" path="res://data/sounds/commons/lid_shut.tres" id="lid_shut"]
 [ext_resource type="Resource" path="res://data/sounds/commons/pebble.tres" id="pebble"]
+[ext_resource type="Resource" path="res://data/sounds/commons/mending.tres" id="mending"]
 [ext_resource type="Shader" path="res://assets/shaders/world/sky.gdshader" id="sky_shader"]
 [ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise"]
 
@@ -69,7 +74,7 @@ fog_light_color = Color(1, 0.83, 0.72, 1)
 fog_density = 0.0021
 fog_sky_affect = 0.0
 
-[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "cairns", "sounds")]
+[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "hearth", "crown", "cairns", "sounds")]
 script = ExtResource("commons")
 atmosphere = NodePath("Atmosphere")
 signs = NodePath("Signs")
@@ -82,6 +87,8 @@ warden = NodePath("Warden")
 occupation = NodePath("Occupation")
 drums = NodePath("WarDrums")
 eye = NodePath("ClosedEye")
+hearth = NodePath("HearthTree")
+crown = NodePath("GreatCrown")
 cairns = NodePath("Cairns")
 sounds = NodePath("Sounds")
 arrival = Vector3(0, 14, 6)
@@ -202,6 +209,18 @@ script = ExtResource("aligned_stones")
 [node name="Cairns" type="StaticBody3D" parent="."]
 script = ExtResource("cairns")
 
+[node name="HearthTree" type="StaticBody3D" parent="."]
+script = ExtResource("hearth_tree")
+
+[node name="GreatCrown" type="Node3D" parent="."]
+script = ExtResource("great_crown")
+
+[node name="LaidTable" type="StaticBody3D" parent="."]
+script = ExtResource("laid_table")
+
+[node name="Foundling" type="StaticBody3D" parent="."]
+script = ExtResource("foundling")
+
 [node name="Occupation" type="Node3D" parent="."]
 script = ExtResource("occupation")
 
@@ -217,6 +236,7 @@ crash = ExtResource("crash")
 lid_open = ExtResource("lid_open")
 lid_shut = ExtResource("lid_shut")
 pebble = ExtResource("pebble")
+mending = ExtResource("mending")
 
 [node name="World" type="Node3D" parent="Sounds"]
 script = ExtResource("world_sounds")

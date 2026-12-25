@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"commons"
 title = "The Commons"
-summary = "The court on a wide island, with a land for each belief around it. Explore, and drive out those who hold the Fang's Wilds, the Torch's Heath, the Crown Lands and the Veil's Hollow. The other two lands are still quiet."
+summary = "The court on a wide island, with a land for each belief around it. Explore, and drive out those who hold the Fang's Wilds, the Torch's Heath, the Crown Lands, the Veil's Hollow and the Cradle's Garden. The Swift's land is still quiet."
 caption = "Raising the island"
 scene = "res://scenes/commons.tscn"
 political = false

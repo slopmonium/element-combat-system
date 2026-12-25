@@ -6,15 +6,17 @@ var _registry: CombatantRegistry
 var _dealer: DamageDealer
 var _perks: HitPerks
 var _reactions: ReactionResolver
+var _truce: Truce
 
 
 func _init(
-	registry: CombatantRegistry, dealer: DamageDealer, perks: HitPerks, reactions: ReactionResolver
+	registry: CombatantRegistry, dealer: DamageDealer, perks: HitPerks, reactions: ReactionResolver, truce := Truce.new()
 ) -> void:
 	_registry = registry
 	_dealer = dealer
 	_perks = perks
 	_reactions = reactions
+	_truce = truce
 
 
 ## Lands [param hit] on every hostile combatant inside its shape.
@@ -30,7 +32,7 @@ func strike(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: V
 
 ## Lands [param hit] on one victim. Returns null if it had no effect.
 func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> HitReport:
-	if not victim.is_alive() or victim.invulnerable:
+	if not victim.is_alive() or victim.invulnerable or _truce.covers(victim.position) or _truce.covers(attacker.position):
 		return null
 	var surprised := victim.engrossed # which it is no longer once it feels this
 	var amount := DamageRules.hit_amount(attacker, victim, hit.damage)

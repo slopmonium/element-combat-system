@@ -5,7 +5,7 @@ extends StaticBody3D
 
 
 func _ready() -> void:
-	Stonework.fill(self, "commons_" + String(name).to_snake_case(), Stonework.once(_raise), WorldMaterial.stone(_mossiness()))
+	Stonework.fill(self, "commons_" + String(name).to_snake_case(), Stonework.once(_raise), _material())
 
 
 ## Builds what is seen and solid.
@@ -15,6 +15,11 @@ func _raise(_m: Masonry) -> void:
 
 func _mossiness() -> float:
 	return 0.5
+
+
+## What all of it is painted with.
+func _material() -> Material:
+	return WorldMaterial.stone(_mossiness())
 
 
 ## Works at a place in a land with -Z leading out, +Z to the court, and the ground at 0.

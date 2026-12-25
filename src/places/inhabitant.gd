@@ -18,6 +18,9 @@ var line: Formation
 var leads := false
 ## Those who all look alike, if they are one of them.
 var masquerade: Masquerade
+## Those who are tied to each other, and whether this one holds the threads.
+var kin: Kinship
+var keeps_kin := false
 ## Set while it is there.
 var brain: EnemyBrain
 

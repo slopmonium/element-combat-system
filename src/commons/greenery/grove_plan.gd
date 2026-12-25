@@ -18,6 +18,8 @@ const STEEPEST := 0.5
 static func groves(land: LandDefinition) -> Array[Vector2]:
 	var chance := _chance(land.emblem)
 	var result: Array[Vector2] = []
+	for grove in land.groves:
+		result.append(CommonsPlan.spot(land.emblem, grove.x, grove.y))
 	for attempt in 600:
 		if result.size() == EACH:
 			break

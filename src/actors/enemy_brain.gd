@@ -14,6 +14,8 @@ const LOST := 14.0
 var territory: Territory
 ## The line it fights in. Null for whoever fights alone.
 var line: Formation
+## Where it ducks. Null for whoever has nothing to duck behind.
+var cover: Cover
 
 var _definition: EnemyDefinition
 var _battle: Battle
@@ -39,7 +41,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
-	actor.combatant.hit_taken.connect(func(_report: HitReport) -> void: _rouse(true))
+	actor.combatant.hit_taken.connect(_on_hit_taken)
 	actor.combatant.defeated.connect(func() -> void: _tokens.release(self))
 
 
@@ -55,8 +57,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var target := _nearest_foe()
 	_mind(target)
+	if cover:
+		cover.advance(delta, _is_roused)
 	if _is_passing_time():
-		if _is_roused:
+		if _is_roused or _is_ducking() and actor.abilities.current.ability != _definition.duck:
 			actor.abilities.interrupt()
 		return
 	if target == null or not _is_roused:
@@ -66,7 +70,9 @@ func _physics_process(delta: float) -> void:
 		line.march(target.position, delta)
 	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE)
 	if line and line.holds(actor):
-		_keep_in_line(target, delta)
+		_hold(line.way_of(actor), line.facing, target, delta)
+	elif _definition.stays:
+		_hold(territory.way_home(actor.global_position), _toward(target), target, delta)
 	elif _plan:
 		_pursue(target, delta)
 	else:
@@ -77,9 +83,17 @@ func _physics_process(delta: float) -> void:
 
 ## Decides whether [param target] is any of its business.
 func _mind(target: Combatant) -> void:
-	if target == null or territory.is_left_by(target.position):
+	if target == null or territory.is_left_by(target.position) or territory.is_bound() and _battle.truce.covers(target.position):
 		_rouse(not territory.is_bound())
 	elif not _is_roused and not territory.is_lured(actor.global_position) and territory.is_disturbed_by(target.position, actor.global_position, _carry(target)):
+		_rouse(true)
+
+
+## Whoever strikes from where it does not go only makes it duck.
+func _on_hit_taken(report: HitReport) -> void:
+	if cover and report.attacker and territory.watch.gives_up_on(report.attacker.position):
+		territory.watch.warn()
+	else:
 		_rouse(true)
 
 
@@ -112,6 +126,12 @@ func _go_about(target: Combatant, delta: float) -> void:
 		actor.global_position = territory.home
 		actor.motor.stop()
 		actor.reset_physics_interpolation()
+	if _is_ducking():
+		_walk(Vector3.ZERO)
+		actor.motor.face(cover.front())
+		if actor.can_use(_definition.duck):
+			actor.use(_definition.duck, cover.front())
+		return
 	var way := territory.way_to_go(actor.global_position, delta)
 	_walk(way, 1.0 if territory.is_called else STROLLING_PACE)
 	if way.is_zero_approx() and territory.is_home(actor.global_position):
@@ -137,15 +157,24 @@ func _way_to_look() -> Vector3:
 
 
 func _is_passing_time() -> bool:
-	return actor.abilities.is_busy() and actor.abilities.current.ability == _definition.pastime
+	return actor.abilities.is_busy() and actor.abilities.current.ability in [_definition.pastime, _definition.duck]
+
+
+func _is_ducking() -> bool:
+	return cover != null and cover.is_down()
 
 
 ## Whoever keeps to a place does not walk over its edge.
 func _walk(direction: Vector3, pace := 1.0) -> void:
-	if territory.is_bound() and direction and not Ground.is_under(actor, actor.global_position + direction * (actor.definition.radius + CARE), 1.0, 1.6):
+	var next := actor.global_position + direction * (actor.definition.radius + CARE)
+	if direction and (_is_off_limits(next) and not _is_off_limits(actor.global_position) or territory.is_bound() and not Ground.is_under(actor, next, 1.0, 1.6)):
 		territory.turn_back()
 		direction = Vector3.ZERO
 	actor.walk(direction, pace)
+
+
+func _is_off_limits(at: Vector3) -> bool:
+	return _battle.truce.covers(at) or territory.watch != null and territory.watch.forbids(at)
 
 
 func _nearest_foe() -> Combatant:
@@ -190,10 +219,10 @@ func _strike(target: Combatant) -> void:
 		actor.use(ability, _toward(target), target)
 
 
-## Leaves its place only for a blow that reaches from there.
-func _keep_in_line(target: Combatant, delta: float) -> void:
-	_walk(line.way_of(actor))
-	actor.motor.face(line.facing)
+## Goes [param way] to its place, and leaves that only for a blow that reaches from there.
+func _hold(way: Vector3, facing: Vector3, target: Combatant, delta: float) -> void:
+	_walk(way)
+	actor.motor.face(facing)
 	var distance := _distance_to(target)
 	if _plan:
 		_plan_left -= delta

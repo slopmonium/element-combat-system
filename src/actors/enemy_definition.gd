@@ -13,6 +13,8 @@ extends ActorDefinition
 @export_range(0.0, 1.0) var rally_chance := 0.2
 ## What it does now and then while nobody comes.
 @export var pastime: AbilityDefinition
+## How it ducks behind its border while somebody strikes it from beyond, see [Cover].
+@export var duck: AbilityDefinition
 ## Seconds between two rounds of it, for those who do it all at once. 0 for whenever they like.
 @export var pastime_beat := 0.0
 ## The shortest and longest pause between two rounds, for whoever keeps no beat.
@@ -26,6 +28,8 @@ extends ActorDefinition
 @export var leash := INF
 ## How far it strolls while nobody comes.
 @export var roam_radius := 0.0
+## Whether it fights from where it lives, and never leaves the spot.
+@export var stays := false
 @export_group("Nature")
 ## Only looks like somebody, see [Masquerade].
 @export var hollow := false

@@ -6,7 +6,7 @@ const COLORS: Array[Color] = [Color("ff8a3c"), Color("ffc25a"), Color("ff6a34")]
 const REACH := 70.0
 
 var _flames: Array[MeshInstance3D] = []
-var _time := 0.0
+var _time := randf() * 60.0
 
 
 func _ready() -> void:

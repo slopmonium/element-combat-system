@@ -18,5 +18,7 @@ extends Resource
 @export var pastime_pause := Vector2(1.5, 5.0)
 ## Whether the others line up beside them, in a camp that fights in line.
 @export var leads := false
+## Whether they stay in their place and hold a thread to each of the others, see [Kinship].
+@export var keeps_kin := false
 ## Whether they only look like somebody. The others in the camp hide among them, see [Masquerade].
 @export var hollow := false

@@ -14,6 +14,7 @@ uniform float grain = 0.22;
 uniform sampler2D scan : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float span = 3.0; // metres until the scan repeats
 uniform float depth = 1.0;
+uniform bool rounded = false; // whether the sides of the pattern melt into each other, for what is sculpted
 uniform float give = 0.0; // how far it leans in the wind, for each metre of height squared
 
 varying vec3 place;
@@ -37,10 +38,17 @@ void vertex() {
 	seen_at = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
+// The pattern as it lies on all three sides at once.
+vec4 molten(float size) {
+	vec3 share = pow(abs(side), vec3(5.0));
+	share /= share.x + share.y + share.z;
+	return texture(noise, place.zy * size) * share.x + texture(noise, place.xz * size) * share.y + texture(noise, place.xy * size) * share.z;
+}
+
 void fragment() {
 	vec2 at = abs(side.y) > 0.7 ? place.xz : (abs(side.x) > abs(side.z) ? place.zy : place.xy);
-	vec4 patches = texture(noise, at * 0.09);
-	vec4 detail = texture(noise, at * 0.33);
+	vec4 patches = rounded ? molten(0.09) : texture(noise, at * 0.09);
+	vec4 detail = rounded ? molten(0.33) : texture(noise, at * 0.33);
 	vec3 color = painted(COLOR.rgb) * (1.0 - grain + grain * 2.0 * (patches.r * 0.6 + detail.a * 0.4));
 	color *= 0.94 + 0.12 * detail.b;
 	float growth = smoothstep(0.35, 0.85, upward + (patches.r - 0.5) * 1.3) * mossiness;
