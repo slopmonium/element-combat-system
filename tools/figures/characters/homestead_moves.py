@@ -180,4 +180,23 @@ CLIMB = Keyed(48, main=[0, 8, 16, 24, 32, 48], keys={
     "tail_root": [(0, REST), (12, (16, 0, 0)), (28, (14, 0, 0)), (48, REST)],
 })
 
-MOVES = {"ready": READY, "walk": WALKING, "run": RUNNING, "snap": SNAP, "stomp": STOMP, "shards": SHARDS, "withdraw": WITHDRAW, "bellow": BELLOW, "dazed": DAZED, "defeat": DEFEAT, "fall": FALL, "climb": CLIMB}
+# In peace it stretches its neck down to the grass, tears off a mouthful, moves on a little and
+# chews with its head up.
+GRAZED = 330
+
+
+def _chewing(first, last, wide):
+    """The jaw goes round and round."""
+    return [(frame, (-(wide if index % 2 else 2), (3 if index % 4 < 2 else -3), 0)) for index, frame in enumerate(range(first, last, 13))]
+
+
+GRAZE = Keyed(GRAZED, main=[0, 40, 60, 72, 100, 126, 138, 166, 192, 204, 240, GRAZED], keys={
+    "body": [(0, REST), (44, (0, -0.16, -0.06)), (64, (0, -0.17, -0.07)), (72, (0, -0.15, -0.03), HIT), (126, (0.02, -0.17, -0.07)), (138, (0.02, -0.15, -0.03), HIT), (192, (-0.02, -0.17, -0.07)), (204, (-0.02, -0.15, -0.03), HIT), (250, (0, -0.02, 0)), (GRAZED, REST)],
+    "lean": [(0, REST), (44, (-5, 0, 0)), (204, (-5, 0, 0)), (250, REST), (GRAZED, REST)],
+    "nape": [(0, REST), (44, (0, -0.02, -0.34)), (64, (0, -0.03, -0.36)), (72, (0, 0.02, -0.26), HIT), (112, (0, 0.01, -0.30)), (126, (0, -0.03, -0.36)), (138, (0, 0.02, -0.26), HIT), (178, (0, 0.01, -0.30)), (192, (0, -0.03, -0.36)), (204, (0, 0.02, -0.26), HIT), (250, (0, 0, -0.04)), (GRAZED, REST)],
+    "head": [(0, REST), (44, (-40, 4, 0)), (64, (-41, 5, 3)), (72, (-34, 6, 8), HIT), (112, (-38, -8, 0)), (126, (-41, -9, -3)), (138, (-34, -10, -8), HIT), (178, (-38, 10, 0)), (192, (-41, 11, 3)), (204, (-34, 12, 8), HIT), (250, (4, 6, 0)), (300, (2, -4, 0)), (GRAZED, REST)],
+    "jaw": [(0, REST), (52, (-20, 0, 0)), (64, (-22, 0, 0)), (70, (0, 0, 0)), *_chewing(80, 106, 9), (118, (-22, 0, 0)), (136, (0, 0, 0)), *_chewing(146, 172, 9), (184, (-22, 0, 0)), (202, (0, 0, 0)), *_chewing(222, 312, 10), (GRAZED, REST)],
+    "tail_root": [(0, REST), (90, (0, 10, 0)), (180, (0, -10, 0)), (270, (0, 8, 0)), (GRAZED, REST)],
+})
+
+MOVES = {"ready": READY, "walk": WALKING, "run": RUNNING, "snap": SNAP, "stomp": STOMP, "shards": SHARDS, "withdraw": WITHDRAW, "bellow": BELLOW, "dazed": DAZED, "defeat": DEFEAT, "fall": FALL, "climb": CLIMB, "graze": GRAZE}

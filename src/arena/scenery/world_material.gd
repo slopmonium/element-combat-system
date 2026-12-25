@@ -43,6 +43,13 @@ static func stone(mossiness := 0.55) -> ShaderMaterial:
 	return _rough(STONE, ROCK, 4.0, mossiness)
 
 
+## Sculpted stone, on which no side ends at an edge. It costs more than cut stone.
+static func sculpted(mossiness: float) -> ShaderMaterial:
+	var material := stone(mossiness)
+	material.set_shader_parameter(&"rounded", true)
+	return material
+
+
 ## Living rock. [param span] is how many metres the scan covers: more for what is far away.
 static func cliff(mossiness: float, span: float) -> ShaderMaterial:
 	return _rough(STONE, ROCK, span, mossiness)

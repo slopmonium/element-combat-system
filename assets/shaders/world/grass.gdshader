@@ -22,6 +22,7 @@ uniform float roam = 0.0; // how wide the roaming field is, in metres
 uniform sampler2D lie : filter_nearest, repeat_disable; // the height at each corner of the land
 uniform vec3 lie_from; // the first corner in x and z, and how far apart they are
 uniform sampler2D growth : filter_linear, repeat_disable, hint_default_black; // red grass, green flowers, blue grain
+uniform sampler2D tints : filter_linear, repeat_disable, hint_default_white; // what the colours are multiplied by there
 uniform vec4 growth_from; // its first corner in x and z, and how wide and long it is
 
 const float TIPS_IN_LIGHT = 0.75;
@@ -31,6 +32,7 @@ varying float petals;
 varying float patches;
 varying vec3 kind; // random, flower, grain
 varying float facing;
+varying vec3 tint;
 
 // The land under a place, on the same triangles as its mesh, and the way it faces.
 vec4 land(vec2 at) {
@@ -53,6 +55,7 @@ void vertex() {
 	petals = COLOR.g;
 	kind = vec3(INSTANCE_CUSTOM.rg, 0.0);
 	facing = 0.8;
+	tint = vec3(1.0);
 	float tall = 1.0;
 	vec3 at = VERTEX - origin;
 	if (roam > 0.0) {
@@ -62,7 +65,9 @@ void vertex() {
 		origin.xz = middle + within * roam;
 		vec4 ground = land(origin.xz);
 		origin.y = ground.w;
-		vec3 grown = textureLod(growth, (origin.xz - growth_from.xy) / growth_from.zw, 0.0).rgb;
+		vec2 seen = (origin.xz - growth_from.xy) / growth_from.zw;
+		vec3 grown = textureLod(growth, seen, 0.0).rgb;
+		tint = textureLod(tints, seen, 0.0).rgb;
 		kind.z = smoothstep(0.35, 0.65, grown.b) * (1.0 - kind.y);
 		// Shorter toward the field's edge, and nothing at all where it is bare.
 		tall = smoothstep(0.5, 0.40, max(abs(within.x), abs(within.y))) * step(INSTANCE_CUSTOM.b + 0.02, kind.y > 0.5 ? grown.g : max(grown.r, grown.b));
@@ -80,7 +85,7 @@ void vertex() {
 
 void fragment() {
 	vec3 blade = mix(root.rgb, tip.rgb, along * (0.45 + 0.75 * patches)) * (0.9 + 0.2 * kind.x);
-	blade = mix(blade, mix(tip.rgb * 0.7, grain.rgb, along) * (0.85 + 0.3 * kind.x), kind.z);
+	blade = mix(blade, mix(tip.rgb * 0.7, grain.rgb, along) * (0.85 + 0.3 * kind.x), kind.z) * tinting(tint);
 	ALBEDO = mix(blade, kind.x < 0.6 ? petal.rgb : other_petal.rgb, max(kind.y * step(0.8, along), petals));
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;

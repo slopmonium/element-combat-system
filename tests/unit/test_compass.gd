@@ -80,3 +80,16 @@ func test_a_long_interregnum_forgets_the_old_ruler() -> void:
 	compass.advance(CompassTuning.new().interregnum_memory + 1.0)
 	compass.push(E.TORCH, 0.7, PLAYER)
 	check_equal(_changes.back().kind(), RegimeChange.Kind.FOUNDING, "starts afresh")
+
+
+func test_clearing_forgets_everything() -> void:
+	var compass := Compass.new(CompassTuning.new())
+	var fallen := []
+	compass.regime_fell.connect(func(previous: Emblem.Id) -> void: fallen.append(previous))
+	compass.push(Emblem.Id.CROWN, 0.9, Faction.Id.PLAYER)
+	compass.clear()
+	check_equal(fallen, [Emblem.Id.CROWN], "the ruler falls")
+	var changes := []
+	compass.regime_changed.connect(func(change: RegimeChange) -> void: changes.append(change.previous))
+	compass.push(Emblem.Id.TORCH, 0.9, Faction.Id.PLAYER)
+	check_equal(changes, [Emblem.Id.NONE], "the next one founds, instead of revolting")

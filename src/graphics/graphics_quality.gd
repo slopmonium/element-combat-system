@@ -11,6 +11,7 @@ enum Occlusion { OFF, CONTACT, INDIRECT }
 enum Reflections { OFF, SKY, SCREEN, SCREEN_FINE }
 enum Effects { SIMPLE, SPARKS, CINEMATIC }
 enum Foliage { SPARSE, HALF, FULL, LUSH }
+enum ViewDistance { NEAR, MEDIUM, FAR }
 
 @export var id: StringName = &""
 @export var display_name := ""
@@ -26,6 +27,8 @@ enum Foliage { SPARSE, HALF, FULL, LUSH }
 @export var surface_detail := true
 @export var effects := Effects.SIMPLE
 @export var foliage := Foliage.FULL
+## How far away things keep their full shape, in places wide enough for that to matter.
+@export var view_distance := ViewDistance.MEDIUM
 
 ## Shadows get no larger and reach no further than at this level. Their splits and their filter
 ## stay those of [member shadows]. Nobody chooses it: it is what [QualityRelief] gives up.

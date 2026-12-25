@@ -40,6 +40,11 @@ func burn(heat: float) -> void:
 	set_shader_parameter(&"heat", heat)
 
 
+## Whether what glows by itself goes out, as the eyes of somebody who sleeps.
+func dim(dimmed: bool) -> void:
+	set_shader_parameter(&"dimmed", float(dimmed))
+
+
 ## How strongly all that has the emblem's colour shines, from 0, as usual, to 1.
 func shine(strength: float) -> void:
 	set_shader_parameter(&"shine", strength)

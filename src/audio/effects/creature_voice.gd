@@ -11,6 +11,9 @@ const FOLDER := "res://data/sounds/voices"
 ## When its poise breaks.
 @export var hurt: SoundCue
 @export var death: SoundCue
+## Every breath it takes while it sleeps, and how many seconds one of them takes.
+@export var snore: SoundCue
+@export var breath := 4.5
 
 
 static func all() -> Array[CreatureVoice]:
@@ -31,7 +34,7 @@ func streams() -> Array[AudioStream]:
 	var result: Array[AudioStream] = []
 	for score in calls:
 		result.append_array(score.streams())
-	for cue: SoundCue in [hurt, death]:
+	for cue: SoundCue in [hurt, death, snore]:
 		if cue:
 			result.append_array(cue.variations)
 	return result

@@ -1,0 +1,192 @@
+[gd_resource type="Resource" script_class="LandDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/commons/land_definition.gd" id="land"]
+[ext_resource type="Script" path="res://src/commons/camps/camp_definition.gd" id="camp"]
+[ext_resource type="Script" path="res://src/commons/camps/camp_member.gd" id="member"]
+[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
+[ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
+[ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/enemies/behemoth.tres" id="behemoth"]
+[ext_resource type="Resource" path="res://data/commons/beasts/deep_sleep.tres" id="deep_sleep"]
+[ext_resource type="Script" path="res://src/commons/tracks/trail.gd" id="trail"]
+[ext_resource type="Resource" path="res://data/enemies/stalker.tres" id="stalker"]
+[ext_resource type="Resource" path="res://data/commons/beasts/shadowing.tres" id="shadowing"]
+[ext_resource type="Resource" path="res://data/enemies/hound.tres" id="hound"]
+
+[sub_resource type="Resource" id="member_0_0"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-2.6, 2.2)
+
+[sub_resource type="Resource" id="member_0_1"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(2.8, 2.6)
+
+[sub_resource type="Resource" id="member_0_2"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(0.4, -2.8)
+
+[sub_resource type="Resource" id="member_1_0"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(-3.0, 2.0)
+
+[sub_resource type="Resource" id="member_1_1"]
+script = ExtResource("member")
+definition = ExtResource("grunt")
+offset = Vector2(3.2, 1.2)
+
+[sub_resource type="Resource" id="member_1_2"]
+script = ExtResource("member")
+definition = ExtResource("heavy")
+offset = Vector2(0, 3.4)
+
+[sub_resource type="Resource" id="member_1_3"]
+script = ExtResource("member")
+definition = ExtResource("caster")
+offset = Vector2(-0.6, -3.0)
+
+[sub_resource type="Resource" id="member_0_3"]
+script = ExtResource("member")
+definition = ExtResource("hound")
+offset = Vector2(-3.8, -1.4)
+
+[sub_resource type="Resource" id="member_0_4"]
+script = ExtResource("member")
+definition = ExtResource("hound")
+offset = Vector2(3.9, -0.8)
+
+[sub_resource type="Resource" id="camp_0"]
+script = ExtResource("camp")
+at = Vector2(-24, 92)
+wide = 8.0
+members = Array[ExtResource("member")]([SubResource("member_0_0"), SubResource("member_0_1"), SubResource("member_0_2"), SubResource("member_0_3"), SubResource("member_0_4")])
+
+[sub_resource type="Resource" id="camp_1"]
+script = ExtResource("camp")
+at = Vector2(14, 160)
+wide = 9.0
+members = Array[ExtResource("member")]([SubResource("member_1_0"), SubResource("member_1_1"), SubResource("member_1_2"), SubResource("member_1_3")])
+
+[sub_resource type="Resource" id="member_2_0"]
+script = ExtResource("member")
+definition = ExtResource("behemoth")
+offset = Vector2(-1.5, -0.4)
+sleep = ExtResource("deep_sleep")
+
+[sub_resource type="Resource" id="camp_2"]
+script = ExtResource("camp")
+at = Vector2(-49.5, 122.5)
+wide = 6.5
+look = 10
+is_apart = true
+members = Array[ExtResource("member")]([SubResource("member_2_0")])
+outlook = Vector2(0.97, 0.24)
+notice = 16.0
+leash = 42.0
+roam = 0.0
+
+[sub_resource type="Resource" id="beast_way"]
+script = ExtResource("trail")
+walker = 0
+points = Array[Vector2]([Vector2(-46, 122.7), Vector2(-38, 121.5), Vector2(-28, 122), Vector2(-17, 126.5), Vector2(-6, 128.4), Vector2(6, 128.4), Vector2(17, 126), Vector2(26, 124.5), Vector2(34, 125.5)])
+worn = 1.0
+visit = 0
+
+[sub_resource type="Resource" id="child_way"]
+script = ExtResource("trail")
+walker = 3
+points = Array[Vector2]([Vector2(-53, 103), Vector2(-47, 109.5), Vector2(-41, 115), Vector2(-36, 119.2), Vector2(-28, 120.3), Vector2(-17, 124.9), Vector2(-6, 127.1), Vector2(6, 127.1), Vector2(17, 124.4), Vector2(26, 122.6), Vector2(34.5, 122.6)])
+worn = 0
+visit = 0
+
+[sub_resource type="Resource" id="boots_way"]
+script = ExtResource("trail")
+walker = 2
+points = Array[Vector2]([Vector2(1.5, 91), Vector2(9, 97), Vector2(18, 104), Vector2(27, 111), Vector2(35, 117.5), Vector2(38, 121)])
+worn = 0.7
+visit = 0
+
+[sub_resource type="Resource" id="boots_two"]
+script = ExtResource("trail")
+walker = 2
+points = Array[Vector2]([Vector2(3.2, 91.5), Vector2(10.5, 96.5), Vector2(19.5, 102.5), Vector2(28.5, 110), Vector2(36.5, 115.5), Vector2(41, 119)])
+worn = 0
+visit = 0
+
+[sub_resource type="Resource" id="camp_way"]
+script = ExtResource("trail")
+walker = 2
+points = Array[Vector2]([Vector2(20, 154), Vector2(27, 148), Vector2(33, 141), Vector2(38, 134.5)])
+worn = 0.6
+visit = 0
+
+[sub_resource type="Resource" id="paws_way"]
+script = ExtResource("trail")
+walker = 1
+points = Array[Vector2]([Vector2(66, 158), Vector2(60, 150), Vector2(55, 142), Vector2(47.5, 132.6)])
+worn = 0
+visit = 0
+
+[sub_resource type="Resource" id="paws_two"]
+script = ExtResource("trail")
+walker = 1
+points = Array[Vector2]([Vector2(72, 92), Vector2(66, 95), Vector2(60.5, 98.5), Vector2(54.5, 102.5), Vector2(51.5, 109), Vector2(46.8, 118)])
+worn = 0
+visit = 0
+
+[sub_resource type="Resource" id="visit_1"]
+script = ExtResource("trail")
+walker = 0
+points = Array[Vector2]([Vector2(27, 126.4), Vector2(31.5, 128.6), Vector2(34.3, 130.8), Vector2(37, 134.2), Vector2(33, 137), Vector2(27.5, 133), Vector2(22, 128.4)])
+worn = 0
+visit = 1
+
+[sub_resource type="Resource" id="visit_2"]
+script = ExtResource("trail")
+walker = 0
+points = Array[Vector2]([Vector2(24, 122.6), Vector2(30, 118.6), Vector2(36.5, 116.6), Vector2(43, 116.2), Vector2(47, 117.0)])
+worn = 0
+visit = 2
+
+[sub_resource type="Resource" id="visit_3"]
+script = ExtResource("trail")
+walker = 0
+points = Array[Vector2]([Vector2(24, 130), Vector2(32, 137.5), Vector2(40, 138.2), Vector2(46, 136.6), Vector2(50.5, 133.6)])
+worn = 0
+visit = 3
+
+[sub_resource type="Resource" id="member_3_0"]
+script = ExtResource("member")
+definition = ExtResource("stalker")
+offset = Vector2(0, 0)
+habit = ExtResource("shadowing")
+
+[sub_resource type="Resource" id="camp_3"]
+script = ExtResource("camp")
+at = Vector2(24, 140)
+wide = 5.0
+look = 10
+is_apart = true
+members = Array[ExtResource("member")]([SubResource("member_3_0")])
+leaves_grass = true
+notice = 0.0
+leash = 56.0
+roam = 0.0
+
+[resource]
+script = ExtResource("land")
+emblem = 2
+title = "The Fang's Wilds"
+tint = Color(0.97, 0.80, 0.60, 1)
+leaf_shade = Color(0.58, 0.24, 0.16, 1)
+leaf_bright = Color(0.98, 0.62, 0.3, 1)
+flowers = 0.08
+tall_grass = 0.55
+sign_at = Vector3(0, 13.5, 105)
+camps = Array[ExtResource("camp")]([SubResource("camp_0"), SubResource("camp_1"), SubResource("camp_2"), SubResource("camp_3")])
+clearings = Array[Vector3]([Vector3(0, 104, 11), Vector3(0, 118, 13), Vector3(0, 132, 14), Vector3(0, 146, 13), Vector3(42, 126, 13)])
+bare = Array[Vector3]([Vector3(42, 126, 9.5)])
+trails = Array[ExtResource("trail")]([SubResource("beast_way"), SubResource("child_way"), SubResource("boots_way"), SubResource("boots_two"), SubResource("camp_way"), SubResource("paws_way"), SubResource("paws_two"), SubResource("visit_1"), SubResource("visit_2"), SubResource("visit_3")])

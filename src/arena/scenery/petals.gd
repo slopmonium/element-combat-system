@@ -7,6 +7,10 @@ const SHADER := preload("res://assets/shaders/world/petals.gdshader")
 const COUNTS: PackedInt32Array = [24, 70, 110, 340]
 
 
+## Whether they are wherever the camera is, instead of around the court.
+@export var roams := false
+
+
 func _ready() -> void:
 	var petal := QuadMesh.new()
 	petal.size = Vector2(0.10, 0.13)
@@ -21,10 +25,11 @@ func _ready() -> void:
 	multimesh = many
 	var material := ShaderMaterial.new()
 	material.shader = SHADER
+	material.set_shader_parameter(&"roams", 1.0 if roams else 0.0)
 	material_override = material
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	custom_aabb = AABB(Vector3.ONE * -40.0, Vector3.ONE * 80.0)
+	custom_aabb = AABB(Vector3.ONE * -40.0, Vector3.ONE * 80.0).grow(1000.0 if roams else 0.0)
 
 
 func show_foliage(foliage: GraphicsQuality.Foliage) -> void:

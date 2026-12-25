@@ -34,7 +34,11 @@ func _on_joined(combatant: Combatant) -> void:
 	var actor := combatant.body as Actor
 	if actor == null:
 		return
+	combatant.ward.changed.connect(func(is_up: bool) -> void:
+		if combatant.ward.holder:
+			world.play(sounds.tied if is_up else sounds.torn, actor.global_position + CHEST))
 	actor.staggered.connect(func() -> void: world.play(sounds.stagger, actor.global_position + CHEST))
+	actor.scattered.connect(func() -> void: world.play(sounds.pages, actor.global_position + CHEST))
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
 		if use.ability.energy_cost > 0.0:
 			world.play(sounds.ultimate, actor.global_position + CHEST))
@@ -63,7 +67,9 @@ func _on_projectile_launched(projectile: Projectile) -> void:
 
 ## Reactions have a sound of their own, and burning or shared pain would only be noise.
 func _on_dealt(report: HitReport) -> void:
-	if report.kind == HitReport.Kind.HIT or report.kind == HitReport.Kind.ECHO:
+	if report.warded:
+		world.play(sounds.held, report.position + CHEST)
+	elif report.kind == HitReport.Kind.HIT or report.kind == HitReport.Kind.ECHO:
 		world.play(sounds.blow_of(_weapon_of(report.attacker), report.heavy), report.position + CHEST)
 	if report.defeated:
 		world.play(sounds.defeat, report.position + CHEST)

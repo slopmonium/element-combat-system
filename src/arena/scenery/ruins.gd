@@ -3,13 +3,29 @@ extends Node3D
 ## What is left of the court's walls: broken parapets, columns at the corners, fallen blocks.
 
 const SEED := 11
+## How far the usual gap in a parapet reaches to each side, behind the emblem's stone.
+const NARROW := 1.6
+
+## Wide enough to pass on both sides of the stone, for a court that can be left.
+@export var gap := NARROW
 
 
 func _ready() -> void:
 	var walls := MeshInstance3D.new()
-	walls.mesh = ReadyMade.take("ruins", _build)
+	walls.mesh = ReadyMade.take("ruins" if gap == NARROW else "ruins_%.1f" % gap, _build)
 	walls.material_override = WorldMaterial.stone(0.75)
 	add_child(walls)
+	if gap > NARROW:
+		_add_solid(walls)
+
+
+func _add_solid(walls: MeshInstance3D) -> void:
+	var collider := CollisionShape3D.new()
+	collider.shape = ReadyMade.take("ruins_%.1f_solid" % gap, func() -> Shape3D: return walls.mesh.create_trimesh_shape())
+	var solid := StaticBody3D.new()
+	solid.collision_layer = Ground.SOLID
+	solid.add_child(collider)
+	add_child(solid)
 
 
 func _build() -> ArrayMesh:
@@ -31,7 +47,7 @@ func _add_parapet(part: PartMesh, emblem: Emblem.Id, chance: RandomNumberGenerat
 	var count := floori(side / BLOCK)
 	for index in count:
 		var along := (index + 0.5) * BLOCK - side / 2.0 + 0.2
-		if absf(along) < 1.6 or chance.randf() < 0.12:
+		if absf(along) < gap or chance.randf() < 0.12:
 			continue
 		var height := chance.randf_range(0.42, 0.62)
 		var tone := WorldMaterial.WORN.lerp(WorldMaterial.PALE, chance.randf())

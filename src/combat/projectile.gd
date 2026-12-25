@@ -25,6 +25,9 @@ func launch(
 
 
 func _physics_process(delta: float) -> void:
+	if not is_instance_valid(owner_combatant): # they were taken out of the world meanwhile
+		_expire(false)
+		return
 	_steer(delta)
 	global_position += _velocity * delta
 	for foe in _battle.registry.hostile_to(owner_combatant, global_position, definition.size):
@@ -45,6 +48,11 @@ func _steer(delta: float) -> void:
 	if angle > 0.001:
 		var step := minf(deg_to_rad(definition.homing) * delta / angle, 1.0)
 		_velocity = current.slerp(wanted, step) * definition.speed
+
+
+## It struck something that is no fighter.
+func stop() -> void:
+	_expire(true)
 
 
 func _expire(impact: bool) -> void:

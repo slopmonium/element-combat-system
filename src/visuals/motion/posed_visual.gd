@@ -58,6 +58,12 @@ func set_helpless(helpless: bool) -> void:
 	_carriage.reeling = helpless
 
 
+func set_asleep(asleep: bool) -> void:
+	if asleep != _carriage.asleep:
+		_carriage.asleep = asleep
+		_material.dim(asleep)
+
+
 func play_defeat() -> void:
 	play_action(&"defeat", DEFEAT_SECONDS, [])
 	_action_speed = 1.0
@@ -95,7 +101,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _shown == null or not is_visible_in_tree():
 		return
-	_material.advance(delta, _defeated)
+	_material.advance(delta, _defeated or _carriage.asleep)
 	_sun.advance(global_position, delta)
 	_material.light_up(_sun.sunlit)
 	_inertia.observe(global_transform, delta)

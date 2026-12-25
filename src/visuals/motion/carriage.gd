@@ -11,6 +11,8 @@ const PANICKING := 0.25
 var is_walking := false
 var airborne := false
 var reeling := false
+## Lies there instead of standing. Actions lead from one to the other.
+var asleep := false
 var panicking := false
 
 var walking: float:

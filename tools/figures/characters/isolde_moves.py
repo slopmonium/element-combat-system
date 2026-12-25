@@ -4,6 +4,7 @@ When she casts, her book leaves her hand, hovers at her left and turns its own p
 
 Her book lies on the palm. Its left edge is where the hand's aim points, its pages look along flat,
 and the upper end of its spine is where the fingers are."""
+from characters.drinking import DOWN, LAST, UP, held, scooping
 from kit.moves.gait import Gait
 from kit.moves.loops import breathing, drifting
 from kit.moves.poses import HIT, REST, Keyed, by
@@ -329,7 +330,16 @@ PARRY = Keyed(46, blows=[10], keys={
     "item_flat": [(0, REST), (5, (0.0, 0.12, 1.0)), (24, (0.0, 0.15, 1.0)), (46, REST)],
 })
 
+## Shuts the book, keeps it dry against her chest, and drinks from her right hand.
+DRINK = scooping("r", {
+    "left": [(0, REST), (DOWN, (-0.20, 0.72, -0.20)), (54, (-0.24, 0.58, -0.30)), (66, (-0.24, 0.58, -0.30)), (90, (-0.20, 0.76, -0.22)), (UP, (-0.20, 0.76, -0.24)), (LAST, REST)],
+    "left_aim": [(0, REST), (DOWN, (-0.20, 0.30, -1.0)), (UP, (-0.20, 0.30, -1.0)), (LAST, REST)], "left_flat": [(0, REST), (DOWN, (0.30, 0.95, 0.30)), (UP, (0.30, 0.95, 0.30)), (LAST, REST)],
+    "elbow_l": [(0, REST), (DOWN, (-0.85, -0.20, 0.50)), (UP, (-0.85, -0.20, 0.50)), (LAST, REST)], "left_curl": held(0.35),
+    "free": [(0, 0)], "pages": [(0, 0)], "shut": [(0, REST), (16, 1), (150, 1), (LAST, REST)],
+})
+
 MOVES = {
     "ready": [READY, breathing()], "walk": WALK, "run": RUN, "fall": FALL, "dazed": DAZED, "dodge": DODGE, "climb": CLIMB, "defeat": DEFEAT,
     "citation": CITATION, "footnote": FOOTNOTE, "appendix": APPENDIX, "revelation": REVELATION, "marginalia": MARGINALIA, "redaction": REDACTION, "book_parry": PARRY,
+    "drink": DRINK,
 }

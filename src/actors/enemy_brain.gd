@@ -4,7 +4,6 @@ extends Node
 ## follow a reflex.
 
 const PATIENCE := 4.0
-const STROLLING_PACE := 0.4
 ## How far ahead there has to be ground for whoever keeps to a place.
 const CARE := 0.9
 const LOST := 14.0
@@ -12,6 +11,15 @@ const LOST := 14.0
 @export var actor: Actor
 
 var territory: Territory
+## The line it fights in. Null for whoever fights alone.
+var line: Formation
+## Where it ducks. Null for whoever has nothing to duck behind.
+var cover: Cover
+## Its sleep. Null for whoever is always awake.
+var sleep: LightSleep:
+	set(value):
+		sleep = value
+		sleep.woke.connect(_on_woke)
 ## What comes before its own plans, or null.
 var duty: Duty:
 	set(value):
@@ -34,6 +42,8 @@ var _plan_left := 0.0
 var _next: EnemyAttack
 var _circle_direction := 1.0
 var _is_roused := false
+var _wants_to_roar := false
+var _pastime: Pastime
 
 
 static func of(enemy: Actor) -> EnemyBrain:
@@ -51,10 +61,12 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
+	_pastime = Pastime.new(definition)
+	actor.motor.off_limits = _is_off_limits
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _go_on())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
-	actor.combatant.hit_taken.connect(func(_report: HitReport) -> void: _rouse(true))
+	actor.combatant.hit_taken.connect(_on_hit_taken)
 	actor.combatant.defeated.connect(func() -> void: _tokens.release(self))
 	battle.combatant_left.connect(func(who: Combatant) -> void:
 		if who == actor.combatant:
@@ -66,16 +78,32 @@ func _exit_tree() -> void:
 		_tokens.release(self)
 
 
+## Gives it somebody to fight, whether they come near or not.
+func provoke() -> void:
+	_rouse(true)
+
+
 func _physics_process(delta: float) -> void:
-	if _definition == null or not actor.combatant.is_alive():
+	if _definition == null or not actor.combatant.is_alive() or not actor.combatant.on_field:
+		return
+	if sleep and sleep.is_asleep():
+		sleep.advance(delta, _nearest_foe())
 		return
 	_reflexes.advance(delta)
-	if actor.is_helpless() or actor.abilities.is_busy():
+	if actor.is_helpless() or (actor.abilities.is_busy() and not _is_passing_time()):
 		return
 	var target := _nearest_foe()
 	_mind(target)
+	if cover:
+		cover.advance(delta, _is_roused)
+	if _is_passing_time():
+		if _is_roused or _is_ducking() and actor.abilities.current.ability != _definition.duck:
+			actor.abilities.interrupt()
+		return
 	if target == null or not _is_roused:
-		_go_about(delta)
+		actor.panicking = false
+		if duty == null or not duty.fulfil(actor, target):
+			_go_about(target, delta)
 		return
 	actor.panicking = _fright != null and _fright.grips(delta)
 	if actor.panicking:
@@ -85,8 +113,14 @@ func _physics_process(delta: float) -> void:
 		return
 	if duty and duty.fulfil(actor, target):
 		return
+	if line and line.is_led_by(actor):
+		line.march(target.position, delta)
 	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE) * _eagerness(target)
-	if _plan:
+	if line and line.holds(actor):
+		_hold(line.way_of(actor), line.facing, target, delta)
+	elif _definition.stays:
+		_hold(territory.way_home(actor.global_position), _toward(target), target, delta)
+	elif _plan:
 		_pursue(target, delta)
 	else:
 		_wait_around(target)
@@ -96,33 +130,114 @@ func _physics_process(delta: float) -> void:
 
 ## Decides whether [param target] is any of its business.
 func _mind(target: Combatant) -> void:
-	if target == null or territory.is_left_by(target.position):
+	if target == null or territory.is_left_by(target.position) or territory.is_bound() and _battle.truce.covers(target.position):
 		_rouse(not territory.is_bound())
-	elif not _is_roused and not territory.is_lured(actor.global_position) and territory.is_disturbed_by(target.position, actor.global_position):
+	elif not _is_roused and not territory.is_lured(actor.global_position) and territory.is_disturbed_by(target.position, actor.global_position, _carry(target)):
 		_rouse(true)
+
+
+## Whoever strikes from where it does not go only makes it duck.
+func _on_hit_taken(report: HitReport) -> void:
+	if sleep:
+		sleep.wake()
+	if cover and report.attacker and territory.watch.gives_up_on(report.attacker.position):
+		territory.watch.warn()
+	else:
+		_rouse(true)
+
+
+## Whoever woke it hears about that first.
+func _on_woke() -> void:
+	_rouse(true)
+	_rest = 0.0
+	_wants_to_roar = _definition.rally != null
+
+
+## How far away it could notice [param target].
+func _carry(target: Combatant) -> float:
+	return Loudness.of(target.body as Actor) if _definition.by_ear else INF
 
 
 func _rouse(roused: bool) -> void:
 	if _is_roused and not roused:
-		_take_rest()
+		_give_up()
 	_is_roused = roused
+	if roused and territory.watch:
+		territory.watch.alarm()
 	actor.combatant.calm = not roused
+	if roused:
+		actor.combatant.engrossed = false
 
 
-func _go_about(delta: float) -> void:
+func _give_up() -> void:
+	_take_rest()
+	if territory.watch:
+		territory.watch.calm_down()
+	if line and line.is_led_by(actor):
+		line.stand_down()
+
+
+func _go_about(target: Combatant, delta: float) -> void:
 	if territory.home.y - actor.global_position.y > LOST:
 		actor.global_position = territory.home
 		actor.motor.stop()
 		actor.reset_physics_interpolation()
-	_walk(territory.way_to_go(actor.global_position, delta), STROLLING_PACE)
+	if _is_ducking():
+		_walk(Vector3.ZERO)
+		actor.motor.face(cover.front())
+		if actor.can_use(_definition.duck):
+			actor.use(_definition.duck, cover.front())
+		return
+	var way := territory.way_to_go(actor.global_position, delta)
+	_walk(way, territory.pace(actor.global_position))
+	_climb_home(way)
+	if way.is_zero_approx() and territory.is_home(actor.global_position):
+		_be_at_home(target, delta)
+
+
+## Back onto a wagon, for whoever fell off.
+func _climb_home(way: Vector3) -> void:
+	if way.is_zero_approx() or not territory.is_above(actor.global_position):
+		return
+	if actor.motor.is_grounded():
+		actor.jump()
+	actor.climb(way)
+
+
+func _be_at_home(target: Combatant, delta: float) -> void:
+	if target and territory.is_wary_of(target.position, actor.global_position):
+		actor.motor.face(_toward(target))
+		return
+	var outlook := territory.view_from(actor.global_position)
+	if outlook:
+		actor.motor.face(outlook)
+	if sleep:
+		sleep.lie_down()
+		return
+	actor.combatant.engrossed = _definition.by_ear
+	if _pastime.is_due(delta) and actor.can_use(_pastime.ability):
+		actor.use(_pastime.ability, outlook if outlook else actor.motor.heading)
+
+
+func _is_passing_time() -> bool:
+	return actor.abilities.is_busy() and actor.abilities.current.ability in [_definition.pastime, _definition.duck]
+
+
+func _is_ducking() -> bool:
+	return cover != null and cover.is_down()
 
 
 ## Whoever keeps to a place does not walk over its edge.
 func _walk(direction: Vector3, pace := 1.0) -> void:
-	if territory.is_bound() and direction and not Ground.is_under(actor, actor.global_position + direction * (actor.definition.radius + CARE), 1.0, 1.6):
+	var next := actor.global_position + direction * (actor.definition.radius + CARE)
+	if direction and (_is_off_limits(next) and not _is_off_limits(actor.global_position) or territory.is_bound() and not Ground.is_under(actor, next, 1.0, 1.6)):
 		territory.turn_back()
 		direction = Vector3.ZERO
 	actor.walk(direction, pace)
+
+
+func _is_off_limits(at: Vector3) -> bool:
+	return _battle.truce.covers(at) or territory.watch != null and territory.watch.forbids(at)
 
 
 func _nearest_foe() -> Combatant:
@@ -134,7 +249,8 @@ func _nearest_foe() -> Combatant:
 
 
 func _choose_next(target: Combatant) -> void:
-	if _definition.rally and _wants_to_rally():
+	if _wants_to_roar or _definition.rally and _wants_to_rally():
+		_wants_to_roar = false
 		actor.use(_definition.rally, _toward(target))
 	elif impatient or _tokens.request(self):
 		_plan = _pick_attack(_distance_to(target))
@@ -156,10 +272,31 @@ func _pursue(target: Combatant, delta: float) -> void:
 		_walk(_toward(target))
 	elif distance < _plan.minimum_distance:
 		_walk(-_toward(target))
-	elif actor.can_use(_plan.ability):
+	else:
+		_strike(target)
+
+
+func _strike(target: Combatant) -> void:
+	if actor.can_use(_plan.ability):
 		var ability := _plan.ability
 		_plan = null
 		actor.use(ability, _toward(target), target)
+
+
+## Goes [param way] to its place, and leaves that only for a blow that reaches from there.
+func _hold(way: Vector3, facing: Vector3, target: Combatant, delta: float) -> void:
+	_walk(way)
+	_climb_home(way)
+	actor.motor.face(facing)
+	var distance := _distance_to(target)
+	if _plan:
+		_plan_left -= delta
+		if _plan_left <= 0.0 or distance > _plan.maximum_distance:
+			_take_rest()
+		else:
+			_strike(target)
+	elif _rest <= 0.0 and _definition.attacks.any(func(attack: EnemyAttack) -> bool: return distance <= attack.maximum_distance):
+		_choose_next(target)
 
 
 func _obey_reflexes(target: Combatant) -> bool:

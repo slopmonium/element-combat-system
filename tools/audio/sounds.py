@@ -384,6 +384,167 @@ def hum():
     write(OUT_DIR / 'effects/hum.ogg', levelled(sound[:, None], -20), 3)
 
 
+def drum(pitch, chance):
+    """A great drum of hide: its tone sinks as the skin comes to rest, after the slap of a hand."""
+    time = np.arange(int(2.2 * RATE)) / RATE
+    turns = 2 * np.pi * np.cumsum(pitch * (1 + 0.55 * np.exp(-time / 0.045))) / RATE
+    skin = sum(size * np.sin(turns * ratio) * np.exp(-time / ring) for ratio, size, ring in [(1, 1.0, 0.55), (1.59, 0.45, 0.28), (2.14, 0.3, 0.2), (2.65, 0.16, 0.13)])
+    slap = softened(chance.standard_normal(len(time)), 24) * np.exp(-time / 0.018) * 2.2
+    return faded((skin + slap)[:, None], 0.001, 0.6)
+
+
+def knock(pitch, chance, seconds=0.22):
+    """A plank that strikes something: a few short tones that do not fit each other."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    tones = sum(np.sin(2 * np.pi * pitch * ratio * time + chance.random() * 6) * np.exp(-time * (18 + 9 * ratio)) for ratio in (1.0, 1.83, 2.71, 4.4))
+    return (tones + softened(chance.standard_normal(len(time)), 7) * np.exp(-time / 0.012) * 1.5)[:, None]
+
+
+def crash():
+    """A pile of wood gives way: a splintering blow, then planks that come down one by one."""
+    chance = np.random.default_rng(6)
+    time = np.arange(int(0.5 * RATE)) / RATE
+    splinter = softened(chance.standard_normal(len(time)), 5) * np.exp(-time / 0.09) * (chance.random(len(time)) > 0.35)
+    parts = [splinter[:, None] * 2.4, knock(95, chance, 0.5) * 1.3]
+    for at in np.sort(chance.random(15) ** 1.4) * 1.05 + 0.04:
+        plank = knock(chance.uniform(170, 520), chance) * chance.uniform(0.35, 0.9) * (1.2 - at * 0.6)
+        parts.append(np.concatenate([np.zeros((int(at * RATE), 1)), plank]))
+    return faded(mixed(parts), 0.001, 0.25)
+
+
+def clack(pitch, chance, seconds=0.16):
+    """Two pebbles: short high tones, and hardly any noise."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    tones = sum(size * np.sin(2 * np.pi * pitch * ratio * time + chance.random() * 6) * np.exp(-time * (38 + 16 * ratio)) for ratio, size in ((1.0, 1.0), (1.47, 0.8), (2.32, 0.6), (3.9, 0.3)))
+    return (tones + softened(chance.standard_normal(len(time)), 4) * np.exp(-time / 0.004) * 1.2)[:, None]
+
+
+def grind(chance, seconds, ends):
+    """A great stone slides over another: it sticks and gives way many times a second, low and
+    rough. If it [ends] there, it falls into its place."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    share = time / seconds
+    grains = softened(chance.standard_normal(len(time)), 90) + 0.35 * softened(chance.standard_normal(len(time)), 14)
+    catches = 0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(17 + 9 * np.sin(2 * np.pi * share * 1.3) + 5 * softened(chance.standard_normal(len(time)), 4000)) / RATE) ** 3
+    body = sum(size * np.sin(2 * np.pi * pitch * time + 2.2 * np.cumsum(softened(chance.standard_normal(len(time)), 900)) / 900) for pitch, size in ((46, 0.35), (71, 0.22), (118, 0.10)))
+    sound = ((grains * 1.3 + body) * catches * np.minimum(share / 0.12, 1) * np.minimum((1 - share) / 0.15, 1))[:, None]
+    if not ends:
+        return faded(sound, 0.05, 0.3)
+    ring = np.arange(int(0.7 * RATE)) / RATE
+    thud = sum(size * np.sin(2 * np.pi * pitch * ring * (1 + 0.25 * np.exp(-ring / 0.03))) * np.exp(-ring / fades) for pitch, size, fades in ((52, 1.6, 0.16), (87, 0.9, 0.10), (143, 0.4, 0.05)))
+    thud += softened(chance.standard_normal(len(ring)), 20) * np.exp(-ring / 0.02) * 1.2
+    return faded(mixed([sound, np.concatenate([np.zeros((int(seconds * 0.9 * RATE), 1)), thud[:, None]])]), 0.01, 0.3)
+
+
+def stones():
+    """The lid of the eye goes up and comes down, and a pebble is laid on others."""
+    chance = np.random.default_rng(8)
+    write(OUT_DIR / 'effects/lid_open_1.ogg', levelled(grind(chance, 1.7, False)), 3)
+    write(OUT_DIR / 'effects/lid_shut_1.ogg', levelled(grind(chance, 0.5, True)), 3)
+    for number, pitch in enumerate((1450.0, 1720.0, 1240.0), 1):
+        settles = np.concatenate([np.zeros((int(0.07 * RATE), 1)), clack(pitch * 1.12, chance) * 0.35])
+        write(OUT_DIR / f'effects/pebble_{number}.ogg', levelled(mixed([clack(pitch, chance), settles])), 3)
+
+
+def string(pitch, chance, seconds, damped):
+    """A thread that somebody plucks: its high tones fade first."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    tones = sum(np.sin(2 * np.pi * pitch * part * (1 + 0.0004 * part * part) * time) / part ** 1.1 * np.exp(-time * (damped + 2.6 * part)) for part in range(1, 9))
+    return (tones + softened(chance.standard_normal(len(time)), 6) * np.exp(-time / 0.003) * 0.5)[:, None]
+
+
+def threads():
+    """A thread is tied, a thread is cut, and what it sounds like to recover beside a fire."""
+    chance = np.random.default_rng(11)
+    later = lambda sound, at: np.concatenate([np.zeros((int(at * RATE), 1)), sound])
+    for number, pitch in enumerate((392.0, 440.0), 1):
+        write(OUT_DIR / f'effects/tied_{number}.ogg', levelled(mixed([string(pitch, chance, 0.7, 4), later(string(pitch * 1.5, chance, 0.6, 5) * 0.6, 0.09)])), 3)
+        time = np.arange(int(0.12 * RATE)) / RATE
+        snap = softened(chance.standard_normal(len(time)), 3) * np.exp(-time / 0.012)
+        sinks = string(pitch * 1.34, chance, 0.35, 14) * 0.7
+        write(OUT_DIR / f'effects/torn_{number}.ogg', levelled(mixed([snap[:, None] * 1.6, sinks, later(string(pitch * 0.67, chance, 0.4, 11) * 0.5, 0.05)])), 3)
+    for number, (low, high) in enumerate(((294.0, 440.0), (330.0, 494.0), (294.0, 370.0)), 1):
+        time = np.arange(int(1.5 * RATE)) / RATE
+        breath = sum(size * np.sin(2 * np.pi * tone * time + 0.25 * np.sin(2 * np.pi * 4.6 * time)) for tone, size in ((low, 1.0), (high, 0.6), (low * 2, 0.16)))
+        write(OUT_DIR / f'effects/mending_{number}.ogg', levelled(faded((breath * np.sin(np.pi * time / 1.5) ** 1.5)[:, None], 0.05, 0.4)), 3)
+
+
+def downs():
+    """A gust that sweeps by, a ribbon that snaps in it, and the bell of a wagon."""
+    chance = np.random.default_rng(23)
+    for number, seconds in enumerate((2.3, 2.6), 1):
+        time = np.arange(int(seconds * RATE)) / RATE
+        air = chance.standard_normal(len(time))
+        low, high = softened(air, 90), softened(air, 26)
+        swell = np.interp(time / seconds, [0, 0.22, 0.4, 1], [0, 1, 0.75, 0]) ** 1.6
+        whistle = 0.05 * np.sin(2 * np.pi * np.cumsum(430 + 160 * swell + 12 * softened(chance.standard_normal(len(time)), 6000)) / RATE)
+        write(OUT_DIR / f'effects/gust_{number}.ogg', levelled(((low * (1 - 0.5 * swell) + high * 0.8 * swell + whistle) * swell)[:, None]), 3)
+    for number, beats in enumerate(((0.0, 0.07, 0.15), (0.0, 0.09, 0.16)), 1):
+        time = np.arange(int(0.34 * RATE)) / RATE
+        cloth = softened(chance.standard_normal(len(time)), 9)
+        flaps = sum((time >= at) * np.exp(-np.maximum(time - at, 0) / 0.022) * size for at, size in zip(beats, (1.0, 0.75, 0.5)))
+        write(OUT_DIR / f'effects/ribbon_{number}.ogg', levelled(faded((cloth * flaps)[:, None], 0.002, 0.05)), 3)
+    for number, pitch in enumerate((1318.5, 1480.0, 1174.7), 1):
+        time = np.arange(int(1.1 * RATE)) / RATE
+        ring = sum(size * np.sin(2 * np.pi * pitch * part * time) * np.exp(-time / fades) for part, size, fades in ((1.0, 1.0, 0.34), (2.41, 0.5, 0.16), (3.9, 0.28, 0.08), (0.5, 0.3, 0.4)))
+        write(OUT_DIR / f'effects/bell_{number}.ogg', levelled(faded(ring[:, None], 0.001, 0.3)), 3)
+
+
+def sleeper():
+    """The snoring of something very large: a rattle on the way in, and a long sigh on the way out."""
+    chance = np.random.default_rng(41)
+    for number, (flutter, seconds) in enumerate(((23.0, 3.7), (20.5, 3.9)), 1):
+        time = np.arange(int(seconds * RATE)) / RATE
+        air = chance.standard_normal(len(time))
+        inward = np.interp(time, [0.0, 0.5, 1.15, 1.45], [0, 0.8, 1, 0]) ** 1.4
+        outward = np.interp(time, [1.75, 2.05, 2.6, seconds], [0, 0.75, 0.5, 0]) ** 1.3
+        beat = np.cumsum(flutter * (1 + 0.10 * softened(chance.standard_normal(len(time)), 9000) * 60)) / RATE
+        rattle = np.exp(-((beat % 1.0) / 0.22))
+        throat = sum(size * np.sin(2 * np.pi * pitch * time + turn) for pitch, size, turn in ((62, 1.0, 0.0), (97, 0.7, 1.1), (151, 0.35, 2.0)))
+        rough = softened(air, 60) * 6
+        wave = inward * rattle * (0.55 * throat + rough) + outward * (0.5 * softened(air, 34) * 5 + 0.12 * throat)
+        write(OUT_DIR / f'effects/snore_{number}.ogg', levelled(faded(wave[:, None], 0.02, 0.2)), 3)
+
+
+def water():
+    """Steps in shallow water, and a gulp of it."""
+    chance = np.random.default_rng(52)
+    for number in range(1, 5):
+        time = np.arange(int(0.62 * RATE)) / RATE
+        air = chance.standard_normal(len(time))
+        slap = softened(air, 5) * np.exp(-time / 0.045)
+        wash = softened(air, 13) * np.interp(time, [0, 0.05, 0.16, 0.62], [0, 0.4, 0.9, 0]) ** 1.5 * 1.4
+        drops = sum(_drop(time, at, pitch, size) for at, pitch, size in zip(chance.uniform(0.05, 0.42, 7), chance.uniform(420, 1300, 7), chance.uniform(0.05, 0.16, 7)))
+        write(OUT_DIR / f'effects/splash_{number}.ogg', levelled(faded((slap + wash + drops)[:, None], 0.001, 0.1)), 3)
+    for number, beats in enumerate(((0.0, 0.34), (0.0, 0.30)), 1):
+        time = np.arange(int(0.8 * RATE)) / RATE
+        gulps = sum(_drop(time, at + 0.02, 190 + 25 * turn, 1.0) + 0.5 * _drop(time, at + 0.075, 300 + 30 * turn, 0.8) for turn, at in enumerate(beats))
+        wet = softened(chance.standard_normal(len(time)), 8) * sum((time >= at) * np.exp(-np.maximum(time - at, 0) / 0.03) for at in beats) * 0.25
+        write(OUT_DIR / f'effects/gulp_{number}.ogg', levelled(faded((gulps + wet)[:, None], 0.002, 0.1)), 3)
+
+
+def _drop(time, at, pitch, size):
+    """A bubble that closes: its pitch rises while it fades."""
+    since = np.maximum(time - at, 0)
+    return size * (time >= at) * np.sin(2 * np.pi * pitch * (since + 3.2 * since ** 2)) * np.exp(-since / 0.035) * np.minimum(since / 0.003, 1)
+
+
+def softened(noise, width):
+    """Noise without what is higher than a few samples can hold."""
+    soft = np.convolve(noise, np.hanning(width + 2)[1:-1], 'same')
+    return soft / np.abs(soft).max()
+
+
+def drums():
+    chance = np.random.default_rng(3)
+    for number, pitch in enumerate((62.0, 55.0), 1):
+        write(OUT_DIR / f'effects/drum_{number}.ogg', levelled(drum(pitch, chance)), 3)
+
+
+def crashes():
+    write(OUT_DIR / 'effects/crash_1.ogg', levelled(crash()), 3)
+
+
 def takeover():
     """An ideology takes over the arena: the battle track's last chord over a gong."""
     chord = read(find('battle', ''), 2)[int(223.99 * RATE):int(228.2 * RATE)]
@@ -405,7 +566,7 @@ def wind():
     write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
 
 
-SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'takeover': takeover, 'wind': wind}
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'threads': threads, 'downs': downs, 'sleeper': sleeper, 'water': water, 'takeover': takeover, 'wind': wind}
 
 
 def effect(name):

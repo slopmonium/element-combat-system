@@ -18,6 +18,13 @@ func test_there_is_a_move_for_everything_they_do() -> void:
 			check(moves.has(ability.animation), "%s has %s" % [definition.id, ability.animation])
 
 
+func test_everybody_in_the_team_can_drink() -> void:
+	for definition in _sculpted():
+		if definition is CharacterDefinition:
+			check(_moves_of(definition).has(Drinking.SIP.animation), "%s has the move" % definition.id)
+			check(_moves_of(definition).find(Drinking.SIP.animation).length > Drinking.GULP, "%s swallows before it ends" % definition.id)
+
+
 func test_blows_land_when_the_ability_says() -> void:
 	for definition in _sculpted():
 		for ability in _abilities_of(definition):

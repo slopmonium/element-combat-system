@@ -18,8 +18,10 @@ extends Resource
 @export var tumble := 0.0
 ## Seconds of helplessness when its poise breaks.
 @export var stagger_duration := 0.5
-## Only looks as if somebody were there: nothing can hurt it, and it throws no shadow.
+## Only looks as if somebody were there: nothing can hurt it.
 @export var hollow := false
+## Whether the sun sees it.
+@export var throws_shadow := true
 @export_group("Looks")
 ## A scene whose root extends ActorVisual, for whoever is not built in code.
 @export var visual: PackedScene

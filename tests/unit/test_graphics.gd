@@ -86,7 +86,7 @@ func test_relief_only_ever_takes_away() -> void:
 ## those listed do not, but for occlusion, whose single one `GraphicsDirector.rehearsal` prepares.
 ## Measure a setting before adding it, by counting `linkProgram` while it changes.
 func test_relief_needs_no_new_shaders_in_a_browser() -> void:
-	const HARMLESS: Array[StringName] = [&"render_scale", &"antialiasing", &"shadow_limit", &"occlusion", &"reflections", &"glow", &"surface_detail", &"effects", &"foliage"]
+	const HARMLESS: Array[StringName] = [&"render_scale", &"antialiasing", &"shadow_limit", &"occlusion", &"reflections", &"glow", &"surface_detail", &"effects", &"foliage", &"view_distance"]
 	for preset in GraphicsCatalog.presets():
 		var quality := GraphicsCatalog.fitted(preset, false)
 		for step in range(1, QualityRelief.STEPS + 1):

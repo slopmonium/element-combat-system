@@ -5,6 +5,7 @@ like an animal: the whole back goes into it, one hand after the other, and she s
 She stands ready with bent knees and round shoulders, left foot ahead, claws hanging open."""
 import numpy as np
 
+from characters.drinking import LAST
 from kit.moves.gait import Gait
 from kit.moves.loops import breathing, drifting
 from kit.moves.pendulum import pendulum
@@ -378,7 +379,24 @@ FEEDING_TIME = Keyed(LOOSED, blows=[45, 52, POINTS], keys={
     "elbow_l": [(0, REST), (LANDED, (-0.80, 0.25, 0.50)), (26, (-0.80, 0.25, 0.50)), (HOWLS, (-0.55, 0.05, 0.85)), (QUIET, (-0.55, 0.05, 0.85)), (DRAWN, (-0.70, 0.05, 0.70)), (POINTS, (-0.55, 0.05, 0.85)), (LOWERS, (-0.55, 0.05, 0.85)), (LOOSED, REST)],
 })
 
+## Drinks as the others in her pack do: on all fours, with her tongue, and one look around in between.
+_AT_WATER_R, _AT_WATER_L = ((0.24, 0.060, -0.52), *FLAT_R), ((-0.24, 0.060, -0.52), *FLAT_L)
+DRINK = Keyed(LAST, keys={
+    "hips": [(0, REST), (14, (0.0, 0.700, 0.10)), (30, (0.0, 0.560, 0.12)), (146, (0.0, 0.560, 0.12)), (160, (0.0, 0.740, 0.08)), (LAST, REST)],
+    "pelvis": [(0, REST), (30, (-46, -4, 0)), (146, (-46, -4, 0)), (LAST, REST)],
+    "chest": [(0, REST), (30, (-86, -2, 0)), (42, (-112, 0, 0)), (106, (-112, 0, 0)), (118, (-82, -8, 0)), (138, (-82, 8, 0)), (LAST, REST)],
+    "head": [(0, REST), (30, (-40, 0, 0)), (42, (-104, 0, 0)), (50, (-92, 0, 0)), (58, (-106, 0, 0)), (66, (-92, 0, 0)), (74, (-106, 0, 0)), (82, (-92, 0, 0)), (90, (-106, 0, 0)), (98, (-92, 0, 0)), (106, (-104, 0, 0)), (118, (-14, 26, 0)), (138, (-10, -24, 0)), (LAST, REST)],
+    **right((0, REST), (14, (0.32, 0.52, -0.46), (0.0, -0.7, -0.7), (0.5, 0.6, -0.6)), (28, *_AT_WATER_R), (142, *_AT_WATER_R), (LAST, REST)),
+    **left((0, REST), (17, (-0.32, 0.50, -0.48), (0.0, -0.7, -0.7), (-0.5, 0.6, -0.6)), (31, *_AT_WATER_L), (144, *_AT_WATER_L), (LAST, REST)),
+    "elbow_r": [(0, REST), (28, (0.90, 0.20, 0.35)), (142, (0.90, 0.20, 0.35)), (LAST, REST)], "elbow_l": [(0, REST), (30, (-0.90, 0.20, 0.35)), (144, (-0.90, 0.20, 0.35)), (LAST, REST)],
+    "curl": [(0, REST), (26, 0.0), (144, 0.0), (LAST, REST)], "left_curl": [(0, REST), (26, 0.0), (144, 0.0), (LAST, REST)],
+    "ball_l": [(0, REST), (8, (-0.17, 0.05, -0.05)), (18, (-0.21, GROUND, 0.10)), (152, (-0.21, GROUND, 0.10)), (161, (-0.17, 0.05, -0.08)), (170, REST), (LAST, REST)], "sole_l": [(0, REST), (18, (-34, 14, 0)), (152, (-34, 14, 0)), (170, REST), (LAST, REST)],
+    "ball_r": [(0, REST), (10, REST), (17, (0.20, 0.04, 0.26)), (25, (0.22, GROUND, 0.32)), (148, (0.22, GROUND, 0.32)), (157, (0.20, 0.04, 0.24)), (166, REST), (LAST, REST)], "sole_r": [(0, REST), (25, (-48, -14, 0)), (148, (-48, -14, 0)), (166, REST), (LAST, REST)],
+    "laid": [(0, 0), (18, 0), (28, 1), (142, 1), (152, 0), (LAST, 0)], "left_laid": [(0, 0), (20, 0), (31, 1), (144, 1), (154, 0), (LAST, 0)],
+})
+
 MOVES = {
     "ready": [READY, breathing(300)], "walk": WALK, "run": RUN, "run_on_all_fours": RUN_ON_ALL_FOURS, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,
     "scratch": SCRATCH, "tear": TEAR, "worry": WORRY, "gut": GUT, "circle_the_prey": CIRCLE, "pounce": POUNCE, "claw_parry": PARRY, "feeding_time": FEEDING_TIME,
+    "drink": DRINK,
 }

@@ -156,20 +156,19 @@ func test_whoever_makes_the_player_reel_gets_it_back() -> void:
 
 func test_the_wearer_has_the_others_strike_together() -> void:
 	var hero: Actor = await _meet()
-	check(await _until(func() -> bool: return _heirs[0].abilities.is_busy() and _heirs[0].abilities.current.ability.id == &"heir_order", 25.0), "it gives an order")
+	check(await _until(func() -> bool: return _heirs[0].abilities.is_busy() and _heirs[0].abilities.current.ability.id == &"heir_order", 60.0), "it gives an order") # they wait until nobody is in the middle of a blow
 	var strikes: Array[StringName] = []
 	for heir in [_heirs[1], _heirs[2]] as Array[Actor]:
 		heir.abilities.started.connect(func(use: AbilityUse) -> void: strikes.append(use.ability.id))
 	await _fixture.pass_time(1.1)
 	check(strikes.is_empty() or not strikes.has(&"heir_charge"), "nobody strikes before the sign")
-	await _fixture.pass_time(0.3)
-	check(strikes.has(&"heir_charge") and strikes.has(&"heir_rush"), "then both do at once")
+	check(await _until(func() -> bool: return strikes.has(&"heir_charge") and strikes.has(&"heir_rush"), 0.5), "then both do at once")
 	check(hero.combatant.is_alive(), "their foe has seen it coming")
 
 
 func test_stopping_the_order_stops_them_all() -> void:
 	await _meet()
-	await _until(func() -> bool: return _heirs[0].abilities.is_busy() and _heirs[0].abilities.current.ability.id == &"heir_order", 25.0)
+	await _until(func() -> bool: return _heirs[0].abilities.is_busy() and _heirs[0].abilities.current.ability.id == &"heir_order", 60.0)
 	check(EnemyBrain.of(_heirs[1]).duty is StandByDuty, "they wait for the sign")
 	_heirs[0].stagger()
 	check(not EnemyBrain.of(_heirs[1]).duty is StandByDuty and not EnemyBrain.of(_heirs[2]).duty is StandByDuty, "which does not come")

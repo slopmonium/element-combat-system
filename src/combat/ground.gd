@@ -18,6 +18,12 @@ static func is_under(anyone: Node3D, at: Vector3, above := 1.0, reach := 9.0) ->
 	return not _look(anyone, at + Vector3.UP * above, at + Vector3.DOWN * reach).is_empty()
 
 
+## What is below [param at], if it is something that moves. Null on firm ground.
+static func moving_under(anyone: Node3D, at: Vector3) -> AnimatableBody3D:
+	var found := _look(anyone, at + Vector3.UP * 0.2, at + Vector3.DOWN * 0.3)
+	return found.collider as AnimatableBody3D if found else null
+
+
 ## Whether no wall stands between two places on the ground.
 static func is_clear(anyone: Node3D, from: Vector3, to: Vector3) -> bool:
 	return _look(anyone, from + Vector3.UP, to + Vector3.UP).is_empty()

@@ -10,5 +10,7 @@ var amount: float
 var kind: Kind
 var emblem: Emblem.Id
 var heavy := false
+## Most of it was kept off by a [Ward].
+var warded := false
 var defeated := false
 var position: Vector3

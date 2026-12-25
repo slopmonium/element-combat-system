@@ -67,6 +67,9 @@ func _on_dealt(report: HitReport) -> void:
 		_:
 			if report.heavy:
 				number_size = 29
+			elif report.warded:
+				color = Arcane.MUTED_FOREGROUND
+				number_size = 17
 	var at := report.position + Vector3(randf_range(-0.5, 0.5), randf_range(1.2, 1.8), randf_range(-0.5, 0.5))
 	_add(str(roundi(report.amount)), at, color, number_size, Arcane.MONO, 0.75)
 

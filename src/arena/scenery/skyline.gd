@@ -6,7 +6,6 @@ const CLOUD := preload("res://assets/shaders/world/cloud.gdshader")
 const SEA := preload("res://assets/shaders/world/cloud_sea.gdshader")
 const ATLAS: Texture2D = preload("res://assets/textures/clouds.png")
 const SEA_TEXTURE: Texture2D = preload("res://assets/textures/cloud_sea.png")
-const SEA_LEVEL := -30.0
 const SEED := 8
 ## Degrees clockwise from north, distance, height, and radius.
 const ISLANDS: Array[Vector4] = [
@@ -15,6 +14,9 @@ const ISLANDS: Array[Vector4] = [
 ]
 
 @export var sun: DirectionalLight3D
+@export var sea_level := -30.0
+## How much further away everything is than around the court's small island, in metres.
+@export var further := 0.0
 
 var _chance := RandomNumberGenerator.new()
 var _clouds := Node3D.new()
@@ -36,11 +38,11 @@ func _process(delta: float) -> void:
 
 func _add_sea() -> void:
 	var plane := PlaneMesh.new()
-	plane.size = Vector2.ONE * 1100.0
+	plane.size = Vector2.ONE * (1100.0 + further * 2.0)
 	var material := ShaderMaterial.new()
 	material.shader = SEA
 	material.set_shader_parameter(&"sea", SEA_TEXTURE)
-	_place(plane, material, Vector3(0, SEA_LEVEL, 0), self)
+	_place(plane, material, Vector3(0, sea_level, 0), self)
 
 
 func _add_cloud(index: int) -> void:
@@ -50,7 +52,7 @@ func _add_cloud(index: int) -> void:
 	var wide := away * _chance.randf_range(0.34, 0.62)
 	var quad := QuadMesh.new()
 	quad.size = Vector2(wide, wide * _chance.randf_range(0.42, 0.56))
-	var low := SEA_LEVEL * 0.55 if index % 3 != 0 else _chance.randf_range(12.0, 60.0)
+	var low := sea_level * 0.55 if index % 3 != 0 else _chance.randf_range(12.0, 60.0)
 	var to_sun := sun.global_basis.z
 	var material := ShaderMaterial.new()
 	material.shader = CLOUD
@@ -61,14 +63,15 @@ func _add_cloud(index: int) -> void:
 	material.set_shader_parameter(&"backlight", clampf(to_sun.dot(toward) * 1.2, 0.0, 1.0))
 	material.set_shader_parameter(&"haze", remap(away, 210.0, 380.0, 0.08, 0.42))
 	material.render_priority = -10 - roundi(away / 10.0)
-	var cloud := _place(quad, material, toward * away + Vector3.UP * (low + quad.size.y * 0.32), _clouds)
+	var cloud := _place(quad, material, toward * (away + further) + Vector3.UP * (low + quad.size.y * 0.32), _clouds)
 	cloud.rotation.y = -angle
 
 
 func _add_island(place: Vector4, index: int) -> void:
 	var angle := deg_to_rad(place.x)
 	var island := Node3D.new()
-	island.position = Vector3(sin(angle) * place.y, place.z, -cos(angle) * place.y)
+	var away := place.y + further
+	island.position = Vector3(sin(angle) * away, place.z, -cos(angle) * away)
 	add_child(island)
 	# The larger, the slower. Rising and falling further makes up for the distance.
 	island.add_child(Hover.new(place.w * 0.11, 7.0 + place.w * 0.28, 0.9, index * 2.4))

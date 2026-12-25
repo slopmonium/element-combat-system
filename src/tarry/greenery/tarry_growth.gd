@@ -14,6 +14,22 @@ const FLOWER_FIELDS: Array[Rect2] = [Rect2(-40, 62, 30, 34), Rect2(22, 8.5, 18, 
 const FLOORS: Array[Rect2] = [Rect2(5.4, 33.0, 6.6, 7.2), Rect2(-47.6, 41.2, 17.4, 8.0), Rect2(-58.5, 3.4, 33.4, 6.0), Rect2(29.9, -4.4, 10.8, 8.0), Rect2(31.6, -9.0, 2.8, 5.4), Rect2(26, 13.9, 8.6, 5.0)]
 
 
+static var _ground: PastureGround
+
+
+## The whole valley, for its [Pasture].
+static func ground() -> PastureGround:
+	if _ground == null:
+		var area := TarryLand.AREA
+		_ground = PastureGround.new()
+		_ground.lie = ImageTexture.create_from_image(ReadyMade.take("tarry_lie", TarryLand.lie) as Image)
+		_ground.lie_from = Vector3(area.position.x, area.position.y, TarryLand.CELL)
+		_ground.growth = map().texture()
+		_ground.growth_from = Vector4(area.position.x, area.position.y, area.size.x, area.size.y)
+		_ground.grass = TarryMaterial.grass
+	return _ground
+
+
 static func map() -> GrowthMap:
 	var map := GrowthMap.new(TarryLand.AREA, GRASS)
 	for area in FLOWER_FIELDS:

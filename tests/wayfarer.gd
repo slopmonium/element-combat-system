@@ -39,4 +39,4 @@ func _step(flat: Vector3, up: float) -> void:
 func _has_to_jump(way: Vector3, away: float, up: float) -> bool:
 	if not Ground.is_under(_actor, _actor.global_position + way * AHEAD, 0.8, 1.0):
 		return true
-	return up > 1.0 and (_actor.is_on_wall() or away < 1.6)
+	return up > Actor.STEP and _actor.is_on_wall() or up > 1.0 and away < 1.6

@@ -9,15 +9,17 @@ var _registry: CombatantRegistry
 var _dealer: DamageDealer
 var _perks: HitPerks
 var _reactions: ReactionResolver
+var _truce: Truce
 
 
 func _init(
-	registry: CombatantRegistry, dealer: DamageDealer, perks: HitPerks, reactions: ReactionResolver
+	registry: CombatantRegistry, dealer: DamageDealer, perks: HitPerks, reactions: ReactionResolver, truce := Truce.new()
 ) -> void:
 	_registry = registry
 	_dealer = dealer
 	_perks = perks
 	_reactions = reactions
+	_truce = truce
 
 
 ## Lands [param hit] on every hostile combatant inside its shape.
@@ -43,8 +45,9 @@ func strike_own(attacker: Combatant, hit: HitDefinition, origin: Vector3) -> voi
 func land(
 	attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3, kind := HitReport.Kind.HIT
 ) -> HitReport:
-	if not victim.is_alive() or victim.invulnerable:
+	if not victim.is_alive() or victim.invulnerable or _truce.covers(victim.position) or _truce.covers(attacker.position):
 		return null
+	var surprised := victim.engrossed # which it is no longer once it feels this
 	var is_own := kind == HitReport.Kind.HIT
 	if victim.hollow:
 		if is_own: # nobody is deceived by what others strike for them
@@ -52,11 +55,15 @@ func land(
 		return null
 	var damage := hit.damage_to(victim.health.ratio())
 	var amount := DamageRules.hit_amount(attacker, victim, damage) if is_own else DamageRules.plain_amount(attacker, damage)
-	var report := _dealer.deal(attacker, victim, amount, kind, hit.heavy)
+	var warded := victim.ward.covers(victim.position, origin)
+	if warded:
+		amount *= Ward.SHARE
+	var report := _dealer.deal(attacker, victim, amount, kind, hit.heavy and not warded, warded)
 	victim.statuses.break_on_hit()
 	attacker.energy.gain(hit.energy * attacker.stats.value(Stat.Id.ENERGY_GAIN))
 	_perks.apply(report)
-	_push(attacker, victim, hit, origin)
+	if not warded:
+		_push(attacker, victim, hit, origin, surprised)
 	if hit.inflicts and victim.is_alive():
 		victim.statuses.apply(hit.inflicts, attacker)
 	if hit.marks:
@@ -64,13 +71,13 @@ func land(
 	return report
 
 
-func _push(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> void:
+func _push(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3, surprised: bool) -> void:
 	if not victim.is_alive():
 		if victim.tumble > 0.0:
 			victim.launched.emit(hit.push_on(victim.position - origin) * victim.tumble)
 		return
 	if victim.steadfast:
 		return
-	if victim.poise.take(hit.poise_damage * victim.shaken_by.get(attacker.emblem, 1.0)):
+	if victim.poise.take(hit.poise_damage * victim.shaken_by.get(attacker.emblem, 1.0)) or surprised:
 		victim.poise_broken.emit()
 	victim.launched.emit(hit.push_on(victim.position - origin))

@@ -14,6 +14,9 @@ signal climbed(seconds: float)
 @warning_ignore("unused_signal")
 signal stepped
 signal fell
+## It turned into loose pages, or came out of them, which hides where it went.
+@warning_ignore("unused_signal")
+signal scattered
 
 const JUMP_SPEED := 10.0
 const WORLD_LAYER := Ground.SOLID
@@ -155,12 +158,12 @@ func climb(direction: Vector3) -> void:
 		return
 	var height := foothold.y - global_position.y
 	if walking:
-		motor.haul(foothold, 0.08 + height * 0.12)
+		motor.haul(foothold, 0.08 + height * 0.12, Ground.moving_under(self, foothold))
 		return
 	abilities.interrupt()
 	motor.face(direction)
 	var seconds := 0.26 + height * 0.14
-	motor.haul(foothold, seconds)
+	motor.haul(foothold, seconds, Ground.moving_under(self, foothold))
 	climbed.emit(seconds)
 
 

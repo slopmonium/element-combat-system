@@ -7,7 +7,14 @@ extends Resource
 @export var heavy_swing: SoundCue
 @export var blows: Dictionary[FigureDefinition.Weapon, SoundCue] = {}
 @export var heavy_blow: SoundCue
+## A blow that a shelter kept off.
+@export var held: SoundCue
 @export var shot: SoundCue
+## Somebody turns into loose pages, or comes out of them.
+@export var pages: SoundCue
+## Somebody is tied to whoever shelters them, and that thread is cut.
+@export var tied: SoundCue
+@export var torn: SoundCue
 @export_group("Blasts")
 ## When something is thrown, by what it is.
 @export var lobs: Dictionary[BlastDefinition.Style, SoundCue] = {}

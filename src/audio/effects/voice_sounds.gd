@@ -8,6 +8,7 @@ extends Node
 
 var _voices: Dictionary[StringName, CreatureVoice] = {}
 var _performances: Array[ScorePerformance] = []
+var _sleepers: Array[Snoring] = []
 
 
 func _init() -> void:
@@ -24,6 +25,8 @@ func _on_joined(combatant: Combatant) -> void:
 	if actor == null or not _voices.has(actor.definition.id):
 		return
 	var voice := _voices[actor.definition.id]
+	if voice.snore:
+		_sleepers.append(Snoring.new(actor, voice))
 	actor.staggered.connect(func() -> void: world.play(voice.hurt, combatant.heart))
 	actor.fell.connect(func() -> void: world.play(voice.death, combatant.heart))
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
@@ -32,7 +35,10 @@ func _on_joined(combatant: Combatant) -> void:
 			_performances.append(ScorePerformance.new(score, actor)))
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	for performance in _performances:
 		performance.play_on(world)
 	_performances = _performances.filter(func(performance: ScorePerformance) -> bool: return not performance.is_over())
+	for sleeper in _sleepers:
+		sleeper.play_on(world, delta)
+	_sleepers = _sleepers.filter(func(sleeper: Snoring) -> bool: return not sleeper.is_over())

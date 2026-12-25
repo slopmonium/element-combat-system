@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlaceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/places/place_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"commons"
+title = "The Commons"
+summary = "The court on a wide island, with a land for each belief around it. Explore, and drive out those who hold the six lands."
+caption = "Raising the island"
+scene = "res://scenes/commons.tscn"
+political = false
+order = 1

@@ -39,6 +39,16 @@ vec3 lamp(float facing, float reach, vec3 light_color) {
 	return light_color / PI * reach * smoothstep(0.3, 0.75, facing);
 }
 
+// What to multiply a material's colour by, so that a tint does the same in both renderers:
+// Compatibility multiplies colours that are still in sRGB.
+vec3 tinting(vec3 color) {
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	return color;
+#else
+	return mix(pow((color + 0.055) / 1.055, vec3(2.4)), color / 12.92, lessThan(color, vec3(0.04045)));
+#endif
+}
+
 // Vertex colours are painted in sRGB.
 vec3 painted(vec3 color) {
 	return mix(pow((color + 0.055) / 1.055, vec3(2.4)), color / 12.92, lessThan(color, vec3(0.04045)));

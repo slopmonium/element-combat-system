@@ -1,11 +1,8 @@
 class_name Arena
 extends Place
-## The council court on its island: what is solid, and which scenery shows who rules.
+## The council court on its island, and what is solid about it.
 
-@export var mood: RegimeMood
-@export var floor_slab: CourtFloor
-@export var stones: EmblemStones
-@export var wheel: SkyWheel
+@export var signs: RulerSigns
 @export var meadow: Meadow
 @export var petals: Petals
 @export var motes: Motes
@@ -25,8 +22,7 @@ func _process(delta: float) -> void:
 
 
 func watch(compass: Compass) -> void:
-	compass.regime_changed.connect(func(change: RegimeChange) -> void: _show_ruler(change.current))
-	compass.regime_fell.connect(func(_previous: Emblem.Id) -> void: _show_ruler(Emblem.Id.NONE))
+	signs.follow(compass)
 
 
 ## Not too close to the walls.
@@ -50,13 +46,6 @@ func show_quality(quality: GraphicsQuality, advanced: bool) -> void:
 	petals.show_foliage(quality.foliage)
 	motes.show_effects(quality.effects)
 	WorldMaterial.show_detail(quality.surface_detail, quality.reflections != GraphicsQuality.Reflections.OFF)
-
-
-func _show_ruler(ruler: Emblem.Id) -> void:
-	mood.show_ruler(ruler)
-	floor_slab.show_ruler(ruler)
-	stones.show_ruler(ruler)
-	wheel.show_ruler(ruler)
 
 
 func _add_solid(size: Vector3, at: Vector3, yaw: float, layers := Ground.SOLID) -> void:

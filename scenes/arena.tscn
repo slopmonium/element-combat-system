@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://src/arena/arena.gd" id="arena"]
 [ext_resource type="Script" path="res://src/arena/regime_mood.gd" id="mood"]
+[ext_resource type="Script" path="res://src/arena/ruler_signs.gd" id="signs"]
 [ext_resource type="Script" path="res://src/arena/scenery/court_floor.gd" id="floor"]
 [ext_resource type="Script" path="res://src/arena/scenery/emblem_stones.gd" id="stones"]
 [ext_resource type="Script" path="res://src/arena/scenery/ruins.gd" id="ruins"]
@@ -42,12 +43,9 @@ fog_light_color = Color(1, 0.83, 0.72, 1)
 fog_density = 0.0021
 fog_sky_affect = 0.0
 
-[node name="Arena" type="Node3D" node_paths=PackedStringArray("mood", "floor_slab", "stones", "wheel", "meadow", "petals", "motes", "atmosphere")]
+[node name="Arena" type="Node3D" node_paths=PackedStringArray("signs", "meadow", "petals", "motes", "atmosphere")]
 script = ExtResource("arena")
-mood = NodePath("Mood")
-floor_slab = NodePath("Floor")
-stones = NodePath("Stones")
-wheel = NodePath("Wheel")
+signs = NodePath("Signs")
 meadow = NodePath("Island/Meadow")
 petals = NodePath("Petals")
 motes = NodePath("Motes")
@@ -55,6 +53,13 @@ atmosphere = NodePath("Atmosphere")
 
 [node name="Mood" type="Node" parent="."]
 script = ExtResource("mood")
+
+[node name="Signs" type="Node" parent="." node_paths=PackedStringArray("mood", "floor_slab", "stones", "wheel")]
+script = ExtResource("signs")
+mood = NodePath("../Mood")
+floor_slab = NodePath("../Floor")
+stones = NodePath("../Stones")
+wheel = NodePath("../Wheel")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")

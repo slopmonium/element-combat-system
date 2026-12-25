@@ -23,11 +23,13 @@ var rules := BattleRules.from_data()
 var registry := CombatantRegistry.new()
 var scheduler := Scheduler.new()
 var compass := Compass.new(rules.tuning)
-var dealer := DamageDealer.new()
+## Where nobody fights.
+var truce := Truce.new()
+var dealer := DamageDealer.new(truce)
 var reactions := ReactionResolver.new(
 	rules.reactions, compass, rules.tuning.reaction_push, dealer, registry, scheduler
 )
-var hits := HitResolver.new(registry, dealer, HitPerks.new(dealer, scheduler), reactions)
+var hits := HitResolver.new(registry, dealer, HitPerks.new(dealer, scheduler), reactions, truce)
 
 var _shared_pain := SharedPain.new(dealer, registry)
 var _law_enforcer := LawEnforcer.new(compass, rules.laws, registry)

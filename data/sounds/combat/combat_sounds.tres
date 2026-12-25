@@ -26,6 +26,10 @@
 [ext_resource type="Resource" path="res://data/sounds/combat/swing_blade.tres" id="24_558qh"]
 [ext_resource type="Resource" path="res://data/sounds/combat/swing_light.tres" id="25_tjfac"]
 [ext_resource type="Resource" path="res://data/sounds/combat/ultimate.tres" id="26_msjtc"]
+[ext_resource type="Resource" path="res://data/sounds/combat/held.tres" id="27_held"]
+[ext_resource type="Resource" path="res://data/sounds/combat/pages.tres" id="28_pages"]
+[ext_resource type="Resource" path="res://data/sounds/combat/tied.tres" id="29_tied"]
+[ext_resource type="Resource" path="res://data/sounds/combat/torn.tres" id="30_torn"]
 [ext_resource type="Resource" path="res://data/sounds/combat/bite.tres" id="27_bite"]
 [ext_resource type="Resource" path="res://data/sounds/combat/lob.tres" id="lob"]
 [ext_resource type="Resource" path="res://data/sounds/combat/crystal_lob.tres" id="crystal_lob"]
@@ -62,6 +66,10 @@ blows = Dictionary[int, ExtResource("1_byk77")]({
 9: ExtResource("2_pv4wx")
 })
 heavy_blow = ExtResource("4_agu3e")
+held = ExtResource("27_held")
+pages = ExtResource("28_pages")
+tied = ExtResource("29_tied")
+torn = ExtResource("30_torn")
 shot = ExtResource("22_1js26")
 lobs = Dictionary[int, ExtResource("1_byk77")]({
 0: ExtResource("lob"),

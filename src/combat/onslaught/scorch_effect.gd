@@ -4,7 +4,7 @@ extends ElementalEffect
 
 @export var field: LingeringFieldDefinition
 ## How far ahead of the attacker they lie, by turns.
-@export var distances: PackedFloat32Array = [3.5, 6.0]
+@export var distances: Array[float] = [3.5, 6.0]
 ## No two of them are nearer to each other than this.
 @export var spacing := 2.4
 

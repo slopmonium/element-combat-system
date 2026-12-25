@@ -71,7 +71,38 @@ func spawn_pack(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -
 ## Puts everyone where they live.
 func settle(inhabitants: Array[Inhabitant]) -> void:
 	for inhabitant in inhabitants:
-		inhabitant.brain = EnemyBrain.of(_place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem))
+		var enemy := _place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem)
+		inhabitant.brain = EnemyBrain.of(enemy)
+		inhabitant.brain.territory.berth = inhabitant.berth
+		inhabitant.brain.territory.outlook = inhabitant.toward
+		inhabitant.brain.territory.watch = inhabitant.watch
+		if inhabitant.line:
+			inhabitant.line.enlist(enemy, inhabitant.leads)
+			inhabitant.brain.line = inhabitant.line
+		if inhabitant.masquerade:
+			inhabitant.masquerade.enlist(enemy, _battle)
+		if inhabitant.kin:
+			inhabitant.kin.enlist(enemy, inhabitant.keeps_kin, _battle)
+		if inhabitant.definition.duck:
+			inhabitant.brain.cover = Cover.new(enemy, inhabitant.watch)
+		if inhabitant.definition.sleep:
+			inhabitant.brain.sleep = LightSleep.new(enemy, inhabitant.definition.sleep)
+		if inhabitant.definition.habit:
+			inhabitant.brain.duty = inhabitant.definition.habit.duty_from(inhabitant.middle)
+		if inhabitant.toward != Vector3.INF:
+			enemy.motor.face_now(inhabitant.toward - inhabitant.at)
+		enemy.fell.connect(inhabitant.fell.emit)
+
+
+## Takes someone away who settled earlier, without a fight.
+func dismiss(inhabitant: Inhabitant) -> void:
+	if not is_instance_valid(inhabitant.brain):
+		return
+	var enemy := inhabitant.brain.actor
+	inhabitant.brain = null
+	_battle.leave(enemy.combatant)
+	enemy.queue_free()
+	count_changed.emit(living_count())
 
 
 func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> Actor:

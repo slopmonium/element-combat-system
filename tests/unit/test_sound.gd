@@ -107,11 +107,28 @@ func test_every_voice_belongs_to_a_creature_and_goes_with_what_it_does() -> void
 		var owners := EnemySpawner.archetypes().filter(func(enemy: EnemyDefinition) -> bool: return enemy.id == voice.creature)
 		check_equal(owners.size(), 1, "%s exists" % voice.creature)
 		var enemy: EnemyDefinition = owners[0]
+		var abilities := enemy.abilities() + _in_peace(enemy)
 		for score in voice.calls:
-			var ability := enemy.abilities().filter(func(each: AbilityDefinition) -> bool: return each.id == score.ability)
+			var ability := abilities.filter(func(each: AbilityDefinition) -> bool: return each.id == score.ability)
 			check_equal(ability.size(), 1, "%s does %s" % [voice.creature, score.ability])
 			for moment in score.moments:
 				check(moment.time < ability[0].duration and _sounds(moment.cue), "%s sounds in time" % score.ability)
+
+
+## What it does in its sleep, wherever it has a place to sleep.
+## What those of its kind do on the Commons while nobody comes.
+func _in_peace(enemy: EnemyDefinition) -> Array:
+	var result: Array = []
+	for land in LandDefinition.all():
+		for camp in land.camps:
+			for member in camp.members:
+				if member.definition != enemy:
+					continue
+				var known := [member.pastime] + ([member.sleep.stir, member.sleep.rise, member.sleep.lie_down] if member.sleep else [])
+				for ability: AbilityDefinition in known:
+					if ability and not ability in result:
+						result.append(ability)
+	return result
 
 
 func test_every_sound_is_unpacked_while_loading() -> void:
@@ -128,7 +145,8 @@ func test_no_place_unpacks_the_music_of_another() -> void:
 		var prepared := _prepared_for(destination)
 		check(PlaceVoice.of(destination.id).calm.stream.resource_path in prepared, "%s has its own" % destination.id)
 		for other in Journey.all():
-			check(other == destination or PlaceVoice.of(other.id).calm.stream.resource_path not in prepared, "%s has that of %s too" % [destination.id, other.id])
+			var is_shared := PlaceVoice.of(other.id).calm == PlaceVoice.of(destination.id).calm
+			check(is_shared or PlaceVoice.of(other.id).calm.stream.resource_path not in prepared, "%s has that of %s too" % [destination.id, other.id])
 
 
 ## The paths of the sounds that are prepared on the way to a place.

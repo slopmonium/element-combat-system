@@ -28,7 +28,7 @@ func _on_prepared() -> void:
 	actor.add_child(visual)
 	visual.global_transform = actor.global_transform
 	visual.configure(actor.definition, EmblemCatalog.color_of(actor.combatant.emblem))
-	if actor.combatant.hollow:
+	if not actor.definition.throws_shadow:
 		visual.throw_no_shadow()
 	visual.stepped.connect(actor.stepped.emit)
 	actor.abilities.started.connect(_on_ability_started)
@@ -37,7 +37,7 @@ func _on_prepared() -> void:
 	actor.climbed.connect(func(seconds: float) -> void: visual.play_action(&"climb", seconds, []))
 	actor.motor.hauled.connect(func() -> void: visual.stop_action())
 	actor.combatant.hit_taken.connect(_on_hit_taken)
-	actor.fell.connect(func() -> void: visual.play_defeat())
+	actor.fell.connect(_on_fell)
 
 
 func _process(_delta: float) -> void:
@@ -53,6 +53,7 @@ func _process(_delta: float) -> void:
 	)
 	visual.set_panicking(actor.panicking)
 	visual.set_helpless(actor.is_helpless() and actor.combatant.is_alive())
+	visual.set_asleep(actor.combatant.asleep)
 
 
 func _on_ability_started(use: AbilityUse) -> void:
@@ -63,6 +64,14 @@ func _on_ability_started(use: AbilityUse) -> void:
 			cues.append(cue.time)
 	cues.sort()
 	visual.play_action(ability.animation, ability.duration, cues)
+
+
+## Nothing is left of whoever was hollow.
+func _on_fell() -> void:
+	if actor.combatant.hollow:
+		visual.hide()
+	else:
+		visual.play_defeat()
 
 
 func _on_hit_taken(report: HitReport) -> void:

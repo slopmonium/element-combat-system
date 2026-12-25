@@ -175,7 +175,50 @@ They took the place of a walking throne with decrees such as "do not strike". Th
 The game holds several places, chosen on the menu's Places page. A place knows its scenery, its creatures, where one arrives and what it wants to sound like. The game knows a place only by that, so a new one needs no change to it.
 
 - **The Council Court** is where the ideologies are fought over, and the place to try things out.
-- **Not Yet** is the opposite: a place to explore, with an atmosphere, a history and a rule of its own. The emblems play no part in it, so the compass stays away unless somebody fights.
+- **The Commons** is a wide island to explore and fight in, with the court in its middle.
+- **Not Yet** is the opposite of the court: a place to explore, with an atmosphere, a history and a rule of its own. The emblems play no part in it, so the compass stays away unless somebody fights.
+
+### The Commons
+
+An island 400 metres across: small enough to stay in memory as a whole, so nothing is loaded on the way.
+
+- **Hills and ledges.** The court stands on a rise that is seen from everywhere. Ridges between the lands hide what lies behind them. Each has a pass, and ledges to climb onto its crest.
+- **One world, six accents.** The light, the stone and the shaders are the same everywhere. Each emblem's land has its own leaves, tint of the grass and plants, and is to have ruins and one large landmark. A look is a file in `data/commons`.
+- **The compass counts only in fights.** It is hidden while one explores, and every fight starts from its centre.
+- **Camps stay cleared for the visit.** A cleared camp loses its fire and its banner. Once all camps of a land are cleared, the emblem over its landmark turns to gold. Everything is back when one returns to the island: there is no save file.
+- **Freed lands are only kept track of.** `Liberation` knows which lands are held and which are free, and tells whoever listens. Nothing follows from it yet but the golden sign: the owner wants it to stay open for later.
+- **Places hint at each other, and nothing explains it.** One can see a connection, but is never told of it. A stone king sits without a seat, and bits of him lie along the road from the court. The well at the wall of demands has no rope, and he was pulled down with ropes. Coins lead from the Crown's wagon to the barricade, in which the top of a throne is stuck. From the top of the throne one can look over the court to where he lies. New places add such links, and neither the game nor a report points them out.
+- **A land is about as full as the Torch's Heath:** a landmark, two camps and one or two things to find, five to ten seconds of sprinting apart. Where two lands meet, something stands for the reaction of their emblems.
+- **The camps differ in how one fights there.** The barricade can be broken, climbed or walked around. At the assembly a speaker keeps rallying for the Torch until somebody stops them.
+- **Guards wait for the rule to be broken.** Those at the toll gate stand still and watch whoever stays on the court's side. They attack once somebody goes through the gate, goes around it or strikes first, then all of them at once, and they follow further than others do. The barrier opens then. The owner chose this for the first camp that does not attack on sight.
+- **A line shelters itself.** While the foes of the drill yard stand side by side, blows from the front do a quarter of their damage and move nobody. One goes around them, or makes their leader stagger: then the line falls apart, everyone reels, and they fight alone for nine seconds until they line up again. The line turns slowly, so that there is time to get around it. Statuses and reactions work through it.
+- **Readers hear, and do not see.** Whoever walks gets right up to the reading circle. Running, dodging, jumping and fighting are heard, and the first blow on somebody who still reads makes them reel.
+- **Only one of the copyists is real.** They all look alike. A false one bursts into pages that fly at whoever struck it, and the others change places. Once the real one is struck, the false ones are gone, until the real one has lost half of their health and hides once more. A false one loses a page now and then, for whoever looks closely. Nothing else may give the real one away, such as a health bar.
+- **The closed eye opens when nobody looks.** The lid goes up while it is out of the picture and shuts at a glance, so one gets in and out with the camera turned away. It never shuts on somebody in its way, nor between the camera and the one it follows. The game does not say so. The owner chose this, and that freeing the land changes nothing about it.
+- **Being inside the Hearth Tree heals.** There is no button. Whoever stands in its hall recovers 8% of their health in a second, and so does everybody of the team who waits. Those who fell stay down. Nobody can hurt anyone there or right outside, and foes turn back at the roots. The owner chose this.
+- **The circle holds each other up.** Threads run from the one in the middle to everybody else, and whoever has one takes a quarter of the damage from every side. Walking or striking through a thread cuts it for eight seconds. All of them are cut while the one in the middle reels, and for good once they fell. That one never leaves the middle.
+- **Those at the fence never cross it.** Struck from outside they duck, so that blows from the front do little, and recover once nobody has struck them for three seconds. One gets in over the fence, around its ends or through the gate. Inside all of them fight, and they forget whoever goes back out.
+- **The Swift's camp never stays.** Three wagons roll around the whole island on the ring road, once in about four minutes, so one can meet them anywhere. Attacked, they roll faster, and their people fight from the wagons and beside them. A broken wheel stops a wagon, and so does the fall of everybody who belongs to it. Whoever belongs to a wagon that stands gets off and fights on foot. The owner chose this, the route, and that other camps do not join in. If the team leaves, they mend the wheels and roll on.
+- **Gusts carry you.** Ribbons on the Wind Masts rise before each gust. Whoever is in the air when it comes is borne across a gap that is too wide otherwise, and set down on the next platform. Whoever misses it lands in the sail below. The owner chose this over gusts that only push.
+- **The Ribbon Run paints your time.** The best time of this visit stands on a board at the last poles. The owner wanted nothing else to come of it. Everybody in the team is fast enough if they sprint, and nobody is if they walk.
+- **Something sleeps in the Den.** It is the Behemoth. Whoever walks can look around safely. Sprinting, landing and fighting close by make it stir, the third noise wakes it, and a touch or a blow does at once. Left alone it goes back to sleep. It belongs to nobody's cause, so the land is free without it, and nothing is gained by its fall. The owner chose all of this.
+- **Traces only.** If it falls, its den stays empty for this visit. If the team has been there and left it in peace, fresh prints of it lie at the Drinking Pool once nobody is near, up to three times. The game explains neither.
+- **The enemies of one emblem live there too,** one kind in each land, and each has a temper of its own. They belong to nobody's cause: a land is free without them, and nothing is gained by their fall. The owner chose both.
+  - **The Heirs** stand before the Empty Throne and quarrel. Every few seconds one of them knocks the crown off another's head, which hurts nobody, and the nearest gets it. They mind whoever comes among them or takes the crown.
+  - **The Homestead** grazes near the Hearth Tree with two of the Cradle's people. All three are peaceful until one of them is struck. Its shelter is up only in a fight.
+  - **The Stalker** follows whoever walks through the Fang's Wilds, about 17 metres away, and backs off from whoever goes toward it. It attacks once somebody has half of their health left, or when it is struck.
+  - **The Rabble** dances behind the toppled king, and attacks whoever comes near. Their kegs also break the barricade.
+  - **The Harriers** circle around a nest on a stack of rocks, and attack whoever comes near.
+  - **The Rumour** drifts among the aligned stones, and attacks whoever comes near.
+- **Some of them joined the camps:** two of the Rabble stand behind the barricade, and two Hounds guard the camp by the bones. Those count for freeing the land.
+- **One can wade and drink.** The pool is knee-deep. Whoever kneels at its edge and drinks gets back 12% of their own health, unless something keeps them from it. Tracks lead there from every side and can be followed.
+- **The Leap gets harder with every stone.** The last jumps are for the fastest of the team.
+- **Drums call the nearest camp,** but not the caravan. Whoever strikes them gets a fight at a place of their own choosing.
+- **Camps sleep.** An enemy costs a phone time in every picture, however far away it is. So they come out when the team is within 60 metres and go home beyond 78, and at most eight are out at once. The nearest come first. Others make room for them if nobody disturbed them and nobody would see them go: out of the picture, or far away. The caravan rolls on while its people sleep.
+- **It may cost a phone about what Tarry does, or a little more,** which the owner measured to be near the limit of theirs. The first land leaves room for the others.
+- **No threads.** The browser build stays single-threaded: threads need headers that GitHub Pages does not send.
+- **Finished so far:** all of the ground, the Fang's Wilds with two camps, the bones of a beast, the Drinking Pool and the Den, the Torch's Heath with two camps, the toppled king, the wall of demands, the war drums and the lost tax wagon, the Crown Lands with the toll gate, the drill yard, the empty throne and the avenue of laws, the Veil's Hollow with the reading circle, the copyists, the closed eye and the aligned stones, the Cradle's Garden with the hearth tree, the closed circle, the watch at the fence and the long table, and the Swift's Downs with the caravan, the wind masts, the ribbon run and the leap, and a home for each enemy of one emblem. The Oath Arch, the Open Book, the Cairns and the Foundling stand on borders. That is everything that was drawn for the six lands.
+- **Borrowed for now:** the court's calm track.
 
 ### Not Yet
 
@@ -262,15 +305,21 @@ The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and 
 - **A takeover has a flourish:** the battle track's own last chord over a gong, while the score steps back.
 - **Warnings can be heard.** The gold flash rings high, the red one low, so a parry can be timed by ear.
 - **Every emblem has its own sound,** and so does each kind of reaction.
-- **Every place has its own calm track and its own wind,** and may ask for silence. Fights sound the same everywhere.
+- **Every place has its own calm track and its own wind,** except that the Commons share the court's until they get one, and may ask for silence. Fights sound the same everywhere.
 - **Free licences only,** and every author is named in the menu's Credits and in the README, including those who do not ask for it.
 
 ## Loading
 
-- **Shapes are packed ready-made.** Figures, ruins, islands, trees, banners and the meadow are built by code. An export does that once and packs the results, about two megabytes. In the editor they are built on the spot, so they are never out of date. Animations stay code: a pose costs almost nothing to work out.
+- **Shapes are packed ready-made.** Figures, ruins, islands, trees, banners and the meadow are built by code. An export does that once and packs the results, about twelve megabytes. In the editor they are built on the spot, so they are never out of date. Animations stay code: a pose costs almost nothing to work out.
 - **Two bars that look like one.** The web page's bar covers the download, up to 40 %, and creeps on while the engine starts. The game takes over from there with the same picture, and moves on as shaders and sounds become ready.
 - **Shaders are prepared behind the loading screen.** Travelling to another place goes through the same screen. The world is shown one kind of surface at a time, and every effect a fight can show is drawn once, too small to see. Without this the first slash, projectile and field each stopped a browser for a moment.
 - **The official engine stays.** Godot's browser renderer compiles four or five versions of every shader and uses one or two, which is most of what is left of the wait. Only an engine built for this game could skip them, and that was not worth maintaining.
+
+## Statues from Blender
+
+- **Whatever is sculpted has one smooth skin:** the clasped hands, the fallen king, the beast's bones, and what future lands get. The owner found hands made of tubes too much like stacked rocks. Boulders and broken masonry stay rough.
+- **They are described, not modelled by hand,** as volumes that melt into each other (`tools/statues`). A hand is made of bones and flesh, so the same description closes around another hand, an armrest or nothing.
+- **Shade lies in their creases** as part of the model, because a phone draws no ambient occlusion.
 
 ## Characters from Blender
 

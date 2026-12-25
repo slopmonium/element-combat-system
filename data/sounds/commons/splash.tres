@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/splash_1.ogg" id="splash_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/splash_2.ogg" id="splash_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/splash_3.ogg" id="splash_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/splash_4.ogg" id="splash_4"]
+
+[resource]
+script = ExtResource("cue")
+variations = Array[AudioStream]([ExtResource("splash_1"), ExtResource("splash_2"), ExtResource("splash_3"), ExtResource("splash_4")])
+volume = -13.0
+pitch_spread = 0.1
+gap = 0.08
+voices = 5
+carry = 6.0

@@ -9,6 +9,8 @@ extends Resource
 @export var order: AbilityDefinition
 ## How it strikes when another tells it to.
 @export var joint_strike: AbilityDefinition
+## How it goes for whoever wears the crown while nobody disturbs them. It hurts nobody. Its sign is [constant Quarrel.CHALLENGE].
+@export var challenge: AbilityDefinition
 @export_group("Looks")
 ## What it carries the crown with until it wears it: a joint, and where the middle of the crown is, seen from that.
 @export var held_by: StringName = &"hand_l"
@@ -18,4 +20,4 @@ extends Resource
 
 
 func abilities() -> Array[AbilityDefinition]:
-	return [taking, order, joint_strike]
+	return [taking, order, joint_strike, challenge]

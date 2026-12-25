@@ -23,6 +23,7 @@ Enemies hold emblems too. They mark you, react on you and rally for their own si
 The menu's Places page travels between them.
 
 - **The Council Court** is the sandbox: a ruin in the evening sky to try out teams, reactions and enemies.
+- **The Commons** is a wide island around the court, with a land for each emblem. Walk or climb from land to land and clear the camps. The Fang's Wilds, the Torch's Heath, the Crown Lands, the Veil's Hollow, the Cradle's Garden and the Swift's Downs are all held by foes, and the Swift's never stay in one place. Each land is also home to a creature of its own, and not all of them mind company. There is a pool to drink from, and a den that is better entered quietly.
 - **Not Yet** is a place to explore. Something is about to land on the town of Tarry, and has been for quite a while. Walk, climb and look around: hardly anything is explained, and there is something to find at the end. Ideologies play no part there, and only a few wild creatures get in the way.
 
 ![The gate of Tarry](docs/not_yet.jpg)
@@ -67,7 +68,7 @@ The menu's Graphics settings have four presets, and every part can be set on its
 |---|---|---|
 | Low, Medium, High | yes | yes |
 | Ultra | | yes |
-| Shadows, ambient occlusion, glow, sky reflections, sparks, effect lights | yes | yes |
+| Shadows, ambient occlusion, glow, sky reflections, sparks, effect lights, view distance | yes | yes |
 | Global illumination (SDFGI), indirect occlusion, scene reflections, light shafts | | yes |
 | MSAA 8x, TAA, FSR 1 and 2 | | yes |
 
@@ -140,6 +141,17 @@ python3 tools/figures/figure.py start wren --moves /tmp/wren.json
 ```
 
 Its colours, proportions and moves are then right. Hair and outfit have to be modelled, in its script or by hand. `tools/figures/kit` comes from the `blender-characters` skill in [agent-tools](https://github.com/slopmonium/agent-tools), which also explains how to go on. Change the kit there, not here.
+
+### Statues and bones
+
+What is too round for simple shapes, such as the fallen king, the clasped hands and the bones of the beast, comes from Blender as well:
+
+```sh
+blender -b -P tools/statues/statue.py -- king_head --look /tmp/king.png    # writes the model, and a picture of it
+godot --headless --path . --import
+```
+
+A script in `tools/statues/statues` says what a statue is made of: bones, flesh and cloth as volumes that melt into each other. One skin is drawn around all of it and thinned out until a phone can take it. `art/statues` holds the results as Blender files, to look at or to sculpt on by hand. The game gives them their colours (`Carving`).
 
 ### Using another model
 

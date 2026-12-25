@@ -39,6 +39,10 @@ var invulnerable := false
 var hollow := false
 ## Not looking for a fight, though one can be picked with it.
 var calm := false
+## So lost in something that the first blow throws it off balance.
+var engrossed := false
+## Lies there and sees nobody.
+var asleep := false
 ## Keeps poise damage from interrupting it.
 var steadfast := false
 ## How much harder than usual the blows of some emblems shake its poise.
@@ -51,6 +55,7 @@ var marks := MarkSlot.new()
 var energy := Energy.new()
 var streak := HitStreak.new()
 var statuses := StatusReceiver.new(stats)
+var ward := Ward.new()
 var health: Health
 var poise: Poise
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StalkingHabit" format=3]
+
+[ext_resource type="Script" path="res://src/actors/habits/stalking_habit.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+distance = 17.0
+slack = 4.0
+land = 48.0
+weak = 0.5

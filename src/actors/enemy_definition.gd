@@ -34,13 +34,32 @@ extends ActorDefinition
 @export var rest_maximum := 2.2
 ## Chance to rally instead of attacking, when its emblem does not rule.
 @export_range(0.0, 1.0) var rally_chance := 0.2
+## What it does now and then while nobody comes.
+@export var pastime: AbilityDefinition
+## How it ducks behind its border while somebody strikes it from beyond, see [Cover].
+@export var duck: AbilityDefinition
+## Seconds between two rounds of it, for those who do it all at once. 0 for whenever they like.
+@export var pastime_beat := 0.0
+## The shortest and longest pause between two rounds, for whoever keeps no beat.
+@export var pastime_pause := Vector2(1.5, 5.0)
+## How it sleeps while nobody disturbs it. Null for whoever is always awake.
+@export var sleep: SleepDefinition
 @export_group("Territory")
 ## How near anyone may come before it minds. Without a limit it is always looking for a fight.
 @export var notice_range := INF
+## Whether it never looks up, and only minds whoever it hears from there. See [Loudness].
+@export var by_ear := false
 ## How far from its home it follows them.
 @export var leash := INF
 ## How far it strolls while nobody comes.
 @export var roam_radius := 0.0
+## What it does there all the time while nobody comes, or null.
+@export var habit: Habit
+## Whether it fights from where it lives, and never leaves the spot.
+@export var stays := false
+@export_group("Nature")
+## Is made of paper and loses a page now and then, as the hollow ones of a [Masquerade] do.
+@export var of_paper := false
 
 
 ## Everything it can do, each once.

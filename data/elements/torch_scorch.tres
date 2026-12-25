@@ -23,5 +23,5 @@ hit = SubResource("burn")
 [resource]
 script = ExtResource("element")
 field = SubResource("fire")
-distances = PackedFloat32Array(3.8, 6.3)
+distances = Array[float]([3.8, 6.3])
 spacing = 2.5

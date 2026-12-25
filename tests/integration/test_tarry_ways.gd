@@ -1,7 +1,7 @@
 extends TestCase
 ## Whether one can really walk, jump and climb to every sight of Tarry.
 
-var _tarry: TarryFixture
+var _tarry: PlaceFixture
 
 
 func after_each() -> void:
@@ -10,7 +10,7 @@ func after_each() -> void:
 
 
 func _walk(ways: Array[Vector3]) -> void:
-	_tarry = await TarryFixture.open(tree)
+	_tarry = await PlaceFixture.open(tree, "not_yet")
 	check_equal(await _tarry.walk(ways), "", "arrived")
 
 
@@ -55,7 +55,7 @@ func test_up_the_tower() -> void:
 
 
 func test_down_by_the_lift() -> void:
-	_tarry = await TarryFixture.open(tree)
+	_tarry = await PlaceFixture.open(tree, "not_yet")
 	var lift: BasketLift = _tarry.part(^"Lift")
 	await _tarry.put(lift.to_global(Vector3(-1.9, 0.2, 0)))
 	lift.let_down()
@@ -72,7 +72,7 @@ func test_down_by_the_lift() -> void:
 
 
 func test_the_road_leads_out() -> void:
-	_tarry = await TarryFixture.open(tree)
+	_tarry = await PlaceFixture.open(tree, "not_yet")
 	var gone := [false]
 	_tarry.game.place.left.disconnect(_tarry.game._leave)
 	_tarry.game.place.left.connect(func() -> void: gone[0] = true)

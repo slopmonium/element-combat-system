@@ -17,7 +17,7 @@ func _draw() -> void:
 	if camera == null:
 		return
 	for combatant in battle.registry.all():
-		if combatant.faction == Faction.Id.ENEMY and combatant.is_alive() and not combatant.calm:
+		if combatant.faction == Faction.Id.ENEMY and combatant.is_alive() and combatant.on_field and not combatant.calm:
 			_draw_plate(camera, combatant)
 
 

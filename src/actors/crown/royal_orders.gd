@@ -28,7 +28,7 @@ func _init(battle: Battle, heirs: Heirs, crown: CrownDefinition) -> void:
 ## Call this while [param wearer] has the crown on.
 func advance(wearer: Actor, delta: float) -> void:
 	_left -= delta
-	if _left > 0.0 or not wearer in _heirs.able() or wearer.abilities.is_busy():
+	if _left > 0.0 or wearer.combatant.calm or not wearer in _heirs.able() or wearer.abilities.is_busy():
 		return
 	var others := _heirs.able(wearer)
 	var foe := _foe_of(wearer)

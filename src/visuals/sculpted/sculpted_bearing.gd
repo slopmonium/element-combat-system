@@ -20,7 +20,7 @@ func _init(moves: SculptedMoves, carriage: Carriage) -> void:
 ## [param speed] is over the ground, as if the body were of ordinary size.
 func pose(speed: float, delta: float) -> JointPose:
 	_seconds += delta
-	var result := _round(&"ready")
+	var result := _round(&"sleep" if _carriage.asleep else &"ready")
 	if _carriage.walking > 0.0:
 		result = result.blended(_stride(speed, delta), _carriage.walking)
 	if _carriage.falling > 0.0:

@@ -19,6 +19,7 @@ extends Resource
 func falsehood_of(truth: EnemyDefinition, dividing: AbilityDefinition) -> EnemyDefinition:
 	var falsehood: EnemyDefinition = truth.duplicate()
 	falsehood.hollow = true
+	falsehood.throws_shadow = false
 	falsehood.doubles = null
 	falsehood.rally = null
 	falsehood.reflexes = []
