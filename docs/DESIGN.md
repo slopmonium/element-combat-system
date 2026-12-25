@@ -110,7 +110,7 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 |---|---|---|---|---|---|
 | 1 | Rabble    | Torch  | 0.9 m, four to six at once | 350 | a mob without a leader: they throw fire and are bold together, but the last one runs. A defeated one explodes and hurts other enemies too |
 | 3 | Stalker   | Fang   | a lean cat, 1.5 m at the shoulder | 2,800 | hunts in the open, harder the more its prey is hurt. It bleeds its prey, leaps away when pressed, and grows fiercer when wounded |
-| 4 | Homestead | Cradle | a tortoise with a house on its back, 3.2 m | 6,500 | shelters every enemy near it, hides in its shell, and gets angry when a companion falls |
+| 4 | Homestead | Cradle | a tortoise with a dark pink crystal on its back, 3.2 m | 6,500 | shelters every enemy near it, hides in its shell, and gets angry when a companion falls |
 | 3 | Rumour    | Veil   | 1.8 m, floating | 1,700 | splits into three. Only the true one throws a shadow, and hitting a false one clouds the mind |
 | 2 | Harrier   | Swift  | a bird, 2 m from wing to wing | 800 | never lands. It dives along a line shown on the ground, and crashes if it misses or is parried |
 | 5 | Heirs     | Crown  | three knights of 2 m, 2.6 m with the crown | 2,800 each | a fight over one crown, see below |

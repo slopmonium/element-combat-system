@@ -1,6 +1,5 @@
-"""The Homestead: an ancient tortoise that carries a cottage on its shell, with a bit of meadow around it and
-a lantern that hangs out over its head. The roof, the lamps and what is painted on its shell have the emblem's
-colour."""
+"""The Homestead: an ancient tortoise with a bit of meadow on its shell, out of which a large crystal
+has grown. The crystal and what is painted on the shell have the emblem's colour."""
 import numpy as np
 
 from characters import beast_parts as part
@@ -14,7 +13,7 @@ from kit.shapes.paint import palette, rgb
 from kit.shapes.piece import Piece, pair
 from settings import TINTED
 
-SIZE = 4.0 ## how many times its measures it is tall: its chimney ends 3.2 metres above the ground
+SIZE = 4.0 ## how many times its measures it is tall: its crystal ends 3.2 metres above the ground
 SIDES = 10 ## of the shell
 
 TAIL = [(0, 0.270, 0.360), (0, 0.250, 0.430), (0, 0.205, 0.485), (0, 0.160, 0.505)]
@@ -27,9 +26,8 @@ BODY = Beast(size=SIZE, joints={
     "leg_r": ("hips", (0.185, 0.245, 0.252), (0.232, 0.150, 0.215)), "shin_r": ("leg_r", (0.232, 0.150, 0.215), (0.228, 0.070, 0.266)),
     "foot_r": ("shin_r", (0.228, 0.070, 0.266), (0.228, 0.028, 0.236)), "toes_r": ("foot_r", (0.228, 0.028, 0.236), (0.228, 0.018, 0.160)),
     "jaw": ("head", (0, 0.336, -0.575), (0, 0.300, -0.735)), "tail_root": ("hips", TAIL[0], TAIL[2]),
-    "lamp": ("waist", (0, 0.640, -0.420), (0, 0.560, -0.420)),
 })
-HOUSE = rigid("waist") ## the shell and all that stands on it
+CARRIED = rigid("waist") ## moves the shell and all that grows on it
 
 # The head
 
@@ -110,172 +108,52 @@ def _meadow():
     ragged = 4.62 - 0.34 * np.abs(np.sin(np.arange(SIDES) * 2.4))
     edge = np.array([shell(angle, level) for angle, level in zip(around, ragged)])
     out = unit(edge * (1, 0, 1))
-    return _strip([edge + out * 0.012, edge + out * 0.022 + (0, 0.022, 0), shell(around, 5.45) + (0, 0.030, 0), shell(around, 6.2) + (0, 0.010, 0)], ["turf", "turf", "turf"])
+    top = shell(around, 6.2) + (0, 0.010, 0)
+    turf = _strip([edge + out * 0.012, edge + out * 0.022 + (0, 0.022, 0), shell(around, 5.45) + (0, 0.030, 0), top], ["turf"] * 3)
+    return turf.add(top, [tuple(range(SIDES))[::-1]], "turf")
 
 
-# The cottage. Its door looks to the front, its gable is above the door, and it leans a little.
+# The crystal
 
-FLOOR, EAVES, RIDGE = 0.470, 0.602, 0.745
-FRONT, REAR, WIDE = -0.150, 0.150, 0.118
-LEAN = np.radians(3.5)
-
-
-def _leaning(form):
-    turn = np.array([[np.cos(LEAN), np.sin(LEAN), 0], [-np.sin(LEAN), np.cos(LEAN), 0], [0, 0, 1]])
-    return Form().merge(form).moved((0, -FLOOR, -0.0)).moved((0, FLOOR, 0.020), turn=turn)
-
-
-def _without(form, faces):
-    """The last faces are left out, because nobody can see them."""
-    form.faces, form.stuff = form.faces[:-faces], form.stuff[:-faces]
-    return form
+## The game tints these. The emblem's colour is a pale one, and turns brown where it only gets darker, so
+## they keep less of its green than of the rest.
+CRYSTAL = {"crystal": (0.84, 0.46, 0.67), "facet": (0.67, 0.34, 0.53), "gleam": (1.0, 0.64, 0.84)}
+## The large one and the shards at its foot: the middle of its foot, where its tip is, how thick, and how far it is turned.
+CRYSTALS = [
+    ((0.005, 0.455, 0.010), (0.045, 0.815, 0.055), 0.098, 12), ((-0.120, 0.450, -0.045), (-0.205, 0.625, -0.085), 0.046, 40), ((0.115, 0.450, -0.085), (0.165, 0.590, -0.150), 0.040, 5),
+    ((0.130, 0.445, 0.090), (0.225, 0.640, 0.140), 0.048, 25), ((-0.075, 0.450, 0.140), (-0.115, 0.605, 0.225), 0.042, 50), ((-0.020, 0.455, -0.135), (-0.035, 0.560, -0.200), 0.034, 20),
+]
+## Around a crystal: how far out each of its edges is, how high the edge ends as a share of the length, and what the side after it is made of.
+EDGES = [(1.00, 0.70, "crystal"), (0.86, 0.62, "gleam"), (1.04, 0.74, "crystal"), (0.92, 0.66, "crystal"), (1.00, 0.60, "facet"), (0.88, 0.72, "crystal")]
 
 
-def _board(corners, out, thick, stuff):
-    """A flat piece on a wall, without a back. [corners] go around it."""
-    low, n = np.array(corners, float), len(corners)
-    high = low + np.array(out, float) * thick
-    return _without(Form().add([*low, *high], [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)] + [tuple(range(n, 2 * n)), tuple(range(n))[::-1]], stuff).outward(), 1)
-
-
-def _walls():
-    gable = [(-WIDE, FLOOR), (WIDE, FLOOR), (WIDE * 1.06, EAVES), (0, RIDGE - 0.012), (-WIDE * 1.06, EAVES)]
-    front, back = [(x, y, FRONT) for x, y in gable], [(x, y, REAR) for x, y in gable]
-    return Form().add([*front, *back], [tuple(range(5))[::-1], tuple(range(5, 10))] + [(i, (i + 1) % 5, (i + 1) % 5 + 5, i + 5) for i in range(5)], "wall").outward()
-
-
-def _roof():
-    """Two sides that sag in the middle and reach far over the walls."""
-    form = Form()
-    for side in (1, -1):
-        rows = []
-        for z, sag in ((FRONT - 0.045, 0.0), (0.0, 0.016), (REAR + 0.040, 0.0)):
-            rows.append([(0, RIDGE - sag + 0.018, z), (side * 0.095, (RIDGE + EAVES) / 2 - sag * 0.8 + 0.004, z), (side * 0.182, EAVES - 0.040 - sag * 0.5, z)])
-        top = np.array(rows).reshape(-1, 3)
-        low = top - (side * 0.006, 0.026, 0)
-        faces, n = [], len(top)
-        for row in range(2):
-            for i in range(2):
-                a = row * 3 + i
-                faces += [(a, a + 3, a + 4, a + 1), (n + a, n + a + 1, n + a + 4, n + a + 3)]
-        faces += [(i, i + 1, n + i + 1, n + i) for i in (0, 1)] + [(6 + i, n + 6 + i, n + 7 + i, 7 + i) for i in (0, 1)] + [(2, 5, n + 5, n + 2), (5, 8, n + 8, n + 5)]
-        slab = Form().add([*top, *low], faces, (["accent", "wood"] * 4) + ["wood"] * 6)
-        if side < 0:
-            slab.faces = [face[::-1] for face in slab.faces]
-        form.merge(slab)
-    return form
-
-
-def _shingles():
-    """The shadows under the rows of shingles."""
-    form, inward = Form(), 0.004
-    for side in (1, -1):
-        for share in (0.30, 0.62, 0.94):
-            line = []
-            for z, sag in ((FRONT - 0.046, 0.0), (0.0, 0.016), (REAR + 0.041, 0.0)):
-                slope = np.array([(0, RIDGE - sag + 0.018, z), (side * 0.095, (RIDGE + EAVES) / 2 - sag * 0.8 + 0.004, z), (side * 0.182, EAVES - 0.040 - sag * 0.5, z)])
-                out = np.array((side * 0.75, 0.66, 0)) * inward
-                line.append([np.array([np.interp(at * 2, range(3), slope[:, axis]) for axis in range(3)]) + out for at in (share, share + 0.055)])
-            points = np.array(line).reshape(-1, 3)
-            form.add(points, [face[::side] for face in ((0, 2, 3, 1), (2, 4, 5, 3))], "lining")
-    return form
-
-
-def _timber():
-    form = Form()
-    def beam(x0, y0, x1, y1, z, out, wide=0.012):
-        way = unit(np.array((x1 - x0, y1 - y0, 0.0)))
-        across = np.array((-way[1], way[0], 0)) * wide
-        a, b = np.array((x0, y0, z)), np.array((x1, y1, z))
-        form.merge(Form().add([a - across + out, b - across + out, b + across + out, a + across + out], [(0, 1, 2, 3) if (np.cross(b - a, across) @ out) > 0 else (3, 2, 1, 0)], "wood"))
-    for z, out in ((FRONT, np.array((0, 0, -0.005))), (REAR, np.array((0, 0, 0.005)))):
-        beam(-WIDE, EAVES, WIDE, EAVES, z, out)
-        beam(-WIDE + 0.010, FLOOR, -WIDE + 0.006, EAVES, z, out)
-        beam(WIDE - 0.010, FLOOR, WIDE - 0.006, EAVES, z, out)
-    return form
-
-
-def _openings():
-    door = [(-0.034, FLOOR, FRONT), (0.034, FLOOR, FRONT), (0.034, 0.550, FRONT), (0.0, 0.574, FRONT), (-0.034, 0.550, FRONT)]
-    form = _board(door, (0, 0, -1), 0.010, "wood")
-    form.merge(_pane([(0, 0.672, FRONT), (0.026, 0.646, FRONT), (0, 0.620, FRONT), (-0.026, 0.646, FRONT)], (0, 0, -1)))
-    for side in (1, -1):
-        x = side * (WIDE * 1.045)
-        for z in (-0.070, 0.060):
-            form.merge(_pane([(x, 0.578, z - 0.030), (x, 0.578, z + 0.030), (x - side * 0.002, 0.516, z + 0.030), (x - side * 0.002, 0.516, z - 0.030)], (side, 0, 0)))
-    form.merge(_pane([(-0.034, 0.582, REAR), (0.034, 0.582, REAR), (0.034, 0.520, REAR), (-0.034, 0.520, REAR)], (0, 0, 1)))
-    return form
-
-
-def _pane(corners, out):
-    """A lit window in its frame."""
-    corners, out = np.array(corners, float), np.array(out, float)
-    middle = corners.mean(0)
-    frame = _board(middle + (corners - middle) * 1.28, out, 0.008, "wood")
-    glass = corners + out * 0.011
-    face = (0, 1, 2, 3) if np.cross(glass[1] - glass[0], glass[2] - glass[1]) @ out > 0 else (3, 2, 1, 0)
-    return frame.add(glass, [face], "glow")
-
-
-def _post(low, high, wide, stuff, wider=1.0):
-    low, high = np.array(low, float), np.array(high, float)
-    ring = np.array([(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)]) * wide
-    faces = [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)] + [(4, 5, 6, 7), (3, 2, 1, 0)]
-    return _without(Form().add([*(low + ring), *(high + ring * wider)], faces, stuff).outward(), 1)
-
-
-def _chimney():
-    return _post((0.066, 0.640, 0.070), (0.068, 0.785, 0.070), 0.026, "stone").merge(_post((0.068, 0.776, 0.070), (0.068, 0.800, 0.070), 0.034, "stone"))
-
-
-def _fence():
-    form, posts = Form(), []
-    for angle in (52, 80, 108, 136, 164, 196, 224, 252, 280, 308):
-        at = shell(angle, 5.30) + (0, 0.020, 0)
-        posts.append(at)
-        form.merge(_post(at, at + (0, 0.062, 0), 0.008, "wood", 0.8))
-    for one, two in zip(posts, posts[1:]):
-        form.add([one + (0, 0.036, 0), two + (0, 0.036, 0), two + (0, 0.050, 0), one + (0, 0.050, 0)], [(0, 1, 2, 3), (3, 2, 1, 0)], "wood")
-    return form
-
-
-def _crook():
-    """The pole that the lantern hangs from."""
-    path = [(0.075, 0.470, -0.215), (0.070, 0.580, -0.245), (0.050, 0.655, -0.310), (0.018, 0.672, -0.385), (0.0, 0.645, -0.425)]
-    return sweep(path, [0.012, 0.012, 0.011, 0.009, 0.006], "wood", (1, 0, 0), section=[(1, -0.6), (0, 1), (-1, -0.6)])
-
-
-def _lantern():
-    at = np.array((0.0, 0.0, -0.420))
-    ring = np.array([(-1, 0, 0), (0, 0, -1), (1, 0, 0), (0, 0, 1)])
-    rows = [at + (0, y, 0) + ring * wide for y, wide in ((0.636, 0.006), (0.614, 0.036), (0.606, 0.026), (0.560, 0.032), (0.548, 0.020))]
-    form = Form()
-    for (one, two), stuff in zip(zip(rows, rows[1:]), ("metal", "metal", "glow", "metal")):
-        form.add([*one, *two], [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)], stuff)
-    form.add(rows[-1], [(0, 1, 2, 3)], "metal")
-    for i, face in enumerate(form.faces):
-        points = form.points[list(face)]
-        out = points.mean(0) - (at + (0, 0.590, 0))
-        if np.cross(points[1] - points[0], points[2] - points[1]) @ out < 0:
-            form.faces[i] = face[::-1]
-    return form
-
-
-def _house():
-    cottage = _leaning(Form().merge(_walls(), _roof(), _shingles(), _timber(), _openings(), _chimney()))
-    return [Piece(cottage, "floor", HOUSE, "cut"), Piece(_fence(), "floor", HOUSE, "cut"), Piece(_crook(), "floor", HOUSE, "cut"), Piece(_lantern(), "floor", rigid("lamp"), "cut")]
+def _crystal(foot, tip, thick, turned):
+    """Six sides that widen a little and end in a crooked point. The sides differ in how dark they are, so
+    that it looks cut from any side."""
+    foot, tip = np.array(foot, float), np.array(tip, float)
+    way = tip - foot
+    one = unit(np.cross(way, (0, 0, 1)))
+    other, n = unit(np.cross(one, way)), len(EDGES)
+    turns = np.radians(np.arange(n) * 360.0 / n + turned)
+    spokes = [(one * np.cos(turn) + other * np.sin(turn)) * thick * out for turn, (out, _high, _stuff) in zip(turns, EDGES)]
+    low = [foot + spoke * 0.80 for spoke in spokes]
+    high = [foot + way * edge[1] + spoke for spoke, edge in zip(spokes, EDGES)]
+    kinds = [stuff for _out, _high, stuff in EDGES]
+    sides = [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)]
+    tops = [(i + n, (i + 1) % n + n, 2 * n) for i in range(n)]
+    return Form().add([*low, *high, tip], sides + tops, kinds + kinds[2:] + kinds[:2]).outward()
 
 
 def pieces():
     tail = sweep(TAIL, [0.05, 0.036, 0.024, 0.004], "hide", (0, 1, 0.01), section=SQUARE)
     return [part.skin(TRUNK, [HIND_LEG, FORE_LEG]), *part.claws(FORE_LEG, "fingers_r", 0.050, 0.022), *part.claws(HIND_LEG, "toes_r", 0.044, 0.020), *_head(), *_jaw(),
-            Piece(tail, "floor", along("hips", ("tail_root", 0.380, 0.03), axis=2)), Piece(_dome(), "floor", HOUSE, "cut"), Piece(_plates(), "floor", HOUSE, "cut"), Piece(_meadow(), "floor", HOUSE, "cut"), *_house()]
+            Piece(tail, "floor", along("hips", ("tail_root", 0.380, 0.03), axis=2)), Piece(_dome(), "floor", CARRIED, "cut"), Piece(_plates(), "floor", CARRIED, "cut"), Piece(_meadow(), "floor", CARRIED, "cut"), Piece(Form().merge(*(_crystal(*each) for each in CRYSTALS)), "floor", CARRIED, "cut")]
 
 
 CHARACTER = Character(
     body=BODY,
     palette=palette(skin=rgb("d9a884"), hair=rgb("5f6a48"), cloth=rgb("6a6478"), under=rgb("3a3644"), metal=rgb("a59a8c"), trim=rgb("c9a25a"),
                     hide=rgb("8c8474"), dark=rgb("665c54"), inner=rgb("1d1a20"), seam=rgb("4a3a3c"), shell=rgb("8a6858"), horn=rgb("9c7a62"), beak=rgb("9c8c70"), turf=rgb("7c8658"),
-                    wall=rgb("eadfc8"), wood=rgb("70503e"), stone=rgb("9b95a0"), **TINTED),
+                    **CRYSTAL, **TINTED),
     pieces=pieces,
 )
