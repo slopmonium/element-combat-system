@@ -147,7 +147,7 @@ Dependencies point downward only.
 - The renderers add light differently, so `Atmosphere` holds separate values for each, and shaders can ask `CURRENT_RENDERER`. Look at both after changing light or surfaces.
 - Compatibility takes `ALBEDO`, `EMISSION` and `source_color` uniforms for sRGB, Forward+ for linear. In figure shaders `chosen()` and `deepened()` from `figure/paint.gdshaderinc` make up for it. Without them Forward+ shows pale skin.
 - In `light()`, `return` is not allowed. A uniform must not share a name with a local of `toon.gdshaderinc`, or Forward+ fails to compile it.
-- A `PackedVector2Array` in a `.tres` in `data` is empty in exported builds while every test passes. Use `Array[Vector2]`, as `Trail` does.
+- A packed array, such as `PackedVector2Array`, that a script exports falls back to its default in exported builds if a `.tres` in `data` sets it, while every test passes. Use `Array[Vector2]`, as `Trail` does.
 - The web engine lacks some classes, such as `RenderingDevice`. Naming one in a script breaks the web build while every test passes.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
 - Never use `relative` of a touch drag: on the web it is wrong while several fingers are down. A control that follows a finger holds a `TouchGrip`.
