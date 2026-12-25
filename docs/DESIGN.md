@@ -111,7 +111,7 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 | 1 | Rabble    | Torch  | 0.9 m, four to six at once | 350 | a mob without a leader: they throw fire and are bold together, but the last one runs. A defeated one explodes and hurts other enemies too |
 | 3 | Stalker   | Fang   | a lean cat, 1.5 m at the shoulder | 2,800 | hunts in the open, harder the more its prey is hurt. It bleeds its prey, leaps away when pressed, and grows fiercer when wounded |
 | 4 | Homestead | Cradle | a tortoise with a dark pink crystal on its back, 3.2 m | 6,500 | shelters every enemy near it, hides in its shell, and gets angry when a companion falls |
-| 3 | Rumour    | Veil   | 1.8 m, floating | 1,700 | splits into three. Only the true one throws a shadow, and hitting a false one clouds the mind |
+| 3 | Rumour    | Veil   | 2 m, floating | 1,700 | splits into three. Only the true one throws a shadow, and hitting a false one clouds the mind |
 | 2 | Harrier   | Swift  | a bird, 2 m from wing to wing | 800 | never lands. It dives along a line shown on the ground, and crashes if it misses or is parried |
 | 5 | Heirs     | Crown  | three knights of 2 m, 2.6 m with the crown | 2,800 each | a fight over one crown, see below |
 
@@ -140,6 +140,15 @@ Six more enemies are planned, one for each emblem, which never hold another. Emb
 - **Snap:** its neck shoots out of the shell. It can be parried.
 - **Stomp:** it rears up and comes down. The ground is marked all around it.
 - **Shards:** three splinters fly off its crystal in high arcs, and crystals shoot up where they come down. The first one is aimed, the others scatter.
+
+**The Rumour** is done, all numbers in `data/enemies/rumour.tres`. It drifts about at a distance, turns the face forward that has something to say, and does not stay alone for long.
+
+- **Hearsay:** it wraps itself in its sleeves and its head spins faster and faster, with a bar above it. Then three of them stand around the player, and which one is true is up to chance. Whoever breaks its poise before that is spared it. It also does this when it takes five blows in short time.
+- **Only the true one throws a shadow:** that of the sun, and a dark spot right underneath it that is seen in the shade too. Everything else is alike, health and attacks included, and what was seen on it before (marks, conditions) is gone.
+- **Striking a false one** does nothing but make it vanish in smoke, and clouds the mind of whoever struck: skills come back later and less energy is gained.
+- **Striking the true one** sends the others away at once, and it reels for more than two seconds. So looking first is worth it, and striking at all of them at once has its price.
+- **Parrying a false one** makes it vanish too, and deceives nobody. False ones strike less than half as hard. After fourteen seconds they go by themselves.
+- **Whisper:** three words that fly apart and then turn toward the player. **Scratch:** a sweep of its long fingers, which can be parried. **Wail:** a scream all around it, marked on the ground.
 
 **The Heirs** have a greatsword, a spear and a shield. Whoever wears the crown is larger and stronger, and orders the others to strike together, which can be seen coming. Staggering the wearer knocks the crown off (Torch does it fastest: this is the first "breakable belief"). It rolls away, and the nearest heir runs for it. The player can take it first: the team then hits harder for about ten seconds, but all heirs go after them. Each defeat makes the others stronger, and the last one keeps the crown.
 
@@ -261,6 +270,7 @@ The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and 
 - **The Rabble are goblins of a riot,** 0.9 m tall: a large head behind a grinning mask made of scrap, with one round eye and one that squints, hair like a flame, large ears, a jug of burning oil in the hand and a powder keg on the back, which tells what happens when one falls. The hair blows to one side: standing up evenly it looked like a crown, and in two parts like horns.
 - **The Stalker is a cat, where the Hound is a dog:** long, narrow and high on its legs, a metre and a half at the shoulder. It carries its head below its shoulder blades. It has sabre teeth and a tail as long as its trunk, and stripes instead of a mane, which hold the emblem's colour.
 - **The Homestead is a tortoise that carries a crystal:** three metres tall with it. A patch of meadow grows on its shell, and the crystal in it is dark pink. It was a small house at first, which gave it its name, and the owner preferred a crystal. The crystal shines when it is angry.
+- **The Rumour is a shroud with nobody in it:** a tall hood, long sleeves, a tail instead of legs, and one blindfold with a painted eye around three faces that smile, whisper and wail. Its head can turn all the way around, and does.
 - **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
 - **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
 - **Ember is a smith of barricades.** She was redesigned more boldly too: a split leather apron, one large shoulder guard, and hair with tips like embers. Her body is one piece like the others', solid and curvy, with a wider waist.

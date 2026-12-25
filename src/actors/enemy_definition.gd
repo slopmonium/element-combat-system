@@ -10,6 +10,8 @@ extends ActorDefinition
 @export var keg: FuseDefinition
 ## How it protects the others of its side, or null.
 @export var shelter: ShelterDefinition
+## How it hides among false copies of itself, or null.
+@export var doubles: DoublesDefinition
 @export_group("Behaviour")
 ## For those who are only brave in company. Null never loses its courage.
 @export var fright: FrightDefinition
@@ -35,18 +37,18 @@ extends ActorDefinition
 @export var roam_radius := 0.0
 
 
-## Everything it can do.
+## Everything it can do, each once.
 func abilities() -> Array[AbilityDefinition]:
-	var result: Array[AbilityDefinition] = []
+	var known: Dictionary[AbilityDefinition, bool] = {}
 	for attack in attacks:
-		result.append(attack.ability)
+		known[attack.ability] = true
 	for reflex in reflexes:
-		result.append(reflex.ability)
+		known[reflex.ability] = true
 	if rally:
-		result.append(rally)
+		known[rally] = true
 	if fright:
-		result.append(fright.giving_up)
-	return result
+		known[fright.giving_up] = true
+	return known.keys()
 
 
 ## The emblem it wears if [param wanted] is asked for.

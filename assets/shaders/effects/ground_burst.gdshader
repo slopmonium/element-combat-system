@@ -9,6 +9,7 @@ uniform vec4 shade : source_color = vec4(0.60, 0.44, 0.42, 1.0);
 uniform vec4 stone : source_color = vec4(0.36, 0.27, 0.29, 1.0);
 uniform float reach = 5.0; // metres
 uniform float seconds = 1.5; // how long all of it takes
+uniform float bulk = 1.0; // how large each piece is
 uniform float progress = 0.0;
 
 const float RUN = 0.16; // seconds from the middle to the edge
@@ -54,6 +55,7 @@ void vertex() {
 	if (life <= 0.0 || life >= 1.0) {
 		size = vec2(0.0);
 	}
+	size *= bulk;
 	vec3 aside = INV_VIEW_MATRIX[0].xyz;
 	vec3 up = kind < 0.25 ? vec3(0.0, 1.0, 0.0) : INV_VIEW_MATRIX[1].xyz; // plumes stay upright
 	vec3 world = place + aside * corner.x * size.x + up * corner.y * size.y;

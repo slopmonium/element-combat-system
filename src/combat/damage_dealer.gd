@@ -9,7 +9,7 @@ signal dealt(report: HitReport)
 func deal(
 	attacker: Combatant, victim: Combatant, amount: float, kind: HitReport.Kind, heavy := false
 ) -> HitReport:
-	if not victim.is_alive() or victim.invulnerable:
+	if not victim.is_alive() or victim.invulnerable or victim.hollow:
 		return null
 	var report := HitReport.new()
 	report.attacker = attacker

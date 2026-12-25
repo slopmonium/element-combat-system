@@ -11,6 +11,8 @@ func test_only_simple_copies_throw_shadows() -> void:
 		var seen := 0
 		var thrown := 0
 		for shape: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+			if shape is GroundShade: # lies on the ground
+				continue
 			if shape.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 				thrown += _triangles(shape)
 				check(shape.get_node(shape.skeleton) is Skeleton3D, "%s: its shadow moves along" % definition.id)

@@ -7,6 +7,8 @@ extends PosedVisual
 ## The figure in the actor's definition still says which weapon it holds, its eyes and size.
 
 const STEPS := 6
+## How wide the dark spot under a body is that floats, in radii.
+const SHADE_WIDTH := 3.6
 ## How much of a weapon's path around a blow counts, in seconds either way.
 const AROUND := 0.04
 ## From the chest's joint to the middle of the chest.
@@ -20,6 +22,8 @@ const HEART := Vector3(0, 0.23, 0)
 @export var even_weapon := false
 ## For whoever throws what is in the right hand: seconds until the next one is at hand.
 @export var next_at_hand := 0.5
+## It never touches the ground: nobody hears it walk, and there is a dark spot underneath it.
+@export var floats := false
 @export_group("Beasts")
 ## What it strikes with if it holds nothing: joints, and how far along each the part that hits is, in metres.
 @export var strikers: Dictionary[StringName, float] = {}
@@ -42,6 +46,7 @@ var _drapes: Array[SculptedDrape] = []
 var _look: FigureDefinition
 var _face: FaceShapes # null for a face that is drawn
 var _asked: StringName # an expression somebody asked for
+var _shade: GroundShade # null for whoever stands on the ground
 var _away: Array[int] = [] # joints that are not in their place now
 
 
@@ -59,7 +64,11 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_moves = moves()
 	_give = JointGive.new(_moves.joints, on_all_fours, give)
 	_bearing = SculptedBearing.new(_moves, _carriage)
-	_bearing.stepped.connect(stepped.emit)
+	if not floats:
+		_bearing.stepped.connect(stepped.emit)
+	else:
+		_shade = GroundShade.new(definition.radius * SHADE_WIDTH)
+		add_child(_shade)
 	_material = FigureMaterial.new(_look, tint)
 	_body = model.instantiate()
 	_body.scale = Vector3.ONE * _look.size
@@ -87,6 +96,15 @@ func pull_face(expression: StringName) -> void:
 
 func let_go() -> void:
 	_grip.let_go(next_at_hand)
+
+
+func throw_no_shadow() -> void:
+	if _shade:
+		_shade.hide()
+	for shape: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
+		if shape.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			shape.hide()
+		shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func ride_wind(opened: float, freed: float) -> void:

@@ -1,0 +1,211 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="rally"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+[ext_resource type="Script" path="res://src/actors/reflexes/reflex.gd" id="reflex"]
+[ext_resource type="Script" path="res://src/actors/reflexes/pressed_reflex.gd" id="pressed"]
+[ext_resource type="Script" path="res://src/actors/doubles/doubles_definition.gd" id="doubles"]
+[ext_resource type="Script" path="res://src/abilities/cues/divide_cue.gd" id="divide"]
+[ext_resource type="Script" path="res://src/abilities/cues/shoot_cue.gd" id="shoot"]
+[ext_resource type="Script" path="res://src/combat/projectile_definition.gd" id="projectile"]
+[ext_resource type="Resource" path="res://data/statuses/clouded.tres" id="clouded"]
+[ext_resource type="PackedScene" path="res://scenes/figures/rumour.tscn" id="visual"]
+
+[sub_resource type="Resource" id="word_hit"]
+script = ExtResource("hit")
+damage = 0.62
+marks = true
+poise_damage = 12.0
+reach = 0.0
+arc = 360.0
+knockback = 2.0
+
+[sub_resource type="Resource" id="word"]
+script = ExtResource("projectile")
+hit = SubResource("word_hit")
+speed = 10.0
+lifetime = 2.2
+size = 0.28
+homing = 80.0
+
+[sub_resource type="Resource" id="whisper_cue"]
+script = ExtResource("shoot")
+projectile = SubResource("word")
+count = 3
+spread = 34.0
+height = 1.5
+time = 1.0
+
+[sub_resource type="Resource" id="whisper"]
+script = ExtResource("ability")
+id = &"rumour_whisper"
+display_name = "Whisper"
+animation = &"whisper"
+duration = 1.7
+cancel_time = 1.5
+cues = Array[ExtResource("cue")]([SubResource("whisper_cue")])
+track_until = 0.9
+
+[sub_resource type="Resource" id="whispering"]
+script = ExtResource("attack")
+ability = SubResource("whisper")
+minimum_distance = 3.0
+maximum_distance = 13.0
+weight = 1.6
+
+[sub_resource type="Resource" id="scratch_hit"]
+script = ExtResource("hit")
+damage = 1.1
+poise_damage = 22.0
+reach = 2.5
+arc = 110.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="scratch_cue"]
+script = ExtResource("strike")
+hit = SubResource("scratch_hit")
+time = 0.6
+
+[sub_resource type="Resource" id="scratch"]
+script = ExtResource("ability")
+id = &"rumour_scratch"
+display_name = "Scratch"
+animation = &"scratch"
+duration = 1.2
+cancel_time = 1.05
+cues = Array[ExtResource("cue")]([SubResource("scratch_cue")])
+lunge_distance = 1.8
+lunge_start = 0.4
+lunge_end = 0.6
+track_until = 0.45
+parry_from = 0.26
+parry_until = 0.6
+
+[sub_resource type="Resource" id="scratching"]
+script = ExtResource("attack")
+ability = SubResource("scratch")
+maximum_distance = 3.0
+weight = 1.8
+
+[sub_resource type="Resource" id="wail_hit"]
+script = ExtResource("hit")
+is_scream = true
+damage = 1.35
+marks = true
+poise_damage = 40.0
+heavy = true
+reach = 4.6
+arc = 360.0
+knockback = 7.0
+lift = 3.0
+
+[sub_resource type="Resource" id="wail_cue"]
+script = ExtResource("strike")
+hit = SubResource("wail_hit")
+marked = true
+time = 1.3
+
+[sub_resource type="Resource" id="wail"]
+script = ExtResource("ability")
+id = &"rumour_wail"
+display_name = "Wail"
+animation = &"wail"
+duration = 2.1
+cancel_time = 1.95
+cues = Array[ExtResource("cue")]([SubResource("wail_cue")])
+cooldown = 8.0
+track_until = 0.3
+
+[sub_resource type="Resource" id="wailing"]
+script = ExtResource("attack")
+ability = SubResource("wail")
+maximum_distance = 4.0
+weight = 1.2
+
+[sub_resource type="Resource" id="divide_cue"]
+script = ExtResource("divide")
+time = 1.4
+
+[sub_resource type="Resource" id="hearsay"]
+script = ExtResource("ability")
+id = &"rumour_hearsay"
+display_name = "Hearsay"
+animation = &"hearsay"
+announced = true
+duration = 2.1
+cancel_time = 1.9
+cues = Array[ExtResource("cue")]([SubResource("divide_cue")])
+cooldown = 24.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="dividing"]
+script = ExtResource("attack")
+ability = SubResource("hearsay")
+maximum_distance = 14.0
+weight = 4.0
+
+[sub_resource type="Resource" id="cornered"]
+script = ExtResource("pressed")
+ability = SubResource("hearsay")
+hits = 5
+within = 3.0
+
+[sub_resource type="Resource" id="swear_cue"]
+script = ExtResource("rally")
+time = 2.3
+
+[sub_resource type="Resource" id="swear"]
+script = ExtResource("ability")
+id = &"rally"
+display_name = "Swearing it is true"
+animation = &"rally"
+announced = true
+duration = 2.7
+cancel_time = 2.6
+cues = Array[ExtResource("cue")]([SubResource("swear_cue")])
+cooldown = 16.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="crowd"]
+script = ExtResource("doubles")
+count = 2
+distance = 5.5
+spread = 42.0
+lasting = 14.0
+share_of_power = 0.4
+deceived = ExtResource("clouded")
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 9
+size = 0.8
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("whispering"), SubResource("scratching"), SubResource("wailing"), SubResource("dividing")])
+rally = SubResource("swear")
+reflexes = Array[ExtResource("reflex")]([SubResource("cornered")])
+doubles = SubResource("crowd")
+preferred_distance = 6.0
+waiting_pace = 0.5
+rest_minimum = 1.0
+rest_maximum = 2.0
+rally_chance = 0.15
+id = &"rumour"
+display_name = "Rumour"
+emblem = 5
+max_health = 1700.0
+max_poise = 45.0
+power = 64.0
+move_speed = 4.6
+radius = 0.45
+height = 1.9
+stagger_duration = 2.4
+visual = ExtResource("visual")
+figure = SubResource("look")

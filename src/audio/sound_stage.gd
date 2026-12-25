@@ -31,6 +31,7 @@ var voice: PlaceVoice:
 @export var bursts: BurstSounds
 @export var voices: VoiceSounds
 @export var movement: MovementSounds
+@export var doubles: DoublesSounds
 @export var team_sounds: TeamSounds
 @export var menu_sounds: MenuSounds
 @export var wind: WindSound
@@ -41,7 +42,7 @@ var voice: PlaceVoice:
 func _enter_tree() -> void:
 	mixer.settings = volume
 	reading.attention = attention
-	for part: Node in [watch, fanfare, combat, bursts, voices, movement]:
+	for part: Node in [watch, fanfare, combat, bursts, voices, movement, doubles]:
 		part.set(&"battle", battle)
 	team_sounds.team = team
 	team_sounds.chain_attack = chain_attack

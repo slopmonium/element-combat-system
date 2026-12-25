@@ -64,6 +64,8 @@ Dependencies point downward only.
 - The trace of a beast's blow starts in its body (`Sweep.from`) and goes through whatever strikes, and the glint that warns of a blow is over the head, wherever that is. Never place either by the height of the fighter: a Homestead bites far below its crystal.
 - Whoever is put into the world gets its place before it is added. Otherwise it stands in the middle for a moment and pushes others away.
 - A beast's neck can slide out of its trunk and into it: `nape` in its moves, in metres. The Homestead hides in its shell that way.
+- An enemy that hides among copies of itself has a `DoublesDefinition`, which a `Doubles` in `scenes/enemy.tscn` carries out when `Battle.divided` is announced (`DivideCue`). The copies are ordinary enemies with a `hollow` definition: hits go through them (`HitResolver.went_through`), nothing can hurt them, and they throw no shadow. Nothing else may tell them apart, so whatever is shown on an enemy has to be shown on a hollow one too.
+- A figure that `floats` is not heard walking and has a dark spot underneath it (`GroundShade`). A hit that `is_scream` shows rings instead of the trace of a blow (`ScreamVfx`).
 - A status that has to be seen from afar is in `StatusGlow`: everything in the emblem's colour on the body shines.
 - What a figure throws leaves its hand (`ActorVisual.let_go`), and the next is there after `next_at_hand` seconds. One that panics runs with its move `flee`, if it has one.
 - In the training panel the kinds of foes are buttons, and on small screens two arrows (`KindChooser`): another row does not fit on a phone.

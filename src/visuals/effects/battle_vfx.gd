@@ -69,8 +69,8 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 		effects.ring(centre, hit.reach, color, 0.5, 0.34)
 	elif sweeps.is_empty():
 		sweeps = [Sweep.new(Vector3.UP, Vector3.FORWARD)]
-	if hit.shakes_ground:
-		return # what comes out of the ground is seen instead
+	if hit.shakes_ground or hit.is_scream:
+		return # what comes out of the ground or the mouth is seen instead
 	var facing := Basis.looking_at(forward)
 	for sweep in sweeps:
 		_trace(attacker, origin, facing, sweep, hit, color)

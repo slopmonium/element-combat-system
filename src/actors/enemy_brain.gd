@@ -41,6 +41,9 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
 	actor.combatant.hit_taken.connect(func(_report: HitReport) -> void: _rouse(true))
 	actor.combatant.defeated.connect(func() -> void: _tokens.release(self))
+	battle.combatant_left.connect(func(who: Combatant) -> void:
+		if who == actor.combatant:
+			_tokens.release(self))
 
 
 func _exit_tree() -> void:

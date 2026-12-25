@@ -11,6 +11,8 @@ extends Resource
 @export var heavy := false
 ## Whether it strikes the ground so hard that dust comes out of it, everywhere the blow reaches.
 @export var shakes_ground := false
+## Whether it is a scream, which no part of the body swings.
+@export var is_scream := false
 ## Extra damage for a victim that is all but defeated, as a share. The less it is hurt, the less extra.
 @export var savagery := 0.0
 ## A condition for whoever it hits, or null.

@@ -12,6 +12,8 @@ func test_enemies_have_few_triangles() -> void:
 		visual.configure(definition, Color.WHITE)
 		var seen := 0
 		for shape: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+			if shape is GroundShade: # lies on the ground
+				continue
 			if shape.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 				seen += (shape.mesh as ArrayMesh).surface_get_array_index_len(0) / 3
 				check_equal(shape.mesh.get_surface_count(), 1, "%s is drawn at once" % definition.id)
@@ -29,6 +31,9 @@ func test_they_stand_on_the_ground_at_their_size() -> void:
 		var feet: Array[StringName] = [&"foot_l", &"foot_r"]
 		if visual.on_all_fours: # it stands on its toes, and its heels are high
 			feet = [&"toes_l", &"toes_r", &"fingers_l", &"fingers_r"]
+		if visual.floats:
+			check(feet.all(func(foot: StringName) -> bool: return moves.joints.place_of(pose, foot).origin.y > 0.1), "%s hangs in the air" % definition.id)
+			feet = []
 		for foot in feet:
 			check(moves.joints.place_of(pose, foot).origin.y < maxf(0.12, definition.height * 0.07), "%s: %s is on the ground" % [definition.id, foot])
 		visual.free()

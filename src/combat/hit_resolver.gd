@@ -2,6 +2,9 @@ class_name HitResolver
 extends RefCounted
 ## Turns a strike into its consequences: damage, energy, poise, push, conditions and marks.
 
+## A hit met somebody who is not really there, and did nothing.
+signal went_through(attacker: Combatant, victim: Combatant)
+
 var _registry: CombatantRegistry
 var _dealer: DamageDealer
 var _perks: HitPerks
@@ -38,6 +41,9 @@ func strike_own(attacker: Combatant, hit: HitDefinition, origin: Vector3) -> voi
 ## Lands [param hit] on one victim. Returns null if it had no effect.
 func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> HitReport:
 	if not victim.is_alive() or victim.invulnerable:
+		return null
+	if victim.hollow:
+		went_through.emit(attacker, victim)
 		return null
 	var amount := DamageRules.hit_amount(attacker, victim, hit.damage_to(victim.health.ratio()))
 	var report := _dealer.deal(attacker, victim, amount, HitReport.Kind.HIT, hit.heavy)

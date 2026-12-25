@@ -28,6 +28,8 @@ func _on_prepared() -> void:
 	actor.add_child(visual)
 	visual.global_transform = actor.global_transform
 	visual.configure(actor.definition, EmblemCatalog.color_of(actor.combatant.emblem))
+	if actor.combatant.hollow:
+		visual.throw_no_shadow()
 	visual.stepped.connect(actor.stepped.emit)
 	actor.abilities.started.connect(_on_ability_started)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: visual.stop_action())

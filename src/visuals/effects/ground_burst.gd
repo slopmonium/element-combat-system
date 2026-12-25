@@ -10,6 +10,12 @@ const CLOUDS := 54
 const STONES := 40
 ## Plumes keep this far from the edge, as a share of the circle, because they are wide.
 const MARGIN := 0.94
+## Smoke that hides a body: metres around it, how large its clouds are, and how long it stays.
+const SMOKE_REACH := 0.55
+const SMOKE_BULK := 0.74
+const SMOKE_SECONDS := 1.2
+## It is already this many seconds old when it is first seen, or the body would stand there before the smoke does.
+const SMOKE_LEAD := 0.14
 ## Room above the ground, for the picture's sake only.
 const ROOM := 5.0
 
@@ -29,6 +35,16 @@ func _init(at: Vector3, reach: float) -> void:
 
 static func materials() -> Array[Material]:
 	return EffectSamples.of_shaders([EARTH])
+
+
+## Smoke that hides a body for a moment, with shreds of [param color] in it.
+static func of_smoke(at: Vector3, color: Color) -> GroundBurst:
+	var smoke := GroundBurst.new(at, SMOKE_REACH)
+	smoke.duration = SMOKE_SECONDS
+	smoke.begun(SMOKE_LEAD)
+	smoke.with(&"seconds", SMOKE_SECONDS).with(&"bulk", SMOKE_BULK).with(&"progress", SMOKE_LEAD / SMOKE_SECONDS)
+	smoke.with(&"lit", color.lightened(0.45)).with(&"shade", color.darkened(0.45)).with(&"stone", color.darkened(0.7))
+	return smoke
 
 
 ## Quads that know their place in a circle of radius 1. Their colour says what they are and their luck.

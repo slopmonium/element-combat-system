@@ -60,6 +60,7 @@ func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.I
 	combatant.radius = definition.radius
 	combatant.height = definition.height
 	combatant.tumble = definition.tumble
+	combatant.hollow = definition.hollow
 	combatant.setup(definition.max_health, definition.max_poise)
 	combatant.poise_broken.connect(stagger)
 	combatant.launched.connect(motor.push)

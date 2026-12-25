@@ -26,6 +26,8 @@ var tumble := 0.0
 ## False while waiting on the bench.
 var on_field := true
 var invulnerable := false
+## Only looks as if somebody were there. Whatever strikes it goes through.
+var hollow := false
 ## Not looking for a fight, though one can be picked with it.
 var calm := false
 ## Keeps poise damage from interrupting it.

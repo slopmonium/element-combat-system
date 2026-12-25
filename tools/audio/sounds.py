@@ -161,6 +161,14 @@ EFFECTS = {
     'old_bellow': [[layer('creatures', 'howl.', speed=0.26), layer('creatures', 'troll_02', -2, 0.36, 0.05), layer('creatures', 'roar_01', -5, 0.3, 0.3)]],
     'old_snort': [[layer('creatures', 'grunt_03', speed=0.5), layer('creatures', 'breath', -4, 0.6)], [layer('creatures', 'grunt_01', speed=0.48), layer('creatures', 'breath', -4, 0.56)]],
     'old_groan': [[layer('creatures', 'troll_01', speed=0.42), layer('things', 'creak3', -8, 0.45, 0.2)]],
+    # The Rumour hardly has a voice: breath, wind and somebody else's words
+    'whispers': [[layer('creatures', 'breath', speed=0.9), layer('creatures', 'burble_02', -9, 0.85, 0.12), layer('creatures', 'breath', -2, 1.15, 0.42)], [layer('creatures', 'breath', speed=1.0), layer('creatures', 'burble_01', -9, 0.8, 0.05), layer('creatures', 'breath', -2, 0.85, 0.38)]],
+    'ghost_hiss': [[layer('creatures', 'breath', speed=1.1), layer('swishes', 'swish-12', -5, 0.7)]],
+    'wail': [[layer('creatures', 'howl.', speed=0.62), layer('creatures', 'scream_01', -9, 0.7, 0.06), layer('creatures', 'howl.', -5, 0.5, 0.45), layer('creatures', 'breath', -8, 0.5, 0.7)]],
+    'babble': [[layer('creatures', 'burble_01', speed=0.8), layer('creatures', 'burble_02', -2, 1.1, 0.35), layer('creatures', 'burble_01', -1, 1.25, 0.7), layer('magic', '25_Wind', -6, 0.8, 0.3, length=1.3)]],
+    'ghost_moan': [[layer('creatures', 'ooh', speed=0.6), layer('creatures', 'breath', -6, 0.6, 0.2)]],
+    'ghost_sigh': [[layer('creatures', 'howl.', speed=0.42), layer('creatures', 'breath', -3, 0.42, 0.7), layer('things', 'cloth3', -6, 0.7, 0.9)]],
+    'smoke': [[layer('magic', '25_Wind', speed=1.3, length=0.9), layer('things', 'cloth2', -5, 0.8, length=0.5)], [layer('magic', '25_Wind', speed=1.15, length=0.9), layer('things', 'cloth1', -5, 0.8, length=0.5)]],
     'hoofbeat': [[punch(21, length=0.4), layer('steps', 'StoneL1.ogg', -5, 0.6, length=0.3)], [punch(22, length=0.4), layer('steps', 'StoneR2.ogg', -5, 0.6, length=0.3)], [punch(33, length=0.4), layer('steps', 'StoneL3.ogg', -5, 0.6, length=0.3)]],
 
     'step': each(('steps', ['StoneL1.ogg', 'StoneR1.ogg', 'StoneL2.ogg', 'StoneR2.ogg', 'StoneL3.ogg', 'StoneR3.ogg']), length=0.24),

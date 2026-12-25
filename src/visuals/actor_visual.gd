@@ -110,6 +110,11 @@ func pull_face(_expression: StringName) -> void:
 	pass
 
 
+## Whoever is not really there throws no shadow.
+func throw_no_shadow() -> void:
+	pass
+
+
 ## Tints the whole body briefly.
 func flash(_color: Color, _seconds: float) -> void:
 	pass

@@ -6,6 +6,8 @@ signal count_changed(count: int)
 
 const FOLDER := "res://data/enemies"
 const LIMIT := 8
+## With those who only look like enemies.
+const MOST_BODIES := 12
 const CORPSE_TIME := 3.0
 const SPAWN_DISTANCE := 8.0
 ## How far those of a pack stand from the first of them.
@@ -33,7 +35,7 @@ func setup(battle: Battle, place: Place) -> void:
 
 func living_count() -> int:
 	return _battle.registry.all().filter(func(combatant: Combatant) -> bool:
-		return combatant.faction == Faction.Id.ENEMY and combatant.is_alive()).size()
+		return combatant.faction == Faction.Id.ENEMY and combatant.is_alive() and not combatant.hollow).size()
 
 
 ## Puts one a few steps away from [param near]. Returns null when there are enough already. The
@@ -68,9 +70,16 @@ func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> A
 	_brain_of(enemy).setup(definition, _battle, _tokens)
 	(enemy.get_node(^"Keg") as PowderKeg).setup(_battle, definition.keg)
 	(enemy.get_node(^"Shelter") as Shelter).setup(_battle, definition.shelter)
+	(enemy.get_node(^"Doubles") as Doubles).setup(_battle, definition.doubles, _add_double)
 	enemy.fell.connect(_on_enemy_fell.bind(enemy))
 	count_changed.emit(living_count())
 	return enemy
+
+
+## Gives null when there are too many bodies already.
+func _add_double(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> Actor:
+	var bodies := _battle.registry.all().filter(func(combatant: Combatant) -> bool: return combatant.faction == Faction.Id.ENEMY).size()
+	return _place_at(at, definition, emblem) if bodies < MOST_BODIES else null
 
 
 static func _face(enemy: Actor, toward: Vector3) -> Actor:

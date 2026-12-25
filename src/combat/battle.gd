@@ -11,6 +11,8 @@ signal onslaught_begun(onslaught: Onslaught)
 signal lobbed(lob: Lob)
 signal fuse_lit(fuse: Fuse)
 signal detonated(by: Combatant, blast: BlastDefinition, at: Vector3)
+## Somebody wants to hide among false copies of itself, by this ability.
+signal divided(who: Combatant, by: AbilityDefinition)
 signal rallied(combatant: Combatant)
 signal parried(by: Combatant, attacker: Combatant)
 
@@ -117,6 +119,10 @@ func detonate(by: Combatant, blast: BlastDefinition, at: Vector3) -> void:
 func rally(combatant: Combatant, amount: float) -> void:
 	compass.push(combatant.emblem, amount, combatant.allegiance())
 	rallied.emit(combatant)
+
+
+func divide(who: Combatant, by: AbilityDefinition) -> void:
+	divided.emit(who, by)
 
 
 ## Drops everything still in flight, for when the fighters are replaced.

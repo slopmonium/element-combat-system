@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://src/audio/effects/burst_sounds.gd" id="bursts"]
 [ext_resource type="Script" path="res://src/audio/effects/voice_sounds.gd" id="voices"]
 [ext_resource type="Script" path="res://src/audio/effects/movement_sounds.gd" id="movement"]
+[ext_resource type="Script" path="res://src/audio/effects/doubles_sounds.gd" id="doubles"]
+[ext_resource type="Resource" path="res://data/sounds/combat/smoke.tres" id="cue_smoke"]
 [ext_resource type="Script" path="res://src/audio/effects/team_sounds.gd" id="team"]
 [ext_resource type="Script" path="res://src/audio/effects/menu_sounds.gd" id="menu"]
 [ext_resource type="Script" path="res://src/audio/effects/wind_sound.gd" id="wind"]
@@ -35,7 +37,7 @@
 [ext_resource type="Resource" path="res://data/sounds/press.tres" id="cue_press"]
 [ext_resource type="Resource" path="res://data/sounds/focus.tres" id="cue_focus"]
 
-[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "bursts", "voices", "movement", "team_sounds", "menu_sounds", "wind", "reading")]
+[node name="SoundStage" type="Node" node_paths=PackedStringArray("mixer", "watch", "score", "decks", "fanfare", "combat", "bursts", "voices", "movement", "doubles", "team_sounds", "menu_sounds", "wind", "reading")]
 script = ExtResource("stage")
 mixer = NodePath("Mixer")
 watch = NodePath("Music/FightWatch")
@@ -46,6 +48,7 @@ combat = NodePath("Effects/Combat")
 bursts = NodePath("Effects/Bursts")
 voices = NodePath("Effects/Voices")
 movement = NodePath("Effects/Movement")
+doubles = NodePath("Effects/Doubles")
 team_sounds = NodePath("Effects/Team")
 menu_sounds = NodePath("Effects/Menu")
 wind = NodePath("Effects/Wind")
@@ -103,6 +106,11 @@ world = NodePath("../World")
 [node name="Voices" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
 script = ExtResource("voices")
 world = NodePath("../World")
+
+[node name="Doubles" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
+script = ExtResource("doubles")
+world = NodePath("../World")
+smoke = ExtResource("cue_smoke")
 
 [node name="Movement" type="Node" parent="Effects" node_paths=PackedStringArray("world")]
 script = ExtResource("movement")

@@ -31,6 +31,8 @@
 [ext_resource type="Script" path="res://src/visuals/effects/danger_marks.gd" id="danger_marks"]
 [ext_resource type="Script" path="res://src/visuals/effects/quake_vfx.gd" id="quake_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/shelter/shelter_vfx.gd" id="shelter_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/doubles/doubles_vfx.gd" id="doubles_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/scream_vfx.gd" id="scream_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/status_glow.gd" id="status_glow"]
 [ext_resource type="Script" path="res://src/visuals/effects/reaction_vfx.gd" id="reaction_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/impact_feel.gd" id="feel"]
@@ -170,6 +172,16 @@ effects = NodePath("..")
 
 [node name="QuakeVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
 script = ExtResource("quake_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="ScreamVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("scream_vfx")
+battle = NodePath("../../Battle")
+effects = NodePath("..")
+
+[node name="DoublesVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "effects")]
+script = ExtResource("doubles_vfx")
 battle = NodePath("../../Battle")
 effects = NodePath("..")
 

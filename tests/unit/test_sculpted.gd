@@ -121,7 +121,7 @@ func test_traces_follow_the_weapon() -> void:
 ## Beasts strike with their bodies, which has to be ahead of them when it lands.
 func _check_bites(visual: SculptedVisual, definition: ActorDefinition) -> void:
 	for ability in _abilities_of(definition):
-		if not ability.cues[0] is StrikeCue:
+		if not ability.cues[0] is StrikeCue or (ability.cues[0] as StrikeCue).hit.is_scream:
 			continue
 		visual.play_action(ability.animation, ability.duration, _cues_of(ability))
 		visual._elapsed = ability.cues[0].time
