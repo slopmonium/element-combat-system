@@ -118,7 +118,7 @@ func test_in_company_it_stays_and_alone_it_runs() -> void:
 	await _fixture.pass_time(2.0)
 	check(not first.panicking and not second.panicking, "two of them are brave")
 	_slay(second, hero)
-	for step in 25: # it may be in the middle of a throw
+	for step in 60: # it may have begun a throw or to jeer just before
 		if not first.panicking:
 			await _fixture.pass_time(0.1)
 	var before := first.global_position.distance_to(hero.global_position)
