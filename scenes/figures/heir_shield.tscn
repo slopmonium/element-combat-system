@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
+[ext_resource type="PackedScene" path="res://assets/figures/heir_shield.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="3_fabric"]
+
+[sub_resource type="Resource" id="skirt"]
+script = ExtResource("3_fabric")
+title = &"skirt"
+stiffness = 0.75
+drag = 0.15
+gravity = 0.55
+thickness = 0.03
+blocked_by = Array[StringName]([&"leg_l", &"leg_r", &"shin_l", &"shin_r"])
+
+[node name="HeirShield" type="Node3D"]
+script = ExtResource("1_visual")
+model = ExtResource("2_model")
+cloth = Array[ExtResource("3_fabric")]([SubResource("skirt")])
+even_weapon = true

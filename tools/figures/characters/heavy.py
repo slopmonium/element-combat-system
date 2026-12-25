@@ -4,13 +4,13 @@ import numpy as np
 
 from characters import foe_parts as foe
 from kit.body.body import Body
-from kit.body.skin import FORE, HEAD, SHIN_PLATE, TORSO, hanging
+from kit.body.skin import HEAD, TORSO, hanging
 from kit.body.weapon import Weapon
 from kit.character import Character
 from kit.shapes.form import around, sweep
 from kit.shapes.paint import palette, rgb
 from kit.shapes.patch import Pattern, wrap
-from kit.shapes.piece import Piece, pair
+from kit.shapes.piece import Piece
 from settings import TINTED
 
 BODY = Body(bulk=1.35) # the game makes the whole figure a third larger
@@ -40,16 +40,6 @@ def _tabard(b):
     return Piece(form, "hips", hanging(SKIRT))
 
 
-def _bracers(b):
-    form = foe.tube([(-0.075, 0.072 * b, 0.076 * b), (-0.105, 0.076 * b, 0.080 * b), (-0.205, 0.052 * b, 0.056 * b)], ("trim", "metal"), 7)
-    return pair(Piece(form, "fore_r", FORE, "cut"))
-
-
-def _greaves(b):
-    form = foe.tube([(0.045, 0.040 * b, 0.048 * b, -0.020), (-0.030, 0.082 * b, 0.092 * b, -0.008), (-0.075, 0.078 * b, 0.088 * b), (-0.350, 0.068 * b, 0.076 * b)], ("trim", "trim", "metal"), 7)
-    return pair(Piece(form, "shin_r", SHIN_PLATE, "cut"))
-
-
 def pieces():
     b = BODY.bulk
     return [
@@ -62,9 +52,9 @@ def pieces():
         Piece(foe.spike((0, 0.335, -0.128 * b), (0, 0.05, -1), 0.050, 0.055, "glow"), "torso", TORSO, "cut"),
         foe.skirt(b, SKIRT, [(0.065, 0.118, 0.100), (-0.16, 0.168, 0.148), (-0.38, 0.196, 0.180), (-0.42, 0.202, 0.186)], ("cloth", "cloth", "trim"), 10), _tabard(b),
         *foe.belt(b, 0.144, 0.126, low=0.045, high=0.125), foe.cape(b, CAPE),
-        *foe.arms(b, "under", 1.05, 5), *_bracers(b), *foe.fists("iron", 1.4),
+        *foe.arms(b, "under", 1.05, 5), *foe.bracers(b), *foe.fists("iron", 1.4),
         *foe.shoulder_caps([(-0.120, 0.150, 0.158), (-0.085, 0.156, 0.164), (0.010, 0.138, 0.146), (0.018, 0.118, 0.126), (0.100, 0.052, 0.058)], ("trim", "metal", "trim", "metal"), 7),
-        *foe.legs(b, wide=1.05), *_greaves(b), *foe.boots(b, "iron", wide=1.1, shafts=False), _maul(),
+        *foe.legs(b, wide=1.05), *foe.greaves(b), *foe.boots(b, "iron", wide=1.1, shafts=False), _maul(),
     ]
 
 
