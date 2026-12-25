@@ -7,6 +7,7 @@ signal combatant_left(combatant: Combatant)
 signal attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3)
 signal projectile_launched(projectile: Projectile)
 signal field_placed(field: LingeringField)
+signal pack_called(pack: HuntingPack)
 signal onslaught_begun(onslaught: Onslaught)
 signal lobbed(lob: Lob)
 signal fuse_lit(fuse: Fuse)
@@ -75,6 +76,17 @@ func place_field(creator: Combatant, definition: LingeringFieldDefinition, at: V
 	field_placed.emit(field)
 
 
+## Whoever calls a pack while an earlier one of theirs is out sends that one home.
+func call_pack(caller: Combatant, definition: PackDefinition, ahead: Vector3) -> void:
+	for child in get_children():
+		if child is HuntingPack and (child as HuntingPack).caller == caller:
+			(child as HuntingPack).leave()
+	var pack := HuntingPack.new()
+	pack.begin(self, caller, definition, ahead)
+	add_child(pack)
+	pack_called.emit(pack)
+
+
 func fields_near(at: Vector3, reach: float) -> Array[LingeringField]:
 	var result: Array[LingeringField] = []
 	for child in get_children():
@@ -136,7 +148,7 @@ func give_sign(who: Combatant, title: StringName) -> void:
 func clear_leftovers() -> void:
 	scheduler.clear()
 	for child in get_children():
-		if child is Projectile or child is LingeringField or child is Onslaught or child is Lob or child is Fuse:
+		if child is Projectile or child is LingeringField or child is Onslaught or child is Lob or child is Fuse or child is HuntingPack:
 			child.queue_free()
 
 

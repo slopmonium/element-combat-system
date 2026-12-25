@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://src/abilities/cues/empower_cue.gd" id="8_drw6l"]
 [ext_resource type="Resource" path="res://data/statuses/bloodlust.tres" id="9_rdcfy"]
 [ext_resource type="PackedScene" path="res://scenes/figures/rusk.tscn" id="90_figure"]
+[ext_resource type="Script" path="res://src/abilities/cues/summon_cue.gd" id="summon"]
+[ext_resource type="Resource" path="res://data/packs/shadow_wolves.tres" id="wolves"]
 
 [sub_resource type="Resource" id="Resource_q8jql"]
 script = ExtResource("2_pxx4w")
@@ -237,83 +239,43 @@ track_until = 0.42
 invulnerable_from = 0.1
 invulnerable_until = 0.44
 
-[sub_resource type="Resource" id="Resource_wu4ok"]
-script = ExtResource("2_pxx4w")
-damage = 1.1
-marks = true
-poise_damage = 12.0
-energy = 0.0
-reach = 4.2
-arc = 360.0
-knockback = 0.0
-
-[sub_resource type="Resource" id="Resource_4n6n7"]
-script = ExtResource("3_hebcw")
-hit = SubResource("Resource_wu4ok")
-time = 0.35
-
-[sub_resource type="Resource" id="Resource_5n0a1"]
-script = ExtResource("2_pxx4w")
-damage = 1.1
-marks = true
-poise_damage = 12.0
-energy = 0.0
-reach = 4.2
-arc = 360.0
-knockback = 0.0
-
-[sub_resource type="Resource" id="Resource_hpknw"]
-script = ExtResource("3_hebcw")
-hit = SubResource("Resource_5n0a1")
-time = 0.55
-
-[sub_resource type="Resource" id="Resource_xhw7m"]
-script = ExtResource("2_pxx4w")
-damage = 1.1
-marks = true
-poise_damage = 12.0
-energy = 0.0
-reach = 4.2
-arc = 360.0
-knockback = 0.0
-
-[sub_resource type="Resource" id="Resource_v5akp"]
-script = ExtResource("3_hebcw")
-hit = SubResource("Resource_xhw7m")
-time = 0.75
-
 [sub_resource type="Resource" id="Resource_pavuy"]
 script = ExtResource("2_pxx4w")
-damage = 2.8
+damage = 0.8
 marks = true
-poise_damage = 80.0
+poise_damage = 45.0
 energy = 0.0
-heavy = true
-reach = 4.8
+reach = 6.0
 arc = 360.0
-knockback = 8.0
+knockback = 0.0
 
 [sub_resource type="Resource" id="Resource_vtard"]
 script = ExtResource("3_hebcw")
 hit = SubResource("Resource_pavuy")
-time = 1.05
+time = 0.75
+
+[sub_resource type="Resource" id="Resource_wolves"]
+script = ExtResource("summon")
+pack = ExtResource("wolves")
+time = 0.867
 
 [sub_resource type="Resource" id="Resource_0fqib"]
 script = ExtResource("8_drw6l")
 status = ExtResource("9_rdcfy")
-time = 1.05
+time = 1.867
 
 [sub_resource type="Resource" id="Resource_6pf80"]
 script = ExtResource("4_j6u67")
 id = &"rusk_ultimate"
 display_name = "Feeding Time"
-description = "A flurry of claws, then Rusk attacks faster for a while."
+description = "Rusk howls, and five shadow wolves leap out of her pelt. They hunt beside the team for 15 seconds, go for whoever was hit last, and pounce together after a heavy blow. Every bite marks. Rusk attacks faster for a while."
 animation = &"feeding_time"
-duration = 1.77
-cancel_time = 1.42
-cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_4n6n7"), SubResource("Resource_hpknw"), SubResource("Resource_v5akp"), SubResource("Resource_vtard"), SubResource("Resource_0fqib")])
+duration = 2.8
+cancel_time = 2.3
+cues = Array[ExtResource("1_dlh3q")]([SubResource("Resource_vtard"), SubResource("Resource_wolves"), SubResource("Resource_0fqib")])
 energy_cost = 100.0
-invulnerable_until = 1.6
+track_until = 0.0
+invulnerable_until = 2.8
 steadfast = true
 
 [resource]

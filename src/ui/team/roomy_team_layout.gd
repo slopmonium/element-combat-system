@@ -93,7 +93,7 @@ func _arrange() -> void:
 	_side.size = Vector2(SIDE_WIDTH - MARGIN * 2.0, size.y)
 	_undo.position = _side.position
 	var pitch := minf((size.x - SIDE_WIDTH) * WIDEST.x, size.y * WIDEST.y)
-	_line_up(pitch, GAP, size.y - MARGIN)
+	_line_up(pitch, GAP, 0.0, size.y - MARGIN)
 	arranged.emit()
 
 

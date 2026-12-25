@@ -32,8 +32,8 @@ func advance(wearer: Actor, delta: float) -> void:
 		return
 	var others := _heirs.able(wearer)
 	var foe := _foe_of(wearer)
-	if foe == null or others.is_empty():
-		return
+	if foe == null or others.is_empty() or others.any(func(other: Actor) -> bool: return other.abilities.is_busy()):
+		return # whoever is in the middle of a blow would miss the sign
 	_wait()
 	_give(wearer, others, foe)
 

@@ -138,7 +138,7 @@ EFFECTS = {
     # Bodies moving
     # What creatures let out
     'bite': [[layer('creatures', 'eat_02'), layer('swishes', 'swish-10', -6, 1.2)], [layer('creatures', 'eat_01', length=0.3), layer('swishes', 'swish-12', -6, 1.2)]],
-    'snarl': [[layer('dogs', 'dog-snarl')], [layer('dogs', 'dog-growl', speed=1.1)]],
+    'snarl': [[layer('dogs', 'dog-snarl')], [layer('dogs', 'dog-growl', speed=1.1)], [layer('dogs', 'dog-grumble', speed=0.9), layer('creatures', 'barking_01', -5, 0.6, 0.1), layer('swishes', 'swish-1', -6, 0.5)]],
     'lunge_roar': [[layer('creatures', 'roar_02', speed=1.05), layer('dogs', 'dog-snarl', -5, 0.8)]],
     'howl': [[layer('creatures', 'howl.', speed=0.40), layer('creatures', 'howl.', -3, 0.34, 0.40), layer('creatures', 'howl.', -12, 0.6, 0.2)]],
     'yelp': [[layer('creatures', 'hurt_03', speed=0.85)], [layer('creatures', 'hurt_03')]],

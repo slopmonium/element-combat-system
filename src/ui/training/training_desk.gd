@@ -1,12 +1,13 @@
 class_name TrainingDesk
 extends VBoxContainer
 ## Everything one can do while training, in rows: choose a foe and call it up, clear the place,
-## heal the team, and read about past reactions. On a small screen the rows are made for
+## heal the team, fill its ultimates, and read about past reactions. On a small screen the rows are made for
 ## fingers, and the log takes the place of the others.
 
 signal spawn_requested(definition: EnemyDefinition, emblem: Emblem.Id)
 signal clear_requested
 signal restore_requested
+signal charge_requested
 signal close_requested
 signal log_toggled
 
@@ -32,6 +33,7 @@ var _kinds := KindChooser.new(_archetypes.map(func(kind: EnemyDefinition) -> Str
 var _emblems := ToggleRow.new(Emblem.COUNT)
 var _add := Button.new()
 var _care := HBoxContainer.new()
+var _charge := Button.new()
 var _count_row := HBoxContainer.new()
 var _counts: Array[Label] = []
 var _log_button := Button.new()
@@ -49,6 +51,8 @@ func _init(pad: PadCursor) -> void:
 	_add.theme_type_variation = &"PrimaryButton"
 	_add_row(_add, func(_step: int) -> void: _request())
 	_add_care()
+	_prepare(_charge, "Charge ultimates", Icons.ENERGY, charge_requested.emit)
+	_add_row(_charge, func(_step: int) -> void: charge_requested.emit())
 	_count_row.add_child(_count_label(true))
 	_count_row.add_child(_count_number())
 	add_child(_count_row)
@@ -101,7 +105,7 @@ func give_log(height: float) -> void:
 
 
 func _make_way() -> void:
-	for row: Control in [_kinds, _emblems, _add, _care]:
+	for row: Control in [_kinds, _emblems, _add, _care, _charge]:
 		row.visible = not (_is_tight and is_log_open)
 
 

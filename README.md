@@ -55,7 +55,7 @@ The menu pauses the fight. Its Team page lines the team up where you are and sho
 | Undo | Z | Y | button |
 | Turn the page | Q, E | LT, RT | tap |
 
-The training panel calls up enemies, heals the team and lists past reactions while the fight goes on. The menu's Codex explains every emblem, and Settings holds graphics, sound, controls and credits.
+The training panel calls up enemies, heals the team, charges its ultimates and lists past reactions while the fight goes on. The menu's Codex explains every emblem, and Settings holds graphics, sound, controls and credits.
 
 The full design and the reasons behind it are in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -182,6 +182,7 @@ The game also uses the work below, which keeps its own licence. The Credits, in 
 | [8 Heals and Buffs SFX](https://opengameart.org/content/8-heals-and-buffs-sfx) | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed and mixed |
 | [8 Magic Attacks](https://opengameart.org/content/8-magic-attacks) | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed and mixed |
 | [12 Player Movement SFX](https://opengameart.org/content/12-player-movement-sfx) | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed and mixed |
+| [Dog Snarl Grunt Grumble](https://opengameart.org/content/dog-snarl-grunt-grumble) | qubodup | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | Fantozzi | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | Independent.nu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [Interface Sounds](https://opengameart.org/content/interface-sounds) | Kenney | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
@@ -192,6 +193,7 @@ The game also uses the work below, which keeps its own licence. The Credits, in 
 | [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | artisticdude | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) | artisticdude | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
+| [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |
 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed and mixed |

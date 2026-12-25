@@ -111,6 +111,16 @@ func test_pain_that_spreads_passes_through_false_ones() -> void:
 	check(false_one.visible, "and it does not give the false one away")
 
 
+func test_wolves_neither_give_away_a_false_one_nor_deceive_who_called_them() -> void:
+	var both: Array = await _divided()
+	var hero: Actor = both[1]
+	var false_one := _others(both[0])[0]
+	var report := _fixture.battle.hits.land(hero.combatant, false_one.combatant, BattleFixture.touch(), hero.global_position, HitReport.Kind.PACK)
+	check(report == null, "nobody is there to bite")
+	check(false_one.combatant.on_field, "it stays")
+	check_equal(hero.combatant.statuses.active().size(), 0, "nobody is deceived")
+
+
 func test_false_ones_go_by_themselves_and_with_the_true_one() -> void:
 	var both: Array = await _divided()
 	var rumour: Actor = both[0]

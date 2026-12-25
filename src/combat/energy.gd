@@ -16,6 +16,10 @@ func drain(amount: float) -> void:
 	_set_current(current - amount)
 
 
+func fill() -> void:
+	_set_current(maximum)
+
+
 func can_afford(cost: float) -> bool:
 	return current >= cost
 

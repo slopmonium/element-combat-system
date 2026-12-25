@@ -38,15 +38,21 @@ func strike_own(attacker: Combatant, hit: HitDefinition, origin: Vector3) -> voi
 			land(attacker, victim, hit, origin)
 
 
-## Lands [param hit] on one victim. Returns null if it had no effect.
-func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> HitReport:
+## Lands [param hit] on one victim. Returns null if it had no effect. What others do on behalf
+## of the attacker is of another [param kind], and gets none of the bonuses for its own blows.
+func land(
+	attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3, kind := HitReport.Kind.HIT
+) -> HitReport:
 	if not victim.is_alive() or victim.invulnerable:
 		return null
+	var is_own := kind == HitReport.Kind.HIT
 	if victim.hollow:
-		went_through.emit(attacker, victim)
+		if is_own: # nobody is deceived by what others strike for them
+			went_through.emit(attacker, victim)
 		return null
-	var amount := DamageRules.hit_amount(attacker, victim, hit.damage_to(victim.health.ratio()))
-	var report := _dealer.deal(attacker, victim, amount, HitReport.Kind.HIT, hit.heavy)
+	var damage := hit.damage_to(victim.health.ratio())
+	var amount := DamageRules.hit_amount(attacker, victim, damage) if is_own else DamageRules.plain_amount(attacker, damage)
+	var report := _dealer.deal(attacker, victim, amount, kind, hit.heavy)
 	victim.statuses.break_on_hit()
 	attacker.energy.gain(hit.energy * attacker.stats.value(Stat.Id.ENERGY_GAIN))
 	_perks.apply(report)

@@ -8,7 +8,7 @@ const MOMENT := 0.1
 
 static func all(detail: GraphicsQuality.Effects) -> Array[GeometryInstance3D]:
 	var samples: Array[GeometryInstance3D] = []
-	for material in EffectFactory.materials() + ProjectileLook.materials() + FieldLook.materials() + DangerMark.materials() + Fumes.materials() + GroundBurst.materials() + GroundShade.materials() + VerdictShow.materials() + RedactionShow.materials() + UprisingShow.materials() + HomecomingShow.materials() + NoFixedAddressShow.materials():
+	for material in EffectFactory.materials() + ProjectileLook.materials() + FieldLook.materials() + DangerMark.materials() + Fumes.materials() + GroundBurst.materials() + GroundShade.materials() + VerdictShow.materials() + RedactionShow.materials() + UprisingShow.materials() + HomecomingShow.materials() + ShadowWolf.materials() + NoFixedAddressShow.materials():
 		samples.append(_patch(material))
 	if detail != GraphicsQuality.Effects.SIMPLE:
 		for burst: ParticleBurst in [ParticleBurst.sparks(Color.WHITE, 1, 1.0), ParticleBurst.embers(Color.WHITE, 1, 1.0), ParticleBurst.dust(1, 1.0)]:
@@ -20,7 +20,7 @@ static func all(detail: GraphicsQuality.Effects) -> Array[GeometryInstance3D]:
 
 ## Those that are laid over the finished picture.
 static func overlays() -> Array[Material]:
-	return [InkWash.paint(), Nightfall.paint()]
+	return [InkWash.paint(), Nightfall.paint(), BloodDusk.paint()]
 
 
 static func of_shaders(shaders: Array[Shader]) -> Array[Material]:

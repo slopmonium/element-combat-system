@@ -44,8 +44,15 @@ func _on_dealt(report: HitReport) -> void:
 	var color := EmblemCatalog.color_of(report.emblem)
 	var chest := report.position + report.victim.heart - report.victim.position
 	var away := (report.position - report.attacker.position).normalized() if report.attacker else Vector3.UP
-	_throw(ParticleBurst.sparks(color, _count(22 if report.heavy else 10), 9.0 if report.heavy else 6.0, (away + Vector3.UP * 0.8).normalized()), chest)
-	_shine(chest, color, 3.5 if report.heavy else 1.6, 5.0 if report.heavy else 3.5, 0.3)
+	_throw(ParticleBurst.sparks(color, _count(_sparks_of(report)), 9.0 if report.heavy else 6.0, (away + Vector3.UP * 0.8).normalized()), chest)
+	if report.kind != HitReport.Kind.PACK:
+		_shine(chest, color, 3.5 if report.heavy else 1.6, 5.0 if report.heavy else 3.5, 0.3)
+
+
+static func _sparks_of(report: HitReport) -> int:
+	if report.kind == HitReport.Kind.PACK:
+		return 5
+	return 22 if report.heavy else 10
 
 
 func _on_attack_swung(_attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3) -> void:

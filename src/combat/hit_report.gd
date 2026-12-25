@@ -2,7 +2,7 @@ class_name HitReport
 extends RefCounted
 ## What happened when damage was dealt.
 
-enum Kind { HIT, REACTION, ECHO, SHARED, BURN }
+enum Kind { HIT, REACTION, ECHO, SHARED, BURN, PACK }
 
 var attacker: Combatant ## May be null.
 var victim: Combatant
