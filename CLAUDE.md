@@ -108,7 +108,7 @@ Dependencies point downward only.
 - A camp that is `by_ear` notices only what `Loudness` says can be heard. While its people are at their pastime they are `engrossed`, and the first blow breaks their balance.
 - Members of a camp that are `hollow` are copies of the one who is not, and a `Masquerade` runs them: any blow undoes one, and the camp counts as cleared without them. Whatever is shown about an enemy must be the same for all of them. The one difference is the page that `PaperVfx` lets a false one lose.
 - A member of a camp that `keeps_kin` holds up the others through a `Kinship`: each has a `KinThread`, which covers them from all sides (`Shelter.surround`) until somebody cuts it. Such a member `stays` where it lives.
-- A camp that `keeps_behind` its border never crosses it (`Watch.forbids`). With a `duck` its people have a `Cover`: blows from the other side only `warn` the watch.
+- A camp that `keeps_behind` its border never crosses it (`Watch.forbids`), neither on foot nor in a lunge (`ActorMotor.off_limits`). With a `duck` its people have a `Cover`: blows from the other side only `warn` the watch.
 - A camp that `travels` is a `Caravan`: wagons on the `RingRoad`, each with a `WagonCrew`. Its people live at a `berth`, a node on their wagon, which `Inhabitant.at` and `Territory.home` follow. Keep the ring road clear, also 3.3 metres outside of its middle, where wagons pass each other. A test looks for what stands there.
 - What moves and can be stood on is an `AnimatableBody3D`. Whoever climbs one is hauled up along with it (`Ground.moving_under`).
 - A gust that carries is a `GustLane` from one place to another, and `WindRider` lets it take whoever is in the air. It sets `drift` and `lift` of the `ActorMotor`, and clears them on landing.

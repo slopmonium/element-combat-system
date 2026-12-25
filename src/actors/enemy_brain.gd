@@ -42,6 +42,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
 	_pastime = Pastime.new(definition)
+	actor.motor.off_limits = _is_off_limits
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)

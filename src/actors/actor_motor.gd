@@ -25,6 +25,8 @@ var heading := Vector3.FORWARD
 ## share of its weight it bears.
 var drift := Vector3.ZERO
 var lift := 0.0
+## Says whether a lunge ends before a place, given as a Vector3. Empty if nothing holds it back.
+var off_limits := Callable()
 
 var _walk_velocity := Vector3.ZERO
 var _push_velocity := Vector3.ZERO
@@ -107,7 +109,7 @@ func advance(delta: float) -> void:
 	_walk_velocity = _walk_velocity.move_toward(walk, ACCELERATION * delta)
 	_push_velocity *= exp(-PUSH_FRICTION * delta)
 	_fall_velocity = maxf(_fall_velocity + body.get_gravity().y * (1.0 - lift) * delta, -TERMINAL_SPEED)
-	var ground := lunge if not lunge.is_zero_approx() else _walk_velocity
+	var ground := _walk_velocity if lunge.is_zero_approx() else _lunge_within_limits(delta)
 	if not is_grounded():
 		ground += drift
 	body.velocity = ground + _push_velocity + Vector3.UP * _fall_velocity
@@ -118,6 +120,13 @@ func advance(delta: float) -> void:
 	if body.is_on_floor():
 		_fall_velocity = maxf(_fall_velocity, -1.0) if _fall_velocity < 0.0 else _fall_velocity
 	_turn(delta)
+
+
+## Whoever is beyond the limit already, as after a push, may lunge as they like.
+func _lunge_within_limits(delta: float) -> Vector3:
+	var here := body.global_position
+	var is_held: bool = off_limits.is_valid() and off_limits.call(here + lunge * delta) and not off_limits.call(here)
+	return Vector3.ZERO if is_held else lunge
 
 
 ## Up along the wall first, then over the edge.

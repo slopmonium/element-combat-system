@@ -213,6 +213,24 @@ func test_guards_fight_inside_and_let_go_of_whoever_leaves() -> void:
 	check(_is_calm(fence), "they give up")
 
 
+func test_no_lunge_carries_a_guard_through_the_gate() -> void:
+	var fence := await _come_to_the_fence()
+	await _commons.put(_on(-44.0, 147.0))
+	var out := _on(-44.0, 147.0) - _on(-44.0, 155.0)
+	for who in fence.left:
+		var guard := who.brain.actor
+		who.brain.set_physics_process(false)
+		guard.abilities.interrupt()
+		for attack in (guard.definition as EnemyDefinition).attacks:
+			guard.global_position = _on(-44.0, 153.6) + Vector3.UP * 0.1
+			guard.cooldowns.clear()
+			guard.use(attack.ability, out)
+			await _commons.pass_time(attack.ability.duration + 0.1)
+			var at := guard.global_position
+			check(CommonsPlan.within(E.CRADLE, Vector2(at.x, at.z)).y > 152.9, "%s ends at %.1f" % [attack.ability.id, CommonsPlan.within(E.CRADLE, Vector2(at.x, at.z)).y])
+		guard.global_position = _on(-30.0, 160.0)
+
+
 func test_over_the_fence_through_the_gate_and_around_the_end() -> void:
 	await _open()
 	check_equal(await _commons.walk([_on(-44.0, 148.0), _on(-44.0, 152.5), _on(-44.0, 155.0)] as Array[Vector3]), "", "through the gate")
