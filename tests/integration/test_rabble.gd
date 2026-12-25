@@ -87,7 +87,7 @@ func test_one_keg_sets_off_the_next() -> void:
 	for index in 3:
 		row.append(_rabble(Vector3(index * 2.0, 0, 0)))
 		(row[index].get_node(^"Keg") as PowderKeg).setup(_fixture.battle, _definition().keg)
-		row[index].combatant.health.take(200.0)
+		row[index].combatant.health.take(_definition().max_health * 0.57) # hurt already
 	var hero := _fixture.add_character("oma", Vector3(-1.5, 0, 0))
 	var blasts := [0]
 	_fixture.battle.detonated.connect(func(_by: Combatant, _blast: BlastDefinition, _at: Vector3) -> void: blasts[0] += 1)

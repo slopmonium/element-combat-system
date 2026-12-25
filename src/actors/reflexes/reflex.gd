@@ -4,6 +4,8 @@ extends Resource
 ## Subclass it for new reasons. How often it can happen is up to the ability's cooldown.
 
 @export var ability: AbilityDefinition
+## The attack it goes on with at once, without a rest, or null.
+@export var followed_by: EnemyAttack
 
 
 func is_stirred(_ordeal: Ordeal) -> bool:

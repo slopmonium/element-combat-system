@@ -48,7 +48,7 @@ func test_a_dive_past_everybody_brings_it_down() -> void:
 	await _fixture.pass_time(0.95)
 	check(prey.combatant.health.ratio() == 1.0, "whoever steps out of the marked lane is safe")
 	check(bird.is_helpless(), "it lies on the ground")
-	await _fixture.pass_time(2.6)
+	await _fixture.pass_time(1.4)
 	check(bird.is_helpless(), "for long enough to be struck")
 	await _fixture.pass_time(1.0)
 	check(not bird.is_helpless(), "but not for ever")
@@ -99,6 +99,19 @@ func test_pressed_hard_it_soars_away() -> void:
 	await _fixture.pass_time(1.0)
 	check(bird.global_position.distance_to(hero.global_position) > 7.0, "it is out of reach")
 	check(not bird.is_helpless(), "and still in the air")
+
+
+func test_what_it_soars_away_for_is_a_dive() -> void:
+	_fixture = BattleFixture.create(tree)
+	var bird := _fixture.add_minded(HARRIER, Emblem.Id.SWIFT, Vector3(0, 0, -2.5))
+	var hero := _fixture.add_character("oma", Vector3.ZERO)
+	var begun: Array[StringName] = []
+	bird.abilities.started.connect(func(use: AbilityUse) -> void: begun.append(use.ability.id))
+	await _fixture.pass_time(0.1)
+	for index in 3:
+		_fixture.battle.hits.land(hero.combatant, bird.combatant, BattleFixture.touch(), hero.global_position)
+	await _fixture.pass_time(1.6)
+	check_equal(begun, [&"harrier_soar", &"harrier_dive"] as Array[StringName], "at once, without a rest")
 
 
 func test_whoever_falls_from_the_ground_lies_there_already() -> void:

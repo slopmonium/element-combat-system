@@ -95,8 +95,8 @@ func test_the_crown_falls_off_whoever_reels() -> void:
 func test_torch_shakes_the_crown_off_faster() -> void:
 	var hero: Actor = await _meet("ember")
 	check_equal(hero.combatant.emblem, Emblem.Id.TORCH, "she is of Torch")
-	_shake(_heirs[1], hero, 60.0)
-	_shake(_heirs[0], hero, 60.0)
+	_shake(_heirs[1], hero, _heirs[1].definition.max_poise * 0.6)
+	_shake(_heirs[0], hero, _heirs[0].definition.max_poise * 0.6)
 	check(not _heirs[1].is_helpless(), "whoever has no crown stands this")
 	check(_heirs[0].is_helpless(), "whoever wears it does not")
 

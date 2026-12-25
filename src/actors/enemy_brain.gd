@@ -38,6 +38,10 @@ var _reflexes: Reflexes
 var _rest := 1.0
 var _plan: EnemyAttack
 var _plan_left := 0.0
+## The attack to go on with after a reflex, or null.
+var _next: EnemyAttack
+## Whether its next attack waits for nobody.
+var _is_hurried := false
 var _circle_direction := 1.0
 var _is_roused := false
 var _wants_to_roar := false
@@ -61,7 +65,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	_rest = randf_range(0.6, definition.rest_maximum)
 	_pastime = Pastime.new(definition)
 	actor.motor.off_limits = _is_off_limits
-	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
+	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _go_on())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
 	actor.combatant.hit_taken.connect(_on_hit_taken)
@@ -74,6 +78,12 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 func _exit_tree() -> void:
 	if _tokens:
 		_tokens.release(self)
+
+
+## Lets it attack in this many seconds, whoever else does so then.
+func hurry(seconds: float) -> void:
+	_rest = seconds
+	_is_hurried = true
 
 
 ## Gives it somebody to fight, whether they come near or not.
@@ -247,10 +257,10 @@ func _nearest_foe() -> Combatant:
 
 
 func _choose_next(target: Combatant) -> void:
-	if _wants_to_roar or _definition.rally and _wants_to_rally():
+	if _wants_to_roar or _definition.rally and not _is_hurried and _wants_to_rally():
 		_wants_to_roar = false
 		actor.use(_definition.rally, _toward(target))
-	elif impatient or _tokens.request(self):
+	elif impatient or _is_hurried or _tokens.request(self):
 		_plan = _pick_attack(_distance_to(target))
 		_plan_left = PATIENCE
 
@@ -298,12 +308,22 @@ func _hold(way: Vector3, facing: Vector3, target: Combatant, delta: float) -> vo
 
 
 func _obey_reflexes(target: Combatant) -> bool:
-	var ability := _reflexes.due()
-	if ability == null:
+	var reflex := _reflexes.due()
+	if reflex == null:
 		return false
 	_take_rest()
-	actor.use(ability, _toward(target)) # it is not aimed at anyone, so nobody is warned of it
+	actor.use(reflex.ability, _toward(target)) # it is not aimed at anyone, so nobody is warned of it
+	_next = reflex.followed_by
 	return true
+
+
+## Rests after what it has done, unless something follows on it and it is its turn.
+func _go_on() -> void:
+	var next := _next
+	_take_rest()
+	if next and duty == null and actor.cooldowns.is_ready(next.ability) and (impatient or _tokens.request(self)):
+		_plan = next
+		_plan_left = PATIENCE
 
 
 func _eagerness(target: Combatant) -> float:
@@ -347,6 +367,8 @@ func _pick_attack(distance: float) -> EnemyAttack:
 
 func _take_rest() -> void:
 	_plan = null
+	_next = null
+	_is_hurried = false
 	_rest = randf_range(_definition.rest_minimum, _definition.rest_maximum)
 	_tokens.release(self)
 

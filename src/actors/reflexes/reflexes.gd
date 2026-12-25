@@ -19,8 +19,8 @@ func advance(delta: float) -> void:
 
 
 ## What it has to do now, or null. The first in the list goes first.
-func due() -> AbilityDefinition:
+func due() -> Reflex:
 	for reflex in _reflexes:
 		if reflex.is_stirred(_ordeal) and _actor.can_use(reflex.ability):
-			return reflex.ability
+			return reflex
 	return null

@@ -8,6 +8,9 @@ extends Resource
 @export var spread := 42.0
 ## Seconds until the false ones go by themselves.
 @export var lasting := 14.0
+## Seconds until the first of them attacks, and between one and the next. Who goes first is up to chance.
+@export var first_attack := 0.5
+@export var one_after_another := 0.5
 ## How hard the false ones strike, as a share of what the true one does.
 @export_range(0.0, 1.0) var share_of_power := 0.4
 ## For whoever strikes a false one.
