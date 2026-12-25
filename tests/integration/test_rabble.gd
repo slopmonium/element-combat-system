@@ -118,7 +118,8 @@ func test_in_company_it_stays_and_alone_it_runs() -> void:
 	await _fixture.pass_time(2.0)
 	check(not first.panicking and not second.panicking, "two of them are brave")
 	_slay(second, hero)
-	for step in 25: # it may be in the middle of a throw
+	var longest: float = _definition().abilities().map(func(ability: AbilityDefinition) -> float: return ability.duration).max()
+	for step in ceili((longest * 2.0 + _definition().fright.holds_out) / 0.1): # it finishes what it does, and may begin once more
 		if not first.panicking:
 			await _fixture.pass_time(0.1)
 	var before := first.global_position.distance_to(hero.global_position)
