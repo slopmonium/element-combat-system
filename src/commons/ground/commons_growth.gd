@@ -52,13 +52,15 @@ func tint(at: Vector2) -> Color:
 	return Color.WHITE.lerp(mixed, smoothstep(CommonsPlan.TOP, CommonsPlan.RING + 6.0, at.length()))
 
 
-## Nothing grows where people camp.
+## Nothing grows where people camp, or where a landmark has a floor.
 func _trodden(at: Vector2) -> float:
 	var emblem := CommonsPlan.land_at(at)
 	var worn := 0.0
 	for camp in _lands[emblem].camps:
 		var away := at.distance_to(CommonsPlan.spot(emblem, camp.at.x, camp.at.y))
 		worn = maxf(worn, smoothstep(camp.wide + 2.0, camp.wide - 2.5, away) * 0.9)
+	for floor in _lands[emblem].bare:
+		worn = maxf(worn, smoothstep(floor.z + 0.8, floor.z - 0.8, at.distance_to(CommonsPlan.spot(emblem, floor.x, floor.y))))
 	return worn
 
 

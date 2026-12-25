@@ -28,6 +28,7 @@ func _on_joined(combatant: Combatant) -> void:
 	if actor == null:
 		return
 	actor.staggered.connect(func() -> void: world.play(sounds.stagger, actor.global_position + CHEST))
+	actor.scattered.connect(func() -> void: world.play(sounds.pages, actor.global_position + CHEST))
 	actor.abilities.started.connect(func(use: AbilityUse) -> void:
 		if use.ability.energy_cost > 0.0:
 			world.play(sounds.ultimate, actor.global_position + CHEST))

@@ -32,6 +32,7 @@ func strike(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: V
 func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> HitReport:
 	if not victim.is_alive() or victim.invulnerable:
 		return null
+	var surprised := victim.engrossed # which it is no longer once it feels this
 	var amount := DamageRules.hit_amount(attacker, victim, hit.damage)
 	var sheltered := victim.shelter.covers(victim.position, origin)
 	if sheltered:
@@ -41,16 +42,16 @@ func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Ve
 	attacker.energy.gain(hit.energy * attacker.stats.value(Stat.Id.ENERGY_GAIN))
 	_perks.apply(report)
 	if not sheltered:
-		_push(victim, hit, origin)
+		_push(victim, hit, origin, surprised)
 	if hit.marks:
 		_reactions.mark(attacker, victim)
 	return report
 
 
-func _push(victim: Combatant, hit: HitDefinition, origin: Vector3) -> void:
+func _push(victim: Combatant, hit: HitDefinition, origin: Vector3, surprised: bool) -> void:
 	if not victim.is_alive() or victim.steadfast:
 		return
-	if victim.poise.take(hit.poise_damage):
+	if victim.poise.take(hit.poise_damage) or surprised:
 		victim.poise_broken.emit()
 	var away := victim.position - origin
 	away.y = 0.0

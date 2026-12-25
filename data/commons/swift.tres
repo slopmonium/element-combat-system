@@ -11,3 +11,5 @@ leaf_shade = Color(0.28, 0.46, 0.42, 1)
 leaf_bright = Color(0.72, 0.88, 0.62, 1)
 flowers = 0.24
 tall_grass = 0.12
+clearings = Array[Vector3]([Vector3(58.1, 100.4, 13)])
+bare = Array[Vector3]([Vector3(58.1, 100.4, 2.6), Vector3(54.6, 102.4, 1.9)])

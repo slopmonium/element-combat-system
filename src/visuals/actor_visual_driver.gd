@@ -35,7 +35,7 @@ func _on_prepared() -> void:
 	actor.climbed.connect(func(seconds: float) -> void: visual.play_action(&"climb", seconds, []))
 	actor.motor.hauled.connect(func() -> void: visual.stop_action())
 	actor.combatant.hit_taken.connect(_on_hit_taken)
-	actor.fell.connect(func() -> void: visual.play_defeat())
+	actor.fell.connect(_on_fell)
 
 
 func _process(_delta: float) -> void:
@@ -59,6 +59,14 @@ func _on_ability_started(use: AbilityUse) -> void:
 			cues.append(cue.time)
 	cues.sort()
 	visual.play_action(ability.animation, ability.duration, cues)
+
+
+## Nothing is left of whoever was hollow.
+func _on_fell() -> void:
+	if actor.combatant.hollow:
+		visual.hide()
+	else:
+		visual.play_defeat()
 
 
 func _on_hit_taken(report: HitReport) -> void:

@@ -348,6 +348,40 @@ def crash():
     return faded(mixed(parts), 0.001, 0.25)
 
 
+def clack(pitch, chance, seconds=0.16):
+    """Two pebbles: short high tones, and hardly any noise."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    tones = sum(size * np.sin(2 * np.pi * pitch * ratio * time + chance.random() * 6) * np.exp(-time * (38 + 16 * ratio)) for ratio, size in ((1.0, 1.0), (1.47, 0.8), (2.32, 0.6), (3.9, 0.3)))
+    return (tones + softened(chance.standard_normal(len(time)), 4) * np.exp(-time / 0.004) * 1.2)[:, None]
+
+
+def grind(chance, seconds, ends):
+    """A great stone slides over another: it sticks and gives way many times a second, low and
+    rough. If it [ends] there, it falls into its place."""
+    time = np.arange(int(seconds * RATE)) / RATE
+    share = time / seconds
+    grains = softened(chance.standard_normal(len(time)), 90) + 0.35 * softened(chance.standard_normal(len(time)), 14)
+    catches = 0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(17 + 9 * np.sin(2 * np.pi * share * 1.3) + 5 * softened(chance.standard_normal(len(time)), 4000)) / RATE) ** 3
+    body = sum(size * np.sin(2 * np.pi * pitch * time + 2.2 * np.cumsum(softened(chance.standard_normal(len(time)), 900)) / 900) for pitch, size in ((46, 0.35), (71, 0.22), (118, 0.10)))
+    sound = ((grains * 1.3 + body) * catches * np.minimum(share / 0.12, 1) * np.minimum((1 - share) / 0.15, 1))[:, None]
+    if not ends:
+        return faded(sound, 0.05, 0.3)
+    ring = np.arange(int(0.7 * RATE)) / RATE
+    thud = sum(size * np.sin(2 * np.pi * pitch * ring * (1 + 0.25 * np.exp(-ring / 0.03))) * np.exp(-ring / fades) for pitch, size, fades in ((52, 1.6, 0.16), (87, 0.9, 0.10), (143, 0.4, 0.05)))
+    thud += softened(chance.standard_normal(len(ring)), 20) * np.exp(-ring / 0.02) * 1.2
+    return faded(mixed([sound, np.concatenate([np.zeros((int(seconds * 0.9 * RATE), 1)), thud[:, None]])]), 0.01, 0.3)
+
+
+def stones():
+    """The lid of the eye goes up and comes down, and a pebble is laid on others."""
+    chance = np.random.default_rng(8)
+    write(OUT_DIR / 'effects/lid_open_1.ogg', levelled(grind(chance, 1.7, False)), 3)
+    write(OUT_DIR / 'effects/lid_shut_1.ogg', levelled(grind(chance, 0.5, True)), 3)
+    for number, pitch in enumerate((1450.0, 1720.0, 1240.0), 1):
+        settles = np.concatenate([np.zeros((int(0.07 * RATE), 1)), clack(pitch * 1.12, chance) * 0.35])
+        write(OUT_DIR / f'effects/pebble_{number}.ogg', levelled(mixed([clack(pitch, chance), settles])), 3)
+
+
 def softened(noise, width):
     """Noise without what is higher than a few samples can hold."""
     soft = np.convolve(noise, np.hanning(width + 2)[1:-1], 'same')
@@ -385,7 +419,7 @@ def wind():
     write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
 
 
-SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'takeover': takeover, 'wind': wind}
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'takeover': takeover, 'wind': wind}
 
 
 def effect(name):

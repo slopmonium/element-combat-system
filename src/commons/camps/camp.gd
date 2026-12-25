@@ -16,6 +16,8 @@ var left: Array[Inhabitant] = []
 ## Where they were called to. INF while they keep to their camp.
 var _called_to := Vector3.INF
 var _watch: Watch
+## Those who only look like somebody, whether they are out or not.
+var _hollow: Array[Inhabitant] = []
 
 
 func _init(land: Emblem.Id, definition: CampDefinition) -> void:
@@ -23,18 +25,23 @@ func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 	middle = _on_ground(definition.at)
 	_watch = _make_watch(definition)
 	var line := Formation.new() if definition.in_line else null
+	var masquerade := _make_masquerade(definition)
 	for member in definition.members:
 		var who := Inhabitant.new(_settled(member, definition), land, _on_ground(definition.at + member.offset) + Vector3.UP * (member.up + 0.15))
 		who.toward = _outlook(definition, who.at)
 		who.watch = _watch
 		who.line = line
 		who.leads = member.leads
+		who.masquerade = masquerade
+		if member.hollow:
+			_hollow.append(who)
 		who.fell.connect(_on_fell.bind(who))
 		left.append(who)
 
 
+## Whoever only looks like somebody holds no camp.
 func is_cleared() -> bool:
-	return left.is_empty()
+	return left.all(func(who: Inhabitant) -> bool: return who in _hollow)
 
 
 func count_out() -> int:
@@ -43,6 +50,8 @@ func count_out() -> int:
 
 ## The next one who should come out, or null if everybody is there.
 func next_missing() -> Inhabitant:
+	if is_cleared():
+		return null
 	for who in left:
 		if who.brain == null:
 			return who
@@ -72,17 +81,35 @@ func calm_down() -> void:
 	_called_to = Vector3.INF
 	if _watch:
 		_watch.calm_down()
+	_fill_up()
 
 
 func _on_fell(who: Inhabitant) -> void:
 	left.erase(who)
-	if is_cleared():
+	who.brain = null
+	if is_cleared() and who not in _hollow:
 		cleared.emit()
 
 
-## Only those who have a border or a line keep watch together.
+## All the hollow ones come back, as long as there is somebody to hide.
+func _fill_up() -> void:
+	for who in _hollow:
+		if who not in left and not is_cleared():
+			left.append(who)
+
+
+func _make_masquerade(definition: CampDefinition) -> Masquerade:
+	var hollow := _hollow_in(definition)
+	if hollow == 0:
+		return null
+	var masquerade := Masquerade.new(hollow, definition.leavings)
+	masquerade.thinned.connect(_fill_up)
+	return masquerade
+
+
+## Only those who hear, hide, or have a border or a line keep watch together.
 func _make_watch(definition: CampDefinition) -> Watch:
-	if definition.border == INF and not definition.in_line:
+	if definition.border == INF and not definition.in_line and not definition.by_ear and _hollow_in(definition) == 0:
 		return null
 	var watch := Watch.new()
 	if definition.border != INF:
@@ -90,6 +117,10 @@ func _make_watch(definition: CampDefinition) -> Watch:
 		watch.draw_border(_on_ground(Vector2(0, definition.border)), Vector3(out.x, 0, out.y))
 	watch.changed.connect(alarmed.emit)
 	return watch
+
+
+static func _hollow_in(definition: CampDefinition) -> int:
+	return definition.members.filter(func(member: CampMember) -> bool: return member.hollow).size()
 
 
 func _outlook(definition: CampDefinition, at: Vector3) -> Vector3:
@@ -108,9 +139,12 @@ static func _settled(member: CampMember, camp: CampDefinition) -> EnemyDefinitio
 	var result := member.definition.duplicate() as EnemyDefinition
 	result.pastime = member.pastime
 	result.pastime_beat = member.pastime_beat
+	result.pastime_pause = member.pastime_pause
 	if member.rally_chance >= 0.0:
 		result.rally_chance = member.rally_chance
 	result.notice_range = camp.notice
 	result.leash = camp.leash
 	result.roam_radius = camp.roam
+	result.by_ear = camp.by_ear
+	result.hollow = member.hollow
 	return result

@@ -44,12 +44,13 @@ func is_bound() -> bool:
 	return _notice != INF
 
 
-func is_disturbed_by(foe: Vector3, at: Vector3) -> bool:
+## [param carry] is how far away one can notice [param foe] at all.
+func is_disturbed_by(foe: Vector3, at: Vector3, carry := INF) -> bool:
 	if not is_bound():
 		return true
 	if watch and not watch.minds(foe):
 		return false
-	return (watch and watch.is_alarmed) or _notices(foe, at)
+	return (watch and watch.is_alarmed) or _notices(foe, at, carry)
 
 
 ## Whether it keeps an eye on [param foe], who has done nothing yet.
@@ -103,8 +104,8 @@ func turn_back() -> void:
 	_goal = home
 
 
-func _notices(foe: Vector3, at: Vector3) -> bool:
-	return _flat(foe, at) <= _notice and absf(foe.y - at.y) <= STOREY
+func _notices(foe: Vector3, at: Vector3, carry := INF) -> bool:
+	return _flat(foe, at) <= minf(_notice, carry) and absf(foe.y - at.y) <= STOREY
 
 
 static func _around(middle: Vector3, at: Vector3) -> Vector3:

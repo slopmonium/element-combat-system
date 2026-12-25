@@ -28,6 +28,7 @@
 [ext_resource type="Script" path="res://src/visuals/effects/effect_factory.gd" id="effects"]
 [ext_resource type="Script" path="res://src/visuals/effects/battle_vfx.gd" id="battle_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/shelter_vfx.gd" id="shelter_vfx"]
+[ext_resource type="Script" path="res://src/visuals/effects/paper_vfx.gd" id="paper_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/reaction_vfx.gd" id="reaction_vfx"]
 [ext_resource type="Script" path="res://src/visuals/effects/impact_feel.gd" id="feel"]
 [ext_resource type="Script" path="res://src/visuals/effects/air_push.gd" id="air"]
@@ -170,6 +171,10 @@ battle = NodePath("../../Battle")
 
 [node name="ShelterVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
 script = ExtResource("shelter_vfx")
+battle = NodePath("../../Battle")
+
+[node name="PaperVfx" type="Node" parent="Effects" node_paths=PackedStringArray("battle")]
+script = ExtResource("paper_vfx")
 battle = NodePath("../../Battle")
 
 [node name="ImpactFeel" type="Node" parent="Effects" node_paths=PackedStringArray("battle", "clock", "camera")]

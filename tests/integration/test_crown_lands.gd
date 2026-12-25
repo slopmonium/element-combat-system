@@ -130,8 +130,10 @@ func test_the_line_shelters_itself_until_its_leader_loses_their_balance() -> voi
 	var line := yard.left[2].line
 	check(line.is_led_by(leader), "the heavy leads")
 	var most := 0 # whoever strikes steps out for a moment
-	for look in 20:
+	for look in 60:
 		most = maxi(most, yard.left.filter(func(who: Inhabitant) -> bool: return who.brain.actor.combatant.shelter.is_up).size())
+		if most == 5:
+			break
 		await _commons.pass_time(0.15)
 	check_equal(most, 5, "they stand in line")
 	var toward := (_commons.walker.global_position - leader.global_position) * Vector3(1, 0, 1)

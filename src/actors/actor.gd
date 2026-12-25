@@ -14,6 +14,9 @@ signal climbed(seconds: float)
 @warning_ignore("unused_signal")
 signal stepped
 signal fell
+## It turned into loose pages, or came out of them, which hides where it went.
+@warning_ignore("unused_signal")
+signal scattered
 
 const JUMP_SPEED := 10.0
 const WORLD_LAYER := Ground.SOLID

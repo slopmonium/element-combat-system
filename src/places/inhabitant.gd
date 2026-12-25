@@ -16,6 +16,8 @@ var watch: Watch
 var line: Formation
 ## Whether that line follows them.
 var leads := false
+## Those who all look alike, if they are one of them.
+var masquerade: Masquerade
 ## Set while it is there.
 var brain: EnemyBrain
 

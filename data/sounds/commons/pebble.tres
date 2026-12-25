@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/pebble_1.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/pebble_2.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/pebble_3.ogg" id="4"]
+
+[resource]
+script = ExtResource("1")
+variations = Array[AudioStream]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+volume = -6.0
+pitch = 1.0
+pitch_spread = 0.1
+voices = 2
+carry = 8.0

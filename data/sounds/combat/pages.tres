@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="1_bra1j"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/page_1.ogg" id="2_1pg51"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/page_2.ogg" id="3_47y55"]
+
+[resource]
+script = ExtResource("1_bra1j")
+variations = Array[AudioStream]([ExtResource("2_1pg51"), ExtResource("3_47y55")])
+volume = -4.0
+pitch = 0.9
+pitch_spread = 0.12
+gap = 0.06
+voices = 4
+carry = 9.0

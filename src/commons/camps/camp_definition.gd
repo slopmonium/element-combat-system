@@ -2,7 +2,7 @@ class_name CampDefinition
 extends Resource
 ## A camp in one of the lands: where it lies, what it looks like, and who lives there.
 
-enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD }
+enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD, READING, COPYISTS }
 
 ## How far to the right of the land's middle, looking out from the court, and how far out.
 @export var at := Vector2.ZERO
@@ -15,6 +15,10 @@ enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD }
 ## Whether they fight side by side, see [Formation].
 @export var in_line := false
 @export_group("Territory")
+## What flies at whoever strikes a hollow one, if some of them are, see [Masquerade].
+@export var leavings: ProjectileDefinition
+## Whether they never look up, and only mind whoever they hear.
+@export var by_ear := false
 ## How near anyone may come before they mind, how far they follow, and how far they stroll.
 @export var notice := 13.0
 @export var leash := 30.0

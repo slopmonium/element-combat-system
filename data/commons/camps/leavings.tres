@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ProjectileDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/combat/projectile_definition.gd" id="shot"]
+
+[sub_resource type="Resource" id="cut"]
+script = ExtResource("hit")
+damage = 0.7
+marks = true
+poise_damage = 9.0
+reach = 0.0
+arc = 360.0
+knockback = 2.0
+
+[resource]
+script = ExtResource("shot")
+hit = SubResource("cut")
+speed = 9.0
+lifetime = 1.9
+size = 0.28
+homing = 210.0

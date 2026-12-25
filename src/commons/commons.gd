@@ -13,6 +13,8 @@ extends Place
 @export var warden: CampWarden
 @export var occupation: Occupation
 @export var drums: WarDrums
+@export var eye: ClosedEye
+@export var cairns: Cairns
 @export var sounds: CommonsSounds
 
 ## Who holds the lands. Nothing follows from it yet but the signs: whatever is to come of a
@@ -30,6 +32,8 @@ func _ready() -> void:
 	warden.called_up.connect(called_up.emit)
 	warden.sent_home.connect(sent_home.emit)
 	drums.beaten.connect(warden.raise_alarm)
+	sounds.listen_to_lid(eye.lid)
+	sounds.listen_to_cairns(cairns)
 
 
 func _process(delta: float) -> void:
@@ -48,6 +52,7 @@ func watch(compass: Compass) -> void:
 
 func welcome(team: Team) -> void:
 	warden.team = team
+	eye.team = team
 
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:

@@ -15,10 +15,17 @@ extends ActorDefinition
 @export var pastime: AbilityDefinition
 ## Seconds between two rounds of it, for those who do it all at once. 0 for whenever they like.
 @export var pastime_beat := 0.0
+## The shortest and longest pause between two rounds, for whoever keeps no beat.
+@export var pastime_pause := Vector2(1.5, 5.0)
 @export_group("Territory")
 ## How near anyone may come before it minds. Without a limit it is always looking for a fight.
 @export var notice_range := INF
+## Whether it never looks up, and only minds whoever it hears from there. See [Loudness].
+@export var by_ear := false
 ## How far from its home it follows them.
 @export var leash := INF
 ## How far it strolls while nobody comes.
 @export var roam_radius := 0.0
+@export_group("Nature")
+## Only looks like somebody, see [Masquerade].
+@export var hollow := false

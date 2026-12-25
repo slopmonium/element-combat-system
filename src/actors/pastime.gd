@@ -3,19 +3,19 @@ extends RefCounted
 ## When someone does again what they do while nobody comes: every now and then, or in step
 ## with everybody who has the same beat.
 
-## Seconds between two rounds for whoever keeps no beat.
-const IDLENESS := Vector2(1.5, 5.0)
-
 var ability: AbilityDefinition
 
 var _beat: float
-var _until := randf_range(0.0, IDLENESS.y)
+var _pause: Vector2
+var _until: float
 var _last_round := -1
 
 
 func _init(definition: EnemyDefinition) -> void:
 	ability = definition.pastime
 	_beat = definition.pastime_beat
+	_pause = definition.pastime_pause
+	_until = randf_range(0.0, _pause.y)
 
 
 ## Ask in every physics frame in which there is time for it.
@@ -27,7 +27,7 @@ func is_due(delta: float) -> bool:
 	_until -= delta
 	if _until > 0.0:
 		return false
-	_until = randf_range(IDLENESS.x, IDLENESS.y)
+	_until = randf_range(_pause.x, _pause.y)
 	return true
 
 

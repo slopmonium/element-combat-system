@@ -14,5 +14,9 @@ extends Resource
 @export var pastime: AbilityDefinition
 ## Seconds between two rounds of it, for those who do it all at once. 0 for whenever they like.
 @export var pastime_beat := 0.0
+## The shortest and longest pause between two rounds, for those without a beat.
+@export var pastime_pause := Vector2(1.5, 5.0)
 ## Whether the others line up beside them, in a camp that fights in line.
 @export var leads := false
+## Whether they only look like somebody. The others in the camp hide among them, see [Masquerade].
+@export var hollow := false

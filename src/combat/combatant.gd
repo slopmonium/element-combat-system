@@ -21,6 +21,10 @@ var on_field := true
 var invulnerable := false
 ## Not looking for a fight, though one can be picked with it.
 var calm := false
+## So lost in something that the first blow throws it off balance.
+var engrossed := false
+## Only looks like somebody. Any blow undoes it.
+var hollow := false
 ## Keeps poise damage from interrupting it.
 var steadfast := false
 ## Set by a dodge or swap, spent by the next hit.

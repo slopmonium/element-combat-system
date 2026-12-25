@@ -23,6 +23,8 @@ const FOLDER := "res://data/commons"
 ## Where nothing else may stand, such as around a landmark: how far across and out its middle
 ## is, and its radius.
 @export var clearings: Array[Vector3] = []
+## Where nothing grows, such as under a floor. In the same measures.
+@export var bare: Array[Vector3] = []
 
 
 ## Whether a camp or a clearing is within [param room] of a place.

@@ -20,8 +20,8 @@ func deal(
 	report.emblem = attacker.emblem if attacker else Emblem.Id.NONE
 	report.position = victim.position
 	report.amount = amount * victim.stats.value(Stat.Id.DAMAGE_TAKEN)
-	victim.health.take(report.amount)
-	report.defeated = not victim.is_alive()
+	victim.health.take(INF if victim.hollow else report.amount)
+	report.defeated = not victim.is_alive() and not victim.hollow
 	victim.hit_taken.emit(report)
 	dealt.emit(report)
 	return report

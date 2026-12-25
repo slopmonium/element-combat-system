@@ -31,6 +31,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	_battle = battle
 	_tokens = tokens
 	_circle_direction = 1.0 if randf() < 0.5 else -1.0
+	actor.combatant.hollow = definition.hollow
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
@@ -48,7 +49,7 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _definition == null or not actor.combatant.is_alive():
+	if _definition == null or not actor.combatant.is_alive() or not actor.combatant.on_field:
 		return
 	if actor.is_helpless() or (actor.abilities.is_busy() and not _is_passing_time()):
 		return
@@ -78,8 +79,13 @@ func _physics_process(delta: float) -> void:
 func _mind(target: Combatant) -> void:
 	if target == null or territory.is_left_by(target.position):
 		_rouse(not territory.is_bound())
-	elif not _is_roused and not territory.is_lured(actor.global_position) and territory.is_disturbed_by(target.position, actor.global_position):
+	elif not _is_roused and not territory.is_lured(actor.global_position) and territory.is_disturbed_by(target.position, actor.global_position, _carry(target)):
 		_rouse(true)
+
+
+## How far away it could notice [param target].
+func _carry(target: Combatant) -> float:
+	return Loudness.of(target.body as Actor) if _definition.by_ear else INF
 
 
 func _rouse(roused: bool) -> void:
@@ -89,6 +95,8 @@ func _rouse(roused: bool) -> void:
 	if roused and territory.watch:
 		territory.watch.alarm()
 	actor.combatant.calm = not roused
+	if roused:
+		actor.combatant.engrossed = false
 
 
 func _give_up() -> void:
@@ -117,6 +125,7 @@ func _be_at_home(target: Combatant, delta: float) -> void:
 	var outlook := _way_to_look()
 	if outlook:
 		actor.motor.face(outlook)
+	actor.combatant.engrossed = _definition.by_ear
 	if _pastime.is_due(delta) and actor.can_use(_pastime.ability):
 		actor.use(_pastime.ability, outlook if outlook else actor.motor.heading)
 
