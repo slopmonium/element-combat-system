@@ -84,7 +84,23 @@ One character per emblem, team of three.
 
 Every kit: basic combo, charged attack (hold), skill, ultimate, dodge, jump, and **parry swap** (swap as an attack flashes gold).
 
-Enemies: grunt (melee), caster (ranged), heavy (slow and parryable). Any of them can hold any emblem.
+Enemies: grunt (melee), caster (ranged), heavy (slow and parryable), hound (small and fast: it circles slowly, bites up close and pounces from afar, and calls its emblem with a howl), behemoth (huge and slow). Any of them can hold any emblem.
+
+The Behemoth has more to learn than the others. Its swipe and its tusk toss flash gold and can be parried. The other two attacks flash red, show on the ground what they are about to strike, and have to be dodged:
+
+- **Breath:** it sweeps its emblem's power from its left to its right, which marks. Behind it one is safe.
+- **Charge:** it paws the ground twice and runs through everyone in a straight line. It stops aiming just before it runs, and is open afterwards. If it runs into a wall, it is dazed.
+
+The owner chose these two, and wanted the breath to do something different for each emblem:
+
+| Emblem | Its breath also |
+|---|---|
+| Crown | leashes: no dodging for a moment |
+| Cradle | shields the Behemoth and its companions nearby |
+| Fang | leaves a wound that bleeds |
+| Torch | leaves burning ground |
+| Swift | slows down |
+| Veil | clouds the mind: skills come back later and less energy is gained |
 
 ## Places
 
@@ -168,7 +184,7 @@ Four pages: Team, Places, Codex and Settings. What is only for trying things out
 ## Look
 
 - **Setting:** a ruined council court on a floating island at golden hour, above a sea of clouds. The arena is bright so that the dark interface stands out. Whoever rules tints the sky, clouds and floor.
-- **Characters:** anime proportions, about six and a half heads tall, with painted faces, cel shading and ink outlines. Enemies wear masks, so allies are the only faces on the field.
+- **Characters:** anime proportions, about six and a half heads tall, with painted faces, cel shading and ink outlines. Enemies wear masks, so allies are the only human faces on the field. Beasts show theirs.
 - **Interface:** [Arcane UI](https://github.com/slopmonium/arcane-ui). Gold marks one thing per view.
 
 ## Movement and impact
@@ -184,7 +200,7 @@ Four pages: Team, Places, Codex and Settings. What is only for trying things out
 
 ## Bursts
 
-The ultimates of Verity, Isolde and Oma are staged as scenes of three and a half seconds, Ember's takes longer. The others keep their emblem and one punch.
+The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and a half seconds. Ember's takes longer, and Rusk's is shorter.
 
 - The fight goes on at full speed meanwhile, and whoever performs cannot be hurt until the end. A well-timed ultimate is therefore also a dodge.
 - Verity's Verdict holds court: she plants her sword, pillars of light rise around her foes, and after a look into her eyes she leaps and falls together with a sword as tall as a house. While the light burns she gathers herself in one long rise.
@@ -228,13 +244,15 @@ The ultimates of Verity, Isolde and Oma are staged as scenes of three and a half
 
 ## Characters from Blender
 
-- **All characters come from Blender,** the team and the three enemies.
+- **All characters come from Blender,** the team and the enemies.
 - **The Blender file is the source.** Scripts only start it. Moves are carried over from the code to get a character running, and then every one gets key poses of its own.
 - **A body is one skin.** Neck, trunk, arms, hands and legs are one mesh without seams, for every character, and clothes are put on top. The owner asked for that after shoulders made of balls looked dislocated.
 - **Joints in Blender, live in the game.** Capes, skirts and hair are not animated. They swing with the wind and the body, as before.
 - **Light on faces is drawn, not simulated.** Skin is lit in one clean shape, as in the games this one looks up to: no shadows from bangs or shoulders, and it falls from the side. This goes for all characters. Hair catches the light as one round shape instead of lock by lock, and ink lines are fine, more so around skin and hair.
 - **Verity keeps her darker skin.** Of three looks side by side, the owner took the middle one: a head a little smaller, a nose and lips that show from the side, smaller shoulder plates and lighter hair, but not its paler skin. Larger eyes and calmer metal were not chosen.
 - **Enemies are light and bold:** at most 1,500 triangles each, a sixth of before, because eight of them are on screen at once and mostly far away. They keep their roles and what they hold, but hoods, masks, horns and weapons are larger, so that each is known by its outline. Up close they look angular, which was accepted. Their limbs are separate from the trunk, unlike other bodies, because one skin takes more triangles than that. Caps, plates and skirts cover the joints. Their moves are those they had, so blows land at the same moments.
+- **The Hound is a beast, not a costume:** on the owner's wish it has no crest, no skull and no mask, a long body, and a head of the same colour as the rest. Only its eyes and the tips of its mane and tail have the emblem's colour. It moves on four legs, with key poses of its own.
+- **The Behemoth is built like the Hound, but like a boar and a bear at once:** two and a half metres tall, with tusks, a mane like slate and forelegs heavier than its hind legs. Everything it does begins slowly, so that one can see it coming.
 - **Isolde was redesigned more boldly:** a full, soft dress with a white hem, a short mantle, hair to the waist, a key at her hip, a quill in her hair. She reads while she walks and glides when she dodges.
 - **Her book hovers beside her in normal attacks.** It swung along with her blows at first, which drew the eye away from her. Now her body does the work and the book only turns its pages.
 - **Ember is a smith of barricades.** She was redesigned more boldly too: a split leather apron, one large shoulder guard, and hair with tips like embers. Her body is one piece like the others', solid and curvy, with a wider waist.
@@ -243,8 +261,10 @@ The ultimates of Verity, Isolde and Oma are staged as scenes of three and a half
 - **Ember's ultimate is a forge.** She plants the hammer, kicks its furnace open and grins. The camera rests on the hammer, whips up to her face, stays there for a moment and swings out to her side with the first blow, without a cut. Three blows follow, each larger than the one before: one from overhead, one swung all the way around, and one for which she leans back until the hammer hangs down behind her. The owner set the pace: a second and a half for the furnace and the grin, and the longest wind-up for the last blow. The hammer glows hotter with each, and leaves a trail of fire along its whole arc, which the owner asked for. The court cracks open where it strikes, molten metal rises in the cracks, and after the third blow fire bursts out of them from the middle outwards. The fire and the melt are looks only and hurt nobody: the three blows do. It is the same in every place.
 - **Oma is a young warden with white hair.** She is dressed as a shepherd: a hooded mantle, a long cape and a wide skirt. She carries a tall warden's shield, strapped to her forearm, and a house lantern that strikes like a mace. Her fringe falls to one side and lies close to her face, and a braid rests on her hood. Her blows are short and hard, with a stamp and a pause, because the owner found slower ones floaty.
 - **Oma's ultimate is a call home.** Night falls over the court until only her lantern shines. She holds it to her face, closes her eyes and breathes life into the flame. Then she leaps and drives the shield into the ground with both arms, and the light rolls out over the ground in waves that bring back the day.
-- **Rusk is a tall, lanky woman in a wolf's pelt,** a predator who takes her time. The pelt covers her shoulders and back, and its head is a hood. Her arms are bare but for wraps, her trousers torn. She wears leather gauntlets with three long curved claws of bone each, which leave her fingers free, so that she can go on all fours. Her hair is a long, shaggy, rust red mane. She strolls with hanging arms, runs low on two legs, and dodges and pounces on all fours. Her first run was on all fours as well, and the owner loved it, but it did not blend with her walk: it is kept in her files as `run_on_all_fours` for later, and nothing plays it. Her ultimate is still to be staged: wolves made of shadow will leap out of the pelt and hunt with her.
-- **Wren is a cheerful young man who rides the wind.** He wears a short jacket, a very long scarf and a cape split into two tails like wings, which stream behind every dash. His hair is short, sandy blond and windswept, with goggles pushed up into it. His spear is slim, with a leaf blade, two small wings as a guard and a ribbon tied below it. His ultimate is still to be staged: he will plant the spear, the cape opens like wings, and he rides a whirlwind up and dives down with it.
+- **Rusk is a tall, lanky woman in a wolf's pelt,** a predator who takes her time. The pelt covers her shoulders and back, and its head is a hood. Her arms are bare but for wraps, her trousers torn. She wears leather gauntlets with three long curved claws of bone each, which leave her fingers free, so that she can go on all fours. Her hair is a long, shaggy, rust red mane. She strolls with hanging arms, runs low on two legs, and dodges and pounces on all fours. Her first run was on all fours as well, and the owner loved it, but it did not blend with her walk: it is kept in her files as `run_on_all_fours`, and nothing plays it at the moment.
+- **Rusk's ultimate calls a pack that stays.** She drops onto all fours, sits back and howls, and the light sinks to a blood-red dusk that rolls over the ground and climbs the sky. Five wolves of pure black shadow with glowing yellow eyes leap out of her pelt and circle her. She rises among them and points at the enemy, and the day comes back. The howl only staggers. The wolves do the damage afterwards: for 15 seconds they hunt whoever the team hit last, and a heavy blow makes all of them pounce on its victim at once. Every bite leaves her mark, as her own hits do (the owner asked for that), so whoever takes over sets off reactions with nearly every mark of their own. They stay when she is swapped out, and run beside whoever takes over. The owner chose this over a first version in which the wolves attacked only during the scene.
+- **Wren is a cheerful young man who rides the wind.** He wears a short jacket, a very long scarf and a cape split into two tails like wings, which stream behind every dash. His hair is short, sandy blond and windswept, with goggles pushed up into it. His spear is slim, with a leaf blade, two small wings as a guard and a ribbon tied below it.
+- **Wren's ultimate is a ride on a storm.** He crouches low while the wind gathers around him, and leaps with all his strength, spear first. His cape opens like a pair of wings, and he rides the whirlwind up, while it drags foes toward its middle and strikes them three times. The camera stays on the ground with them and looks up: a small winged shape glides in front of the sun, folds its wings, falls head first and suddenly is there, spear first. The storm bursts outwards and sweeps the clouds from the sky. He stands up and shrugs. The golden hour stays as it is: the owner wanted no change of light, only wind, petals and leaves.
 - **Modelled faces** instead of painted ones, for all of them.
 - **Weight over speed for Verity's skill.** She plants her sword with a hop and a plunge, leans on it, strains and stumbles back as it comes free. That takes 1.7 seconds, but one can walk, dodge or strike after 0.6.
 

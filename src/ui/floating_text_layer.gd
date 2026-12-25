@@ -59,7 +59,7 @@ func _on_dealt(report: HitReport) -> void:
 		HitReport.Kind.REACTION:
 			color = EmblemCatalog.color_of(report.emblem).lightened(0.3)
 			number_size = 31
-		HitReport.Kind.ECHO, HitReport.Kind.SHARED, HitReport.Kind.BURN:
+		HitReport.Kind.ECHO, HitReport.Kind.SHARED, HitReport.Kind.BURN, HitReport.Kind.PACK:
 			color = EmblemCatalog.color_of(report.emblem).lightened(0.3)
 			number_size = 17
 		_:

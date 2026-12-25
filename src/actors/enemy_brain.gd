@@ -3,7 +3,6 @@ extends Node
 ## Decides what one enemy does: wait its turn, close in, attack, or rally.
 
 const PATIENCE := 4.0
-const WAITING_PACE := 0.45
 ## How far ahead there has to be ground for whoever keeps to a place.
 const CARE := 0.9
 const LOST := 14.0
@@ -243,14 +242,14 @@ func _wait_around(target: Combatant) -> void:
 	var error := _distance_to(target) - _definition.preferred_distance
 	var direction := toward.cross(Vector3.UP) * _circle_direction
 	direction += toward * clampf(error, -1.0, 1.0) * 1.5
-	_walk(direction.normalized(), 1.0 if error > 3.0 else WAITING_PACE)
+	_walk(direction.normalized(), 1.0 if error > 3.0 else _definition.waiting_pace)
 	actor.motor.face(toward)
 
 
 func _pick_attack(distance: float) -> EnemyAttack:
 	var total := 0.0
 	var options := _definition.attacks.filter(func(attack: EnemyAttack) -> bool:
-		return distance >= attack.minimum_distance)
+		return distance >= attack.minimum_distance and actor.cooldowns.is_ready(attack.ability))
 	for option: EnemyAttack in options:
 		total += option.weight
 	var roll := randf() * total

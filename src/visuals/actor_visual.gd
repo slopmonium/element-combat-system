@@ -74,8 +74,19 @@ func joint(_title: StringName) -> Transform3D:
 	return global_transform.translated_local(Vector3.UP * 1.2)
 
 
+## Where breath comes out.
+func mouth() -> Vector3:
+	return joint(&"head").origin
+
+
 ## What burns on the body, such as the tips of its hair or a furnace, glows this strongly. 1 is usual.
 func burn(_heat: float) -> void:
+	pass
+
+
+## Loose clothes stream up as in a fall, as far as [param freed] says, and a cape that can opens
+## like wings, as far as [param opened] says. Both from 0, as usual, to 1.
+func ride_wind(_opened: float, _freed: float) -> void:
 	pass
 
 

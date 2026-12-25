@@ -9,7 +9,7 @@ const NEEDED := Vector2(980, 510)
 const SIDE_WIDTH := 520.0
 const MARGIN := 14.0
 const GAP := 8.0
-## The height of the menu's tabs, which the figures keep below.
+## The height of the menu's tabs. The figures and their plates keep below, or they take its taps.
 const HEADROOM := 70.0
 ## Metres that have to fit between the feet and the tabs.
 const TALLEST := 1.85
@@ -100,7 +100,7 @@ func _arrange() -> void:
 	_undo.size = UNDO.size
 	var low := _strip.position.y - GAP
 	var standing := low - MemberPlate.HEIGHT - _footing() - HEADROOM
-	_line_up(minf((left - MARGIN * 2.0) / _members.size(), standing / TALLEST * Lineup.SPACING), GAP, low)
+	_line_up(minf((left - MARGIN * 2.0) / _members.size(), standing / TALLEST * Lineup.SPACING), GAP, HEADROOM, low)
 	arranged.emit()
 
 

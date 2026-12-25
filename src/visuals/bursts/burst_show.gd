@@ -4,7 +4,8 @@ extends Node3D
 ## and shows that moment, rather than keeping time itself.
 ##
 ## If the ability ends after its blow has landed, the show plays to its end. If it is broken off
-## before that, it fades.
+## before that, it fades. Where something else matters more than the blow, override
+## [method _has_happened].
 
 const FADING := 0.2
 
@@ -27,7 +28,7 @@ func begin(of: BurstPerformance) -> void:
 
 ## Call every picture, after the performance has moved on.
 func advance(delta: float) -> void:
-	if not performance.is_live() and not performance.has_struck():
+	if not performance.is_live() and not _has_happened():
 		_strength = move_toward(_strength, 0.0, delta / FADING)
 	_show_moment(performance.seconds, _strength)
 	_seen = performance.seconds
@@ -40,6 +41,11 @@ func is_over() -> bool:
 ## Whether a moment has come since the last picture.
 func _has_come(moment: float) -> bool:
 	return _seen < moment and performance.seconds >= moment
+
+
+## Whether what the scene is about is done, so that the rest of it goes on without the performer.
+func _has_happened() -> bool:
+	return performance.has_struck()
 
 
 func _set_up() -> void:

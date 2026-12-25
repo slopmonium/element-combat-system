@@ -62,13 +62,14 @@ func feet() -> PackedVector2Array:
 	return result
 
 
-## Stands the plates next to each other, in the middle of what is left of the ground.
-func _line_up(pitch: float, gap: float, low: float) -> void:
+## Stands the plates next to each other, in the middle of what is left of the ground. They reach
+## from [param high] down to [param low], and everything in between can be pressed.
+func _line_up(pitch: float, gap: float, high: float, low: float) -> void:
 	var plates := _plates()
 	var first := (size.x - ground_width() - pitch * plates.size()) / 2.0
 	for index in plates.size():
-		plates[index].position = Vector2(first + pitch * index + gap / 2.0, 0)
-		plates[index].size = Vector2(pitch - gap, low)
+		plates[index].position = Vector2(first + pitch * index + gap / 2.0, high)
+		plates[index].size = Vector2(pitch - gap, low - high)
 
 
 func _bring(from: int, to: int) -> void:

@@ -64,6 +64,7 @@ func _ready() -> void:
 	hud.training.spawn_requested.connect(_spawn)
 	hud.training.clear_requested.connect(spawner.clear)
 	hud.training.restore_requested.connect(team.restore)
+	hud.training.charge_requested.connect(team.charge)
 	spawner.count_changed.connect(hud.training.show_count)
 	_field_team(_travellers if _travellers else Roster.starting_team())
 	_travellers = []

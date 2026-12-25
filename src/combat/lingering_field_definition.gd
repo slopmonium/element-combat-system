@@ -2,7 +2,7 @@ class_name LingeringFieldDefinition
 extends Resource
 ## An area that keeps working after its creator leaves the field.
 
-enum Style { BANNER, DOME, PAGES, TRAIL }
+enum Style { BANNER, DOME, PAGES, TRAIL, FIRE }
 
 @export var style: Style = Style.BANNER
 @export var duration := 10.0

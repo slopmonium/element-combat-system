@@ -4,7 +4,8 @@ extends Node
 
 const GOLD := Color("ffd76a")
 const DANGER := Color("ff5a4a")
-const CHEST := Vector3.UP * 1.15
+## How far above and below the chest blows are seen to land.
+const SCATTER := 0.25
 ## Blows that reach further do so with a shockwave, not with the weapon.
 const LONGEST_TRACE := 4.0
 ## A weapon that turns less than this much, in degrees, was hardly swung.
@@ -21,6 +22,8 @@ func _ready() -> void:
 	battle.dealer.dealt.connect(_on_dealt)
 	battle.projectile_launched.connect(_on_projectile_launched)
 	battle.field_placed.connect(_on_field_placed)
+	battle.pack_called.connect(func(pack: HuntingPack) -> void: pack.add_child(PackLook.new(pack)))
+	battle.onslaught_begun.connect(_on_onslaught_begun)
 	battle.parried.connect(_on_parried)
 	battle.rallied.connect(_on_rallied)
 	battle.combatant_joined.connect(_on_joined)
@@ -66,7 +69,7 @@ func _on_attack_swung(attacker: Combatant, hit: HitDefinition, origin: Vector3, 
 		sweeps = [Sweep.new(Vector3.UP, Vector3.FORWARD)]
 	var facing := Basis.looking_at(forward)
 	for sweep in sweeps:
-		_trace(origin + CHEST, facing, sweep, hit, color)
+		_trace(origin + attacker.heart - attacker.position, facing, sweep, hit, color)
 
 
 ## How the weapons travel right now. A staged ultimate may have better things to show.
@@ -99,9 +102,9 @@ func _trace(at: Vector3, facing: Basis, sweep: Sweep, hit: HitDefinition, color:
 func _on_dealt(report: HitReport) -> void:
 	var color := EmblemCatalog.color_of(report.emblem)
 	var size := 1.2 if report.heavy else 0.7
-	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED]:
+	if report.kind in [HitReport.Kind.BURN, HitReport.Kind.SHARED, HitReport.Kind.PACK]:
 		size = 0.45
-	var at := report.position + Vector3(randf_range(-0.2, 0.2), randf_range(0.8, 1.3), randf_range(-0.2, 0.2))
+	var at := report.position + report.victim.heart - report.victim.position + Vector3(randf_range(-0.2, 0.2), randf_range(-SCATTER, SCATTER) * report.victim.height / 1.7, randf_range(-0.2, 0.2))
 	effects.star(at, size, color.lightened(0.2), 0.22, randf() * PI)
 	effects.shards(at, size * 1.5, color)
 
@@ -117,6 +120,13 @@ func _on_projectile_launched(projectile: Projectile) -> void:
 
 func _on_field_placed(field: LingeringField) -> void:
 	field.add_child(FieldLook.new(field))
+
+
+func _on_onslaught_begun(onslaught: Onslaught) -> void:
+	var color := EmblemCatalog.color_of(onslaught.attacker.emblem)
+	effects.ring(onslaught.attacker.position, 3.2, color, 0.5)
+	if onslaught.definition.kind == OnslaughtDefinition.Kind.BREATH:
+		effects.add_child(BreathLook.new(onslaught))
 
 
 func _on_parried(by: Combatant, attacker: Combatant) -> void:

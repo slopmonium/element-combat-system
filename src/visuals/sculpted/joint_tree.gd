@@ -10,6 +10,7 @@ const WAIST := &"waist"
 const TORSO := &"torso"
 const NECK := &"neck"
 const HEAD := &"head"
+const JAW := &"jaw" ## Only some have it.
 ## The things in the hands. They point along +Y, their edges or faces along X.
 const ITEM_R := &"item_r"
 const ITEM_L := &"item_l"

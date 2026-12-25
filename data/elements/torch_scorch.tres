@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ScorchEffect" format=3]
+
+[ext_resource type="Script" path="res://src/combat/onslaught/scorch_effect.gd" id="element"]
+[ext_resource type="Script" path="res://src/combat/lingering_field_definition.gd" id="field"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+
+[sub_resource type="Resource" id="burn"]
+script = ExtResource("hit")
+damage = 0.14
+poise_damage = 0.0
+energy = 0.0
+reach = 1.5
+arc = 360.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="fire"]
+script = ExtResource("field")
+style = 4
+duration = 4.5
+interval = 0.6
+hit = SubResource("burn")
+
+[resource]
+script = ExtResource("element")
+field = SubResource("fire")
+distances = PackedFloat32Array(3.8, 6.3)
+spacing = 2.5

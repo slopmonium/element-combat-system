@@ -30,16 +30,20 @@ func strike(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: V
 	return reports
 
 
-## Lands [param hit] on one victim. Returns null if it had no effect.
-func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3) -> HitReport:
+## Lands [param hit] on one victim. Returns null if it had no effect. What others do on behalf
+## of the attacker is of another [param kind], and gets none of the bonuses for its own blows.
+func land(
+	attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Vector3, kind := HitReport.Kind.HIT
+) -> HitReport:
 	if not victim.is_alive() or victim.invulnerable or _truce.covers(victim.position) or _truce.covers(attacker.position):
 		return null
 	var surprised := victim.engrossed # which it is no longer once it feels this
-	var amount := DamageRules.hit_amount(attacker, victim, hit.damage)
+	var is_own := kind == HitReport.Kind.HIT
+	var amount := DamageRules.hit_amount(attacker, victim, hit.damage) if is_own else DamageRules.plain_amount(attacker, hit.damage)
 	var sheltered := victim.shelter.covers(victim.position, origin)
 	if sheltered:
 		amount *= Shelter.SHARE
-	var report := _dealer.deal(attacker, victim, amount, HitReport.Kind.HIT, hit.heavy and not sheltered, sheltered)
+	var report := _dealer.deal(attacker, victim, amount, kind, hit.heavy and not sheltered, sheltered)
 	victim.statuses.break_on_hit()
 	attacker.energy.gain(hit.energy * attacker.stats.value(Stat.Id.ENERGY_GAIN))
 	_perks.apply(report)
@@ -55,6 +59,4 @@ func _push(victim: Combatant, hit: HitDefinition, origin: Vector3, surprised: bo
 		return
 	if victim.poise.take(hit.poise_damage) or surprised:
 		victim.poise_broken.emit()
-	var away := victim.position - origin
-	away.y = 0.0
-	victim.launched.emit(away.normalized() * hit.knockback + Vector3.UP * hit.lift)
+	victim.launched.emit(hit.push_on(victim.position - origin))

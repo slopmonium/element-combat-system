@@ -28,6 +28,8 @@ const STEP := 0.55
 const SMALLEST_STEP := 0.08
 ## It only takes hold once it hardly rises any more.
 const SLOW_RISE := 4.5
+## Whoever runs into a wall more slantingly than this only slides along it.
+const HEAD_ON := -0.6
 
 var definition: ActorDefinition
 var cooldowns := Cooldowns.new()
@@ -57,6 +59,7 @@ func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.I
 	combatant.faction = faction
 	combatant.power = definition.power
 	combatant.radius = definition.radius
+	combatant.height = definition.height
 	combatant.setup(definition.max_health, definition.max_poise)
 	combatant.poise_broken.connect(stagger)
 	combatant.launched.connect(motor.push)
@@ -78,6 +81,7 @@ func _physics_process(delta: float) -> void:
 	abilities.advance(delta * combatant.stats.value(Stat.Id.ATTACK_SPEED))
 	_apply_ability_state()
 	motor.advance(delta)
+	_mind_walls()
 
 
 ## Staggered, stunned or defeated.
@@ -202,11 +206,17 @@ func _apply_ability_state() -> void:
 	motor.lunge = _lunge_velocity(performance)
 
 
-## The living bump into each other, except while dodging. Everyone stops at walls.
+## The living bump into each other, except while dodging or barging. Everyone stops at walls.
 func _update_collision() -> void:
-	var solid := combatant.is_alive() and not combatant.invulnerable
+	var barging := abilities.is_lunging() and abilities.current.ability.barges
+	var solid := combatant.is_alive() and not combatant.invulnerable and not barging
 	collision_mask = WORLD_LAYER | ACTOR_LAYER if solid else WORLD_LAYER
 	collision_layer = ACTOR_LAYER if combatant.is_alive() else 0
+
+
+func _mind_walls() -> void:
+	if abilities.is_lunging() and abilities.current.ability.crash_stagger > 0.0 and is_on_wall() and get_wall_normal().dot(abilities.current.aim) < HEAD_ON:
+		stagger(abilities.current.ability.crash_stagger)
 
 
 func _lunge_velocity(performance: AbilityUse) -> Vector3:

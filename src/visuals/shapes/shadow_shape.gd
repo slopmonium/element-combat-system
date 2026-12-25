@@ -6,6 +6,7 @@ class_name ShadowShape
 ## cheapest way to have more figures.
 
 ## How far the copy may be from the original, as Godot measures it for its levels of detail.
+## The first level is always near enough: it leaves out half of the triangles.
 const ALLOWANCE := 0.12
 
 static var _known: Dictionary[String, ArrayMesh] = {}
@@ -38,7 +39,7 @@ static func _simplified(mesh: ArrayMesh) -> ArrayMesh:
 	var arrays := mesh.surface_get_arrays(0)
 	var triangles: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	for level in levels.get_surface_lod_count(0):
-		if levels.get_surface_lod_size(0, level) <= ALLOWANCE:
+		if level == 0 or levels.get_surface_lod_size(0, level) <= ALLOWANCE:
 			triangles = levels.get_surface_lod_indices(0, level)
 	return _with_only(arrays, triangles, mesh.surface_get_format(0) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
 

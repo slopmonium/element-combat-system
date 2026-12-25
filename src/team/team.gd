@@ -91,6 +91,12 @@ func restore() -> void:
 		member.cooldowns.clear()
 
 
+## Gives everyone all the energy they can hold.
+func charge() -> void:
+	for member in members:
+		member.combatant.energy.fill()
+
+
 func _is_mid_ultimate() -> bool:
 	var use := active.abilities.current
 	return use != null and use.ability.energy_cost > 0.0 and not active.abilities.can_cancel()

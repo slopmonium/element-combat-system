@@ -4,17 +4,20 @@ import numpy as np
 
 from kit.output import pictures
 from kit.output.camera import Camera
-from kit.output.stance import height, stand
+from kit.output.stance import height, length, stand
 from kit.rig import record
 
 TALL = 1.45 ## of the figure's height in the height of a picture
+LONG = 1.18 ## of its length in the width of a picture, where that is more
+LEAPING = 1.42 ## the same in a move, which may go ahead by a part of it
 CLOSE = 0.34 ## metres of a picture of the face
 
 
 def look(path, views=("front", "half", "left", "back"), move=None, size=420):
     """The figure from several sides, once with plain colours and once with light on its shape.
     Without a move it stands as it was modelled."""
-    camera = _camera(size, round(size * 1.35), 1.25)
+    upright = height(record.rig()) > length(record.rig())
+    camera = _camera(size, round(size * (1.35 if upright else 0.90)), 1.25)
     if move:
         _show(camera, move, 0)
     else:
@@ -28,7 +31,7 @@ def look(path, views=("front", "half", "left", "back"), move=None, size=420):
 
 def moves(path, titles, count=8, views=("half", "backhalf"), size=260):
     """Frames of each move in a row for each view, a blow always among them."""
-    camera, rows, names = _camera(size, size, TALL), [], []
+    camera, rows, names = _camera(size, size, TALL, LEAPING), [], []
     camera.light(True)
     for title in titles:
         action, chosen = bpy.data.actions[title], _frames(title, count)
@@ -59,7 +62,7 @@ def faces(path, views=("front", "half", "left"), size=420):
 
 def film(path, titles, views=("half", "backhalf"), size=420, rate=30, pace=1.0):
     """The moves one after another. [pace] 0.5 shows them at half speed."""
-    camera, frames, names = _camera(size, size, TALL), [], []
+    camera, frames, names = _camera(size, size, TALL, LEAPING), [], []
     camera.light(True)
     fps = bpy.context.scene.render.fps
     for title in titles:
@@ -71,9 +74,11 @@ def film(path, titles, views=("half", "backhalf"), size=420, rate=30, pace=1.0):
     return pictures.film(frames, path, 1 / rate, names)
 
 
-def _camera(width, high, share):
-    tall = height(record.rig())
-    return Camera(width, high, tall * share, tall * 0.55)
+def _camera(width, high, share, long=LONG):
+    rig = record.rig()
+    metres = max(height(rig) * share, length(rig) * long * high / width)
+    # Something long needs more height than it fills, and most of that is wanted above it.
+    return Camera(width, high, metres, max(height(rig) * 0.55, metres * 0.44))
 
 
 def _show(camera, title, frame):

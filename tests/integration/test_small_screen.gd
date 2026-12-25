@@ -113,6 +113,22 @@ func test_everything_is_as_large_as_a_finger() -> void:
 	check(_on_screen(tabs).size.y >= FINGER, "the tabs: %s" % _on_screen(tabs))
 
 
+func test_a_tap_on_a_tab_opens_its_page() -> void:
+	for screen: Vector2i in [PHONE, SMALL_PHONE]:
+		await _open_menu(screen)
+		var tabs := _sandbox.hud.menu.tabs
+		var bar := tabs.get_tab_bar()
+		for page in range(1, bar.tab_count):
+			tabs.current_tab = 0
+			await _pictures(2)
+			var tab := tree.root.get_final_transform() * (bar.get_global_transform() * bar.get_tab_rect(page))
+			await _tap_at(tab.get_center())
+			check_equal(tabs.current_tab, page, "%s: from the team to %s" % [screen, bar.get_tab_title(page)])
+		_sandbox.free()
+		tree.paused = false
+		tree.root.size = _size_before
+
+
 func test_a_tap_swaps_and_undo_takes_it_back() -> void:
 	await _open_menu()
 	var before := _emblems()
@@ -175,7 +191,7 @@ func test_training_lies_over_the_stick() -> void:
 	for button: BaseButton in _find("BaseButton", _find("TrainingDesk", training)[0]):
 		if button.is_visible_in_tree():
 			check(minf(_on_screen(button).size.x, _on_screen(button).size.y) >= FINGER, "%s: %s" % [button.name, _on_screen(button).size])
-	for place: Vector2 in [Vector2(110, 330), Vector2(200, 370)]:
+	for place: Vector2 in [Vector2(110, 372), Vector2(200, 372)]: # below the last row
 		_touch(place, true)
 		var drag := InputEventScreenDrag.new()
 		drag.position = place + Vector2(50, 0)
@@ -196,6 +212,18 @@ func test_training_lies_over_the_stick() -> void:
 	var close := _find("Button", training).filter(func(button: Button) -> bool: return button.tooltip_text == "Close")[0] as Button
 	await _tap(close)
 	check(not training.is_open, "closed")
+
+
+func test_all_of_training_is_on_the_screen() -> void:
+	for screen: Vector2i in [PHONE, SMALL_PHONE]:
+		await _begin(screen)
+		_sandbox.hud.training.open()
+		await _pictures(2)
+		for button: BaseButton in _find("BaseButton", _find("TrainingDesk", _sandbox.hud.training)[0]):
+			if button.is_visible_in_tree():
+				check(_on_screen(button).end.y <= screen.y, "%s: %s" % [screen, _on_screen(button)])
+		_sandbox.free()
+		tree.root.size = _size_before
 
 
 func test_the_log_takes_the_place_of_the_rows() -> void:

@@ -24,7 +24,8 @@ the ready pose, by(x, y, z) is that much away from it. Parts left out stay at re
     elbow_l, elbow_r        directions the elbows point to
     shrug_l, shrug_r        degrees that a shoulder is up and ahead by itself, on top of how it goes along with its arm
     hang_l, hang_r          degrees of the joints of an arm that hangs free: the upper arm ahead and out, the elbow bent,
-                            the hand flopping ahead. It takes the place of hand, elbow and, where that has no keys, aim"""
+                            the hand flopping ahead. It takes the place of hand, elbow and, where that has no keys, aim
+    away                    metres that the whole body is away from where it stands, as in a leap back. All places are measured from there"""
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -34,6 +35,9 @@ from kit.moves import hanging, level
 from kit.moves.neutral import FREE, HOLD, LAID, PAGES, SHRUG, SHUT, listed, places
 
 HANG = {"r": "hang_r", "l": "hang_l"} ## arms that are posed by their joints
+AWAY = "away"
+ADDED = (*HANG.values(), AWAY) ## what a pose can say beyond what is read from a frame
+PLACED = ("hips", "hand", "left", "item", "ball_l", "ball_r") ## the parts of a pose that are places
 REST, HIT = None, "hit"
 SHARP = 1.6 ## how much faster than the average of its way a part arrives at a HIT
 
@@ -87,7 +91,7 @@ def altered(change, move, body, weapon=None, strapped=False):
     joints, last = _Joints(body, weapon, strapped), len(move["frames"]) - 1
     was = [joints.described(frame) for frame in move["frames"]]
     _check(change.keys, was[0])
-    at = {name: track([(key[0], _value(key[1], was[key[0]][name]), *key[2:]) for key in keys], last, move["loop"]) for name, keys in change.keys.items()}
+    at = {name: track([(key[0], value_of(key[1], was[key[0]][name]), *key[2:]) for key in keys], last, move["loop"]) for name, keys in change.keys.items()}
     frames, beyond = [], {}
     for number, before in enumerate(move["frames"]):
         frame, far = joints.posed(was[number] | {name: values[number] for name, values in at.items()}, before)
@@ -103,16 +107,20 @@ def drawn(keyed, ready, body, weapon=None, strapped=False):
     `left_aim` says where the top of the shield looks, and the elbow goes where that is possible."""
     joints = _Joints(body, weapon, strapped)
     rest = joints.described(ready)
-    _check(keyed.keys, (*rest, *HANG.values()))
-    hanging_by = {name: track(keyed.keys[name], keyed.last, keyed.loop) for name in HANG.values() if name in keyed.keys}
-    at = hanging_by | {name: track([(key[0], _value(key[1], rest[name]), *key[2:]) for key in keyed.keys.get(name, [(0, REST)])], keyed.last, keyed.loop) for name in rest}
+    _check(keyed.keys, (*rest, *ADDED))
+    added = {name: track(keyed.keys[name], keyed.last, keyed.loop) for name in ADDED if name in keyed.keys}
+    at = added | {name: track([(key[0], value_of(key[1], rest[name]), *key[2:]) for key in keyed.keys.get(name, [(0, REST)])], keyed.last, keyed.loop) for name in rest}
     frames, beyond = [], {}
     for number in range(keyed.last + 1):
-        frame, far = joints.posed(joints.hung({name: values[number] for name, values in at.items()}, keyed.keys), ready)
+        frame, far = joints.posed(_moved_away(joints.hung({name: values[number] for name, values in at.items()}, keyed.keys)), ready)
         frames.append(frame)
         _note(beyond, far, number)
     keys = keyed.main or sorted({key[0] for key in keyed.keys.get("hips", [(0,)])} | {0, keyed.last, *keyed.blows})
     return {"frames": frames, "keys": keys, "blows": keyed.blows, "loop": keyed.loop} | ({"stride": keyed.stride} if keyed.stride else {}) | ({"planted": keyed.planted} if keyed.planted else {}) | ({"left_blows": True} if keyed.left_blows else {}), beyond
+
+
+def _moved_away(of):
+    return of | {name: np.asarray(of[name]) + of[AWAY] for name in PLACED} if AWAY in of else of
 
 
 def _check(keys, known):
@@ -127,7 +135,7 @@ def _note(beyond, far, number):
             beyond[name] = distance, number
 
 
-def _value(value, rest):
+def value_of(value, rest):
     if value is REST:
         return rest
     return np.asarray(rest) + value.amount if isinstance(value, Offset) else value
@@ -183,7 +191,7 @@ class _Joints:
     def described(self, frame):
         """A frame in the words of a pose."""
         at = places(frame)
-        result = {"hips": at["hips"].translation[:], "pelvis": _degrees(at["hips"]), "chest": _degrees(at["chest"]), "head": _degrees(at["head"]), HOLD: (frame[HOLD],),
+        result = {"hips": at["hips"].translation[:], "pelvis": turned_by(at["hips"]), "chest": turned_by(at["chest"]), "head": turned_by(at["head"]), HOLD: (frame[HOLD],),
                   "curl": (frame["curl_r"],), "left_curl": (frame["curl_l"],), "laid": (frame[LAID["r"]],), "left_laid": (frame[LAID["l"]],), FREE: (frame[FREE],), PAGES: (frame[PAGES],), SHUT: (frame[SHUT],)}
         item = at["item_l"]
         result |= {"item": item.translation[:], "item_aim": (-item.to_3x3().col[2])[:], "item_flat": item.to_3x3().col[1][:]}
@@ -194,12 +202,12 @@ class _Joints:
             result[f"elbow_{side}"] = _aside(at[f"elbow_{side}"].translation - shoulder, fist.translation - shoulder)[:]
             result[f"shrug_{side}"] = tuple(frame[name] for name in SHRUG[side])
             result[f"ball_{side}"] = (at[f"foot_{side}"] @ self.ball[side])[:]
-            result[f"sole_{side}"] = _degrees(at[f"foot_{side}"])
+            result[f"sole_{side}"] = turned_by(at[f"foot_{side}"])
         return result
 
     def hung(self, of, keyed):
         """The pose with the places of arms that hang free. A thing in the hand points where its keys say."""
-        chest = _place(_turned(of["chest"]), _place(_turned(of["pelvis"]), of["hips"]) @ self.waist)
+        chest = _place(turned(of["chest"]), _place(turned(of["pelvis"]), of["hips"]) @ self.waist)
         for side, sign, name, aim in (("r", 1, "hand", "aim"), ("l", -1, "left", "left_aim")):
             if HANG[side] in of:
                 shoulder = chest @ self.shoulder[side]
@@ -208,9 +216,9 @@ class _Joints:
         return of
 
     def posed(self, of, ready):
-        hips = _place(_turned(of["pelvis"]), of["hips"])
-        chest = _place(_turned(of["chest"]), hips @ self.waist)
-        head = _place(_turned(of["head"]), chest @ self.neck)
+        hips = _place(turned(of["pelvis"]), of["hips"])
+        chest = _place(turned(of["chest"]), hips @ self.waist)
+        head = _place(turned(of["head"]), chest @ self.neck)
         frame = {"root": ready["root"], "hips": listed(hips), "chest": listed(chest), "head": listed(head), HOLD: float(of[HOLD][0]),
                  "curl_r": float(of["curl"][0]), "curl_l": float(of["left_curl"][0]), LAID["r"]: float(of["laid"][0]), LAID["l"]: float(of["left_laid"][0]), FREE: float(of[FREE][0]), PAGES: float(of[PAGES][0]), SHUT: float(of[SHUT][0])}
         far = {}
@@ -227,7 +235,7 @@ class _Joints:
                 toward = level.toward(shoulder, hand, self.upper, self.lower, toward, Vector(of["left_aim"]))
             frame[f"elbow_{side}"] = _middle(shoulder, hand, self.upper, self.lower, toward)
             frame |= {name: float(value) for name, value in zip(SHRUG[side], of[f"shrug_{side}"])}
-            sole = _turned(of[f"sole_{side}"])
+            sole = turned(of[f"sole_{side}"])
             foot = _place(sole, Vector(of[f"ball_{side}"]) - sole @ self.ball[side])
             frame[f"foot_{side}"] = listed(foot)
             hip = hips @ self.hip[side]
@@ -262,13 +270,14 @@ def _aimed(aim, flat):
     return Matrix((flat.cross(-aim), flat, -aim)).transposed()
 
 
-def _turned(degrees):
-    """About Y, then X, then Z."""
+def turned(degrees):
+    """What turns by so many degrees about Y, then X, then Z."""
     x, y, z = np.radians(degrees)
     return Matrix.Rotation(y, 3, "Y") @ Matrix.Rotation(x, 3, "X") @ Matrix.Rotation(z, 3, "Z")
 
 
-def _degrees(place):
+def turned_by(place):
+    """The degrees again."""
     # The one of the two answers that has no needless half turns.
     x, y, z = place.to_3x3().to_euler("ZXY")
     return tuple(np.degrees((x, y, z)))

@@ -3,6 +3,9 @@ extends Node
 ## Everything the rules need to know about one fighter, whoever controls it.
 ## Its parent is the body that stands in the world.
 
+## How high the chest is, as a share of the height.
+const HEART := 0.65
+
 signal hit_taken(report: HitReport)
 signal poise_broken
 signal launched(impulse: Vector3)
@@ -16,6 +19,8 @@ var faction: Faction.Id = Faction.Id.ENEMY
 var power := 100.0
 ## How close to its centre an attack has to reach.
 var radius := 0.45
+## How tall its body is, in metres.
+var height := 1.7
 ## False while waiting on the bench.
 var on_field := true
 var invulnerable := false
@@ -45,6 +50,10 @@ var body: Node3D:
 var position: Vector3:
 	get:
 		return body.global_position
+## The middle of its chest, where blows are seen and heard to land.
+var heart: Vector3:
+	get:
+		return position + Vector3.UP * height * HEART
 
 
 func setup(maximum_health: float, maximum_poise: float) -> void:

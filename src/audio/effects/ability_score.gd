@@ -1,6 +1,6 @@
-class_name BurstScore
+class_name AbilityScore
 extends Resource
-## What is heard during a staged ultimate, besides what every blow sounds like.
+## What is heard during one ability, besides what every blow sounds like.
 
 ## The id of the ability.
 @export var ability: StringName

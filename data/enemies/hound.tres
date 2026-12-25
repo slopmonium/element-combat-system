@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/abilities/cues/rally_cue.gd" id="rally"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/figures/hound.tscn" id="visual"]
+
+[sub_resource type="Resource" id="bite_hit"]
+script = ExtResource("hit")
+damage = 0.8
+poise_damage = 8.0
+reach = 1.9
+arc = 80.0
+knockback = 1.5
+
+[sub_resource type="Resource" id="bite_cue"]
+script = ExtResource("strike")
+hit = SubResource("bite_hit")
+time = 0.55
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("ability")
+id = &"hound_bite"
+display_name = "Bite"
+animation = &"bite"
+duration = 1.2
+cancel_time = 1.05
+cues = Array[ExtResource("cue")]([SubResource("bite_cue")])
+lunge_distance = 1.6
+lunge_start = 0.42
+lunge_end = 0.55
+track_until = 0.4
+parry_from = 0.22
+parry_until = 0.55
+
+[sub_resource type="Resource" id="biting"]
+script = ExtResource("attack")
+ability = SubResource("bite")
+maximum_distance = 2.5
+weight = 2.0
+
+[sub_resource type="Resource" id="pounce_hit"]
+script = ExtResource("hit")
+damage = 1.4
+marks = true
+poise_damage = 26.0
+reach = 2.0
+arc = 100.0
+knockback = 4.5
+
+[sub_resource type="Resource" id="pounce_cue"]
+script = ExtResource("strike")
+hit = SubResource("pounce_hit")
+time = 1.05
+
+[sub_resource type="Resource" id="pounce"]
+script = ExtResource("ability")
+id = &"hound_pounce"
+display_name = "Pounce"
+animation = &"pounce"
+duration = 1.9
+cancel_time = 1.65
+cues = Array[ExtResource("cue")]([SubResource("pounce_cue")])
+lunge_distance = 4.4
+lunge_start = 0.74
+lunge_end = 1.05
+track_until = 0.7
+parry_from = 0.62
+parry_until = 1.05
+
+[sub_resource type="Resource" id="pouncing"]
+script = ExtResource("attack")
+ability = SubResource("pounce")
+minimum_distance = 2.6
+maximum_distance = 5.4
+weight = 1.4
+
+[sub_resource type="Resource" id="howl_cue"]
+script = ExtResource("rally")
+time = 2.3
+
+[sub_resource type="Resource" id="howl"]
+script = ExtResource("ability")
+id = &"rally"
+display_name = "Howling"
+animation = &"howl"
+announced = true
+duration = 2.8
+cancel_time = 2.7
+cues = Array[ExtResource("cue")]([SubResource("howl_cue")])
+cooldown = 32.0
+track_until = 0.0
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 9
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("biting"), SubResource("pouncing")])
+rally = SubResource("howl")
+preferred_distance = 4.4
+waiting_pace = 0.25
+rest_minimum = 0.8
+rest_maximum = 1.8
+rally_chance = 0.06
+id = &"hound"
+display_name = "Hound"
+max_health = 620.0
+max_poise = 22.0
+power = 48.0
+move_speed = 5.8
+radius = 0.4
+height = 0.85
+stagger_duration = 1.5
+visual = ExtResource("visual")
+figure = SubResource("look")

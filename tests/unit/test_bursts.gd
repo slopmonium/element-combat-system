@@ -88,7 +88,7 @@ func test_moments_of_a_show_come_before_its_blow() -> void:
 		check(show != null, "%s has a show" % burst.ability)
 		var strike := _strike_of(_ultimate_of(burst.ability))
 		check(show.length > strike, "%s goes on after its blow" % burst.ability)
-		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars", &"kick", &"grin", &"dusk", &"breath", &"flare", &"smile", &"resolve"]:
+		for moment: StringName in [&"plant", &"leap", &"summon", &"fall", &"ink", &"writing", &"quill", &"stroke", &"bars", &"kick", &"grin", &"dusk", &"breath", &"flare", &"smile", &"resolve", &"howl", &"gather", &"catches", &"lift", &"hang", &"tip"]:
 			if moment in show:
 				check(show.get(moment) < strike, "%s: %s" % [burst.ability, moment])
 		show.free()
@@ -96,9 +96,9 @@ func test_moments_of_a_show_come_before_its_blow() -> void:
 
 func test_every_burst_is_heard() -> void:
 	for burst in BurstCatalog.all():
-		var scores := BurstSounds.all().filter(func(score: BurstScore) -> bool: return score.ability == burst.ability)
+		var scores := BurstSounds.all().filter(func(score: AbilityScore) -> bool: return score.ability == burst.ability)
 		check_equal(scores.size(), 1, "sounds of %s" % burst.ability)
-		for moment: TimedCue in (scores[0] as BurstScore).moments:
+		for moment: TimedCue in (scores[0] as AbilityScore).moments:
 			check(moment.time < _ultimate_of(burst.ability).cancel_time, "%s: %s comes while it lasts" % [burst.ability, moment.cue.resource_name])
 
 
