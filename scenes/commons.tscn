@@ -24,6 +24,10 @@
 [ext_resource type="Script" path="res://src/commons/landmarks/wall_of_demands.gd" id="wall"]
 [ext_resource type="Script" path="res://src/commons/landmarks/war_drums.gd" id="drums"]
 [ext_resource type="Script" path="res://src/commons/landmarks/tax_wagon.gd" id="wagon"]
+[ext_resource type="Script" path="res://src/commons/landmarks/empty_throne.gd" id="empty_throne"]
+[ext_resource type="Script" path="res://src/commons/landmarks/avenue_of_laws.gd" id="avenue_of_laws"]
+[ext_resource type="Script" path="res://src/commons/landmarks/oath_arch.gd" id="oath_arch"]
+[ext_resource type="Script" path="res://src/commons/landmarks/open_book.gd" id="open_book"]
 [ext_resource type="Script" path="res://src/commons/sound/commons_sounds.gd" id="sounds"]
 [ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world_sounds"]
 [ext_resource type="Resource" path="res://data/sounds/commons/drum.tres" id="drum"]
@@ -168,6 +172,18 @@ script = ExtResource("drums")
 
 [node name="TaxWagon" type="StaticBody3D" parent="."]
 script = ExtResource("wagon")
+
+[node name="EmptyThrone" type="StaticBody3D" parent="."]
+script = ExtResource("empty_throne")
+
+[node name="AvenueOfLaws" type="StaticBody3D" parent="."]
+script = ExtResource("avenue_of_laws")
+
+[node name="OathArch" type="StaticBody3D" parent="."]
+script = ExtResource("oath_arch")
+
+[node name="OpenBook" type="StaticBody3D" parent="."]
+script = ExtResource("open_book")
 
 [node name="Occupation" type="Node3D" parent="."]
 script = ExtResource("occupation")

@@ -13,6 +13,8 @@ extends ActorDefinition
 @export_range(0.0, 1.0) var rally_chance := 0.2
 ## What it does now and then while nobody comes.
 @export var pastime: AbilityDefinition
+## Seconds between two rounds of it, for those who do it all at once. 0 for whenever they like.
+@export var pastime_beat := 0.0
 @export_group("Territory")
 ## How near anyone may come before it minds. Without a limit it is always looking for a fight.
 @export var notice_range := INF

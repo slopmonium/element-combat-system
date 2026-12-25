@@ -8,12 +8,12 @@ const STROLLING_PACE := 0.4
 ## How far ahead there has to be ground for whoever keeps to a place.
 const CARE := 0.9
 const LOST := 14.0
-## Seconds between two rounds of what it does while nobody comes.
-const IDLENESS := Vector2(1.5, 5.0)
 
 @export var actor: Actor
 
 var territory: Territory
+## The line it fights in. Null for whoever fights alone.
+var line: Formation
 
 var _definition: EnemyDefinition
 var _battle: Battle
@@ -23,7 +23,7 @@ var _plan: EnemyAttack
 var _plan_left := 0.0
 var _circle_direction := 1.0
 var _is_roused := false
-var _until_pastime := 0.0
+var _pastime: Pastime
 
 
 func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) -> void:
@@ -34,7 +34,7 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
-	_until_pastime = randf_range(0.0, IDLENESS.y)
+	_pastime = Pastime.new(definition)
 	actor.abilities.finished.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.abilities.interrupted.connect(func(_ability: AbilityDefinition) -> void: _take_rest())
 	actor.combatant.cooldowns_shortened.connect(func(seconds: float) -> void: _rest -= seconds)
@@ -59,10 +59,14 @@ func _physics_process(delta: float) -> void:
 			actor.abilities.interrupt()
 		return
 	if target == null or not _is_roused:
-		_go_about(delta)
+		_go_about(target, delta)
 		return
+	if line and line.is_led_by(actor):
+		line.march(target.position, delta)
 	_rest -= delta * actor.combatant.stats.value(Stat.Id.COOLDOWN_RATE)
-	if _plan:
+	if line and line.holds(actor):
+		_keep_in_line(target, delta)
+	elif _plan:
 		_pursue(target, delta)
 	else:
 		_wait_around(target)
@@ -80,12 +84,22 @@ func _mind(target: Combatant) -> void:
 
 func _rouse(roused: bool) -> void:
 	if _is_roused and not roused:
-		_take_rest()
+		_give_up()
 	_is_roused = roused
+	if roused and territory.watch:
+		territory.watch.alarm()
 	actor.combatant.calm = not roused
 
 
-func _go_about(delta: float) -> void:
+func _give_up() -> void:
+	_take_rest()
+	if territory.watch:
+		territory.watch.calm_down()
+	if line and line.is_led_by(actor):
+		line.stand_down()
+
+
+func _go_about(target: Combatant, delta: float) -> void:
 	if territory.home.y - actor.global_position.y > LOST:
 		actor.global_position = territory.home
 		actor.motor.stop()
@@ -93,17 +107,18 @@ func _go_about(delta: float) -> void:
 	var way := territory.way_to_go(actor.global_position, delta)
 	_walk(way, 1.0 if territory.is_called else STROLLING_PACE)
 	if way.is_zero_approx() and territory.is_home(actor.global_position):
-		_be_at_home(delta)
+		_be_at_home(target, delta)
 
 
-func _be_at_home(delta: float) -> void:
+func _be_at_home(target: Combatant, delta: float) -> void:
+	if target and territory.is_wary_of(target.position, actor.global_position):
+		actor.motor.face(_toward(target))
+		return
 	var outlook := _way_to_look()
 	if outlook:
 		actor.motor.face(outlook)
-	_until_pastime -= delta
-	if _definition.pastime and _until_pastime <= 0.0 and actor.can_use(_definition.pastime):
-		_until_pastime = randf_range(IDLENESS.x, IDLENESS.y)
-		actor.use(_definition.pastime, outlook if outlook else -actor.global_basis.z)
+	if _pastime.is_due(delta) and actor.can_use(_pastime.ability):
+		actor.use(_pastime.ability, outlook if outlook else actor.motor.heading)
 
 
 func _way_to_look() -> Vector3:
@@ -155,10 +170,30 @@ func _pursue(target: Combatant, delta: float) -> void:
 		_walk(_toward(target))
 	elif distance < _plan.minimum_distance:
 		_walk(-_toward(target))
-	elif actor.can_use(_plan.ability):
+	else:
+		_strike(target)
+
+
+func _strike(target: Combatant) -> void:
+	if actor.can_use(_plan.ability):
 		var ability := _plan.ability
 		_plan = null
 		actor.use(ability, _toward(target), target)
+
+
+## Leaves its place only for a blow that reaches from there.
+func _keep_in_line(target: Combatant, delta: float) -> void:
+	_walk(line.way_of(actor))
+	actor.motor.face(line.facing)
+	var distance := _distance_to(target)
+	if _plan:
+		_plan_left -= delta
+		if _plan_left <= 0.0 or distance > _plan.maximum_distance:
+			_take_rest()
+		else:
+			_strike(target)
+	elif _rest <= 0.0 and _definition.attacks.any(func(attack: EnemyAttack) -> bool: return distance <= attack.maximum_distance):
+		_choose_next(target)
 
 
 func _wait_around(target: Combatant) -> void:

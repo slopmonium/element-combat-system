@@ -103,14 +103,16 @@ An island 400 metres across: small enough to stay in memory as a whole, so nothi
 - **The compass counts only in fights.** It is hidden while one explores, and every fight starts from its centre.
 - **Camps stay cleared for the visit.** A cleared camp loses its fire and its banner. Once all camps of a land are cleared, the emblem over its landmark turns to gold. Everything is back when one returns to the island: there is no save file.
 - **Freed lands are only kept track of.** `Liberation` knows which lands are held and which are free, and tells whoever listens. Nothing follows from it yet but the golden sign: the owner wants it to stay open for later.
-- **Places hint at each other, and nothing explains it.** One can see a connection, but is never told of it. A stone king sits without a seat, and bits of him lie along the road from the court. The well at the wall of demands has no rope, and he was pulled down with ropes. Coins lead from the Crown's wagon to the barricade, in which the top of a throne is stuck. The Crown's land will show where the king sat.
+- **Places hint at each other, and nothing explains it.** One can see a connection, but is never told of it. A stone king sits without a seat, and bits of him lie along the road from the court. The well at the wall of demands has no rope, and he was pulled down with ropes. Coins lead from the Crown's wagon to the barricade, in which the top of a throne is stuck. From the top of the throne one can look over the court to where he lies. New places add such links, and neither the game nor a report points them out.
 - **A land is about as full as the Torch's Heath:** a landmark, two camps and one or two things to find, five to ten seconds of sprinting apart. Where two lands meet, something stands for the reaction of their emblems.
 - **The camps differ in how one fights there.** The barricade can be broken, climbed or walked around. At the assembly a speaker keeps rallying for the Torch until somebody stops them.
+- **Guards wait for the rule to be broken.** Those at the toll gate stand still and watch whoever stays on the court's side. They attack once somebody goes through the gate, goes around it or strikes first, then all of them at once, and they follow further than others do. The barrier opens then. The owner chose this for the first camp that does not attack on sight.
+- **A line shelters itself.** While the foes of the drill yard stand side by side, blows from the front do a quarter of their damage and move nobody. One goes around them, or makes their leader stagger: then the line falls apart, everyone reels, and they fight alone for nine seconds until they line up again. The line turns slowly, so that there is time to get around it. Statuses and reactions work through it.
 - **Drums call the nearest camp.** Whoever strikes them gets a fight at a place of their own choosing.
 - **Camps sleep.** An enemy costs a phone time in every picture, however far away it is. So they come out when the team is within 60 metres and go home beyond 78, and at most eight are out at once.
 - **It may cost a phone about what Tarry does, or a little more,** which the owner measured to be near the limit of theirs. The first land leaves room for the others.
 - **No threads.** The browser build stays single-threaded: threads need headers that GitHub Pages does not send.
-- **Finished so far:** all of the ground, the Fang's Wilds with two camps and the bones of a beast, and the Torch's Heath with two camps, the toppled king, the wall of demands, the war drums and the lost tax wagon. The other four lands have their colours and groves, but no camps and no landmarks yet.
+- **Finished so far:** all of the ground, the Fang's Wilds with two camps and the bones of a beast, and the Torch's Heath with two camps, the toppled king, the wall of demands, the war drums and the lost tax wagon, and the Crown Lands with the toll gate, the drill yard, the empty throne and the avenue of laws. The Oath Arch and the Open Book stand on their borders. The other three lands have their colours and groves, but no camps and no landmarks yet.
 - **Borrowed for now:** the court's calm track.
 
 ### Not Yet
@@ -207,6 +209,12 @@ The ultimates of Verity, Isolde and Oma are staged as scenes of three and a half
 - **Two bars that look like one.** The web page's bar covers the download, up to 40 %, and creeps on while the engine starts. The game takes over from there with the same picture, and moves on as shaders and sounds become ready.
 - **Shaders are prepared behind the loading screen.** Travelling to another place goes through the same screen. The world is shown one kind of surface at a time, and every effect a fight can show is drawn once, too small to see. Without this the first slash, projectile and field each stopped a browser for a moment.
 - **The official engine stays.** Godot's browser renderer compiles four or five versions of every shader and uses one or two, which is most of what is left of the wait. Only an engine built for this game could skip them, and that was not worth maintaining.
+
+## Statues from Blender
+
+- **Whatever is sculpted has one smooth skin:** the clasped hands, the fallen king, the beast's bones, and what future lands get. The owner found hands made of tubes too much like stacked rocks. Boulders and broken masonry stay rough.
+- **They are described, not modelled by hand,** as volumes that melt into each other (`tools/statues`). A hand is made of bones and flesh, so the same description closes around another hand, an armrest or nothing.
+- **Shade lies in their creases** as part of the model, because a phone draws no ambient occlusion.
 
 ## Characters from Blender
 

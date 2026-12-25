@@ -4,6 +4,9 @@ extends RefCounted
 
 ## The last of them fell.
 signal cleared
+## They have somebody against them now, or nobody any more. Only of those who keep watch
+## together.
+signal alarmed(is_alarmed: bool)
 
 var emblem: Emblem.Id
 var middle: Vector3
@@ -12,14 +15,20 @@ var left: Array[Inhabitant] = []
 
 ## Where they were called to. INF while they keep to their camp.
 var _called_to := Vector3.INF
+var _watch: Watch
 
 
 func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 	emblem = land
 	middle = _on_ground(definition.at)
+	_watch = _make_watch(definition)
+	var line := Formation.new() if definition.in_line else null
 	for member in definition.members:
 		var who := Inhabitant.new(_settled(member, definition), land, _on_ground(definition.at + member.offset) + Vector3.UP * (member.up + 0.15))
-		who.toward = middle
+		who.toward = _outlook(definition, who.at)
+		who.watch = _watch
+		who.line = line
+		who.leads = member.leads
 		who.fell.connect(_on_fell.bind(who))
 		left.append(who)
 
@@ -61,12 +70,33 @@ func send(who: Inhabitant) -> void:
 
 func calm_down() -> void:
 	_called_to = Vector3.INF
+	if _watch:
+		_watch.calm_down()
 
 
 func _on_fell(who: Inhabitant) -> void:
 	left.erase(who)
 	if is_cleared():
 		cleared.emit()
+
+
+## Only those who have a border or a line keep watch together.
+func _make_watch(definition: CampDefinition) -> Watch:
+	if definition.border == INF and not definition.in_line:
+		return null
+	var watch := Watch.new()
+	if definition.border != INF:
+		var out := Emblem.direction(emblem)
+		watch.draw_border(_on_ground(Vector2(0, definition.border)), Vector3(out.x, 0, out.y))
+	watch.changed.connect(alarmed.emit)
+	return watch
+
+
+func _outlook(definition: CampDefinition, at: Vector3) -> Vector3:
+	if definition.outlook.is_zero_approx():
+		return middle
+	var way := CommonsPlan.spot(emblem, definition.outlook.x, definition.outlook.y).normalized() * 10.0
+	return at + Vector3(way.x, 0, way.y)
 
 
 func _on_ground(at: Vector2) -> Vector3:
@@ -77,6 +107,7 @@ func _on_ground(at: Vector2) -> Vector3:
 static func _settled(member: CampMember, camp: CampDefinition) -> EnemyDefinition:
 	var result := member.definition.duplicate() as EnemyDefinition
 	result.pastime = member.pastime
+	result.pastime_beat = member.pastime_beat
 	if member.rally_chance >= 0.0:
 		result.rally_chance = member.rally_chance
 	result.notice_range = camp.notice

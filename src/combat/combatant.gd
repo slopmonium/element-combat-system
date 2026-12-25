@@ -31,6 +31,7 @@ var marks := MarkSlot.new()
 var energy := Energy.new()
 var streak := HitStreak.new()
 var statuses := StatusReceiver.new(stats)
+var shelter := Shelter.new()
 var health: Health
 var poise: Poise
 

@@ -56,7 +56,9 @@ func _on_projectile_launched(projectile: Projectile) -> void:
 
 ## Reactions have a sound of their own, and burning or shared pain would only be noise.
 func _on_dealt(report: HitReport) -> void:
-	if report.kind == HitReport.Kind.HIT or report.kind == HitReport.Kind.ECHO:
+	if report.sheltered:
+		world.play(sounds.held, report.position + CHEST)
+	elif report.kind == HitReport.Kind.HIT or report.kind == HitReport.Kind.ECHO:
 		world.play(sounds.blow_of(_weapon_of(report.attacker), report.heavy), report.position + CHEST)
 	if report.defeated:
 		world.play(sounds.defeat, report.position + CHEST)

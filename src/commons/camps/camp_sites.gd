@@ -9,4 +9,8 @@ static func of(title: String, emblem: Emblem.Id, definition: CampDefinition) -> 
 			return BarricadeCamp.new(title, emblem, definition)
 		CampDefinition.Look.ASSEMBLY:
 			return AssemblyCamp.new(title, emblem, definition)
+		CampDefinition.Look.GATE:
+			return GateCamp.new(title, emblem, definition)
+		CampDefinition.Look.YARD:
+			return DrillYard.new(title, emblem, definition)
 	return TentCamp.new(title, emblem, definition)

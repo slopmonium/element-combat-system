@@ -7,7 +7,7 @@ signal dealt(report: HitReport)
 
 ## Returns null if the victim could not be hurt.
 func deal(
-	attacker: Combatant, victim: Combatant, amount: float, kind: HitReport.Kind, heavy := false
+	attacker: Combatant, victim: Combatant, amount: float, kind: HitReport.Kind, heavy := false, sheltered := false
 ) -> HitReport:
 	if not victim.is_alive() or victim.invulnerable:
 		return null
@@ -16,6 +16,7 @@ func deal(
 	report.victim = victim
 	report.kind = kind
 	report.heavy = heavy
+	report.sheltered = sheltered
 	report.emblem = attacker.emblem if attacker else Emblem.Id.NONE
 	report.position = victim.position
 	report.amount = amount * victim.stats.value(Stat.Id.DAMAGE_TAKEN)

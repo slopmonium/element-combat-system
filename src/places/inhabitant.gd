@@ -11,6 +11,11 @@ var emblem: Emblem.Id
 var at: Vector3
 ## What they look at while nothing happens. INF for nothing.
 var toward := Vector3.INF
+## What they mind together with others, and the line they fight in. Null for neither.
+var watch: Watch
+var line: Formation
+## Whether that line follows them.
+var leads := false
 ## Set while it is there.
 var brain: EnemyBrain
 

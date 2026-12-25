@@ -7,6 +7,8 @@ extends Resource
 @export var heavy_swing: SoundCue
 @export var blows: Dictionary[FigureDefinition.Weapon, SoundCue] = {}
 @export var heavy_blow: SoundCue
+## A blow that a shelter kept off.
+@export var held: SoundCue
 @export var shot: SoundCue
 @export_group("Turning points")
 @export var parry: SoundCue

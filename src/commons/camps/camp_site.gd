@@ -24,12 +24,18 @@ func _init(title: String, emblem: Emblem.Id, definition: CampDefinition) -> void
 func _ready() -> void:
 	Stonework.fill(self, _title, Stonework.once(_raise), WorldMaterial.stone(0.12))
 	_fire.scale = Vector3.ONE * _fire_size()
+	_fire.position = low(_fire_place())
 	add_child(_fire)
 	_flag.position = low(_flag_place()) + Vector3.UP * (POLE - 0.35)
 	var banner := EmblemBanner.new(_emblem, BANNER, 0.08)
 	banner.position.z = 0.12
 	_flag.add_child(banner)
 	add_child(_flag)
+
+
+## Whether those who live here have somebody against them.
+func show_alarmed(_alarmed: bool) -> void:
+	pass
 
 
 func show_cleared() -> void:
@@ -50,6 +56,10 @@ func _fire_size() -> float:
 	return 1.0
 
 
+func _fire_place() -> Vector2:
+	return Vector2.ZERO
+
+
 func _flag_place() -> Vector2:
 	return Vector2(0, -_definition.wide * 0.62)
 
@@ -63,13 +73,14 @@ func _flagpole(m: Masonry) -> void:
 
 func _fireplace(m: Masonry) -> void:
 	var size := _fire_size()
+	var middle := low(_fire_place())
 	m.up_close(func() -> void:
 		for stone in 9:
 			var angle := TAU * stone / 9.0
-			Boulder.raise(m, low(Vector2.from_angle(angle) * 0.85 * size) + Vector3.UP * 0.08, Vector3(0.36, 0.3, 0.32) * size, stone, WorldMaterial.DEEP)
+			Boulder.raise(m, low(_fire_place() + Vector2.from_angle(angle) * 0.85 * size) + Vector3.UP * 0.08, Vector3(0.36, 0.3, 0.32) * size, stone, WorldMaterial.DEEP)
 		for log in 4:
 			var way := Vector3.RIGHT.rotated(Vector3.UP, TAU * log / 4.0 + 0.4) * size
-			Timber.pole(m, way * 0.6, way * -0.1 + Vector3.UP * 0.55 * size, 0.07 * size))
+			Timber.pole(m, middle + way * 0.6, middle + way * -0.1 + Vector3.UP * 0.55 * size, 0.07 * size))
 
 
 ## A place in the camp, on the ground.

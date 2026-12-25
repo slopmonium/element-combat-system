@@ -47,6 +47,10 @@ func settle(inhabitants: Array[Inhabitant]) -> void:
 		var enemy := _place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem)
 		inhabitant.brain = _brain_of(enemy)
 		inhabitant.brain.territory.outlook = inhabitant.toward
+		inhabitant.brain.territory.watch = inhabitant.watch
+		if inhabitant.line:
+			inhabitant.line.enlist(enemy, inhabitant.leads)
+			inhabitant.brain.line = inhabitant.line
 		if inhabitant.toward != Vector3.INF:
 			enemy.motor.face_now(inhabitant.toward - inhabitant.at)
 		enemy.fell.connect(inhabitant.fell.emit)

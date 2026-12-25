@@ -33,11 +33,15 @@ func land(attacker: Combatant, victim: Combatant, hit: HitDefinition, origin: Ve
 	if not victim.is_alive() or victim.invulnerable:
 		return null
 	var amount := DamageRules.hit_amount(attacker, victim, hit.damage)
-	var report := _dealer.deal(attacker, victim, amount, HitReport.Kind.HIT, hit.heavy)
+	var sheltered := victim.shelter.covers(victim.position, origin)
+	if sheltered:
+		amount *= Shelter.SHARE
+	var report := _dealer.deal(attacker, victim, amount, HitReport.Kind.HIT, hit.heavy and not sheltered, sheltered)
 	victim.statuses.break_on_hit()
 	attacker.energy.gain(hit.energy * attacker.stats.value(Stat.Id.ENERGY_GAIN))
 	_perks.apply(report)
-	_push(victim, hit, origin)
+	if not sheltered:
+		_push(victim, hit, origin)
 	if hit.marks:
 		_reactions.mark(attacker, victim)
 	return report

@@ -12,3 +12,7 @@ extends Resource
 @export_range(-1.0, 1.0) var rally_chance := -1.0
 ## What they do now and then while nobody comes.
 @export var pastime: AbilityDefinition
+## Seconds between two rounds of it, for those who do it all at once. 0 for whenever they like.
+@export var pastime_beat := 0.0
+## Whether the others line up beside them, in a camp that fights in line.
+@export var leads := false

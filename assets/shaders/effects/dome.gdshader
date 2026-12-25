@@ -4,6 +4,9 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 
 uniform vec4 color : source_color = vec4(1.0);
 uniform float pulse = 0.0;
+// How much one sees of it where neither an edge nor a line is, and how white its edge gets.
+uniform float body = 0.04;
+uniform float paleness = 1.0;
 
 varying float height;
 
@@ -25,6 +28,6 @@ void fragment() {
 	float lines = smoothstep(0.445, 0.485, cells);
 	float foot = smoothstep(0.55, 0.0, height);
 	float sweep = smoothstep(0.10, 0.0, abs(fract(UV.y - TIME * 0.12) - 0.5)) * 0.4;
-	ALBEDO = mix(color.rgb * 1.1, vec3(1.35), edge * 0.45 + lines * 0.2);
-	ALPHA = clamp(edge * 0.55 + lines * (0.10 + sweep + pulse * 0.4) + foot * 0.35 + 0.04, 0.0, 0.9) * color.a * step(0.0, height);
+	ALBEDO = mix(color.rgb * 1.1, vec3(1.35), (edge * 0.45 + lines * 0.2) * paleness);
+	ALPHA = clamp(edge * 0.55 + lines * (0.10 + sweep + pulse * 0.4) + foot * 0.35 + body * (1.0 + pulse), 0.0, 0.9) * color.a * step(0.0, height);
 }

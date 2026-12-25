@@ -17,6 +17,8 @@ var home: Vector3
 var lure := Vector3.INF
 ## What it looks at while it is at home. INF for nothing.
 var outlook := Vector3.INF
+## What it minds together with others. Null for whoever minds everybody by themselves.
+var watch: Watch
 ## Whether it was called somewhere and runs there.
 var is_called := false
 
@@ -43,7 +45,16 @@ func is_bound() -> bool:
 
 
 func is_disturbed_by(foe: Vector3, at: Vector3) -> bool:
-	return not is_bound() or (_flat(foe, at) <= _notice and absf(foe.y - at.y) <= STOREY)
+	if not is_bound():
+		return true
+	if watch and not watch.minds(foe):
+		return false
+	return (watch and watch.is_alarmed) or _notices(foe, at)
+
+
+## Whether it keeps an eye on [param foe], who has done nothing yet.
+func is_wary_of(foe: Vector3, at: Vector3) -> bool:
+	return watch != null and watch.has_border() and _notices(foe, at)
 
 
 ## Whether [param foe] got far enough away to be forgotten.
@@ -90,6 +101,10 @@ func is_home(at: Vector3) -> bool:
 ## Gives up a goal that cannot be reached.
 func turn_back() -> void:
 	_goal = home
+
+
+func _notices(foe: Vector3, at: Vector3) -> bool:
+	return _flat(foe, at) <= _notice and absf(foe.y - at.y) <= STOREY
 
 
 static func _around(middle: Vector3, at: Vector3) -> Vector3:

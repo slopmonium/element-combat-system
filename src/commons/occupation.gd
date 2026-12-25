@@ -32,5 +32,6 @@ func _put_up(land: LandDefinition, index: int) -> Camp:
 	site.rotation.y = Court.yaw_of(land.emblem) + PI # its way in faces the court
 	add_child(site)
 	camp.cleared.connect(site.show_cleared)
+	camp.alarmed.connect(site.show_alarmed)
 	_camps.append(camp)
 	return camp

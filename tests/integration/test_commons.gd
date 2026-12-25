@@ -155,7 +155,7 @@ func test_the_drums_call_the_nearest_camp() -> void:
 		beaten[0] = 0
 		_commons.game.battle.swing(_commons.walker.combatant, HitDefinition.new(), -top.basis.z)
 		check(beaten[0] >= 1, "heard")
-		await _commons.pass_time(18.0)
+		await _commons.pass_time(24.0) # the speaker has the longest way
 		var come := camp.left.filter(func(who: Inhabitant) -> bool:
 			return who.brain and CombatantRegistry.flat_distance(who.brain.actor.global_position, top.origin) < 16.0)
 		check_equal(come.size(), camp.left.size(), "all of camp %d came running" % index)
