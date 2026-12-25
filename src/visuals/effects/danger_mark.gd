@@ -1,5 +1,5 @@
 class_name DangerMark
-extends MeshInstance3D
+extends GroundPatch
 ## Shows one stretch of ground that is about to be struck. It fills up until the blow comes.
 
 const DANGER := preload("res://assets/shaders/effects/danger.gdshader")
@@ -23,17 +23,14 @@ func _init(area: DangerArea, delay: float, whence: Callable) -> void:
 	_area = area
 	_whence = whence
 	_delay = delay
-	var plane := PlaneMesh.new()
-	plane.size = _size()
-	mesh = plane
+	var size := _size_of(area)
+	super(size, _paint, LIFT)
 	_paint.shader = DANGER
 	_paint.set_shader_parameter(&"color", COLOR)
-	_paint.set_shader_parameter(&"size", plane.size)
+	_paint.set_shader_parameter(&"size", size)
 	_paint.set_shader_parameter(&"arc", deg_to_rad(area.arc))
 	_paint.set_shader_parameter(&"filled", 0.0)
 	_paint.set_shader_parameter(&"strength", 0.0)
-	material_override = _paint
-	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 
@@ -48,6 +45,7 @@ func call_off() -> void:
 
 func _ready() -> void:
 	_follow()
+	super()
 
 
 func _process(delta: float) -> void:
@@ -59,6 +57,7 @@ func _process(delta: float) -> void:
 			return
 	else:
 		_follow()
+		super(delta)
 	_paint.set_shader_parameter(&"filled", clampf(_age / _delay, 0.0, 1.0))
 	_paint.set_shader_parameter(&"strength", minf(_age / APPEARING, 1.0) * _left)
 
@@ -66,8 +65,8 @@ func _process(delta: float) -> void:
 ## It goes along for as long as the attacker still aims.
 func _follow() -> void:
 	var ahead := 0.0 if _area.arc > 0.0 else _area.length / 2.0
-	global_transform = (_whence.call() as Transform3D).translated_local(Vector3(0.0, LIFT, -ahead))
+	global_transform = (_whence.call() as Transform3D).translated_local(Vector3(0.0, 0.0, -ahead))
 
 
-func _size() -> Vector2:
-	return Vector2.ONE * 2.0 * _area.length if _area.arc > 0.0 else Vector2(_area.width, _area.length)
+static func _size_of(area: DangerArea) -> Vector2:
+	return Vector2.ONE * 2.0 * area.length if area.arc > 0.0 else Vector2(area.width, area.length)

@@ -19,6 +19,9 @@ signal rallied(combatant: Combatant)
 signal sign_given(who: Combatant, title: StringName)
 signal parried(by: Combatant, attacker: Combatant)
 
+## How much higher the ground may be where a lingering area lies than whoever leaves it there.
+const UPHILL := 2.5
+
 var rules := BattleRules.from_data()
 var registry := CombatantRegistry.new()
 var scheduler := Scheduler.new()
@@ -70,11 +73,12 @@ func shoot(
 	projectile_launched.emit(projectile)
 
 
+## It lies on the ground, however high [param at] is above it.
 func place_field(creator: Combatant, definition: LingeringFieldDefinition, at: Vector3) -> void:
 	var field := LingeringField.new()
 	field.begin(self, creator, definition)
 	add_child(field)
-	field.global_position = at
+	field.global_position = Ground.under(field, at, UPHILL)
 	field_placed.emit(field)
 
 

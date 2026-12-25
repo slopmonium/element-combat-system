@@ -8,6 +8,8 @@ const CLOTH := preload("res://assets/shaders/world/cloth.gdshader")
 const PAGE_COUNT := 6
 const PARCHMENT := Color("f6ecd4")
 const UNFOLDING := 0.45
+## Above the ground.
+const LIFT := 0.05
 
 static var _wood := FigurePaint.cloth(Color("6b4a35"))
 static var _gold := FigurePaint.metal(Color("d9ae5e"))
@@ -61,15 +63,11 @@ static func materials() -> Array[Material]:
 
 
 func _add_zone() -> void:
-	var plane := PlaneMesh.new()
-	plane.size = Vector2.ONE * 2.0 * _field.definition.hit.reach
 	_zone.shader = ZONE
 	_zone.set_shader_parameter(&"color", _color)
 	_zone.set_shader_parameter(&"opened", 0.05)
 	_zone.set_shader_parameter(&"emblem", EmblemGlyph.texture(_emblem))
-	var marking := _part(plane, _zone)
-	marking.position.y = 0.05
-	add_child(marking)
+	add_child(GroundPatch.new(Vector2.ONE * 2.0 * _field.definition.hit.reach, _zone, LIFT))
 
 
 func _add_banner() -> void:

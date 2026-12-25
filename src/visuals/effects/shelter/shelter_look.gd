@@ -25,14 +25,7 @@ func _init(giver: Combatant, reach: float) -> void:
 	_zone.set_shader_parameter(&"color", Color(_color, STRENGTH))
 	_zone.set_shader_parameter(&"opened", 0.05)
 	_zone.set_shader_parameter(&"emblem", EmblemGlyph.texture(giver.emblem))
-	var plane := PlaneMesh.new()
-	plane.size = Vector2.ONE * 2.0 * reach
-	var ground := MeshInstance3D.new()
-	ground.mesh = plane
-	ground.material_override = _zone
-	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ground.position.y = LIFT
-	add_child(ground)
+	add_child(GroundPatch.new(Vector2.ONE * 2.0 * reach, _zone, LIFT))
 
 
 func _ready() -> void:
