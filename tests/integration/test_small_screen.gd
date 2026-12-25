@@ -113,6 +113,22 @@ func test_everything_is_as_large_as_a_finger() -> void:
 	check(_on_screen(tabs).size.y >= FINGER, "the tabs: %s" % _on_screen(tabs))
 
 
+func test_a_tap_on_a_tab_opens_its_page() -> void:
+	for screen: Vector2i in [PHONE, SMALL_PHONE]:
+		await _open_menu(screen)
+		var tabs := _sandbox.hud.menu.tabs
+		var bar := tabs.get_tab_bar()
+		for page in range(1, bar.tab_count):
+			tabs.current_tab = 0
+			await _pictures(2)
+			var tab := tree.root.get_final_transform() * (bar.get_global_transform() * bar.get_tab_rect(page))
+			await _tap_at(tab.get_center())
+			check_equal(tabs.current_tab, page, "%s: from the team to %s" % [screen, bar.get_tab_title(page)])
+		_sandbox.free()
+		tree.paused = false
+		tree.root.size = _size_before
+
+
 func test_a_tap_swaps_and_undo_takes_it_back() -> void:
 	await _open_menu()
 	var before := _emblems()
