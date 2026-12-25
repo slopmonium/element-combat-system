@@ -6,6 +6,8 @@ The shield is strapped to her forearm, so it looks where that lets it. `left_aim
 points, `elbow_l` turns its face, and `left_flat` only has to stay away from `left_aim`."""
 import numpy as np
 
+from characters.drinking import LAST, LEGS
+from characters.drinking import UP as RISING
 from kit.moves.gait import Gait
 from kit.moves.loops import breathing, drifting
 from kit.moves.poses import HIT, REST, Altered, Keyed
@@ -306,7 +308,23 @@ HOMECOMING = Keyed(210, blows=[126], left_blows=True, keys={
     "sole_r": [(0, REST), (97, (-10, -42, 0)), (103, (-58, -34, 0)), (117, (-84, -22, 0)), (121, (-76, -18, 0)), (126, PLANTED["sole_r"]), (178, PLANTED["sole_r"]), (196, REST)],
 })
 
+## Props herself on the shield, as somebody whose knees remember the way down, and drinks with her
+## lips on the water. The lantern stays above it.
+DRINK = Keyed(LAST, left_blows=True, keys=LEGS | {
+    "hips": [(0, REST), (18, (0.01, 0.700, 0.05)), (36, (0.02, 0.490, 0.05)), (62, (0.02, 0.420, -0.03)), (108, (0.02, 0.420, -0.03)), (RISING, (0.02, 0.500, 0.04)), (154, (0.01, 0.730, 0.02)), (LAST, REST)],
+    "pelvis": [(0, REST), (36, (-10, -18, 0)), (62, (-40, -10, 0)), (108, (-40, -10, 0)), (RISING, (-10, -18, 0)), (LAST, REST)],
+    "chest": [(0, REST), (36, (-24, -18, 0)), (64, (-84, -8, 0)), (84, (-82, -8, 0)), (106, (-85, -8, 0)), (124, (-40, -14, 0)), (RISING, (-22, -18, 0)), (LAST, REST)],
+    "head": [(0, REST), (36, (-8, 0, 0)), (64, (8, 0, 0)), (74, (4, 0, 0)), (84, (9, 0, 0)), (94, (4, 0, 0)), (106, (8, 0, 0)), (124, (6, 0, 0)), (LAST, REST)],
+    "hand": [(0, REST), (36, (0.40, 0.80, -0.20)), (64, (0.46, 0.46, -0.50)), (108, (0.46, 0.46, -0.50)), (RISING, (0.40, 0.84, -0.20)), (LAST, REST)],
+    "aim": [(0, REST), (36, (0.10, 0.98, -0.10)), (64, (0.16, 0.98, -0.05)), (108, (0.16, 0.98, -0.05)), (LAST, REST)], "flat": [(0, REST), (36, (0.0, 0.1, 1.0)), (RISING, (0.0, 0.1, 1.0)), (LAST, REST)],
+    "elbow_r": [(0, REST), (36, (0.80, -0.30, 0.45)), (64, (0.85, 0.10, 0.50)), (108, (0.85, 0.10, 0.50)), (LAST, REST)],
+    "left": [(0, REST), (18, (-0.22, 0.80, -0.44)), (30, (-0.30, FOOT, -0.46)), (142, (-0.30, FOOT, -0.46)), (158, (-0.16, 0.86, -0.44)), (LAST, REST)],
+    "left_aim": [(0, REST), (30, (0.0, 1.0, 0.0)), (142, (0.0, 1.0, 0.0)), (LAST, REST)], "left_flat": ASIDE,
+    "elbow_l": [(0, REST), (30, (-0.95, 0.20, 0.25)), (142, (-0.95, 0.20, 0.25)), (LAST, REST)],
+})
+
 MOVES = {
     "ready": [READY, breathing(deep=1.1)], "walk": WALK, "run": RUN, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,
     "knock": KNOCK, "threshold": THRESHOLD, "hearthstone": HEARTHSTONE, "together": TOGETHER, "shelter": SHELTER, "homecoming": HOMECOMING, "shield_parry": PARRY,
+    "drink": DRINK,
 }

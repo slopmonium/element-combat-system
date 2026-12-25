@@ -5,6 +5,7 @@ spear, he lands on the balls of his feet, and every blow already leans toward th
 He stands on springy knees with the spear low across his way, left foot ahead."""
 import numpy as np
 
+from characters.drinking import DOWN, LAST, UP, scooping
 from kit.moves.gait import Gait
 from kit.moves.hanging import swinging
 from kit.moves.loops import breathing, drifting
@@ -358,8 +359,16 @@ def no_fixed_address():
 ## The storm strikes three times while he rides it, and the last blow is his spear.
 NO_FIXED_ADDRESS = Keyed(GONE, blows=[63, 80, 97, LANDS], planted=[(LANDS, LANDS + 14)], keys=no_fixed_address())
 
+## Lays the spear along his side, takes a gulp and is about to go on already.
+DRINK = scooping("l", {
+    "hand": [(0, REST), (18, (0.40, 0.70, -0.06)), (DOWN, (0.40, 0.36, 0.00)), (60, (0.42, 0.32, -0.08)), (90, (0.41, 0.36, 0.00)), (UP, (0.41, 0.38, 0.00)), (154, (0.38, 0.78, -0.08)), (LAST, REST)],
+    "aim": [(0, REST), (DOWN, (0.10, -0.05, -1.0)), (UP, (0.10, -0.05, -1.0)), (LAST, REST)],
+    "elbow_r": [(0, REST), (DOWN, (0.75, 0.0, 0.65)), (UP, (0.75, 0.0, 0.65)), (LAST, REST)],
+})
+
 MOVES = {
     "ready": [READY, breathing(deep=1.2)], "walk": WALK, "run": RUN, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,
     "first_mile": FIRST_MILE, "detour": DETOUR, "second_wind": SECOND_WIND, "crossroads": CROSSROADS, "express": EXPRESS, "shortcut": SHORTCUT, "spear_parry": PARRY,
     "no_fixed_address": NO_FIXED_ADDRESS,
+    "drink": DRINK,
 }

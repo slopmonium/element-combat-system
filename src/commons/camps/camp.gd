@@ -15,6 +15,8 @@ var middle: Vector3
 ## Those who were not defeated yet, whether they are out or not.
 var left: Array[Inhabitant] = []
 
+## Whether they live beside the emblems' quarrel, see [CampDefinition].
+var is_apart: bool
 ## What they travel with, wherever that is by now. Empty for those who stay in one place.
 var wagons: Array[Node3D] = []
 
@@ -28,6 +30,7 @@ var _hollow: Array[Inhabitant] = []
 func _init(land: Emblem.Id, definition: CampDefinition) -> void:
 	emblem = land
 	middle = _on_ground(definition.at)
+	is_apart = definition.is_apart
 	_watch = _make_watch(definition)
 	var line := Formation.new() if definition.in_line else null
 	var masquerade := _make_masquerade(definition)
@@ -166,6 +169,7 @@ static func _settled(member: CampMember, camp: CampDefinition) -> EnemyDefinitio
 	result.roam_radius = camp.roam
 	result.by_ear = camp.by_ear
 	result.hollow = member.hollow
+	result.sleep = member.sleep
 	result.stays = member.keeps_kin
 	result.duck = camp.duck
 	return result

@@ -49,6 +49,7 @@ func _process(_delta: float) -> void:
 		actor.motor.walk_speed() / actor.definition.move_speed, not actor.motor.is_grounded()
 	)
 	visual.set_helpless(actor.is_helpless() and actor.combatant.is_alive())
+	visual.set_asleep(actor.combatant.asleep)
 
 
 func _on_ability_started(use: AbilityUse) -> void:

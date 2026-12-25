@@ -28,6 +28,8 @@ var invulnerable := false
 var calm := false
 ## So lost in something that the first blow throws it off balance.
 var engrossed := false
+## Lies there and sees nobody.
+var asleep := false
 ## Only looks like somebody. Any blow undoes it.
 var hollow := false
 ## Keeps poise damage from interrupting it.

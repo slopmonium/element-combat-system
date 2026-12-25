@@ -21,6 +21,8 @@ extends ActorDefinition
 @export var pastime_beat := 0.0
 ## The shortest and longest pause between two rounds, for whoever keeps no beat.
 @export var pastime_pause := Vector2(1.5, 5.0)
+## How it sleeps while nobody disturbs it. Null for whoever is always awake.
+@export var sleep: SleepDefinition
 @export_group("Territory")
 ## How near anyone may come before it minds. Without a limit it is always looking for a fight.
 @export var notice_range := INF

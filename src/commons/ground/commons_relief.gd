@@ -18,7 +18,7 @@ static func height(at: Vector2) -> float:
 	var low := LANDS * smoothstep(0.98, 0.76, share) - 0.14
 	low += _noise.get_noise_2dv(at) * ROLLING * smoothstep(0.98, 0.8, share) * lerpf(1.0, 0.35, road(at))
 	low += Ridge.height(at)
-	return lerpf(CommonsPlan.RISE - 0.14, low, smoothstep(CommonsPlan.TOP, CommonsPlan.FOOT, out)) - _brink(share)
+	return PoolBed.hollowed(at, lerpf(CommonsPlan.RISE - 0.14, low, smoothstep(CommonsPlan.TOP, CommonsPlan.FOOT, out)) - _brink(share))
 
 
 ## The turf bends over the rim, and drops at its very edge so that nobody stands on air.

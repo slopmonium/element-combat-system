@@ -14,6 +14,11 @@ var territory: Territory
 var line: Formation
 ## Where it ducks. Null for whoever has nothing to duck behind.
 var cover: Cover
+## Its sleep. Null for whoever is always awake.
+var sleep: LightSleep:
+	set(value):
+		sleep = value
+		sleep.woke.connect(_on_woke)
 
 var _definition: EnemyDefinition
 var _battle: Battle
@@ -23,6 +28,7 @@ var _plan: EnemyAttack
 var _plan_left := 0.0
 var _circle_direction := 1.0
 var _is_roused := false
+var _wants_to_roar := false
 var _pastime: Pastime
 
 
@@ -50,6 +56,9 @@ func _exit_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _definition == null or not actor.combatant.is_alive() or not actor.combatant.on_field:
+		return
+	if sleep and sleep.is_asleep():
+		sleep.advance(delta, _nearest_foe())
 		return
 	if actor.is_helpless() or (actor.abilities.is_busy() and not _is_passing_time()):
 		return
@@ -89,10 +98,19 @@ func _mind(target: Combatant) -> void:
 
 ## Whoever strikes from where it does not go only makes it duck.
 func _on_hit_taken(report: HitReport) -> void:
+	if sleep:
+		sleep.wake()
 	if cover and report.attacker and territory.watch.gives_up_on(report.attacker.position):
 		territory.watch.warn()
 	else:
 		_rouse(true)
+
+
+## Whoever woke it hears about that first.
+func _on_woke() -> void:
+	_rouse(true)
+	_rest = 0.0
+	_wants_to_roar = _definition.rally != null
 
 
 ## How far away it could notice [param target].
@@ -153,6 +171,9 @@ func _be_at_home(target: Combatant, delta: float) -> void:
 	var outlook := territory.view_from(actor.global_position)
 	if outlook:
 		actor.motor.face(outlook)
+	if sleep:
+		sleep.lie_down()
+		return
 	actor.combatant.engrossed = _definition.by_ear
 	if _pastime.is_due(delta) and actor.can_use(_pastime.ability):
 		actor.use(_pastime.ability, outlook if outlook else actor.motor.heading)
@@ -188,7 +209,8 @@ func _nearest_foe() -> Combatant:
 
 
 func _choose_next(target: Combatant) -> void:
-	if _definition.rally and _wants_to_rally():
+	if _wants_to_roar or _definition.rally and _wants_to_rally():
+		_wants_to_roar = false
 		actor.use(_definition.rally, _toward(target))
 	elif _tokens.request(self):
 		_plan = _pick_attack(_distance_to(target))

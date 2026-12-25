@@ -7,6 +7,15 @@
 [ext_resource type="Resource" path="res://data/sounds/commons/gust.tres" id="gust"]
 [ext_resource type="Resource" path="res://data/sounds/commons/ribbon.tres" id="ribbon"]
 [ext_resource type="Resource" path="res://data/sounds/commons/bell.tres" id="bell"]
+[ext_resource type="Script" path="res://src/commons/water/drinking_pool.gd" id="drinking_pool"]
+[ext_resource type="Script" path="res://src/commons/water/pool_water.gd" id="pool_water"]
+[ext_resource type="Script" path="res://src/commons/water/wading.gd" id="wading"]
+[ext_resource type="Script" path="res://src/commons/water/drinking.gd" id="drinking"]
+[ext_resource type="Script" path="res://src/commons/landmarks/den.gd" id="den"]
+[ext_resource type="Script" path="res://src/commons/tracks/tracks.gd" id="tracks"]
+[ext_resource type="Script" path="res://src/commons/tracks/night_visits.gd" id="night_visits"]
+[ext_resource type="Resource" path="res://data/sounds/commons/splash.tres" id="splash"]
+[ext_resource type="Resource" path="res://data/sounds/commons/gulp.tres" id="gulp"]
 [ext_resource type="Script" path="res://src/arena/ruler_signs.gd" id="signs"]
 [ext_resource type="Script" path="res://src/arena/regime_mood.gd" id="mood"]
 [ext_resource type="Script" path="res://src/arena/scenery/court_floor.gd" id="floor"]
@@ -81,7 +90,7 @@ fog_light_color = Color(1, 0.83, 0.72, 1)
 fog_density = 0.0021
 fog_sky_affect = 0.0
 
-[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "hearth", "crown", "cairns", "mast_wind", "run", "sounds")]
+[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "hearth", "crown", "cairns", "mast_wind", "run", "pool", "visits", "sounds")]
 script = ExtResource("commons")
 atmosphere = NodePath("Atmosphere")
 signs = NodePath("Signs")
@@ -99,6 +108,8 @@ crown = NodePath("GreatCrown")
 cairns = NodePath("Cairns")
 mast_wind = NodePath("MastWind")
 run = NodePath("RibbonRun")
+pool = NodePath("DrinkingPool")
+visits = NodePath("NightVisits")
 sounds = NodePath("Sounds")
 arrival = Vector3(0, 14, 6)
 arrival_yaw = -120.0
@@ -242,6 +253,30 @@ script = ExtResource("ribbon_run")
 [node name="LeapStones" type="StaticBody3D" parent="."]
 script = ExtResource("leap_stones")
 
+[node name="DrinkingPool" type="StaticBody3D" parent="." node_paths=PackedStringArray("water", "wading", "drinking")]
+script = ExtResource("drinking_pool")
+water = NodePath("Water")
+wading = NodePath("Wading")
+drinking = NodePath("Drinking")
+
+[node name="Water" type="MeshInstance3D" parent="DrinkingPool"]
+script = ExtResource("pool_water")
+
+[node name="Wading" type="Node" parent="DrinkingPool"]
+script = ExtResource("wading")
+
+[node name="Drinking" type="Node" parent="DrinkingPool"]
+script = ExtResource("drinking")
+
+[node name="Den" type="StaticBody3D" parent="."]
+script = ExtResource("den")
+
+[node name="Tracks" type="StaticBody3D" parent="."]
+script = ExtResource("tracks")
+
+[node name="NightVisits" type="Node3D" parent="."]
+script = ExtResource("night_visits")
+
 [node name="Occupation" type="Node3D" parent="."]
 script = ExtResource("occupation")
 
@@ -261,6 +296,8 @@ mending = ExtResource("mending")
 gust = ExtResource("gust")
 ribbon = ExtResource("ribbon")
 bell = ExtResource("bell")
+splash = ExtResource("splash")
+gulp = ExtResource("gulp")
 
 [node name="World" type="Node3D" parent="Sounds"]
 script = ExtResource("world_sounds")

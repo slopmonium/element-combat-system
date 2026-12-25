@@ -10,6 +10,8 @@ const BUCKLING := 0.14
 var is_walking := false
 var airborne := false
 var reeling := false
+## Lies there instead of standing. Actions lead from one to the other.
+var asleep := false
 
 var walking: float:
 	get: return smoothstep(0.0, 1.0, _walking)

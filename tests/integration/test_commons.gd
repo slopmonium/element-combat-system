@@ -85,7 +85,7 @@ func test_a_camp_comes_out_goes_home_and_is_cleared_for_good() -> void:
 	await _open(true)
 	var spawner := _commons.game.spawner
 	check_equal(spawner.living_count(), 0, "nobody at the court")
-	var camps := _place().occupation.camps().filter(func(camp: Camp) -> bool: return camp.emblem == E.FANG)
+	var camps := _place().occupation.camps().filter(func(camp: Camp) -> bool: return camp.emblem == E.FANG and not camp.is_apart)
 	var near := _on(E.FANG, 8.0, 80.0)
 	await _commons.put(near)
 	await _commons.pass_time(2.0)
@@ -105,7 +105,7 @@ func test_a_camp_comes_out_goes_home_and_is_cleared_for_good() -> void:
 		check(camp.is_cleared(), "cleared")
 	check(_place().liberation.is_free(E.FANG), "free")
 	await _commons.pass_time(4.0)
-	check_equal(spawner.living_count(), 0, "and nobody comes back")
+	check_equal(spawner.living_count(), _place().occupation.camp_apart().count_out(), "and nobody comes back")
 
 
 func test_up_the_arm_through_the_crown_and_over_the_chest() -> void:

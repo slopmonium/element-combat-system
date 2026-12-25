@@ -53,6 +53,11 @@ func set_helpless(_helpless: bool) -> void:
 	pass
 
 
+## Whether it lies there with its eyes shut while it does nothing else.
+func set_asleep(_asleep: bool) -> void:
+	pass
+
+
 func play_defeat() -> void:
 	pass
 

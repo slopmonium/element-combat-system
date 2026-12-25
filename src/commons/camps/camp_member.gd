@@ -19,6 +19,8 @@ extends Resource
 @export var pastime_beat := 0.0
 ## The shortest and longest pause between two rounds, for those without a beat.
 @export var pastime_pause := Vector2(1.5, 5.0)
+## How they sleep, if they do nothing else.
+@export var sleep: SleepDefinition
 ## Whether the others line up beside them, in a camp that fights in line.
 @export var leads := false
 ## Whether they stay in their place and hold a thread to each of the others, see [Kinship].

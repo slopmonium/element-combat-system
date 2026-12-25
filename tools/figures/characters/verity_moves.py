@@ -7,6 +7,7 @@ She stands ready with the sword upright at her right, both hands on it and the l
 Her ready pose and her skill, plant, are only in art/figures/verity.blend."""
 import numpy as np
 
+from characters.drinking import DOWN, LAST, UP, scooping
 from kit.moves.gait import Gait
 from kit.moves.loops import drifting
 from kit.moves.poses import HIT, REST, Keyed
@@ -285,7 +286,17 @@ VERDICT = Keyed(210, blows=[129], main=[0, 20, 30, 33, 63, 72, 81, 98, 114, 121,
     "sole_r": [(0, REST), (20, (-6, -18, 0)), (22, (-34, -18, 0)), (26, (-34, -18, 0)), (33, (0, -18, 0)), (70, (0, -18, 0)), (79, (-20, -18, 0)), (84, (-68, -14, 0)), (98, (-74, -8, 0)), (114, (-80, -8, 0)), (124, (-30, -24, 0)), (129, (-30, -34, 0)), (172, (-28, -36, 0)), (189, REST)],
 })
 
+## Kneels like a knight. The sword lies beside her, its point on the ground behind.
+DRINK = scooping("l", {
+    "hold": [(0, 1), (10, 0), (156, 0), (LAST, 1)],
+    "hand": [(0, REST), (18, (0.40, 0.74, -0.10)), (DOWN, (0.40, 0.42, -0.02)), (60, (0.42, 0.40, -0.10)), (90, (0.41, 0.42, -0.02)), (UP, (0.41, 0.44, -0.02)), (154, (0.38, 0.80, -0.12)), (LAST, REST)],
+    "aim": [(0, REST), (10, (0.45, 0.75, 0.50)), (20, (0.38, 0.15, 0.92)), (DOWN, (0.28, -0.20, 0.94)), (UP, (0.28, -0.20, 0.94)), (152, (0.38, 0.25, 0.88)), (164, (0.35, 0.80, 0.45)), (LAST, REST)],
+    "flat": [(0, REST), (20, (0.65, 0.65, -0.35)), (DOWN, (0.25, 0.95, 0.12)), (UP, (0.25, 0.95, 0.12)), (LAST, REST)],
+    "elbow_r": [(0, REST), (DOWN, (0.75, 0.0, 0.65)), (UP, (0.75, 0.0, 0.65)), (LAST, REST)],
+})
+
 MOVES = {
     "walk": WALK, "run": RUN, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,
     "slash_right": SLASH_RIGHT, "slash_left": SLASH_LEFT, "overhead": OVERHEAD, "slam": SLAM, "parry": PARRY, "verdict": VERDICT,
+    "drink": DRINK,
 }

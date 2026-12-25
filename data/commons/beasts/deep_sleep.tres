@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SleepDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/actors/sleep_definition.gd" id="sleep"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+
+[sub_resource type="Resource" id="stir"]
+script = ExtResource("ability")
+id = &"stir"
+display_name = "Stir"
+animation = &"stir"
+duration = 2.6
+cancel_time = 2.6
+track_until = 0.0
+
+[sub_resource type="Resource" id="rise"]
+script = ExtResource("ability")
+id = &"rise"
+display_name = "Rise"
+animation = &"rise"
+duration = 1.7
+cancel_time = 1.6
+track_until = 0.0
+
+[sub_resource type="Resource" id="lie_down"]
+script = ExtResource("ability")
+id = &"lie_down"
+display_name = "Lie down"
+animation = &"lie_down"
+duration = 2.2
+cancel_time = 2.2
+track_until = 0.0
+
+[resource]
+script = ExtResource("sleep")
+stir = SubResource("stir")
+rise = SubResource("rise")
+lie_down = SubResource("lie_down")

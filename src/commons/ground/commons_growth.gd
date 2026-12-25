@@ -63,6 +63,9 @@ func _trodden(at: Vector2) -> float:
 		worn = maxf(worn, smoothstep(camp.wide + 2.0, camp.wide - 2.5, away) * 0.9)
 	for floor in _lands[emblem].bare:
 		worn = maxf(worn, smoothstep(floor.z + 0.8, floor.z - 0.8, at.distance_to(CommonsPlan.spot(emblem, floor.x, floor.y))))
+	for trail in _lands[emblem].trails:
+		if trail.is_worn():
+			worn = maxf(worn, smoothstep(trail.worn + 1.0, trail.worn - 0.6, trail.distance_to(CommonsPlan.within(emblem, at))) * 0.85)
 	return worn
 
 

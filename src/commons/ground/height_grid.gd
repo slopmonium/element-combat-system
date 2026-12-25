@@ -37,6 +37,21 @@ static func place(column: int, row: int) -> Vector2:
 	return Vector2(column, row) * CELL + Vector2.ONE * FROM
 
 
+## How high the ground is between the corners, where its triangles lie. That is what one stands on.
+static func surface(at: Vector2) -> float:
+	var cell := (at - Vector2.ONE * FROM) / CELL
+	var column := floori(cell.x)
+	var row := floori(cell.y)
+	var share := cell - Vector2(column, row)
+	var east := CommonsRelief.height(place(column + 1, row))
+	var south := CommonsRelief.height(place(column, row + 1))
+	if share.x + share.y <= 1.0:
+		var corner := CommonsRelief.height(place(column, row))
+		return corner + (east - corner) * share.x + (south - corner) * share.y
+	var far := CommonsRelief.height(place(column + 1, row + 1))
+	return far + (south - far) * (1.0 - share.x) + (east - far) * (1.0 - share.y)
+
+
 func height(column: int, row: int) -> float:
 	return heights[row * SIDE + column]
 

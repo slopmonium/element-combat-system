@@ -444,6 +444,45 @@ def downs():
         write(OUT_DIR / f'effects/bell_{number}.ogg', levelled(faded(ring[:, None], 0.001, 0.3)), 3)
 
 
+def sleeper():
+    """The snoring of something very large: a rattle on the way in, and a long sigh on the way out."""
+    chance = np.random.default_rng(41)
+    for number, (flutter, seconds) in enumerate(((23.0, 3.7), (20.5, 3.9)), 1):
+        time = np.arange(int(seconds * RATE)) / RATE
+        air = chance.standard_normal(len(time))
+        inward = np.interp(time, [0.0, 0.5, 1.15, 1.45], [0, 0.8, 1, 0]) ** 1.4
+        outward = np.interp(time, [1.75, 2.05, 2.6, seconds], [0, 0.75, 0.5, 0]) ** 1.3
+        beat = np.cumsum(flutter * (1 + 0.10 * softened(chance.standard_normal(len(time)), 9000) * 60)) / RATE
+        rattle = np.exp(-((beat % 1.0) / 0.22))
+        throat = sum(size * np.sin(2 * np.pi * pitch * time + turn) for pitch, size, turn in ((62, 1.0, 0.0), (97, 0.7, 1.1), (151, 0.35, 2.0)))
+        rough = softened(air, 60) * 6
+        wave = inward * rattle * (0.55 * throat + rough) + outward * (0.5 * softened(air, 34) * 5 + 0.12 * throat)
+        write(OUT_DIR / f'effects/snore_{number}.ogg', levelled(faded(wave[:, None], 0.02, 0.2)), 3)
+
+
+def water():
+    """Steps in shallow water, and a gulp of it."""
+    chance = np.random.default_rng(52)
+    for number in range(1, 5):
+        time = np.arange(int(0.62 * RATE)) / RATE
+        air = chance.standard_normal(len(time))
+        slap = softened(air, 5) * np.exp(-time / 0.045)
+        wash = softened(air, 13) * np.interp(time, [0, 0.05, 0.16, 0.62], [0, 0.4, 0.9, 0]) ** 1.5 * 1.4
+        drops = sum(_drop(time, at, pitch, size) for at, pitch, size in zip(chance.uniform(0.05, 0.42, 7), chance.uniform(420, 1300, 7), chance.uniform(0.05, 0.16, 7)))
+        write(OUT_DIR / f'effects/splash_{number}.ogg', levelled(faded((slap + wash + drops)[:, None], 0.001, 0.1)), 3)
+    for number, beats in enumerate(((0.0, 0.34), (0.0, 0.30)), 1):
+        time = np.arange(int(0.8 * RATE)) / RATE
+        gulps = sum(_drop(time, at + 0.02, 190 + 25 * turn, 1.0) + 0.5 * _drop(time, at + 0.075, 300 + 30 * turn, 0.8) for turn, at in enumerate(beats))
+        wet = softened(chance.standard_normal(len(time)), 8) * sum((time >= at) * np.exp(-np.maximum(time - at, 0) / 0.03) for at in beats) * 0.25
+        write(OUT_DIR / f'effects/gulp_{number}.ogg', levelled(faded((gulps + wet)[:, None], 0.002, 0.1)), 3)
+
+
+def _drop(time, at, pitch, size):
+    """A bubble that closes: its pitch rises while it fades."""
+    since = np.maximum(time - at, 0)
+    return size * (time >= at) * np.sin(2 * np.pi * pitch * (since + 3.2 * since ** 2)) * np.exp(-since / 0.035) * np.minimum(since / 0.003, 1)
+
+
 def softened(noise, width):
     """Noise without what is higher than a few samples can hold."""
     soft = np.convolve(noise, np.hanning(width + 2)[1:-1], 'same')
@@ -481,7 +520,7 @@ def wind():
     write(OUT_DIR / 'effects/wind.ogg', levelled(sound[seam:], -20), 3)
 
 
-SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'threads': threads, 'downs': downs, 'takeover': takeover, 'wind': wind}
+SPECIAL = {'battle': battle_track, 'calm': calm_track, 'still': still_track, 'hum': hum, 'drum': drums, 'crash': crashes, 'stones': stones, 'threads': threads, 'downs': downs, 'sleeper': sleeper, 'water': water, 'takeover': takeover, 'wind': wind}
 
 
 def effect(name):

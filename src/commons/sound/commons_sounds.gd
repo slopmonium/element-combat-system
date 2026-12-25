@@ -15,6 +15,8 @@ extends Node
 @export var gust: SoundCue
 @export var ribbon: SoundCue
 @export var bell: SoundCue
+@export var splash: SoundCue
+@export var gulp: SoundCue
 
 
 func listen_to(strikable: Strikable) -> void:
@@ -51,6 +53,11 @@ func listen_to_caravan(caravan: Caravan) -> void:
 		wagon.rang.connect(func() -> void: world.play(bell, wagon.global_position))
 
 
+func listen_to_pool(pool: DrinkingPool) -> void:
+	pool.wading.splashed.connect(func(at: Vector3, _force: float) -> void: world.play(splash, at))
+	pool.drinking.drank.connect(func(at: Vector3) -> void: world.play(gulp, at))
+
+
 ## Everything that may be heard.
 func all_streams() -> Array[AudioStream]:
-	return drum.variations + crack.variations + crash.variations + lid_open.variations + lid_shut.variations + pebble.variations + mending.variations + gust.variations + ribbon.variations + bell.variations
+	return drum.variations + crack.variations + crash.variations + lid_open.variations + lid_shut.variations + pebble.variations + mending.variations + gust.variations + ribbon.variations + bell.variations + splash.variations + gulp.variations

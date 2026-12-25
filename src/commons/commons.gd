@@ -19,6 +19,8 @@ extends Place
 @export var cairns: Cairns
 @export var mast_wind: MastWind
 @export var run: RibbonRun
+@export var pool: DrinkingPool
+@export var visits: NightVisits
 @export var sounds: CommonsSounds
 
 ## Who holds the lands. Nothing follows from it yet but the signs: whatever is to come of a
@@ -33,6 +35,7 @@ func _ready() -> void:
 	woods.plant(lands)
 	occupation.begin(lands, liberation)
 	warden.camps = occupation.camps()
+	visits.camp = occupation.camp_apart()
 	warden.called_up.connect(called_up.emit)
 	warden.sent_home.connect(sent_home.emit)
 	drums.beaten.connect(warden.raise_alarm)
@@ -42,6 +45,7 @@ func _ready() -> void:
 	sounds.listen_to_masts(mast_wind)
 	sounds.listen_to_run(run)
 	sounds.listen_to_caravan(occupation.caravan())
+	sounds.listen_to_pool(pool)
 
 
 func _process(delta: float) -> void:
@@ -50,6 +54,7 @@ func _process(delta: float) -> void:
 
 func host(battle: Battle) -> void:
 	hearth.refuge.host(battle)
+	pool.wading.host(battle)
 	for strikable: Strikable in get_tree().get_nodes_in_group(Strikable.GROUP):
 		strikable.watch(battle)
 		sounds.listen_to(strikable)
@@ -65,6 +70,9 @@ func welcome(team: Team) -> void:
 	hearth.refuge.team = team
 	mast_wind.rider.team = team
 	run.team = team
+	pool.wading.team = team
+	pool.drinking.team = team
+	visits.team = team
 
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:

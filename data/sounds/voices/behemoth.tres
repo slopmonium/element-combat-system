@@ -17,6 +17,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_1.ogg" id="hoofbeat_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_2.ogg" id="hoofbeat_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_3.ogg" id="hoofbeat_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snore_1.ogg" id="snore_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snore_2.ogg" id="snore_2"]
 
 [sub_resource type="Resource" id="snarl"]
 script = ExtResource("cue")
@@ -222,9 +224,70 @@ script = ExtResource("score")
 ability = &"rally"
 moments = Array[ExtResource("timed")]([SubResource("rally_0"), SubResource("rally_1")])
 
+[sub_resource type="Resource" id="snore"]
+script = ExtResource("cue")
+resource_name = "snore"
+variations = Array[AudioStream]([ExtResource("snore_1"), ExtResource("snore_2")])
+volume = -13.0
+pitch_spread = 0.03
+gap = 1.0
+voices = 2
+carry = 7.0
+
+[sub_resource type="Resource" id="stir_0"]
+script = ExtResource("timed")
+time = 0.25
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="stir_1"]
+script = ExtResource("timed")
+time = 1.75
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="stir"]
+script = ExtResource("score")
+ability = &"stir"
+moments = Array[ExtResource("timed")]([SubResource("stir_0"), SubResource("stir_1")])
+
+[sub_resource type="Resource" id="rise_0"]
+script = ExtResource("timed")
+time = 0.2
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="rise_1"]
+script = ExtResource("timed")
+time = 0.55
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="rise_2"]
+script = ExtResource("timed")
+time = 1.1
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="rise"]
+script = ExtResource("score")
+ability = &"rise"
+moments = Array[ExtResource("timed")]([SubResource("rise_0"), SubResource("rise_1"), SubResource("rise_2")])
+
+[sub_resource type="Resource" id="lie_down_0"]
+script = ExtResource("timed")
+time = 0.95
+cue = SubResource("hoof")
+
+[sub_resource type="Resource" id="lie_down_1"]
+script = ExtResource("timed")
+time = 1.55
+cue = SubResource("snort")
+
+[sub_resource type="Resource" id="lie_down"]
+script = ExtResource("score")
+ability = &"lie_down"
+moments = Array[ExtResource("timed")]([SubResource("lie_down_0"), SubResource("lie_down_1")])
+
 [resource]
 script = ExtResource("voice")
 creature = &"behemoth"
-calls = Array[ExtResource("score")]([SubResource("behemoth_swipe"), SubResource("behemoth_toss"), SubResource("behemoth_breath"), SubResource("behemoth_charge"), SubResource("rally")])
+calls = Array[ExtResource("score")]([SubResource("behemoth_swipe"), SubResource("behemoth_toss"), SubResource("behemoth_breath"), SubResource("behemoth_charge"), SubResource("rally"), SubResource("stir"), SubResource("rise"), SubResource("lie_down")])
 hurt = SubResource("groan")
 death = SubResource("end")
+snore = SubResource("snore")

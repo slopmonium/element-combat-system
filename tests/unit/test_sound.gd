@@ -108,11 +108,23 @@ func test_every_voice_belongs_to_a_creature_and_goes_with_what_it_does() -> void
 		check_equal(owners.size(), 1, "%s exists" % voice.creature)
 		var enemy: EnemyDefinition = owners[0]
 		var abilities := enemy.attacks.map(func(attack: EnemyAttack) -> AbilityDefinition: return attack.ability) + [enemy.rally]
+		abilities.append_array(_sleeping(enemy))
 		for score in voice.calls:
 			var ability: Array = abilities.filter(func(each: AbilityDefinition) -> bool: return each and each.id == score.ability)
 			check_equal(ability.size(), 1, "%s does %s" % [voice.creature, score.ability])
 			for moment in score.moments:
 				check(moment.time < ability[0].duration and _sounds(moment.cue), "%s sounds in time" % score.ability)
+
+
+## What it does in its sleep, wherever it has a place to sleep.
+func _sleeping(enemy: EnemyDefinition) -> Array:
+	var result: Array = []
+	for land in LandDefinition.all():
+		for camp in land.camps:
+			for member in camp.members:
+				if member.definition == enemy and member.sleep and result.is_empty():
+					result = [member.sleep.stir, member.sleep.rise, member.sleep.lie_down]
+	return result
 
 
 func test_every_sound_is_unpacked_while_loading() -> void:

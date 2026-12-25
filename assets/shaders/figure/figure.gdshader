@@ -14,6 +14,7 @@ uniform vec4 tint : source_color = vec4(1.0);
 uniform sampler2D faces : filter_linear_mipmap, repeat_disable;
 uniform float gaze = 0.0;
 uniform float closed = 0.0;
+uniform float dimmed = 0.0; // how far what glows by itself has gone out
 uniform vec4 eyes : source_color = vec4(0.4, 0.3, 0.2, 1.0);
 uniform vec4 flash : source_color = vec4(0.0);
 // Whether the sun reaches the figure at all. Only skin asks, see light().
@@ -59,10 +60,11 @@ void fragment() {
 		color *= 0.50 + 0.62 * smoothstep(0.02, 0.16, bounce) + 0.25 * smoothstep(-0.25, -0.7, bounce);
 		color += vec3(0.55, 0.52, 0.46) * smoothstep(0.62, 0.70, bounce) * smoothstep(0.94, 0.86, bounce);
 	}
+	color *= kind < 0.5 ? 1.0 - 0.9 * dimmed : 1.0;
 	ALBEDO = deepened(color);
 	SPECULAR = 0.0;
 	// A flash lights the figure up without hiding its drawing.
-	EMISSION = deepened(color * mix(kind < 0.5 ? 1.5 : 0.0, heat, burning) + (color * 0.8 + 0.25) * chosen(flash.rgb) * flash.a);
+	EMISSION = deepened(color * mix(kind < 0.5 ? 1.5 * (1.0 - dimmed) : 0.0, heat, burning) + (color * 0.8 + 0.25) * chosen(flash.rgb) * flash.a);
 }
 
 vec3 level(vec3 way, vec3 above) {

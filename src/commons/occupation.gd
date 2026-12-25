@@ -12,7 +12,9 @@ func begin(lands: Array[LandDefinition], liberation: Liberation) -> void:
 		if land.camps.is_empty():
 			continue
 		for index in land.camps.size():
-			liberation.count_in(_put_up(land, index))
+			var camp := _put_up(land, index)
+			if not camp.is_apart:
+				liberation.count_in(camp)
 		var sign := LandSign.new(land.emblem)
 		sign.position = CommonsStonework.on_ground(CommonsPlan.spot(land.emblem, land.sign_at.x, land.sign_at.z), land.sign_at.y)
 		sign.rotation.y = Court.yaw_of(land.emblem)
@@ -31,12 +33,19 @@ func caravan() -> Caravan:
 	return _caravan
 
 
+## Those who belong to nobody's cause.
+func camp_apart() -> Camp:
+	return _camps.filter(func(camp: Camp) -> bool: return camp.is_apart)[0]
+
+
 func _put_up(land: LandDefinition, index: int) -> Camp:
 	var camp := Camp.new(land.emblem, land.camps[index])
 	_camps.append(camp)
 	if land.camps[index].travels:
 		_caravan = Caravan.new(camp, land.camps[index])
 		add_child(_caravan)
+		return camp
+	if land.camps[index].look == CampDefinition.Look.NONE:
 		return camp
 	var site := CampSites.of("commons_camp_%d_%d" % [land.emblem, index], land.emblem, land.camps[index])
 	site.position = camp.middle

@@ -224,4 +224,74 @@ CLIMB = Keyed(42, main=[0, 7, 14, 21, 28, 42], keys={
     "tail_root": [(0, REST), (10, (-26, 0, 0)), (24, (-28, 0, 0)), (42, REST)], "tail_tip": [(0, REST), (14, (-4, 0, 0)), (28, (-16, 0, 0)), (42, REST)],
 })
 
-MOVES = {"ready": READY, "walk": WALKING, "run": RUNNING, "swipe": SWIPE, "toss": TOSS, "breath": BREATH, "charge": CHARGE, "roar": ROAR, "dazed": DAZED, "defeat": DEFEAT, "fall": FALL, "climb": CLIMB}
+# Asleep on its belly, curled to its left with its chin on the ground. Its flanks rise and sink.
+DOWN, TILT = (-0.06, -0.90, 0.10), (-5, 0, 4)
+FOLDED = {"hand_l": (-0.10, 0, -0.62), "hand_r": (0.02, 0, -0.62), "foot_l": (-0.22, 0, -0.50), "foot_r": (0.26, 0, -0.46)}
+SLEEPING = {
+    "body": DOWN, "lean": TILT, "hips": (-3, -22, 3), "chest": (9, 24, 3), "head": (3, 36, 16), "jaw": (3, 0, 0),
+    **FOLDED, "ear_l": (-8, 0, 16), "ear_r": (-8, 0, -16), "tail_root": (52, -30, 0), "tail_tip": (24, -34, 0),
+}
+
+
+def asleep(frame, **other):
+    """Keys of every part for a frame in which it sleeps."""
+    return {part: (frame, place) for part, place in (SLEEPING | other).items()}
+
+
+def moved(*moments):
+    """The keys of a move from what every part does at its moments. A part that a moment leaves out runs through."""
+    return {part: [moment[part] for moment in moments if part in moment] for part in dict.fromkeys(part for moment in moments for part in moment)}
+
+
+BREATHS = 270
+SLEEP = Keyed(BREATHS, loop=True, main=list(range(0, BREATHS, 27)) + [BREATHS], keys={part: [(0, place)] for part, place in SLEEPING.items()} | {
+    "body": swaying(BREATHS, DOWN, (0, 0.022, 0), 1, 0, 9), "lean": swaying(BREATHS, TILT, (0.8, 0, 0.6), 1, 0.05, 9),
+    "chest": swaying(BREATHS, SLEEPING["chest"], (1.4, 0, 0), 1, 0.05, 9), "hips": swaying(BREATHS, SLEEPING["hips"], (-1.2, 0, 0), 1, 0.12, 9),
+    "head": swaying(BREATHS, SLEEPING["head"], (-0.6, 0, 0), 1, 0.12, 9), "jaw": swaying(BREATHS, SLEEPING["jaw"], (1.5, 0, 0), 1, 0.4, 9),
+    "ear_r": [(0, SLEEPING["ear_r"]), (150, SLEEPING["ear_r"]), (156, (-14, 0, -26)), (162, SLEEPING["ear_r"]), (168, (-12, 0, -22)), (178, SLEEPING["ear_r"])],
+})
+
+
+# Somebody was loud. It lifts its head, looks for them with its eyes shut, chews, and lets the chin drop again.
+STIR = Keyed(156, main=[0, 20, 44, 70, 96, 112, 124, 156], keys=moved(
+    asleep(0),
+    {"body": (22, (-0.05, -0.85, 0.10)), "lean": (24, (0, 0, 3)), "chest": (22, (12, 18, 1)), "ear_l": (8, (12, 0, 4)), "ear_r": (10, (12, 0, -4)), "hips": (30, (-3, -20, 2))},
+    {"head": (26, (17, 22, 4)), "jaw": (34, (1, 0, 0)), "ear_l": (30, (4, 0, 20)), "ear_r": (36, (14, 0, -2)), "chest": (52, (13, 12, 0)), "tail_tip": (30, (24, -10, 0))},
+    {"head": (56, (18, 2, -6)), "jaw": (54, (-9, 0, 0)), "ear_l": (52, (14, 0, 0)), "ear_r": (60, (2, 0, -22)), "tail_tip": (56, (24, -40, 0))},
+    {"head": (82, (15, 14, 0)), "jaw": (64, (3, 0, 0)), "chest": (86, (11, 18, 1)), "body": (90, (-0.05, -0.86, 0.10)), "lean": (90, (-1, 0, 3)), "hips": (90, (-3, -21, 3))},
+    {"jaw": (74, (-8, 0, 0)), "ear_l": (90, (6, 0, 10)), "ear_r": (94, (4, 0, -10))}, {"jaw": (84, (3, 0, 0))},
+    {part: (116, SLEEPING[part]) for part in ("head", "chest")} | {"body": (120, (-0.06, -0.925, 0.10)), "jaw": (118, (-5, 0, 0))},
+    {"head": (122, (6, 36, 16)), "jaw": (126, (3, 0, 0))}, {"head": (130, SLEEPING["head"])},
+    asleep(156)))
+
+
+# It comes up on its forelegs first, then the rump follows, and it shakes the sleep out of its mane.
+def rising(last, at):
+    """From asleep to standing. [at] says when each of the four stages is reached."""
+    up, half, high, stands = at
+    return moved(
+        asleep(0),
+        {"head": (up, (16, 12, 2)), "ear_l": (up - 4, (14, 0, 0)), "ear_r": (up - 4, (14, 0, 0)), "jaw": (up, (-6, 0, 0)), "chest": (up, (12, 10, 0)), "body": (up, (-0.03, -0.78, 0.12)), "lean": (up, (3, 0, 2)), "hand_l": (up, FOLDED["hand_l"]), "hand_r": (up, FOLDED["hand_r"])},
+        {"body": (half, (0, -0.48, 0.14)), "lean": (half, (13, 0, 0)), "chest": (half, (5, 2, 0)), "hips": (half, (2, -6, 0)), "head": (half, (4, 2, 0)), "foot_l": (half - 4, FOLDED["foot_l"]), "foot_r": (half + 2, FOLDED["foot_r"]),
+         "hand_l": (half - 8, (-0.06, 0.10, -0.40)), "hand_r": (half - 2, (0.02, 0, -0.62)), "tail_root": (half, (10, -8, 0))},
+        {"body": (high, (0, -0.16, -0.02)), "lean": (high, (-5, 0, 0)), "hips": (high, (4, 0, 0)), "head": (high, (-6, 0, 0)), "hand_l": (half, REST), "hand_r": (half + 8, (0.02, 0.12, -0.30)), "foot_l": (half + 4, (-0.12, 0.10, -0.20)), "foot_r": (high - 2, (0.12, 0.10, -0.16)), "tail_root": (high, (-14, 10, 0))},
+        {"hand_r": (half + 14, REST), "foot_l": (half + 12, REST), "foot_r": (high + 6, REST), "head": (high + 6, (-4, 14, 12)), "chest": (high, (-3, 0, 3)), "ear_l": (high + 8, (-6, 0, 18)), "ear_r": (high + 8, (6, 0, -4))},
+        {"head": (high + 12, (-2, -14, -12)), "chest": (high + 9, (-3, 0, -3)), "ear_l": (high + 14, (6, 0, 4)), "ear_r": (high + 14, (-6, 0, -18))}, {"head": (high + 18, (0, 8, 7)), "chest": (high + 16, (-2, 0, 1))},
+        {part: (stands, REST) for part in SLEEPING if part not in ("hand_l", "hand_r", "foot_l", "foot_r")}, {part: (last, REST) for part in SLEEPING})
+
+
+RISE = Keyed(102, main=[0, 14, 32, 40, 54, 66, 78, 102], keys=rising(102, (14, 34, 58, 92)))
+
+
+# The same the other way round, slower and without the shaking.
+TIRED = 132
+LIE_DOWN = Keyed(TIRED, main=[0, 24, 48, 72, 84, 100, TIRED], keys=moved(
+    {part: (0, REST) for part in SLEEPING},
+    {"hand_l": (12, REST), "hand_r": (26, REST), "foot_l": (40, REST), "foot_r": (56, REST), "head": (30, (-12, 10, 2)), "ear_l": (20, (-4, 0, 8)), "ear_r": (20, (-4, 0, -8))},
+    {"hand_l": (22, (-0.05, 0.12, -0.34)), "hand_r": (36, (0.02, 0.12, -0.34)), "foot_l": (50, (-0.12, 0.10, -0.26)), "foot_r": (66, (0.14, 0.10, -0.24)), "body": (50, (0, -0.36, 0.02)), "lean": (50, (-7, 0, 0)), "chest": (54, (1, 6, 0)), "hips": (54, (2, -6, 0))},
+    {"hand_l": (32, FOLDED["hand_l"]), "hand_r": (46, FOLDED["hand_r"]), "foot_l": (60, FOLDED["foot_l"]), "foot_r": (76, FOLDED["foot_r"]), "body": (82, (-0.04, -0.80, 0.12)), "lean": (82, (3, 0, 2)), "head": (84, (10, 18, 6)), "jaw": (70, (-10, 0, 0))},
+    {"body": (94, (-0.06, -0.93, 0.10)), "lean": (96, TILT), "chest": (100, SLEEPING["chest"]), "hips": (100, SLEEPING["hips"]), "tail_root": (92, (52, -30, 0)), "tail_tip": (92, (24, 10, 0))},
+    {"head": (112, (5, 36, 16)), "jaw": (108, (-4, 0, 0)), "body": (106, DOWN)},
+    asleep(TIRED)))
+
+MOVES = {"ready": READY, "walk": WALKING, "run": RUNNING, "swipe": SWIPE, "toss": TOSS, "breath": BREATH, "charge": CHARGE, "roar": ROAR, "dazed": DAZED, "defeat": DEFEAT, "fall": FALL, "climb": CLIMB, "sleep": SLEEP, "stir": STIR, "rise": RISE, "lie_down": LIE_DOWN}

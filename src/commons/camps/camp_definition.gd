@@ -2,13 +2,17 @@ class_name CampDefinition
 extends Resource
 ## A camp in one of the lands: where it lies, what it looks like, and who lives there.
 
-enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD, READING, COPYISTS, HUTS, FENCE, CARAVAN }
+enum Look { TENTS, BARRICADE, ASSEMBLY, GATE, YARD, READING, COPYISTS, HUTS, FENCE, CARAVAN, NONE }
 
 ## How far to the right of the land's middle, looking out from the court, and how far out.
 @export var at := Vector2.ZERO
 ## The radius of the ground they have trodden bare.
 @export var wide := 8.0
+## NONE if a landmark stands there already.
 @export var look := Look.TENTS
+## Whether they live beside the emblems' quarrel: their land is free without them, and nobody calls
+## them for help.
+@export var is_apart := false
 @export var members: Array[CampMember] = []
 ## Which way they all look, across and out. ZERO if they look at the middle of the camp.
 @export var outlook := Vector2.ZERO

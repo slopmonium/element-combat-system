@@ -28,6 +28,9 @@ const FOLDER := "res://data/commons"
 ## Where nothing grows, such as under a floor. In the same measures.
 @export var bare: Array[Vector3] = []
 
+## Ways that somebody goes again and again.
+@export var trails: Array[Trail] = []
+
 
 ## Whether a camp or a clearing is within [param room] of a place.
 func is_kept_clear(at: Vector2, room: float) -> bool:
@@ -35,6 +38,7 @@ func is_kept_clear(at: Vector2, room: float) -> bool:
 	return (
 		camps.any(func(camp: CampDefinition) -> bool: return place.distance_to(camp.at) < camp.wide + room)
 		or clearings.any(func(clearing: Vector3) -> bool: return place.distance_to(Vector2(clearing.x, clearing.y)) < clearing.z + room)
+		or trails.any(func(trail: Trail) -> bool: return trail.is_worn() and trail.distance_to(place) < trail.worn + minf(room, 1.2))
 	)
 
 

@@ -5,6 +5,9 @@ hammer, and it falls. Only when it lies still does she have to work, with her ba
 She stands ready with the hammer on her right shoulder and the other hand on her hip, left foot ahead."""
 import numpy as np
 
+from characters.drinking import DOWN as KNELT
+from characters.drinking import LAST, scooping
+from characters.drinking import UP as RISING
 from kit.moves.gait import Gait
 from kit.moves.loops import breathing, drifting
 from kit.moves.pendulum import pendulum
@@ -344,7 +347,15 @@ DEFEAT = Keyed(66, keys={
     "sole_r": [(0, REST), (13, (-40, -30, 0)), (22, (-80, -4, 0)), (39, (-80, -4, 0)), (53, (-72, -34, 40)), (66, (-72, -34, 40))],
 })
 
+## Sets the furnace down beside her and drinks as if she had been running all day.
+DRINK = scooping("l", {
+    "hand": [(0, REST), (18, (0.40, 0.72, -0.06)), (KNELT, (0.40, 0.42, 0.00)), (60, (0.42, 0.40, -0.08)), (90, (0.41, 0.42, 0.00)), (RISING, (0.41, 0.44, 0.00)), (154, (0.38, 0.78, -0.08)), (LAST, REST)],
+    "aim": [(0, REST), (20, (0.32, 0.10, 0.94)), (KNELT, (0.28, -0.12, 0.95)), (RISING, (0.28, -0.12, 0.95)), (152, (0.30, 0.25, 0.92)), (LAST, REST)],
+    "elbow_r": [(0, REST), (18, (0.85, -0.30, 0.45)), (KNELT, (0.75, 0.0, 0.65)), (RISING, (0.75, 0.0, 0.65)), (150, (0.85, -0.20, 0.50)), (162, (0.85, -0.35, 0.40)), (LAST, REST)],
+})
+
 MOVES = {
     "ready": [READY, breathing(deep=1.2)], "walk": WALK, "run": RUN, "fall": FALL, "climb": CLIMB, "dodge": DODGE, "dazed": DAZED, "defeat": DEFEAT,
     "slogan": SLOGAN, "chorus": CHORUS, "window": WINDOW, "breaker": BREAKER, "incite": INCITE, "shoulder_parry": PARRY, "uprising": UPRISING,
+    "drink": DRINK,
 }

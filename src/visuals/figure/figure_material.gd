@@ -40,6 +40,11 @@ func burn(heat: float) -> void:
 	set_shader_parameter(&"heat", heat)
 
 
+## Whether what glows by itself goes out, as the eyes of somebody who sleeps.
+func dim(dimmed: bool) -> void:
+	set_shader_parameter(&"dimmed", float(dimmed))
+
+
 ## Whether the sun shines on the figure, from 0 to 1.
 func light_up(sunlit: float) -> void:
 	set_shader_parameter(&"sunlit", sunlit)

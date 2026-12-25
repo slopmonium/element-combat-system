@@ -114,6 +114,11 @@ Dependencies point downward only.
 - A gust that carries is a `GustLane` from one place to another, and `WindRider` lets it take whoever is in the air. It sets `drift` and `lift` of the `ActorMotor`, and clears them on landing.
 - Ribbons and strokes of air are a `StripMesh`, worked out in scripts in every picture. That costs a phone time: give it few steps, and ask `is_due` first.
 - A `Refuge` is a place where the team recovers. It asks the battle for a `Truce`, in which `DamageDealer` and `HitResolver` let nobody be hurt.
+- A camp that `is_apart` belongs to no emblem's cause: it does not count for freeing its land and hears no drums. With the `look` `NONE` it puts nothing up, because a landmark such as `Den` stands there. A test compares where the two are.
+- Whoever has a `SleepDefinition` sleeps until `LightSleep` wakes them. What they do in their sleep are abilities (`stir`, `rise`, `lie_down`), so their moves and sounds work like all others. `Combatant.asleep` tells figures and sounds.
+- The ground gives way to the Drinking Pool in `PoolBed`, which also says how deep the water is. Whatever has to lie exactly on the ground, such as water and prints, asks `HeightGrid.surface` and not `CommonsRelief.height`, which differs between the grid's corners.
+- A way that somebody goes is a `Trail` in the land's `trails`. It lays the prints, wears down the grass and keeps trees and boulders away. A test looks for trails that lead up a cliff.
+- `characters/drinking.py` holds what the drinking moves of the team have in common. When the water does them good is `Drinking.GULP`, which has to fit those moves.
 - A grove that belongs to a place, such as the trees at the long table, is in the land's `groves`. The others find their places around those.
 - `FieldOfView` tells whether something is in the player's picture. `ClosedEye.wants_open` holds the whole rule of its lid. What is painted on a curved wall goes through `VaultPaint`, with clear alpha, or moss grows on it.
 - What answers to blows without being a fighter is a `Strikable`, or a `Breakable` if it gives way. A place hands them the battle in `host`, and `CommonsSounds` lets them be heard.
@@ -142,6 +147,7 @@ Dependencies point downward only.
 - The renderers add light differently, so `Atmosphere` holds separate values for each, and shaders can ask `CURRENT_RENDERER`. Look at both after changing light or surfaces.
 - Compatibility takes `ALBEDO`, `EMISSION` and `source_color` uniforms for sRGB, Forward+ for linear. In figure shaders `chosen()` and `deepened()` from `figure/paint.gdshaderinc` make up for it. Without them Forward+ shows pale skin.
 - In `light()`, `return` is not allowed. A uniform must not share a name with a local of `toon.gdshaderinc`, or Forward+ fails to compile it.
+- A `PackedVector2Array` in a `.tres` in `data` is empty in exported builds while every test passes. Use `Array[Vector2]`, as `Trail` does.
 - The web engine lacks some classes, such as `RenderingDevice`. Naming one in a script breaks the web build while every test passes.
 - A shader parameter that a tween animates needs a value set first, or the tween fails.
 - Never use `relative` of a touch drag: on the web it is wrong while several fingers are down. A control that follows a finger holds a `TouchGrip`.
