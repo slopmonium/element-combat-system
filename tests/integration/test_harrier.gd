@@ -48,7 +48,7 @@ func test_a_dive_past_everybody_brings_it_down() -> void:
 	await _fixture.pass_time(0.95)
 	check(prey.combatant.health.ratio() == 1.0, "whoever steps out of the marked lane is safe")
 	check(bird.is_helpless(), "it lies on the ground")
-	await _fixture.pass_time(2.6)
+	await _fixture.pass_time(1.4)
 	check(bird.is_helpless(), "for long enough to be struck")
 	await _fixture.pass_time(1.0)
 	check(not bird.is_helpless(), "but not for ever")

@@ -96,6 +96,16 @@ func _on_divided(who: Combatant, by: AbilityDefinition) -> void:
 	for place in places:
 		_add(place, falsehood, foe)
 	_left = definition.lasting
+	_set_upon()
+
+
+## All of them attack one after another. The order tells nobody which one is true.
+func _set_upon() -> void:
+	var everyone: Array[Actor] = _false_ones.duplicate()
+	everyone.append(actor)
+	everyone.shuffle()
+	for index in everyone.size():
+		EnemyBrain.of(everyone[index]).hurry(definition.first_attack + definition.one_after_another * index)
 
 
 ## Nothing that was seen on it before may tell which one it is.

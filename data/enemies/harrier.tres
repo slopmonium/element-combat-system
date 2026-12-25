@@ -43,7 +43,7 @@ time = 0.95
 
 [sub_resource type="Resource" id="crash_cue"]
 script = ExtResource("overreach")
-helpless_for = 3.2
+helpless_for = 2.0
 time = 1.57
 
 [sub_resource type="Resource" id="dive"]
@@ -60,7 +60,7 @@ lunge_start = 0.95
 lunge_end = 1.55
 lunge_stops_at_target = false
 barges = true
-crash_stagger = 3.2
+crash_stagger = 2.0
 track_until = 0.8
 parry_from = 0.8
 parry_until = 1.55

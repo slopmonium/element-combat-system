@@ -147,13 +147,13 @@ There are six more enemies, one for each emblem, which never hold another. Emble
 - **Only the true one throws a shadow:** that of the sun, and a dark spot right underneath it that is seen in the shade too. Everything else is alike, health and attacks included, and what was seen on it before (marks, conditions) is gone.
 - **Striking a false one** does nothing but make it vanish in smoke, and clouds the mind of whoever struck: skills come back later and less energy is gained.
 - **Striking the true one** sends the others away at once, and it reels for more than two seconds. So looking first is worth it, and striking at all of them at once has its price.
-- **Parrying a false one** makes it vanish too, and deceives nobody. False ones strike less than half as hard. After fourteen seconds they go by themselves.
+- **Parrying a false one** makes it vanish too, and deceives nobody. False ones strike less than half as hard. Soon after the split all three attack, one after another and in any order, so that there is a reason to look for the true one at once. After fourteen seconds they go by themselves.
 - **Whisper:** three words that fly apart and then turn toward the player. **Scratch:** a sweep of its long fingers, which can be parried. **Wail:** a scream all around it, marked on the ground.
 
 **The Harrier** is done, all numbers in `data/enemies/harrier.tres`. It is quick, has little health and never touches the ground by its own will. The choice it offers is whether to chase it, or to let it come and bring it down.
 
 - **Dive:** it climbs with a scream while its line is marked, stops aiming, folds its wings and shoots eleven metres along it. If it strikes, it swings up again behind its prey.
-- **If it strikes nobody it crashes,** and lies there for more than three seconds, low on the ground and unable to do a thing. A step out of the line is enough, a dodge through it works too, and so does a parry. So does anything else that breaks its poise.
+- **If it strikes nobody it crashes,** and lies there for two seconds, low on the ground and unable to do a thing. A step out of the line is enough, a dodge through it works too, and so does a parry. So does anything else that breaks its poise.
 - **Clutch:** it throws itself back and strikes with both feet. It can be parried.
 - **Gust:** two beats of its wings blow whoever stands before it away, and slow them down. The ground is marked. It does hardly any harm, but it buys the bird the distance for a dive.
 - **It soars away** backwards when it takes three blows in about two seconds, at most every eight seconds, and dives from there at once. Before that rule it hardly ever dived, because a dive needs room and nobody gave it any.

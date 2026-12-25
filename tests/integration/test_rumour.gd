@@ -62,6 +62,30 @@ func test_the_true_one_is_not_always_in_the_same_place() -> void:
 	check(sides.size() > 1, "one cannot learn where it goes")
 
 
+func test_all_of_them_attack_soon_and_in_any_order() -> void:
+	var firsts: Dictionary[bool, bool] = {}
+	for attempt in 30:
+		if firsts.size() == 2:
+			break
+		_fixture = BattleFixture.create(tree)
+		var rumour := _fixture.add_minded(RUMOUR, Emblem.Id.VEIL, Vector3(0, 0, -4))
+		_fixture.add_character("oma", Vector3.ZERO).protected = true
+		var begun: Array[Actor] = []
+		await _fixture.pass_time(0.1)
+		rumour.use(_ability(&"rumour_hearsay"), Vector3.BACK)
+		await _fixture.pass_time(1.45)
+		var everyone := _others(rumour)
+		everyone.append(rumour)
+		for one in everyone:
+			one.abilities.started.connect(func(_use: AbilityUse) -> void: if not one in begun: begun.append(one))
+		await _fixture.pass_time(5.5) # some have to come closer first, around the others
+		check_equal(begun.size(), 3, "every one of them attacks")
+		firsts[begun[0] == rumour] = true
+		_fixture.free()
+		_fixture = null
+	check_equal(firsts.size(), 2, "sometimes the true one is first, and sometimes a false one")
+
+
 func test_only_the_true_one_throws_a_shadow() -> void:
 	var both: Array = await _divided()
 	var rumour: Actor = both[0]
