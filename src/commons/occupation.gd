@@ -24,6 +24,16 @@ func begin(lands: Array[LandDefinition], liberation: Liberation) -> void:
 				sign.show_free())
 
 
+## Camps that were cleared earlier in this visit stay so. Writes into [param memory] which ones are.
+func remember(memory: Dictionary) -> void:
+	var cleared: Array = memory.get_or_add(&"cleared_camps", [])
+	for index in _camps.size():
+		if index in cleared:
+			_camps[index].stay_away()
+		else:
+			_camps[index].cleared.connect(func() -> void: cleared.append(index), CONNECT_ONE_SHOT)
+
+
 func camps() -> Array[Camp]:
 	return _camps
 

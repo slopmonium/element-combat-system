@@ -26,6 +26,8 @@ var masquerade: Masquerade
 ## Those who are tied to each other, and whether this one holds the threads.
 var kin: Kinship
 var keeps_kin := false
+## Whether it fights whoever lives there and holds the opposite emblem.
+var feuds := false
 ## Set while it is there.
 var brain: EnemyBrain
 

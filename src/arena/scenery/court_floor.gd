@@ -6,8 +6,13 @@ const EMBLEM_DISTANCE := 11.0
 const DIM := 0.4
 const BRIGHT := 1.6
 
-var _paving := WorldMaterial.paving()
+## Where the floor leaves a hole, seen from above. Empty for none.
+@export var opening := Rect2()
+
+var paving := WorldMaterial.paving()
+
 var _inlays: Dictionary[Emblem.Id, StandardMaterial3D] = {}
+var _free: Array[Emblem.Id] = []
 
 
 func _ready() -> void:
@@ -15,8 +20,8 @@ func _ready() -> void:
 	for emblem in Emblem.ALL:
 		var color := EmblemCatalog.color_of(emblem).srgb_to_linear()
 		colors.append(Vector3(color.r, color.g, color.b))
-	_paving.set_shader_parameter(&"sectors", colors)
-	_paving.set_shader_parameter(&"apothem", Court.APOTHEM)
+	paving.set_shader_parameter(&"sectors", colors)
+	paving.set_shader_parameter(&"apothem", Court.APOTHEM)
 	_add_slab()
 	for emblem in Emblem.ALL:
 		_add_inlay(emblem)
@@ -24,13 +29,25 @@ func _ready() -> void:
 
 func show_ruler(ruler: Emblem.Id) -> void:
 	if ruler != Emblem.Id.NONE:
-		_paving.set_shader_parameter(&"ruler", ruler)
+		paving.set_shader_parameter(&"ruler", ruler)
 	var tween := create_tween().set_parallel()
 	for emblem in _inlays:
-		tween.tween_property(_inlays[emblem], "emission_energy_multiplier", BRIGHT if emblem == ruler else DIM, RegimeMood.TRANSITION)
+		tween.tween_property(_inlays[emblem], "emission_energy_multiplier", BRIGHT if emblem == ruler or emblem in _free else DIM, RegimeMood.TRANSITION)
+
+
+## From now on that emblem shines, whoever rules.
+func show_free(emblem: Emblem.Id) -> void:
+	_free.append(emblem)
+	create_tween().tween_property(_inlays[emblem], "emission_energy_multiplier", BRIGHT, RegimeMood.TRANSITION)
 
 
 func _add_slab() -> void:
+	if opening.has_area():
+		var cut := MeshInstance3D.new()
+		cut.mesh = CourtSlab.mesh(CourtSlab.pieces(opening))
+		cut.material_override = paving
+		add_child(cut)
+		return
 	var slab := CylinderMesh.new()
 	slab.top_radius = Court.corner_radius()
 	slab.bottom_radius = Court.corner_radius() + 0.5
@@ -39,7 +56,7 @@ func _add_slab() -> void:
 	slab.rings = 1
 	var instance := MeshInstance3D.new()
 	instance.mesh = slab
-	instance.material_override = _paving
+	instance.material_override = paving
 	instance.position.y = -0.5
 	instance.rotation.y = PI / 6.0 # flat sides face the emblems
 	add_child(instance)

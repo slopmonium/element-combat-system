@@ -58,6 +58,10 @@ func listen_to_pool(pool: DrinkingPool) -> void:
 	pool.drinking.drank.connect(func(at: Vector3) -> void: world.play(gulp, at))
 
 
+func listen_to_descent(descent: Descent) -> void:
+	descent.opened.connect(func() -> void: world.play(lid_open, descent.global_position))
+
+
 ## Everything that may be heard.
 func all_streams() -> Array[AudioStream]:
 	return drum.variations + crack.variations + crash.variations + lid_open.variations + lid_shut.variations + pebble.variations + mending.variations + gust.variations + ribbon.variations + bell.variations + splash.variations + gulp.variations

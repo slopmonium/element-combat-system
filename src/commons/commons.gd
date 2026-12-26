@@ -21,10 +21,15 @@ extends Place
 @export var run: RibbonRun
 @export var pool: DrinkingPool
 @export var visits: NightVisits
+@export var descent: Descent
 @export var sounds: CommonsSounds
 
-## Who holds the lands. Nothing follows from it yet but the signs: whatever is to come of a
-## freed land can listen here.
+const ID := &"commons"
+## Where the way under the court leads.
+const BELOW := &"roots"
+
+## Who holds the lands. Whatever is to come of a freed land can listen here, as the signs and the
+## way under the court do.
 var liberation := Liberation.new()
 
 
@@ -46,6 +51,19 @@ func _ready() -> void:
 	sounds.listen_to_run(run)
 	sounds.listen_to_caravan(occupation.caravan())
 	sounds.listen_to_pool(pool)
+	sounds.listen_to_descent(descent)
+	if Visit.came_from == BELOW:
+		descent.open(true)
+	descent.follow(liberation)
+	descent.entered.connect(bound_for.emit.bind(BELOW))
+	occupation.remember(Visit.memory_of(ID))
+
+
+## Whoever comes up from below stands at the head of the steps.
+func welcome_from(other: StringName) -> void:
+	if other == BELOW:
+		arrival = Descent.way_out() + Vector3.UP * CommonsPlan.RISE
+		arrival_yaw = 180.0
 
 
 func _process(delta: float) -> void:
@@ -73,6 +91,7 @@ func welcome(team: Team) -> void:
 	pool.wading.team = team
 	pool.drinking.team = team
 	visits.team = team
+	descent.team = team
 
 
 func show_quality(quality: GraphicsQuality, advanced: bool) -> void:

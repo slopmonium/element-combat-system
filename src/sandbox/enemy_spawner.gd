@@ -72,6 +72,7 @@ func spawn_pack(definition: EnemyDefinition, emblem: Emblem.Id, near: Vector3) -
 func settle(inhabitants: Array[Inhabitant]) -> void:
 	for inhabitant in inhabitants:
 		var enemy := _place_at(inhabitant.at, inhabitant.definition, inhabitant.emblem)
+		enemy.combatant.feuding = inhabitant.feuds
 		inhabitant.brain = EnemyBrain.of(enemy)
 		inhabitant.brain.territory.berth = inhabitant.berth
 		inhabitant.brain.territory.outlook = inhabitant.toward

@@ -28,11 +28,13 @@ static var _travellers: Array[CharacterDefinition] = []
 ## Entering the tree comes before the parts' own _ready, some of which need the place.
 func _enter_tree() -> void:
 	place = (load(Journey.destination().scene) as PackedScene).instantiate()
+	place.welcome_from(Visit.came_from)
 	add_child(place)
 	move_child(place, 0)
 	graphics.place = place
 	footing.lowest = place.lowest
 	place.left.connect(_leave)
+	place.bound_for.connect(_walk)
 	place.called_up.connect(func(inhabitant: Inhabitant) -> void: spawner.settle([inhabitant]))
 	place.sent_home.connect(spawner.dismiss)
 	hud.set_political(Journey.destination().political)
@@ -60,7 +62,7 @@ func _ready() -> void:
 	team.assembled.connect(_follow_active)
 	team.swapped.connect(func(_from: Actor, _to: Actor) -> void: _follow_active())
 	team.wiped.connect(_on_team_wiped)
-	hud.menu.team_chosen.connect(_field_team)
+	hud.menu.team_chosen.connect(_exchange_team)
 	hud.menu.travel_requested.connect(_travel)
 	hud.menu.team_page.presented.connect(lineup.present)
 	hud.menu.team_page.withdrawn.connect(lineup.dismiss)
@@ -69,7 +71,7 @@ func _ready() -> void:
 	hud.training.restore_requested.connect(team.restore)
 	hud.training.charge_requested.connect(team.charge)
 	spawner.count_changed.connect(hud.training.show_count)
-	_field_team(_travellers if _travellers else Roster.starting_team())
+	_field_team(_travellers if _travellers else Roster.starting_team(), place.arrival)
 	_travellers = []
 	camera.snap_to(team.active.global_position, deg_to_rad(place.arrival_yaw))
 	spawner.settle(place.inhabitants())
@@ -82,8 +84,11 @@ func preparations() -> Array[LoadingStep]:
 	return Unveiling.steps(self, Journey.destination().caption) + Rehearsal.steps(camera, EffectSamples.all(sparks.detail)) + Rehearsal.overlay_steps(self, EffectSamples.overlays()) + Rehearsal.mask_steps(self, func() -> Node: return ActorVisual.of(team.active)) + SamplePreparer.steps(sound.all_streams() + place.streams()) + graphics.rehearsal()
 
 
-func _field_team(definitions: Array[CharacterDefinition]) -> void:
-	var at := team.active.global_position if team.active else place.arrival
+func _exchange_team(definitions: Array[CharacterDefinition]) -> void:
+	_field_team(definitions, team.active.global_position)
+
+
+func _field_team(definitions: Array[CharacterDefinition], at: Vector3) -> void:
 	battle.clear_leftovers()
 	team.assemble(definitions, at)
 
@@ -97,6 +102,11 @@ func _travel(to: PlaceDefinition) -> void:
 	Journey.travel(get_tree(), to)
 
 
+func _walk(to: StringName) -> void:
+	_travellers = team.definitions()
+	Journey.walk(get_tree(), Journey.find(to))
+
+
 ## Whoever walks out of a place comes to the first one.
 func _leave() -> void:
 	_travel(Journey.all()[0])
@@ -106,7 +116,9 @@ func _follow_active() -> void:
 	camera.target = team.active
 
 
-## Nobody loses in the sandbox. The team simply gets back up.
+## Nobody loses in the sandbox. The team simply gets back up, where the place wants it to.
 func _on_team_wiped() -> void:
 	await get_tree().create_timer(REVIVE_DELAY, false).timeout
-	_field_team(team.definitions())
+	var fallen_at := team.active.global_position
+	var spot := place.fall_back()
+	_field_team(team.definitions(), spot if spot != Vector3.INF else fallen_at)

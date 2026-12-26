@@ -110,6 +110,12 @@ func is_calm() -> bool:
 	return left.all(func(who: Inhabitant) -> bool: return who.brain == null or who.brain.actor.combatant.calm)
 
 
+## They were defeated earlier in this visit.
+func stay_away() -> void:
+	for who in left.filter(func(one: Inhabitant) -> bool: return one not in _hollow):
+		who.fell.emit()
+
+
 func calm_down() -> void:
 	_called_to = Vector3.INF
 	if _watch:

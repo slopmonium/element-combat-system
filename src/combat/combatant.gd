@@ -43,6 +43,8 @@ var calm := false
 var engrossed := false
 ## Lies there and sees nobody.
 var asleep := false
+## Fights those of its own side who hold the opposite emblem and feud as well.
+var feuding := false
 ## Keeps poise damage from interrupting it.
 var steadfast := false
 ## How much harder than usual the blows of some emblems shake its poise.
@@ -94,7 +96,12 @@ func allegiance() -> Faction.Id:
 
 
 func is_hostile_to(other: Combatant) -> bool:
-	return other != self and (other.faction != allegiance() or other.allegiance() != allegiance())
+	return other != self and (is_rival_of(other) or other.faction != allegiance() or other.allegiance() != allegiance())
+
+
+## Whether the two are on the same side and fight each other all the same.
+func is_rival_of(other: Combatant) -> bool:
+	return feuding and other.feuding and other.faction == faction and Emblem.distance(emblem, other.emblem) == Emblem.OPPOSITE_DISTANCE
 
 
 func _physics_process(delta: float) -> void:

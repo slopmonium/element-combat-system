@@ -5,6 +5,9 @@ extends Node3D
 ## Someone left through one of its own ways out.
 @warning_ignore("unused_signal")
 signal left
+## Someone went through a way that leads to another place, by the name of its [PlaceDefinition].
+@warning_ignore("unused_signal")
+signal bound_for(place: StringName)
 ## Something here wants the music to be silent, or lets it go on.
 @warning_ignore("unused_signal")
 signal hushed(is_quiet: bool)
@@ -26,6 +29,16 @@ signal sent_home(inhabitant: Inhabitant)
 @export var gathering_yaw := 0.0
 ## Whoever falls below this height is brought back.
 @export var lowest := -30.0
+
+
+## Somebody walked here out of another place. Decides about [member arrival] before they do.
+func welcome_from(_other: StringName) -> void:
+	pass
+
+
+## The whole team was defeated. Where it gets up again, or INF for on the spot.
+func fall_back() -> Vector3:
+	return Vector3.INF
 
 
 ## Lets what stands here notice the fight.

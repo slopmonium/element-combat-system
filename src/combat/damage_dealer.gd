@@ -4,6 +4,9 @@ extends RefCounted
 
 signal dealt(report: HitReport)
 
+## Those who feud have done so for ages: they hurt each other this much of what they do to others.
+const RIVALRY := 0.25
+
 var _truce: Truce
 
 
@@ -17,6 +20,8 @@ func deal(
 ) -> HitReport:
 	if not victim.is_alive() or victim.invulnerable or victim.hollow or _truce.covers(victim.position):
 		return null
+	if attacker and attacker.is_rival_of(victim):
+		amount *= RIVALRY
 	var report := HitReport.new()
 	report.attacker = attacker
 	report.victim = victim

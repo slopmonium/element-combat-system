@@ -26,13 +26,14 @@ func hostile_to(combatant: Combatant, point := Vector3.INF, reach := INF) -> Arr
 		return _is_present(other) and combatant.is_hostile_to(other) and _within(other, point, reach))
 
 
-## Its own faction without itself. Benched teammates count at any distance.
+## Its own faction without itself and its rivals. Benched teammates count at any distance.
 func companions_of(combatant: Combatant, reach := INF) -> Array[Combatant]:
 	return _members.filter(func(other: Combatant) -> bool:
 		return (
 			other != combatant
 			and other.is_alive()
 			and other.faction == combatant.faction
+			and not combatant.is_rival_of(other)
 			and (not other.on_field or _within(other, combatant.position, reach))
 		))
 

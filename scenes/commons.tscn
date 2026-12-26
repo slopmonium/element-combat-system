@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://src/arena/atmosphere.gd" id="atmosphere"]
 [ext_resource type="Script" path="res://src/commons/commons.gd" id="commons"]
 [ext_resource type="Script" path="res://src/commons/court_solid.gd" id="court_solid"]
+[ext_resource type="Script" path="res://src/commons/descent/descent.gd" id="descent"]
 [ext_resource type="Script" path="res://src/commons/ground/commons_land.gd" id="land"]
 [ext_resource type="Script" path="res://src/commons/greenery/woods.gd" id="woods"]
 [ext_resource type="Script" path="res://src/commons/occupation.gd" id="occupation"]
@@ -91,7 +92,7 @@ fog_light_color = Color(1, 0.83, 0.72, 1)
 fog_density = 0.0021
 fog_sky_affect = 0.0
 
-[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "hearth", "crown", "cairns", "mast_wind", "run", "pool", "visits", "sounds")]
+[node name="Commons" type="Node3D" node_paths=PackedStringArray("atmosphere", "signs", "land", "pasture", "woods", "petals", "motes", "warden", "occupation", "drums", "eye", "hearth", "crown", "cairns", "mast_wind", "run", "pool", "visits", "descent", "sounds")]
 script = ExtResource("commons")
 atmosphere = NodePath("Atmosphere")
 signs = NodePath("Signs")
@@ -111,10 +112,11 @@ mast_wind = NodePath("MastWind")
 run = NodePath("RibbonRun")
 pool = NodePath("DrinkingPool")
 visits = NodePath("NightVisits")
+descent = NodePath("Court/Descent")
 sounds = NodePath("Sounds")
 arrival = Vector3(0, 14, 6)
 arrival_yaw = -120.0
-gathering = Vector3(0, 14, 0)
+gathering = Vector3(0, 14, -10)
 lowest = -25.0
 
 [node name="Mood" type="Node" parent="."]
@@ -161,6 +163,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
 
 [node name="Floor" type="Node3D" parent="Court"]
 script = ExtResource("floor")
+opening = Rect2(-2.6, -6.51, 5.2, 13.02)
 
 [node name="Stones" type="Node3D" parent="Court"]
 script = ExtResource("stones")
@@ -171,6 +174,11 @@ gap = 4.4
 
 [node name="Solid" type="StaticBody3D" parent="Court"]
 script = ExtResource("court_solid")
+opening = Rect2(-2.6, -6.51, 5.2, 13.02)
+
+[node name="Descent" type="Node3D" parent="Court" node_paths=PackedStringArray("court_floor")]
+script = ExtResource("descent")
+court_floor = NodePath("../Floor")
 
 [node name="Motes" type="GPUParticles3D" parent="Court"]
 script = ExtResource("motes")

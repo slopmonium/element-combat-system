@@ -12,6 +12,7 @@ var _tree: SceneTree
 static func open(tree: SceneTree, place: String) -> PlaceFixture:
 	var fixture := PlaceFixture.new()
 	fixture._tree = tree
+	Visit.begin()
 	Journey.head_for(load("res://data/places/%s.tres" % place))
 	fixture.game = (load("res://scenes/sandbox.tscn") as PackedScene).instantiate()
 	tree.root.add_child(fixture.game)

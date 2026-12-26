@@ -20,13 +20,31 @@ static func destination() -> PlaceDefinition:
 	return _destination
 
 
+static func find(id: StringName) -> PlaceDefinition:
+	for place in all():
+		if place.id == id:
+			return place
+	return null
+
+
 ## Only decides where the next game opens.
 static func head_for(place: PlaceDefinition) -> void:
 	_destination = place
 
 
-## Leaves the current place and opens another one behind the loading screen.
+## Leaves the current place for good and opens another one behind the loading screen.
 static func travel(tree: SceneTree, place: PlaceDefinition) -> void:
+	Visit.begin()
+	_open(tree, place)
+
+
+## Goes through a way that leads from this place to another one. Both remember the visit.
+static func walk(tree: SceneTree, place: PlaceDefinition) -> void:
+	Visit.leave(destination().id)
+	_open(tree, place)
+
+
+static func _open(tree: SceneTree, place: PlaceDefinition) -> void:
 	head_for(place)
 	tree.paused = false
 	tree.change_scene_to_file(LOADING)
