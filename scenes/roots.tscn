@@ -82,8 +82,8 @@ directional_shadow_max_distance = 36.0
 script = ExtResource("atmosphere")
 world = NodePath("../WorldEnvironment")
 sun = NodePath("../Sun")
-shade = 0.85
-sky_share = 0.42
+shade = 0.6
+sky_share = 0.09
 
 [node name="Hall" type="StaticBody3D" parent="."]
 script = ExtResource("hall")
