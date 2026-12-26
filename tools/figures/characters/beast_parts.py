@@ -45,7 +45,7 @@ def skin(trunk, legs):
         angle = np.radians(np.arange(ROUND) * 360.0 / ROUND)
         rise = np.cos(angle) * np.where(np.cos(angle) > 0, up, down)
         loops.append(net.add(np.stack([np.sin(angle) * wide, height + rise, along + rise * lean], axis=-1)))
-        joints += [_along_spine(trunk.bends, along)] * ROUND
+        joints += [along_spine(trunk.bends, along)] * ROUND
     openings = {(ring, face) for leg in legs for ring in range(*leg.opening) for right in leg.faces for face in (right, ROUND - 1 - right)}
     for ring, (one, two) in enumerate(zip(loops, loops[1:])):
         for i in range(ROUND):
@@ -112,7 +112,7 @@ def _give_way(joints, edge, moved, side):
         joints[point] = {name: share * 0.55 for name, share in joints[point].items()} | {f"{joint}_{side}": share * 0.45 for joint, share in moved.items()}
 
 
-def _along_spine(bends, along):
+def along_spine(bends, along):
     """Which joints of the trunk move a ring."""
     shares, left = {}, 1.0
     for joint, begins, reach in bends:
@@ -150,7 +150,7 @@ def claws(leg, joint, long, wide=0.019):
 
 # The head, measured from its joint and turned with it
 
-def _across(rows):
+def over_head(rows):
     """A surface over a long head. Rows from the brow to the nose: place ahead, height of its ridge, half-width,
     and how far down its sides reach. Across goes from -1 to 1."""
     table = np.array(rows, float)
@@ -167,7 +167,7 @@ def _across(rows):
 def face(rows, marks, stuff="hide"):
     """The face: the upper half of the head, from the brow to the nose. [marks] are (stuff, polygon) for its right half,
     across and along, which lie on it."""
-    surface = _across(rows)
+    surface = over_head(rows)
     form = wrap(Pattern(np.array([-1, -0.72, -0.34, 0, 0.34, 0.72, 1]), np.arange(len(rows), dtype=float), stuff), surface, 0.016, "inner", back=False)
     for layer, (made_of, polygon) in enumerate(marks):
         across, along = np.array(polygon, float).T
@@ -225,18 +225,19 @@ def ear(root, middle, tip, wide):
 
 # Fur
 
-def tuft(at, out, back, long, wide, tip="hair"):
-    """A lock of coarse fur: three-sided, bent from [out] of the skin to [back] along it, ending in [tip]."""
+def tuft(at, out, back, long, wide, tip="hair", lift=1.0):
+    """A lock of coarse fur: three-sided, bent from [out] of the skin to [back] along it, ending in [tip]. With less
+    [lift] it lies flatter."""
     at, out, back = np.asarray(at, float), unit(np.asarray(out, float)), unit(np.asarray(back, float))
     side = unit(np.cross(back, out))
-    bend, end = at + (out * 0.38 + back * 0.42) * long, at + (out * 0.42 + back * 1.00) * long
+    bend, end = at + (out * 0.38 * lift + back * 0.42) * long, at + (out * 0.42 * lift + back * 1.00) * long
     ring = [side * wide - back * wide * 0.4, -side * wide - back * wide * 0.4, back * wide]
     low, high = [at - out * 0.020 + each for each in ring], [bend + each * 0.75 for each in ring]
     faces = [(i, (i + 1) % 3, (i + 1) % 3 + 3, i + 3) for i in range(3)] + [(i + 3, (i + 1) % 3 + 3, 6) for i in range(3)]
     return Form().add([*low, *high, end], faces, ["hair"] * 3 + [tip] * 3).outward()
 
 
-def mane(trunk, rows):
+def mane(trunk, rows, lift=1.0):
     """Locks that stand out of the trunk. Each row is (place along, degrees from the spine to the right,
     length, width, what the tips are made of). What does not lie on the spine grows on both sides."""
     form = Form()
@@ -247,5 +248,5 @@ def mane(trunk, rows):
             high = up if rise > 0 else down
             at = np.array((np.sin(turn) * across, height + rise * high, along)) * (0.96, 1, 1)
             out = (np.sin(turn) / across, rise / high, 0)
-            form.merge(tuft(at, out, (0, -0.25 * np.sin(turn) ** 2, 1), long, wide, tip))
+            form.merge(tuft(at, out, (0, -0.25 * np.sin(turn) ** 2, 1), long, wide, tip, lift))
     return form
