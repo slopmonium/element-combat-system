@@ -52,7 +52,7 @@ def _frame():
     form = Form()
     for side in (-1, 1):
         x = sorted((side * (WIDE - 0.006), side * (WIDE + FRAME)))
-        form.merge(_box((x[0], LOW - 0.030, FRONT - 0.026), (x[1], HIGH - 0.050, FRONT + 0.036), "wood"))
+        form.merge(_box((x[0], LOW - 0.030, FRONT - 0.026), (x[1], HIGH - 0.015, FRONT + 0.036), "wood"))
     form.merge(_box((-WIDE, LOW - 0.030, FRONT - 0.020), (WIDE, LOW + 0.040, FRONT + 0.030), "wood"))
     foot, tip, reach = HIGH - 0.010, HIGH + 0.215, WIDE + FRAME + 0.075
     for z, way in ((FRONT - 0.022, 1), (FRONT + 0.030, -1)):

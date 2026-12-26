@@ -27,7 +27,7 @@ BACK = [((0.010, 0.400, 0.070), 6, -52, 0.300, 0.084, -0.6)] ## between the shou
 def _ribs():
     """Dark ribs with fire between them, narrow at the waist and wide at the shoulders."""
     rows = [(-0.075, 0.090, 0.092), (0.050, 0.056, 0.068), (0.145, 0.088, 0.108), (0.195, 0.090, 0.110), (0.205, 0.072, 0.092),
-            (0.240, 0.110, 0.130), (0.290, 0.114, 0.132), (0.300, 0.094, 0.110), (0.340, 0.184, 0.124, 0.014), (0.425, 0.204, 0.092, 0.024), (0.485, 0.046, 0.062, 0.010)]
+            (0.240, 0.110, 0.130), (0.290, 0.114, 0.132), (0.300, 0.094, 0.110), (0.340, 0.196, 0.124, 0.014), (0.425, 0.220, 0.096, 0.020), (0.485, 0.046, 0.062, 0.010)]
     stuff = ["char", "char", "char", "fire", "fire", "char", "fire", "fire", "char", "char"]
     return Piece(foe.tube(rows, stuff, 6, start=30.0), "torso", SPINE, "cut")
 
@@ -45,13 +45,13 @@ def _fire():
 
 def _arms():
     """Charred through down to the elbows, where it glows."""
-    rows = [(0.058, 0.030, 0.034), (0.010, 0.066, 0.068), (-0.245, 0.032, 0.036), (-0.285, 0.040, 0.046), (-0.360, 0.044, 0.048), (-0.500, 0.028, 0.032)]
-    return pair(Piece(foe.tube([(h, w * 1.1, d * 1.1) for h, w, d in rows], ("char", "char", "fire", "char", "char"), 5, start=0), "arm_r", foe.SLEEVE, "cut"))
+    rows = [(0.060, 0.036, 0.040), (0.000, 0.078, 0.076), (-0.245, 0.032, 0.036), (-0.285, 0.040, 0.046), (-0.360, 0.044, 0.048), (-0.500, 0.028, 0.032)]
+    return pair(Piece(foe.tube([(h, w * 1.1, d * 1.1) for h, w, d in rows], ("char", "char", "fire", "char", "char"), 5, (True, False)), "arm_r", foe.SLEEVE, "cut"))
 
 
 def _hands():
     """Fists with long fingers that end in points."""
-    palm = foe.tube([(0.060, 0.026, 0.026), (0.020, 0.040, 0.046), (-0.030, 0.036, 0.046)], "char", 6, (False, True))
+    palm = foe.tube([(0.060, 0.026, 0.026), (0.020, 0.040, 0.046), (-0.030, 0.036, 0.046)], "char", 5, (False, True))
     fingers = [foe.spike((-0.004, -0.020, z), (-0.10, -1, z * 6), 0.105, 0.018, "accent", 3) for z in (-0.032, 0.000, 0.032)]
     return pair(Piece(palm.merge(*fingers), "grip_r", HAND, "cut"))
 
