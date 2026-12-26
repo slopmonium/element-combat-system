@@ -1,0 +1,158 @@
+[gd_resource type="Resource" script_class="WingDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/roots/plan/wing_definition.gd" id="wing"]
+[ext_resource type="Script" path="res://src/roots/plan/room_definition.gd" id="room"]
+[ext_resource type="Script" path="res://src/roots/plan/room_foe.gd" id="foe"]
+[ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
+[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
+[ext_resource type="Resource" path="res://data/enemies/harrier.tres" id="harrier"]
+[ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/enemies/homestead.tres" id="homestead"]
+[ext_resource type="Resource" path="res://data/enemies/hound.tres" id="hound"]
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("foe")
+definition = ExtResource("heavy")
+
+[sub_resource type="Resource" id="caster"]
+script = ExtResource("foe")
+definition = ExtResource("caster")
+
+[sub_resource type="Resource" id="hound_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("hound")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="grunt"]
+script = ExtResource("foe")
+definition = ExtResource("grunt")
+
+[sub_resource type="Resource" id="harrier_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("harrier")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="homestead"]
+script = ExtResource("foe")
+definition = ExtResource("homestead")
+
+[sub_resource type="Resource" id="room_1"]
+script = ExtResource("room")
+title = "The hearth"
+drawing = ".i.....i.
+.........
+wwwwnwwww
+.........
+.........
+.........
+wwn...nww
+....F....
+..?......"
+tasks = 2
+words = "Bring them the fire from home. It dies in a
+draught, and sooner if you run. On the warm stones
+it rests."
+
+[sub_resource type="Resource" id="room_2"]
+script = ExtResource("room")
+title = "No way to stand still"
+drawing = ".........
+.........
+___~~~___
+___~~~___
+.........
+___~_~___
+___~_~___
+....?....
+........."
+words = "Whoever stays on these stones goes down with them.
+They grow back. Nobody waits for that."
+
+[sub_resource type="Resource" id="room_3"]
+script = ExtResource("room")
+title = "Those who stayed and those who left"
+drawing = "__.....__
+_..1.3.._
+.........
+...~~~...
+...~_~...
+...~~~...
+.........
+_..2.4.._
+__.....__"
+tasks = 1
+foes = Array[ExtResource("foe")]([SubResource("heavy"), SubResource("caster"), SubResource("hound_hidden"), SubResource("hound_hidden")])
+
+[sub_resource type="Resource" id="room_4"]
+script = ExtResource("room")
+title = "Lights in the windows"
+drawing = "i.~~~~~.i
+..____w..
+.._XX_w..
+n.~~~.w..
+F...~.n..
+..?.~.w..
+.._XX_w..
+..____w..
+i.......i"
+tasks = 2
+words = "Four windows, one fire. Those who left looked back
+for these."
+
+[sub_resource type="Resource" id="room_5"]
+script = ExtResource("room")
+title = "The thin floor"
+drawing = ".........
+.........
+.~~~~~~~.
+.~1~~~3~.
+.~~~.~~~.
+.~2~~~4~.
+.~~~~~~~.
+....?....
+........."
+tasks = 1
+foes = Array[ExtResource("foe")]([SubResource("grunt"), SubResource("caster"), SubResource("hound_hidden"), SubResource("harrier_hidden")])
+words = "They are afraid of the floor and will not break
+it. You are heavier than you think."
+
+[sub_resource type="Resource" id="room_6"]
+script = ExtResource("room")
+title = "The door that stands open"
+drawing = "....F....
+....?....
+w~~w.w~~w
+w~~w.w~~w
+i.2.n.3.i
+.........
+~~~www~~~
+~~~www~~~
+.i..1...."
+tasks = 3
+foes = Array[ExtResource("foe")]([SubResource("homestead"), SubResource("hound_hidden"), SubResource("hound_hidden")])
+words = "She left the door open for them every night. They
+never told her that it was cold."
+
+[sub_resource type="Resource" id="room_7"]
+script = ExtResource("room")
+title = "A place to rest"
+drawing = ".....
+.....
+..R..
+.....
+..?.."
+words = "Somebody kept this room warm for those who left.
+The beds are still made."
+
+[resource]
+script = ExtResource("wing")
+id = &"threshold"
+title = "The Threshold"
+place = 1
+shown = 1
+hidden = 4
+walls = Color(0.7098, 0.6039, 0.6118, 1)
+ground = Color(0.7843, 0.7098, 0.6588, 1)
+light = Color(1, 0.7725, 0.5412, 1)
+rooms = Array[ExtResource("room")]([SubResource("room_1"), SubResource("room_2"), SubResource("room_3"), SubResource("room_4"), SubResource("room_5"), SubResource("room_6")])
+small_room = SubResource("room_7")

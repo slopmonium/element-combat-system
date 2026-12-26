@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlaceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/places/place_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"roots"
+title = "The Roots"
+summary = "What each belief has buried, under the court of the Commons. Three wings, and something beneath them. Still being built."
+caption = "Going down"
+scene = "res://scenes/roots.tscn"
+political = false
+order = 3

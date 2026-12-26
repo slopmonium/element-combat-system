@@ -1,0 +1,165 @@
+[gd_resource type="Resource" script_class="WingDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/roots/plan/wing_definition.gd" id="wing"]
+[ext_resource type="Script" path="res://src/roots/plan/room_definition.gd" id="room"]
+[ext_resource type="Script" path="res://src/roots/plan/room_foe.gd" id="foe"]
+[ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
+[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
+[ext_resource type="Resource" path="res://data/enemies/hound.tres" id="hound"]
+[ext_resource type="Resource" path="res://data/enemies/rumour.tres" id="rumour"]
+[ext_resource type="Resource" path="res://data/enemies/stalker.tres" id="stalker"]
+
+[sub_resource type="Resource" id="hound_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("hound")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="caster"]
+script = ExtResource("foe")
+definition = ExtResource("caster")
+
+[sub_resource type="Resource" id="grunt"]
+script = ExtResource("foe")
+definition = ExtResource("grunt")
+
+[sub_resource type="Resource" id="stalker_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("stalker")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="rumour"]
+script = ExtResource("foe")
+definition = ExtResource("rumour")
+
+[sub_resource type="Resource" id="room_1"]
+script = ExtResource("room")
+title = "The reading stones"
+drawing = ".........
+.S.....S.
+.........
+.S.....S.
+.........
+..#...#..
+....?....
+.........
+........."
+tasks = 4
+glyphs = Array[int]([5, 0, 4, 2])
+order = Array[int]([0, 2, 4, 5])
+beast = SubResource("hound_hidden")
+words = "First whoever rules. Then whoever bites. Then
+whoever runs. And last, whoever saw it all. Strike
+them so."
+
+[sub_resource type="Resource" id="room_2"]
+script = ExtResource("room")
+title = "What is seen"
+drawing = ".........
+..#...#..
+e...#...e
+..#...#..
+.........
+.#..e..#.
+...#.#...
+....?....
+........."
+words = "They only look. But nobody bears it for long. Stay
+behind the pillars, or strike an eye and it shuts."
+
+[sub_resource type="Resource" id="room_3"]
+script = ExtResource("room")
+title = "Readers and beasts"
+drawing = ".........
+...1#3...
+.........
+..#...#..
+....e....
+..#...#..
+.........
+...2#4...
+........."
+tasks = 1
+foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("grunt"), SubResource("hound_hidden"), SubResource("hound_hidden")])
+
+[sub_resource type="Resource" id="room_4"]
+script = ExtResource("room")
+title = "The wheel of stones"
+drawing = "..S...S..
+.........
+S..#.#..S
+.........
+....e....
+?........
+S..#.#..S
+.........
+........."
+tasks = 4
+glyphs = Array[int]([0, 1, 5, 2, 4, 3])
+order = Array[int]([5, 2, 0, 3, 1, 4])
+beast = SubResource("stalker_hidden")
+words = "Crown, Cradle, Fang, Torch, Swift, Veil: so the
+wheel turns. Begin with whoever hides, and then
+strike whoever sits across from them. Go one
+further on the wheel and do the same, and once
+more."
+
+[sub_resource type="Resource" id="room_5"]
+script = ExtResource("room")
+title = "Under observation"
+drawing = "....?....
+.........
+.#.1.3.#.
+e.......e
+..#...#..
+.........
+.#.2.4.#.
+.........
+........."
+tasks = 1
+foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("rumour"), SubResource("hound_hidden"), SubResource("stalker_hidden")])
+words = "The eyes do not know their own. Let them look at
+whoever you want."
+
+[sub_resource type="Resource" id="room_6"]
+script = ExtResource("room")
+title = "The struck-out page"
+drawing = ".........
+.S..?..S.
+...#.#...
+e...1...e
+.S.#.#.S.
+...2.3...
+......S..
+.#.....#.
+........."
+tasks = 5
+foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("hound_hidden"), SubResource("hound_hidden")])
+glyphs = Array[int]([4, 5, 1, 0, 3])
+order = Array[int]([1, 3, 5])
+beast = SubResource("hound_hidden")
+words = "Two of these stones lie. Begin at home, and pass
+over one on the wheel each time, until you would
+be home again."
+
+[sub_resource type="Resource" id="room_7"]
+script = ExtResource("room")
+title = "A place to rest"
+drawing = ".....
+.....
+..R..
+.....
+..?.."
+words = "Nothing is written here. That is why one can rest."
+
+[resource]
+script = ExtResource("wing")
+id = &"archive"
+title = "The Archive"
+place = 2
+shown = 5
+hidden = 2
+walls = Color(0.6039, 0.5882, 0.7216, 1)
+ground = Color(0.702, 0.6863, 0.7686, 1)
+light = Color(0.7176, 0.6118, 1, 1)
+rooms = Array[ExtResource("room")]([SubResource("room_1"), SubResource("room_2"), SubResource("room_3"), SubResource("room_4"), SubResource("room_5"), SubResource("room_6")])
+small_room = SubResource("room_7")

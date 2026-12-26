@@ -1,0 +1,67 @@
+class_name Portcullis
+extends RoomDevice
+## A grate that slides up out of the floor and back into it. It waits for whoever stands in its way.
+
+const HIGH := 4.4
+const SECONDS := 0.8
+const IRON := Color("4d4757")
+const BAR := 0.14
+
+var is_open := false
+
+var _wide: float
+var _grate := AnimatableBody3D.new()
+var _slide: Tween
+
+
+## It spans [param wide] metres along X.
+func _init(wide: float, crest := Color.TRANSPARENT) -> void:
+	_wide = wide
+	_grate.collision_layer = Ground.SOLID # the camera looks through it
+	_grate.collision_mask = 0
+	_grate.sync_to_physics = false
+	_add_bars(crest)
+	add_child(_grate)
+	set_physics_process(false)
+
+
+func move(open: bool, at_once := false) -> void:
+	is_open = open
+	if at_once:
+		_grate.position.y = _height()
+		return
+	set_physics_process(true)
+
+
+func _physics_process(_delta: float) -> void:
+	if not is_open and battle and not those_within(Vector3(_wide / 2.0, HIGH, 0.9)).is_empty():
+		return
+	set_physics_process(false)
+	tell(Deed.GRIND)
+	if _slide:
+		_slide.kill()
+	_slide = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_trans(Tween.TRANS_SINE)
+	_slide.tween_property(_grate, "position:y", _height(), SECONDS)
+
+
+func _height() -> float:
+	return -HIGH - 0.1 if is_open else 0.0
+
+
+func _add_bars(crest: Color) -> void:
+	var bars := PartMesh.new()
+	var count := ceili(_wide / 0.42)
+	for index in count + 1:
+		bars.box(Vector3(BAR, HIGH, BAR), IRON, Vector3((float(index) / count - 0.5) * (_wide - BAR), HIGH / 2.0, 0))
+	for up: float in [0.5, 1.7, 2.9, 4.1]:
+		bars.box(Vector3(_wide, BAR, BAR * 1.3), IRON.lightened(0.1), Vector3(0, up, 0))
+	_grate.add_child(seen(bars.mesh(), WorldMaterial.stone(0.0)))
+	if crest.a > 0.0:
+		var plate := seen(PartMesh.new().box(Vector3(0.42, 0.42, BAR * 2.4), Color.WHITE, Vector3(0, 2.3, 0), Vector3(0, 0, 45)).mesh(), GlowSkin.new(crest, 0.9).material)
+		_grate.add_child(plate)
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(_wide, HIGH, 0.3)
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position.y = HIGH / 2.0
+	_grate.add_child(collider)

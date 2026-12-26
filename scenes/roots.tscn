@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/roots/roots.gd" id="roots"]
+[ext_resource type="Script" path="res://src/roots/hall/roots_hall.gd" id="hall"]
+[ext_resource type="Script" path="res://src/roots/hall/deep_chamber.gd" id="chamber"]
+[ext_resource type="Script" path="res://src/roots/roots_sounds.gd" id="sounds"]
+[ext_resource type="Script" path="res://src/roots/roots_vfx.gd" id="vfx"]
+[ext_resource type="Script" path="res://src/arena/atmosphere.gd" id="atmosphere"]
+[ext_resource type="Script" path="res://src/visuals/effects/effect_factory.gd" id="effects"]
+[ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world_sounds"]
+[ext_resource type="Shader" path="res://assets/shaders/world/sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise"]
+[ext_resource type="Resource" path="res://data/sounds/commons/mending.tres" id="mending"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue_script"]
+[ext_resource type="Resource" path="res://data/sounds/commons/bell.tres" id="bell"]
+[ext_resource type="Resource" path="res://data/sounds/commons/crash.tres" id="crash"]
+[ext_resource type="Resource" path="res://data/sounds/commons/lid_shut.tres" id="lid_shut"]
+[ext_resource type="Resource" path="res://data/sounds/roots/clank.tres" id="clank"]
+[ext_resource type="Resource" path="res://data/sounds/roots/crack.tres" id="crack"]
+[ext_resource type="Resource" path="res://data/sounds/roots/fall.tres" id="fall"]
+[ext_resource type="Resource" path="res://data/sounds/roots/fire.tres" id="fire"]
+[ext_resource type="Resource" path="res://data/sounds/roots/grind.tres" id="grind"]
+[ext_resource type="Resource" path="res://data/sounds/roots/kindle.tres" id="kindle"]
+[ext_resource type="Resource" path="res://data/sounds/roots/out.tres" id="out"]
+[ext_resource type="Resource" path="res://data/sounds/roots/stare.tres" id="stare"]
+[ext_resource type="Resource" path="res://data/sounds/roots/wrong.tres" id="wrong"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("sky_shader")
+shader_parameter/noise = ExtResource("noise")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+radiance_size = 0
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.045, 0.035, 0.075, 1)
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.74, 0.9, 1)
+ambient_light_energy = 0.5
+reflected_light_source = 1
+glow_enabled = true
+glow_intensity = 0.5
+glow_strength = 1.0
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_light_color = Color(0.1, 0.075, 0.16, 1)
+fog_density = 0.006
+fog_sky_affect = 0.0
+
+[node name="Roots" type="Node3D" node_paths=PackedStringArray("atmosphere", "sounds", "vfx", "chamber")]
+script = ExtResource("roots")
+atmosphere = NodePath("Atmosphere")
+sounds = NodePath("Sounds")
+vfx = NodePath("Vfx")
+chamber = NodePath("Chamber")
+arrival = Vector3(0, 0.1, 12)
+gathering = Vector3(0, 0, 9)
+lowest = -40.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." groups=["sun"]]
+transform = Transform3D(-0.492, 0.4535, -0.743, 0, 0.8535, 0.521, 0.8705, 0.2563, -0.42, 0, 20, 0)
+light_color = Color(0.93, 0.88, 1, 1)
+light_energy = 0.6
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.6
+shadow_blur = 1.4
+directional_shadow_mode = 0
+directional_shadow_max_distance = 36.0
+
+[node name="Atmosphere" type="Node" parent="." node_paths=PackedStringArray("world", "sun")]
+script = ExtResource("atmosphere")
+world = NodePath("../WorldEnvironment")
+sun = NodePath("../Sun")
+shade = 0.85
+sky_share = 0.42
+
+[node name="Hall" type="StaticBody3D" parent="."]
+script = ExtResource("hall")
+
+[node name="Chamber" type="StaticBody3D" parent="."]
+script = ExtResource("chamber")
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("world")]
+script = ExtResource("sounds")
+world = NodePath("WorldSounds")
+cues = Dictionary[int, ExtResource("cue_script")]({
+0: ExtResource("clank"),
+1: ExtResource("grind"),
+2: ExtResource("fire"),
+3: ExtResource("kindle"),
+4: ExtResource("out"),
+5: ExtResource("crack"),
+6: ExtResource("crash"),
+7: ExtResource("bell"),
+8: ExtResource("wrong"),
+9: ExtResource("stare"),
+10: ExtResource("lid_shut"),
+11: ExtResource("fall"),
+12: ExtResource("bell")
+})
+mending = ExtResource("mending")
+
+[node name="WorldSounds" type="Node3D" parent="Sounds"]
+script = ExtResource("world_sounds")
+
+[node name="Vfx" type="Node" parent="." node_paths=PackedStringArray("effects")]
+script = ExtResource("vfx")
+effects = NodePath("Effects")
+
+[node name="Effects" type="Node3D" parent="Vfx"]
+script = ExtResource("effects")

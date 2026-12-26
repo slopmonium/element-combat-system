@@ -1,0 +1,231 @@
+extends TestCase
+## The Roots as a place: its doors, gates, traps, foes, and what happens to a wing.
+
+const Deed := RoomDevice.Deed
+const Edge := RootsPlan.Edge
+
+var _fixture: PlaceFixture
+var _roots: Roots
+
+
+func after_each() -> void:
+	if _fixture:
+		_fixture.close()
+	Visit.begin()
+
+
+func _open() -> void:
+	_fixture = await PlaceFixture.open(tree, "roots")
+	_roots = _fixture.game.place as Roots
+
+
+func _wing(id: StringName) -> RootsWing:
+	for wing in _roots.wings:
+		if wing.definition.id == id:
+			return wing
+	return null
+
+
+func _spot(room: RootsRoom, tile: Vector2i) -> Vector3:
+	return room.to_global(room.definition.plan().spot(tile))
+
+
+func test_every_room_has_floor_walls_and_doors() -> void:
+	await _open()
+	for wing in _roots.wings:
+		for index in RootsPlan.ROOMS:
+			var room := wing.rooms[index]
+			for edge: Edge in Edge.values():
+				var out := RootsPlan.outward(edge)
+				var from := room.to_global(out * (RootsPlan.ROOM / 2.0 - 1.0))
+				var to := room.to_global(out * (RootsPlan.ROOM / 2.0 + 1.5))
+				var is_door: bool = edge in [RootsPlan.WAYS_IN[index], RootsPlan.WAYS_OUT[index]] or (index == RootsPlan.SIDE_DOOR_OF and edge == RootsPlan.SIDE_DOOR)
+				var is_open := is_door and (edge != RootsPlan.WAYS_OUT[index] or room.is_solved)
+				if edge == RootsPlan.WAYS_IN[index] and index > 0: # which is the way out of the one before
+					is_open = wing.rooms[index - 1].is_solved
+				check_equal(Ground.is_clear(_roots, from, to), is_open, "%s, side %d" % [room.definition.title, edge])
+				if is_door:
+					check_near(Ground.under(_roots, to).y, 0.0, "%s, side %d: a floor beyond" % [room.definition.title, edge], 0.05)
+
+
+func test_one_walks_from_the_stairs_into_every_wing() -> void:
+	await _open()
+	for wing in _roots.wings:
+		var ways: Array[Vector3] = [Roots.HEAD_OF_HALL, Vector3(6.4, 0, 6.4) if wing.definition.place == 0 else Vector3(-6.4, 0, 6.4), wing.to_global(Vector3(-RootsPlan.PITCH / 2.0, 0, -13.0)), wing.to_global(Vector3(-RootsPlan.PITCH / 2.0, 0, -22.0))]
+		if wing.definition.place == 1:
+			ways.insert(2, Vector3(-6.4, 0, -6.4))
+		if wing.definition.place == 2:
+			ways.insert(2, Vector3(-11, 0, -4))
+		check_equal(await _fixture.walk(ways), "", wing.definition.title)
+
+
+func test_the_stairs_lead_back_to_the_commons() -> void:
+	await _open()
+	_roots.bound_for.disconnect(_fixture.game._walk)
+	var bound: Array[StringName] = []
+	_roots.bound_for.connect(func(to: StringName) -> void: bound.append(to))
+	check_equal(await _fixture.walk([Vector3(0, 0, 12), RootsHall.top_of_stairs() + Vector3(0, 0, 1)]), "", "up")
+	check_equal(bound, [&"commons"] as Array[StringName], "out")
+
+
+func test_a_lever_trades_gates() -> void:
+	await _open()
+	var room := _wing(&"gaol").rooms[0]
+	await _fixture.put(_spot(room, Vector2i(4, 4)))
+	var shut := _spot(room, Vector2i(4, 2))
+	var open := _spot(room, Vector2i(4, 5))
+	const ALONG := Vector3(1.6, 0, 0) # the wing lies east
+	check(not Ground.is_clear(_roots, shut - ALONG, shut + ALONG) and Ground.is_clear(_roots, open - ALONG, open + ALONG), "at first")
+	room.fittings.works.pull("L")
+	await _fixture.pass_time(Portcullis.SECONDS + 0.2)
+	check(Ground.is_clear(_roots, shut - ALONG, shut + ALONG) and not Ground.is_clear(_roots, open - ALONG, open + ALONG), "traded")
+	await _fixture.put(shut)
+	room.fittings.works.pull("L")
+	await _fixture.pass_time(Portcullis.SECONDS + 0.2)
+	check(_fixture.walker.global_position.y < 0.3, "nobody is lifted by a gate")
+
+
+func test_vents_burn_whoever_stands_in_them() -> void:
+	await _open()
+	var room := _wing(&"gaol").rooms[1]
+	await _fixture.put(_spot(room, Vector2i(4, 4)))
+	_fixture.walker.protected = false
+	await _fixture.pass_time(VentRhythm.PERIOD)
+	var health := _fixture.walker.combatant.health
+	var lost := 1.0 - health.ratio()
+	check(lost > FireVent.SHARE * 2.0 and lost < FireVent.SHARE * 6.0, "it hurts, and does not kill: %.2f" % lost)
+	await _fixture.put(_spot(room, Vector2i(4, 3)))
+	var before := health.current
+	await _fixture.pass_time(VentRhythm.PERIOD)
+	check_equal(health.current, before, "between the rows one is safe")
+
+
+func test_a_tile_gives_way_and_comes_back() -> void:
+	await _open()
+	var room := _wing(&"threshold").rooms[1]
+	await _fixture.put(_spot(room, Vector2i(4, 4)))
+	await _fixture.pass_time(0.1)
+	_fixture.walker.protected = false
+	await _fixture.put(_spot(room, Vector2i(4, 3)))
+	var tiles := room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is CrumblingTile and device.global_position.distance_to(_spot(room, Vector2i(4, 3))) < 0.1)
+	await _fixture.pass_time(CrumblingTile.HOLDS + 0.3)
+	check_equal(tiles[0].state, CrumblingTile.State.GONE, "it broke")
+	await _fixture.pass_time(1.5)
+	check(_fixture.walker.global_position.distance_to(_spot(room, Vector2i(4, 4))) < 0.5, "back on firm ground: %s" % _fixture.walker.global_position)
+	check_near(1.0 - _fixture.walker.combatant.health.ratio(), PitWatch.SHARE, "a fall costs", 0.03)
+	await _fixture.pass_time(CrumblingTile.GONE)
+	check_equal(tiles[0].state, CrumblingTile.State.WHOLE, "it came back")
+
+
+func test_a_flame_lights_the_lamps() -> void:
+	await _open()
+	var room := _wing(&"threshold").rooms[0]
+	await _fixture.put(_spot(room, Vector2i(4, 6)))
+	var carrier: FlameCarrier = room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is FlameCarrier)[0]
+	carrier.take()
+	check(not room.is_solved, "nothing is lit yet")
+	for tile: Vector2i in [Vector2i(1, 0), Vector2i(7, 0)]:
+		await _fixture.put(_spot(room, tile))
+	check(room.is_solved, "both lamps burn")
+	await _fixture.put(_spot(room, Vector2i(0, 2)))
+	await _fixture.pass_time(FlameLife.SECONDS / FlameLife.DRAUGHT + 0.3)
+	check(not carrier.life.is_burning(), "a draught puts it out")
+	await _fixture.pass_time(Portcullis.SECONDS)
+	check(room.exit().is_open, "the way on is open")
+
+
+func test_stones_answer_to_blows_and_wake_a_beast() -> void:
+	await _open()
+	var room := _wing(&"archive").rooms[0]
+	await _fixture.put(_spot(room, Vector2i(4, 5)))
+	var stones: Dictionary[Emblem.Id, GlyphStone] = {}
+	for stone in room.fittings.stones:
+		stones[stone.emblem] = stone
+	stones[room.definition.order[1]].struck.emit()
+	await _fixture.pass_time(0.2)
+	check_equal(_foes().size(), 1, "a mistake wakes a beast")
+	for emblem in room.definition.order:
+		stones[emblem].struck.emit()
+	check(room.is_solved, "read in order")
+
+
+func test_an_eye_burns_whoever_it_sees() -> void:
+	await _open()
+	var room := _wing(&"archive").rooms[1]
+	await _fixture.put(_spot(room, Vector2i(4, 4)))
+	_fixture.walker.protected = false
+	var health := _fixture.walker.combatant.health
+	var eyes := room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is WatchingEye)
+	for second in 14:
+		await _fixture.pass_time(1.0)
+	check(health.ratio() < 1.0 and health.ratio() > 0.3, "seen: %.2f" % health.ratio())
+	for eye: WatchingEye in eyes:
+		eye.shut()
+	var before := health.current
+	await _fixture.pass_time(WatchingEye.SHUT - 0.5)
+	check_equal(health.current, before, "a shut eye sees nothing")
+
+
+func test_opposites_fight_each_other_and_traps_hurt_them_too() -> void:
+	await _open()
+	var room := _wing(&"gaol").rooms[2]
+	await _fixture.put(_spot(room, Vector2i(4, 8)))
+	check_equal(_foes().size(), 4, "all of them come")
+	await _fixture.pass_time(8.0)
+	check(_foes().any(func(foe: Combatant) -> bool: return foe.health.ratio() < 1.0), "nobody of the team struck a blow")
+	check(not room.is_solved, "they do not do the work alone")
+
+
+func test_a_defeated_team_wakes_in_the_hall_and_the_wing_begins_anew() -> void:
+	await _open()
+	var gaol := _wing(&"gaol")
+	var archive := _wing(&"archive")
+	archive.rooms[5]._finish(RoomDefinition.Task.FOES | RoomDefinition.Task.STONES)
+	check(archive.is_finished, "one wing is finished")
+	gaol.rooms[2]._finish(RoomDefinition.Task.FOES)
+	await _fixture.put(_spot(gaol.rooms[2], Vector2i(4, 8)))
+	await _fixture.pass_time(0.3)
+	var game := _fixture.game
+	for member in game.team.members:
+		member.protected = false
+		member.combatant.invulnerable = false
+		member.combatant.health.take(INF)
+		game.battle.dealer.deal(null, member.combatant, 1.0, HitReport.Kind.BURN)
+	game.team.wiped.emit()
+	await _fixture.pass_time(4.0)
+	check(game.team.active.global_position.distance_to(Roots.HEAD_OF_HALL) < 1.0, "in the hall: %s" % game.team.active.global_position)
+	check(not gaol.rooms[2].is_solved, "the wing begins anew")
+	check(archive.is_finished and archive.rooms[5].is_solved, "the finished one stays so")
+
+
+func test_three_finished_wings_open_the_way_further_down() -> void:
+	await _open()
+	for wing in _roots.wings:
+		check(not _roots.lid.is_open, "shut")
+		wing.rooms[5]._finish(RoomDefinition.Task.FOES | RoomDefinition.Task.STONES | RoomDefinition.Task.LAMPS)
+	check(_roots.lid.is_open, "open")
+	await _fixture.pass_time(7.0)
+	await _fixture.put(Vector3(0, 0.5, 0))
+	await _fixture.pass_time(4.0)
+	check_near(_fixture.walker.global_position.y, DeepChamber.AT.y, "one lands in the chamber", 0.3)
+	_roots.chamber.left.emit()
+	await _fixture.pass_time(0.3)
+	check_near(_fixture.walker.global_position.y, 0.0, "and climbs out again", 0.3)
+
+
+func test_finished_wings_are_remembered_during_a_visit() -> void:
+	await _open()
+	_wing(&"gaol").rooms[5]._finish(RoomDefinition.Task.FOES)
+	_fixture.game.free()
+	Visit.leave(&"commons")
+	Journey.head_for(Journey.find(&"roots"))
+	_fixture.game = (load("res://scenes/sandbox.tscn") as PackedScene).instantiate()
+	tree.root.add_child(_fixture.game)
+	await _fixture.pass_time(0.2)
+	_roots = _fixture.game.place as Roots
+	check(_wing(&"gaol").is_finished and _wing(&"gaol").rooms[0].is_solved, "still finished")
+	check(not _wing(&"archive").is_finished, "the others are not")
+
+
+func _foes() -> Array[Combatant]:
+	return _fixture.game.battle.registry.all().filter(func(who: Combatant) -> bool: return who.faction == Faction.Id.ENEMY and who.is_alive())

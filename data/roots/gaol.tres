@@ -1,0 +1,161 @@
+[gd_resource type="Resource" script_class="WingDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/roots/plan/wing_definition.gd" id="wing"]
+[ext_resource type="Script" path="res://src/roots/plan/room_definition.gd" id="room"]
+[ext_resource type="Script" path="res://src/roots/plan/room_foe.gd" id="foe"]
+[ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
+[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
+[ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/enemies/hound.tres" id="hound"]
+
+[sub_resource type="Resource" id="grunt"]
+script = ExtResource("foe")
+definition = ExtResource("grunt")
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("foe")
+definition = ExtResource("heavy")
+
+[sub_resource type="Resource" id="grunt_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("grunt")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="caster_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("caster")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="caster"]
+script = ExtResource("foe")
+definition = ExtResource("caster")
+
+[sub_resource type="Resource" id="hound_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("hound")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="heavy_hidden"]
+script = ExtResource("foe")
+definition = ExtResource("heavy")
+is_hidden_side = true
+
+[sub_resource type="Resource" id="room_1"]
+script = ExtResource("room")
+title = "The first lever"
+drawing = ".........
+.........
+XXXXHXXXX
+L........
+......1..
+XXXXGXXXX
+.........
+....?....
+........."
+foes = Array[ExtResource("foe")]([SubResource("grunt")])
+words = "What one lever opens, it shuts elsewhere. So they
+never had to trust anyone with all the keys."
+
+[sub_resource type="Resource" id="room_2"]
+script = ExtResource("room")
+title = "The breathing floor"
+drawing = ".........
+.........
+aaaaaaaaa
+.........
+bbbbbbbbb
+.........
+ccccccccc
+....?....
+........."
+words = "The fire that they locked up still breathes. Count
+its breaths, and walk between them."
+
+[sub_resource type="Resource" id="room_3"]
+script = ExtResource("room")
+title = "Guards and prisoners"
+drawing = ".........
+...1.3...
+...#.#...
+..#aba#..
+...bcb...
+..#aba#..
+...#.#...
+...2.4...
+........."
+tasks = 1
+foes = Array[ExtResource("foe")]([SubResource("grunt"), SubResource("heavy"), SubResource("grunt_hidden"), SubResource("caster_hidden")])
+
+[sub_resource type="Resource" id="room_4"]
+script = ExtResource("room")
+title = "Two keys"
+drawing = "L.MX.....
+...H.....
+...X..1..
+XJXXGXXKX
+.....X...
+..?..X...
+.....X.2.
+XXXXXX...
+XX....3.."
+foes = Array[ExtResource("foe")]([SubResource("heavy"), SubResource("grunt_hidden"), SubResource("grunt")])
+words = "Gold opens gold, and blue opens blue. Whoever
+holds both is locked in with them."
+
+[sub_resource type="Resource" id="room_5"]
+script = ExtResource("room")
+title = "The kitchen of the Gaol"
+drawing = "....?....
+.........
+.abcabca.
+.1.....3.
+.cabcabc.
+.........
+.bcabcab.
+.2..5..4.
+........."
+tasks = 1
+foes = Array[ExtResource("foe")]([SubResource("grunt"), SubResource("caster"), SubResource("hound_hidden"), SubResource("hound_hidden"), SubResource("heavy_hidden")])
+words = "Those who feed the fire are not asked which side
+they are on. Neither does the fire ask."
+
+[sub_resource type="Resource" id="room_6"]
+script = ExtResource("room")
+title = "The last cell"
+drawing = "L........
+....?....
+XGXXXXXKX
+aaaX.....
+...X..1..
+bbbX.L...
+.M.XXHXXX
+XXX.3.4..
+.......2."
+tasks = 1
+foes = Array[ExtResource("foe")]([SubResource("heavy"), SubResource("grunt"), SubResource("caster_hidden"), SubResource("hound_hidden")])
+words = "The last cell has no prisoner. The guards have
+never told anybody."
+
+[sub_resource type="Resource" id="room_7"]
+script = ExtResource("room")
+title = "A place to rest"
+drawing = ".....
+.....
+..R..
+.....
+..?.."
+words = "The guards slept here, and the prisoners. Not at
+the same time."
+
+[resource]
+script = ExtResource("wing")
+id = &"gaol"
+title = "The Gaol"
+place = 0
+shown = 0
+hidden = 3
+walls = Color(0.6588, 0.5882, 0.5608, 1)
+ground = Color(0.749, 0.6824, 0.6118, 1)
+light = Color(1, 0.7059, 0.3686, 1)
+rooms = Array[ExtResource("room")]([SubResource("room_1"), SubResource("room_2"), SubResource("room_3"), SubResource("room_4"), SubResource("room_5"), SubResource("room_6")])
+small_room = SubResource("room_7")
