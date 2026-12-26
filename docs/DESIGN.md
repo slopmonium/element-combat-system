@@ -176,6 +176,7 @@ The game holds several places, chosen on the menu's Places page. A place knows i
 
 - **The Council Court** is where the ideologies are fought over, and the place to try things out.
 - **The Commons** is a wide island to explore and fight in, with the court in its middle.
+- **The Roots** lie under the court of the Commons, and one gets there on foot. They are a dungeon with foes, traps and puzzles, of which a first rough version stands.
 - **Not Yet** is the opposite of the court: a place to explore, with an atmosphere, a history and a rule of its own. The emblems play no part in it, so the compass stays away unless somebody fights.
 
 ### The Commons
@@ -185,8 +186,9 @@ An island 400 metres across: small enough to stay in memory as a whole, so nothi
 - **Hills and ledges.** The court stands on a rise that is seen from everywhere. Ridges between the lands hide what lies behind them. Each has a pass, and ledges to climb onto its crest.
 - **One world, six accents.** The light, the stone and the shaders are the same everywhere. Each emblem's land has its own leaves, tint of the grass and plants, and is to have ruins and one large landmark. A look is a file in `data/commons`.
 - **The compass counts only in fights.** It is hidden while one explores, and every fight starts from its centre.
-- **Camps stay cleared for the visit.** A cleared camp loses its fire and its banner. Once all camps of a land are cleared, the emblem over its landmark turns to gold. Everything is back when one returns to the island: there is no save file.
-- **Freed lands are only kept track of.** `Liberation` knows which lands are held and which are free, and tells whoever listens. Nothing follows from it yet but the golden sign: the owner wants it to stay open for later.
+- **Camps stay cleared for the visit.** A cleared camp loses its fire and its banner. Once all camps of a land are cleared, the emblem over its landmark turns to gold. Everything is back when one returns to the island by the menu: there is no save file.
+- **Six freed lands open the court.** `Liberation` knows which lands are held and which are free, and tells whoever listens. Each freed land lights its emblem in the floor of the court. With the last one the middle of the floor sinks into steps, and a ray of light stands over them for whoever is far away. The stairs lead to the Roots.
+- **Going down keeps the visit.** What was cleared stays cleared for as long as one walks between the island and the Roots. Travelling by the menu begins a new visit (`Visit`). The owner chose that all six lands have to be freed anew in every visit.
 - **Places hint at each other, and nothing explains it.** One can see a connection, but is never told of it. A stone king sits without a seat, and bits of him lie along the road from the court. The well at the wall of demands has no rope, and he was pulled down with ropes. Coins lead from the Crown's wagon to the barricade, in which the top of a throne is stuck. From the top of the throne one can look over the court to where he lies. New places add such links, and neither the game nor a report points them out.
 - **A land is about as full as the Torch's Heath:** a landmark, two camps and one or two things to find, five to ten seconds of sprinting apart. Where two lands meet, something stands for the reaction of their emblems.
 - **The camps differ in how one fights there.** The barricade can be broken, climbed or walked around. At the assembly a speaker keeps rallying for the Torch until somebody stops them.
@@ -219,6 +221,35 @@ An island 400 metres across: small enough to stay in memory as a whole, so nothi
 - **No threads.** The browser build stays single-threaded: threads need headers that GitHub Pages does not send.
 - **Finished so far:** all of the ground, the Fang's Wilds with two camps, the bones of a beast, the Drinking Pool and the Den, the Torch's Heath with two camps, the toppled king, the wall of demands, the war drums and the lost tax wagon, the Crown Lands with the toll gate, the drill yard, the empty throne and the avenue of laws, the Veil's Hollow with the reading circle, the copyists, the closed eye and the aligned stones, the Cradle's Garden with the hearth tree, the closed circle, the watch at the fence and the long table, and the Swift's Downs with the caravan, the wind masts, the ribbon run and the leap, and a home for each enemy of one emblem. The Oath Arch, the Open Book, the Cairns and the Foundling stand on borders. That is everything that was drawn for the six lands.
 - **Borrowed for now:** the court's calm track.
+
+### The Roots
+
+What each emblem hides under its land: a darker version of what it believes in. The owner chose the theme, the layout, the pairs, the rule for a defeat and the length.
+
+**Decided by the owner**
+
+- **A hall and three wings, in any order.** Each wing belongs to two opposites, and has one idea for a puzzle, one for a trap and one new enemy. With all three finished, the lid in the middle of the hall opens, and the last fight waits below it.
+- **Opposites fight each other as well as the team.** They have done so for ages, so they hurt each other only a quarter as much: they do not empty a room by themselves (`Combatant.feuding`).
+- **Whoever is defeated wakes in the hall.** The wing in which it happened begins anew. Finished wings stay finished.
+- **About 40 minutes** once it is done.
+
+**The wings**
+
+| | The Gaol | The Threshold | The Archive |
+|---|---|---|---|
+| Emblems | Crown, hiding the Torch | Cradle, hiding the Swift | Veil, hiding the Fang |
+| What is buried | Order needs prisoners, and is afraid of them | A home that one may not leave, and those who left it | What was struck out: a beast with its eyes bound |
+| Puzzle | Levers whose gates trade places: what one opens, it shuts elsewhere | Carry a flame from the hearth to cold lamps before it dies | Strike the stones in the order that a riddle about the wheel gives |
+| Trap | Vents that breathe fire, row after row | Tiles that hold for a moment, over pits | Eyes that look around, and burn whoever they see for long |
+| New enemy | The Oubliette, a cell that walks | The Doorward, behind their own front door | The Palimpsest, a beast wrapped in writing |
+
+- **Six rooms and one to rest in.** The first room teaches the puzzle, the second the trap, the third is a fight between opposites, the fourth a harder puzzle with a door to the place to rest, the fifth puts foes among the traps, and the sixth has everything. A wing leads out and comes back, so its last room opens into the hall.
+- **Nothing locks anybody in, and nothing is lost for good.** The way back is always open. No lever can be pulled into a dead end (a test tries every state), a flame can be fetched again, and a wrong stone wakes a beast instead of ending the riddle.
+- **Traps take no sides.** They take a share of a victim's health, so one can fight foes with them: lure them into the fire, make the floor give way under them, let an eye look at them. Foes that fall into a pit do not come back. Foes never break the floor themselves.
+- **Complexity comes from choices.** Running with a flame is quicker, but eats it up. An eye can be avoided, or struck, and is shut for six seconds then. Blows never carry the team into a pit, dodging does.
+- **The three new enemies hide their opposite inside.** Each holds one emblem until its outside is broken, and turns into the other then, with other moves: the Oubliette's prisoner breaks out, the Doorward drops the door and runs, the Palimpsest tears off the writing. That answers the plan for breakable beliefs below. So far there are only their models, waiting for the owner's word. Ordinary enemies take their places.
+
+**What is rough:** walls and floors are plain, the foes are stand-ins, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
 
 ### Not Yet
 

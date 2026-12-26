@@ -14,18 +14,23 @@ static var _shape: BoxMesh
 
 
 func _init() -> void:
+	if _shape == null:
+		_shape = BoxMesh.new()
+		_shape.size = Vector3(0.7, 0.015, 0.05)
+	for index in STREAKS:
+		var streak := seen(_shape, paint())
+		streak.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_streaks.append(streak)
+		add_child(streak)
+
+
+static func paint() -> StandardMaterial3D:
 	if _paint == null:
 		_paint = StandardMaterial3D.new()
 		_paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_paint.albedo_color = PALE
-		_shape = BoxMesh.new()
-		_shape.size = Vector3(0.7, 0.015, 0.05)
-	for index in STREAKS:
-		var streak := seen(_shape, _paint)
-		streak.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_streaks.append(streak)
-		add_child(streak)
+	return _paint
 
 
 func _process(delta: float) -> void:

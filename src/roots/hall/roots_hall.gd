@@ -14,6 +14,11 @@ const STEPS := 22
 
 func _ready() -> void:
 	Stonework.fill(self, "roots_hall", Stonework.once(_raise), WorldMaterial.stone(0.05))
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			var bowl := Hearth.lit_bowl(FAINT)
+			bowl.position = Vector3(x, 0, z) * 6.2
+			add_child(bowl)
 
 
 func _raise(m: Masonry) -> void:

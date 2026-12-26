@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/roots/hall/deep_chamber.gd" id="chamber"]
 [ext_resource type="Script" path="res://src/roots/roots_sounds.gd" id="sounds"]
 [ext_resource type="Script" path="res://src/roots/roots_vfx.gd" id="vfx"]
+[ext_resource type="Script" path="res://src/roots/roots_samples.gd" id="samples"]
 [ext_resource type="Script" path="res://src/arena/atmosphere.gd" id="atmosphere"]
 [ext_resource type="Script" path="res://src/visuals/effects/effect_factory.gd" id="effects"]
 [ext_resource type="Script" path="res://src/audio/effects/world_sounds.gd" id="world_sounds"]
@@ -112,6 +113,9 @@ mending = ExtResource("mending")
 
 [node name="WorldSounds" type="Node3D" parent="Sounds"]
 script = ExtResource("world_sounds")
+
+[node name="Samples" type="Node3D" parent="."]
+script = ExtResource("samples")
 
 [node name="Vfx" type="Node" parent="." node_paths=PackedStringArray("effects")]
 script = ExtResource("vfx")

@@ -10,17 +10,23 @@ var _usable := Usable.new()
 
 
 func _init(color: Color) -> void:
-	add_child(seen(bowl().mesh(), WorldMaterial.stone(0.0)))
-	var flame := FlameLook.new(color, 11.0, 2.0)
-	flame.position.y = 0.95
-	flame.size = 1.4
-	add_child(flame)
+	add_child(lit_bowl(color))
 	_usable.prompt = "Take a flame"
 	_usable.position.y = 1.0
 	_usable.used.connect(func() -> void:
 		tell(Deed.KINDLE)
 		taken.emit())
 	add_child(_usable)
+
+
+## A bowl that burns, to look at.
+static func lit_bowl(color: Color) -> Node3D:
+	var result := seen(bowl().mesh(), WorldMaterial.stone(0.0))
+	var flame := FlameLook.new(color, 11.0, 2.0)
+	flame.position.y = 0.95
+	flame.size = 1.4
+	result.add_child(flame)
+	return result
 
 
 static func bowl() -> PartMesh:

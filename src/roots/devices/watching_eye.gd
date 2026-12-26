@@ -21,7 +21,7 @@ signal stared(at: Vector3)
 var is_shut := false
 
 var _skin := GlowSkin.new(CALM, 1.2)
-var _fan_skin := StandardMaterial3D.new()
+var _fan_skin := sight_paint()
 var _fan := MeshInstance3D.new()
 var _ball := Node3D.new()
 var _strikable := Strikable.new(Strikable.Stuff.WOOD, 1.1)
@@ -40,9 +40,6 @@ func _init(degrees: float) -> void:
 	_ball.add_child(seen(PartMesh.new().ball(0.5, Color("8f879c"), Vector3.ZERO).mesh(), WorldMaterial.stone(0.0)))
 	_ball.add_child(seen(PartMesh.new().ball(0.3, Color.WHITE, Vector3(0, 0, -0.3), Vector3(1, 1, 0.8)).mesh(), _skin.material))
 	add_child(_ball)
-	_fan_skin.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_fan_skin.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_fan_skin.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_fan.mesh = ImmediateMesh.new()
 	_fan.material_override = _fan_skin
 	_fan.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -52,6 +49,15 @@ func _init(degrees: float) -> void:
 	add_child(_strikable)
 	_add_post()
 	_reaches.resize(RAYS)
+
+
+## What its sight is painted with on the floor.
+static func sight_paint() -> StandardMaterial3D:
+	var paint := StandardMaterial3D.new()
+	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return paint
 
 
 func host(in_battle: Battle, for_team: Team) -> void:
