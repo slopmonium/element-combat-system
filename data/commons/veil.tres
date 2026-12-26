@@ -101,7 +101,12 @@ roam = 0.0
 [sub_resource type="Resource" id="member_2_0"]
 script = ExtResource("member")
 definition = ExtResource("rumour")
-offset = Vector2(0, 0)
+offset = Vector2(-2.5, -1.5)
+
+[sub_resource type="Resource" id="member_2_1"]
+script = ExtResource("member")
+definition = ExtResource("rumour")
+offset = Vector2(2.5, -1.5)
 
 [sub_resource type="Resource" id="camp_2"]
 script = ExtResource("camp")
@@ -109,8 +114,9 @@ at = Vector2(31, 109)
 wide = 5.0
 look = 10
 is_apart = true
-members = Array[ExtResource("member")]([SubResource("member_2_0")])
+members = Array[ExtResource("member")]([SubResource("member_2_0"), SubResource("member_2_1")])
 leaves_grass = true
+stands_together = true
 notice = 11.0
 leash = 32.0
 roam = 5.0

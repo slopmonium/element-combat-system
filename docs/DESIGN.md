@@ -209,7 +209,7 @@ An island 400 metres across: small enough to stay in memory as a whole, so nothi
   - **The Stalker** follows whoever walks through the Fang's Wilds, about 17 metres away, and backs off from whoever goes toward it. It attacks once somebody has half of their health left, or when it is struck.
   - **The Rabble** dances behind the toppled king, and attacks whoever comes near. Their kegs also break the barricade.
   - **The Harriers** circle around a nest on a stack of rocks, and attack whoever comes near.
-  - **The Rumour** drifts among the aligned stones, and attacks whoever comes near.
+  - **Two Rumours** drift among the aligned stones, and both attack whoever comes near or strikes one of them. The owner wanted no Rumour or Harrier of the island to be alone.
 - **Some of them joined the camps:** two of the Rabble stand behind the barricade, and two Hounds guard the camp by the bones. Those count for freeing the land.
 - **One can wade and drink.** The pool is knee-deep. Whoever kneels at its edge and drinks gets back 12% of their own health, unless something keeps them from it. Tracks lead there from every side and can be followed.
 - **The Leap gets harder with every stone.** The last jumps are for the fastest of the team.

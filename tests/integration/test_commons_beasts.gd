@@ -156,16 +156,25 @@ func test_a_harrier_of_the_nest_dives_right_after_it_soared_away() -> void:
 	check(await _until(func() -> bool: return begun == ([&"harrier_soar", &"harrier_dive"] as Array[StringName]), 2.1), "its circling does not keep it from that: %s" % [begun])
 
 
-func test_the_rumour_hides_among_the_stones() -> void:
-	var camp := await _come_to(&"rumour", 16.0)
-	var rumour := _actors(camp)[0]
-	check(rumour.combatant.calm, "it drifts about")
-	await _stand(camp, 6.0)
-	check(await _until(_is_roused.bind(rumour), 1.0), "and minds whoever comes")
-	_commons.game.battle.divide(rumour.combatant, (rumour.definition as EnemyDefinition).attacks[3].ability)
+func test_two_rumours_hide_among_the_stones() -> void:
+	var camp := await _come_to(&"rumour", 18.0)
+	var rumours := _actors(camp)
+	check_equal(rumours.size(), 2, "it has company")
+	check(not rumours.any(_is_roused), "they drift about")
+	await _stand(camp, 8.0)
+	check(await _until(func() -> bool: return rumours.all(_is_roused), 1.0), "and both mind whoever comes")
+	for rumour in rumours:
+		_commons.game.battle.divide(rumour.combatant, (rumour.definition as EnemyDefinition).attacks[3].ability)
 	await _commons.pass_time(0.2)
-	check(Doubles.of(rumour).is_divided(), "there is room for more of it")
-	check_equal(camp.left.size(), 1, "but only one lives there")
+	check(rumours.all(func(rumour: Actor) -> bool: return Doubles.of(rumour).is_divided()), "there is room for more of both")
+	check_equal(camp.left.size(), 2, "but only two live there")
+
+
+func test_whoever_strikes_one_rumour_has_both() -> void:
+	var camp := await _come_to(&"rumour", 25.0)
+	var rumours := _actors(camp)
+	_touch(rumours[0])
+	check(await _until(func() -> bool: return rumours.all(_is_roused), 0.5), "the other one comes too")
 
 
 func test_nobody_who_lives_apart_holds_a_land() -> void:

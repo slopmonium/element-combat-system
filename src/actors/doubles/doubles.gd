@@ -172,11 +172,13 @@ func _dismiss(false_one: Actor) -> void:
 	if not false_one in _false_ones:
 		return
 	_false_ones.erase(false_one)
-	vanished.emit(false_one.global_position)
+	var is_seen := false_one.is_inside_tree() # or the whole world goes, and it as well
+	if is_seen:
+		vanished.emit(false_one.global_position)
 	false_one.set_on_field(false)
 	false_one.process_mode = Node.PROCESS_MODE_DISABLED
 	_battle.leave(false_one.combatant)
-	if false_one.is_inside_tree(): # or the whole world goes, and it as well
+	if is_seen:
 		false_one.get_tree().create_timer(REMEMBERED, false).timeout.connect(false_one.queue_free)
 
 
