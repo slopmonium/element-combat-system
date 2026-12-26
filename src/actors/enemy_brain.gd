@@ -20,6 +20,8 @@ var sleep: LightSleep:
 	set(value):
 		sleep = value
 		sleep.woke.connect(_on_woke)
+## What it does all the time while it is calm, or null. It has no say in a fight.
+var habit: Duty
 ## What comes before its own plans, or null.
 var duty: Duty:
 	set(value):
@@ -110,7 +112,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if target == null or not _is_roused:
 		actor.panicking = false
-		if duty == null or not duty.fulfil(actor, target):
+		if not (_fulfils(duty, target) or _fulfils(habit, target)):
 			_go_about(target, delta)
 		return
 	actor.panicking = _fright != null and _fright.grips(delta)
@@ -119,7 +121,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _obey_reflexes(target):
 		return
-	if duty and duty.fulfil(actor, target):
+	if _fulfils(duty, target):
 		return
 	if line and line.is_led_by(actor):
 		line.march(target.position, delta)
@@ -134,6 +136,10 @@ func _physics_process(delta: float) -> void:
 		_wait_around(target)
 		if _rest <= 0.0:
 			_choose_next(target)
+
+
+func _fulfils(task: Duty, target: Combatant) -> bool:
+	return task != null and task.fulfil(actor, target)
 
 
 ## Decides whether [param target] is any of its business.

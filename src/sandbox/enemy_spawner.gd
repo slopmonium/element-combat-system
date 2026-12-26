@@ -88,7 +88,7 @@ func settle(inhabitants: Array[Inhabitant]) -> void:
 		if inhabitant.definition.sleep:
 			inhabitant.brain.sleep = LightSleep.new(enemy, inhabitant.definition.sleep)
 		if inhabitant.definition.habit:
-			inhabitant.brain.duty = inhabitant.definition.habit.duty_from(inhabitant.middle)
+			inhabitant.brain.habit = inhabitant.definition.habit.duty_from(inhabitant.middle)
 		if inhabitant.toward != Vector3.INF:
 			enemy.motor.face_now(inhabitant.toward - inhabitant.at)
 		enemy.fell.connect(inhabitant.fell.emit)

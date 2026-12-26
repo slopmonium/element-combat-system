@@ -143,6 +143,19 @@ func test_the_harriers_circle_over_their_nest() -> void:
 	check(await _until(func() -> bool: return birds.all(_is_roused), 3.0), "all of them come at whoever is")
 
 
+func test_a_harrier_of_the_nest_dives_right_after_it_soared_away() -> void:
+	var camp := await _come_to(&"harrier", 26.0)
+	var bird := _actors(camp)[0]
+	for other in _actors(camp).slice(1): # so that nobody else has the turn
+		other.combatant.health.take(99999.0)
+	var begun: Array[StringName] = []
+	bird.abilities.started.connect(func(use: AbilityUse) -> void: begun.append(use.ability.id))
+	await _commons.put(bird.global_position + Vector3(0, 0.3, 2.5))
+	for blow in 3:
+		_touch(bird)
+	check(await _until(func() -> bool: return begun == ([&"harrier_soar", &"harrier_dive"] as Array[StringName]), 2.1), "its circling does not keep it from that: %s" % [begun])
+
+
 func test_the_rumour_hides_among_the_stones() -> void:
 	var camp := await _come_to(&"rumour", 16.0)
 	var rumour := _actors(camp)[0]
