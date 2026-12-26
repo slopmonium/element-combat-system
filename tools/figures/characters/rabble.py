@@ -55,24 +55,10 @@ def _braces(b):
     return pair(Piece(sweep(np.array(path) * (b, 1, b), [0.020] * 5, "leather", (0, 0, -1), 0.4, foe.SQUARE), "torso", SPINE, "cut"))
 
 
-def _flame(at, lean, ahead, long, wide, curl):
-    """A lock like a tongue of fire, leaning toward the side and to the front or back, in degrees. Its tip
-    curls aside by [curl] of its length."""
-    shares = np.array([0, 0.28, 0.62, 1.0])
-    rows = [(long * share, wide * across, wide * across * 0.75) for share, across in zip(shares, (0.75, 1.0, 0.62, 0.03))]
-    form = foe.tube(rows, ("accent", "accent", "fire"), 5)
-    up = form.points[:, 1] / long
-    form.points[:, 0] += long * curl * (up ** 2 - 0.75 * up)
-    a, b = np.radians(-lean), np.radians(ahead)
-    side = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
-    back = np.array([[1, 0, 0], [0, np.cos(b), np.sin(b)], [0, -np.sin(b), np.cos(b)]])
-    return form.moved(at, turn=side @ back)
-
-
 def _hair():
     """It blows to one side and back, so that nobody takes it for a crown."""
-    locks = [_flame((0.005, 0.215, -0.030), 2, -10, 0.400, 0.105, -0.55), _flame((0.070, 0.205, -0.020), 20, -12, 0.270, 0.078, -0.7),
-             _flame((-0.072, 0.200, -0.015), -20, -12, 0.215, 0.074, -0.5), _flame((0.030, 0.190, 0.060), 8, -40, 0.330, 0.105, -0.5), _flame((-0.045, 0.165, 0.080), -14, -62, 0.260, 0.088, -0.5)]
+    locks = [foe.flame((0.005, 0.215, -0.030), 2, -10, 0.400, 0.105, -0.55), foe.flame((0.070, 0.205, -0.020), 20, -12, 0.270, 0.078, -0.7),
+             foe.flame((-0.072, 0.200, -0.015), -20, -12, 0.215, 0.074, -0.5), foe.flame((0.030, 0.190, 0.060), 8, -40, 0.330, 0.105, -0.5), foe.flame((-0.045, 0.165, 0.080), -14, -62, 0.260, 0.088, -0.5)]
     return Piece(Form().merge(*locks), "head", HEAD, "cut")
 
 

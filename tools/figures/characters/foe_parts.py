@@ -247,6 +247,20 @@ def horn(path, widths, stuff="metal"):
     return pair(Piece(sweep(path, widths, stuff, (0, 0, -1), section=FIVE), "head", HEAD))
 
 
+def flame(at, lean, ahead, long, wide, curl, stuff=("accent", "accent", "fire"), columns=5):
+    """A lock of hair like a tongue of fire, leaning toward the side and to the front or back, in degrees. Its tip
+    curls aside by [curl] of its length."""
+    shares = np.array([0, 0.28, 0.62, 1.0])
+    rows = [(long * share, wide * across, wide * across * 0.75) for share, across in zip(shares, (0.75, 1.0, 0.62, 0.03))]
+    form = tube(rows, stuff, columns)
+    up = form.points[:, 1] / long
+    form.points[:, 0] += long * curl * (up ** 2 - 0.75 * up)
+    a, b = np.radians(-lean), np.radians(ahead)
+    side = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+    back = np.array([[1, 0, 0], [0, np.cos(b), np.sin(b)], [0, -np.sin(b), np.cos(b)]])
+    return form.moved(at, turn=side @ back)
+
+
 # Weapons. Rows are how far from the hand, then half-widths.
 
 def shaft(rows, stuff, columns=6, caps=(True, True)):
