@@ -96,6 +96,8 @@ Dependencies point downward only.
 - The settings of Ember's skirt in `scenes/figures/ember.tscn` were measured, not chosen by eye, and differ from those of Isolde's dress. After changing one run `test_a_skirt_rests_on_bent_legs`, which measures how far the cloth jumps.
 - Oma's shield is strapped to her forearm: `left_aim` says where its top points, `elbow_l` turns its face, and `strap` lays it along the arm after everything that moves the arm. Moves that strike with it say `left_blows=True`, and their traces are read from the shield.
 - A sword with two edges looks the same after half a turn. Whatever turns or blends one has to go the short way (`JointPose`, `figure.py roll`), or it spins.
+- Moves that blend into each other for long, such as walk and run, have to hold a sword with two edges turned alike. A quarter turn apart, neither way is shorter, and the blade jumps between both in every step (`test_a_blade_does_not_flip_between_walk_and_run`).
+- Speed changes within a few pictures, so `SculptedBearing` lets a walk become a run more slowly than that (`CHANGING_PACE`).
 - The trace of a blow is drawn from a `Sweep`, the weapon's own path at the beat, which `SweepFinder` reads from the clip. Never choose its direction by hand. A weapon is swung along its X axis: edges and hammer faces lie there.
 - The weapon turns the short way between two poses. If they are nearly opposite, add a pose in between, or it passes under the arm instead of over the head.
 - In tests, read joints with `RigReader`. `get_bone_global_pose` repeats its first answer for the rest of the frame.
