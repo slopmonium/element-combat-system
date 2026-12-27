@@ -255,7 +255,15 @@ What each emblem hides under its land: a darker version of what it believes in. 
 | Doorward | Cradle. The door stops blows from the front. It turns slowly, bashes with the door and stabs over it | Swift. The Leaver sprints past and stabs in passing |
 | Palimpsest | Veil. Blind: it charges at the last noise it heard, so it can be lured into traps and into the beasts it is at odds with | Fang. The Undertext sees, bites and pounces |
 
-**What is rough:** walls and floors are plain, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
+**How the Gaol looks,** the first wing that is more than a rough version. The owner asked for larger rooms, because the first ones felt cramped, and for light that comes from something.
+
+- **Rooms of different shapes,** 24 to 34 metres wide, with a vault ten metres up, joined by short passages. The puzzles and traps are the same ideas as before, drawn anew for the room there is now.
+- **Pools of light.** Next to no daylight gets down there. Torches hang where one goes in and out, bowls and lanterns stand in the middle, the kitchen has its ovens, and the vents light the room while they burn. Between the pools it is dim violet, but foes, traps and the floor can be made out everywhere.
+- **Light tells something.** A lever glows in the colour of the gates that it moves, a grate begins to glow before it burns, and the stone over the way out turns from red to gold once it is open.
+- **What breaks out shows more and more.** The Crown's walls are straight, with gold bands and banners. The Torch glows through cracks in them, which get wider from room to room.
+- **Bars instead of walls** divide the rooms, so one sees the foe, the lever and the way out from the start. No blow gets through them on either side, but shots do.
+
+**What is rough:** walls and floors of the Threshold and the Archive are plain, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
 
 ### Not Yet
 
