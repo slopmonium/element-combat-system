@@ -48,15 +48,22 @@ is_hidden_side = true
 [sub_resource type="Resource" id="room_1"]
 script = ExtResource("room")
 title = "The first lever"
-drawing = ".........
-.........
-XXXXHXXXX
-L........
-......1..
-XXXXGXXXX
-.........
-....?....
-........."
+drawing = "@@..t...t..@@
+@...........@
+.............
+||||||HH|||||
+%............
+L.....o....1.
+.............
+t...........t
+||||||||GG|||
+&............
+@B.....?....@
+@@..........@"
+door_in = 10
+door_out = 6
+passage = 4.0
+broken = 0.1
 foes = Array[ExtResource("foe")]([SubResource("grunt")])
 words = "What one lever opens, it shuts elsewhere. So they
 never had to trust anyone with all the keys."
@@ -64,45 +71,76 @@ never had to trust anyone with all the keys."
 [sub_resource type="Resource" id="room_2"]
 script = ExtResource("room")
 title = "The breathing floor"
-drawing = ".........
-.........
-aaaaaaaaa
-.........
-bbbbbbbbb
-.........
-ccccccccc
-....?....
-........."
+drawing = "@@........@@
+@t........t@
+............
+cccccccccccc
+cccccccccccc
+............
+..#......#..
+bbbbbbbbbbbb
+bbbbbbbbbbbb
+..#......#..
+............
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+............
+@t......?.t@
+@@........@@"
+door_in = 5
+door_out = 5
+passage = 5.0
+broken = 0.35
 words = "The fire that they locked up still breathes. Count
 its breaths, and walk between them."
 
 [sub_resource type="Resource" id="room_3"]
 script = ExtResource("room")
 title = "Guards and prisoners"
-drawing = ".........
-...1.3...
-...#.#...
-..#aba#..
-...bcb...
-..#aba#..
-...#.#...
-...2.4...
-........."
+drawing = "@@@@.........@@@@
+@@@..t.....t..@@@
+@@...1.....2...@@
+@...............@
+....#.......#....
+.....aa...bb.....
+.....aa...bb.....
+..cc....B....cc..
+.....bb...aa.....
+.....bb...aa.....
+....#.......#....
+@...............@
+@@...3.....4...@@
+@@@..t.....t..@@@
+@@@@.........@@@@"
+door_in = 8
+door_out = 8
+passage = 5.0
+broken = 0.55
 tasks = 1
 foes = Array[ExtResource("foe")]([SubResource("grunt"), SubResource("oubliette"), SubResource("grunt_hidden"), SubResource("caster_hidden")])
 
 [sub_resource type="Resource" id="room_4"]
 script = ExtResource("room")
 title = "Two keys"
-drawing = "L.MX.....
-...H.....
-...X..1..
-XJXXGXXKX
-.....X...
-..?..X...
-.....X.2.
-XXXXXX...
-XX....3.."
+drawing = "@t....|.....t.@
+..L.M.|........
+......H.....1..
+......H........
+&.....|........
+||JJ|||GG|KK|||
+.........|.....
+.........|.....
+...?.o...|..2..
+.........|.....
+||||||||||.....
+%..............
+@t.....3.....t.
+@@%........%..@"
+door_in = 7
+door_out = 7
+door_aside = 8
+passage = 6.0
+broken = 0.3
 foes = Array[ExtResource("foe")]([SubResource("heavy"), SubResource("grunt_hidden"), SubResource("grunt")])
 words = "Gold opens gold, and blue opens blue. Whoever
 holds both is locked in with them."
@@ -110,15 +148,23 @@ holds both is locked in with them."
 [sub_resource type="Resource" id="room_5"]
 script = ExtResource("room")
 title = "The kitchen of the Gaol"
-drawing = "....?....
-.........
-.abcabca.
-.1.....3.
-.cabcabc.
-.........
-.bcabcab.
-.2..5..4.
-........."
+drawing = "@t............t@
+................
+u..aa.bb.cc.aa.u
+...aa.bb.cc.aa..
+.1............3.
+...cc.aa.bb.cc..
+u..cc.aa.bb.cc.u
+......?.........
+.2.bb.cc.aa.bb.4
+...bb.cc.aa.bb..
+........===.5...
+%.............%.
+@@............@@"
+door_in = 7
+door_out = 4
+passage = 5.0
+broken = 0.7
 tasks = 1
 foes = Array[ExtResource("foe")]([SubResource("grunt"), SubResource("caster"), SubResource("hound_hidden"), SubResource("hound_hidden"), SubResource("heavy_hidden")])
 words = "Those who feed the fire are not asked which side
@@ -127,15 +173,25 @@ they are on. Neither does the fire ask."
 [sub_resource type="Resource" id="room_6"]
 script = ExtResource("room")
 title = "The last cell"
-drawing = "L........
-....?....
-XGXXXXXKX
-aaaX.....
-...X..1..
-bbbX.L...
-.M.XXHXXX
-XXX.3.4..
-.......2."
+drawing = "@t..........t@
+L.............
+.......?......
+..............
+|GG||||||||KK|
+aaaa|.........
+aaaa|.........
+....|....1....
+t...|........B
+bbbb|......L..
+bbbb|.........
+.M.&|||||HH|||
+|||||.........
+........3..4.t
+@......2.....@"
+door_in = 5
+door_out = 2
+passage = 5.0
+broken = 0.9
 tasks = 1
 foes = Array[ExtResource("foe")]([SubResource("oubliette"), SubResource("grunt"), SubResource("caster_hidden"), SubResource("hound_hidden")])
 words = "The last cell has no prisoner. The guards have
@@ -144,11 +200,14 @@ never told anybody."
 [sub_resource type="Resource" id="room_7"]
 script = ExtResource("room")
 title = "A place to rest"
-drawing = ".....
-.....
-..R..
-.....
-..?.."
+drawing = "@t...t@
+&.....&
+...R...
+.......
+&.....%
+..?...&
+@.....@"
+passage = 4.0
 words = "The guards slept here, and the prisoners. Not at
 the same time."
 
@@ -159,8 +218,13 @@ title = "The Gaol"
 place = 0
 shown = 0
 hidden = 3
-walls = Color(0.6588, 0.5882, 0.5608, 1)
-ground = Color(0.749, 0.6824, 0.6118, 1)
+look = 1
+high = 10.0
+door = Vector2(6, 5)
+way_back = 4.0
+daylight = 0.5
+walls = Color(0.6, 0.545, 0.6, 1)
+ground = Color(0.6, 0.555, 0.6, 1)
 light = Color(1, 0.7059, 0.3686, 1)
 rooms = Array[ExtResource("room")]([SubResource("room_1"), SubResource("room_2"), SubResource("room_3"), SubResource("room_4"), SubResource("room_5"), SubResource("room_6")])
 small_room = SubResource("room_7")

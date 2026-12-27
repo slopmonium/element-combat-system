@@ -33,25 +33,31 @@ func _spot(room: RootsRoom, tile: Vector2i) -> Vector3:
 func test_every_room_has_floor_walls_and_doors() -> void:
 	await _open()
 	for wing in _roots.wings:
+		var layout := WingLayout.new(wing.definition)
 		for index in RootsPlan.ROOMS:
 			var room := wing.rooms[index]
-			for edge: Edge in Edge.values():
-				var out := RootsPlan.outward(edge)
-				var from := room.to_global(out * (RootsPlan.ROOM / 2.0 - 1.0))
-				var to := room.to_global(out * (RootsPlan.ROOM / 2.0 + 1.5))
-				var is_door: bool = edge in [RootsPlan.WAYS_IN[index], RootsPlan.WAYS_OUT[index]] or (index == RootsPlan.SIDE_DOOR_OF and edge == RootsPlan.SIDE_DOOR)
-				var is_open := is_door and (edge != RootsPlan.WAYS_OUT[index] or room.is_solved)
-				if edge == RootsPlan.WAYS_IN[index] and index > 0: # which is the way out of the one before
-					is_open = wing.rooms[index - 1].is_solved
-				check_equal(Ground.is_clear(_roots, from, to), is_open, "%s, side %d" % [room.definition.title, edge])
-				if is_door:
-					check_near(Ground.under(_roots, to).y, 0.0, "%s, side %d: a floor beyond" % [room.definition.title, edge], 0.05)
+			var title := room.definition.title
+			for door in layout.doors_of(index):
+				var from := room.to_global(door.place() * Vector3(0, 0, 1))
+				var to := room.to_global(door.place() * Vector3(0, 0, -1.5))
+				# The way in is the way out of the room before.
+				var is_open := door.edge == RootsPlan.SIDE_DOOR and index == RootsPlan.SIDE_DOOR_OF
+				if door == layout.doors_of(index)[0]:
+					is_open = index == 0 or door.passage > 0.0 or wing.rooms[index - 1].is_solved
+				elif door == layout.doors_of(index)[1]:
+					is_open = room.is_solved
+				check_equal(Ground.is_clear(_roots, from, to), is_open, "%s, door %d" % [title, door.edge])
+				check_near(Ground.under(_roots, to).y, 0.0, "%s, door %d: a floor beyond" % [title, door.edge], 0.05)
+			for stretch in RoomOutline.new(room.definition.plan(), layout.doors_of(index), wing.definition.door.x).stretches:
+				var beside := room.to_global(stretch.place * Vector3(0, 0, 0.1))
+				var behind := room.to_global(stretch.place * Vector3(0, 0, -0.6))
+				check(not Ground.is_clear(_roots, beside, behind), "%s: a wall at %s" % [title, stretch.place.origin])
 
 
 func test_one_walks_from_the_stairs_into_every_wing() -> void:
 	await _open()
 	for wing in _roots.wings:
-		var ways: Array[Vector3] = [Roots.HEAD_OF_HALL, Vector3(6.4, 0, 6.4) if wing.definition.place == 0 else Vector3(-6.4, 0, 6.4), wing.to_global(Vector3(-RootsPlan.PITCH / 2.0, 0, -13.0)), wing.to_global(Vector3(-RootsPlan.PITCH / 2.0, 0, -22.0))]
+		var ways: Array[Vector3] = [Roots.HEAD_OF_HALL, Vector3(6.4, 0, 6.4) if wing.definition.place == 0 else Vector3(-6.4, 0, 6.4), wing.to_global(Vector3(-RootsPlan.DOORS, 0, -13.0)), wing.to_global(Vector3(-RootsPlan.DOORS, 0, -22.0))]
 		if wing.definition.place == 1:
 			ways.insert(2, Vector3(-6.4, 0, -6.4))
 		if wing.definition.place == 2:
@@ -71,9 +77,9 @@ func test_the_stairs_lead_back_to_the_commons() -> void:
 func test_a_lever_trades_gates() -> void:
 	await _open()
 	var room := _wing(&"gaol").rooms[0]
-	await _fixture.put(_spot(room, Vector2i(4, 4)))
-	var shut := _spot(room, Vector2i(4, 2))
-	var open := _spot(room, Vector2i(4, 5))
+	await _fixture.put(_spot(room, Vector2i(4, 5)))
+	var shut := _spot(room, Vector2i(6, 3))
+	var open := _spot(room, Vector2i(8, 8))
 	const ALONG := Vector3(1.6, 0, 0) # the wing lies east
 	check(not Ground.is_clear(_roots, shut - ALONG, shut + ALONG) and Ground.is_clear(_roots, open - ALONG, open + ALONG), "at first")
 	room.fittings.works.pull("L")
@@ -88,13 +94,13 @@ func test_a_lever_trades_gates() -> void:
 func test_vents_burn_whoever_stands_in_them() -> void:
 	await _open()
 	var room := _wing(&"gaol").rooms[1]
-	await _fixture.put(_spot(room, Vector2i(4, 4)))
+	await _fixture.put(_spot(room, Vector2i(4, 7)))
 	_fixture.walker.protected = false
 	await _fixture.pass_time(VentRhythm.PERIOD)
 	var health := _fixture.walker.combatant.health
 	var lost := 1.0 - health.ratio()
 	check(lost > FireVent.SHARE * 2.0 and lost < FireVent.SHARE * 6.0, "it hurts, and does not kill: %.2f" % lost)
-	await _fixture.put(_spot(room, Vector2i(4, 3)))
+	await _fixture.put(_spot(room, Vector2i(4, 5)))
 	var before := health.current
 	await _fixture.pass_time(VentRhythm.PERIOD)
 	check_equal(health.current, before, "between the rows one is safe")

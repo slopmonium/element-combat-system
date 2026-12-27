@@ -20,39 +20,45 @@ var fittings: RoomFittings
 
 var _wing: WingDefinition
 var _title: String
-var _doors: Array[RootsPlan.Edge]
+var _doors: Array[RoomDoor]
 var _exit: Portcullis
 var _to_do := 0
-var _half: float
+var _half: Vector2
 var _battle: Battle
 var _team: Team
-var _light := OmniLight3D.new()
+## The fires in here, or one pale light in rooms that nobody has furnished yet.
+var _lights: RoomLights
+var _light: OmniLight3D
+var _way_stone: WayStone
 
 
-## [param way_out] is the side that opens, or -1 if none has to.
-func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Array[RootsPlan.Edge], way_out := -1) -> void:
+## The second of [param doors] is the way out, which opens. A room with only one has none.
+func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Array[RoomDoor]) -> void:
 	name = title.to_pascal_case()
 	_title = title
 	definition = room
 	_wing = wing
 	_doors = doors
 	_half = room.plan().half()
-	if way_out >= 0:
-		_exit = Portcullis.new(RootsPlan.DOOR_WIDE, wing.light)
-		_exit.position = RootsPlan.outward(way_out as RootsPlan.Edge) * (_half + RootsPlan.WALL / 2.0)
-		_exit.rotation.y = -PI / 2.0 * way_out
+	if doors.size() > 1:
+		_exit = Portcullis.new(wing.door.x, wing.light, wing.door.y + 0.4)
+		_exit.transform = doors[1].place().translated_local(Vector3(0, 0, -RootsPlan.WALL / 2.0))
 
 
 func _ready() -> void:
-	add_child(RoomShell.new("roots_" + _title, definition.plan(), _wing, _doors))
-	_light.position.y = 5.0
-	_light.light_color = _wing.light
-	_light.light_energy = 1.1
-	_light.omni_range = _half * 1.7
-	_light.omni_attenuation = 0.7
-	add_child(_light)
+	add_child(RoomShell.new("roots_" + _title, definition, _wing, _doors))
+	var plan := definition.plan()
+	if RoomLights.are_in(plan):
+		_lights = RoomLights.new(plan, _wing, _doors)
+		add_child(_lights)
+	else:
+		_add_pale_light()
 	if _exit:
 		add_child(_exit)
+	if _exit and _lights:
+		_way_stone = WayStone.new(_wing.light)
+		_way_stone.transform = _doors[1].place().translated_local(Vector3(0, _wing.door.y + 1.7, 0.6))
+		add_child(_way_stone)
 	begin()
 
 
@@ -86,8 +92,7 @@ func begin() -> void:
 	furnished.emit(fittings)
 	if _battle:
 		fittings.host(_battle, _team)
-	if _exit:
-		_exit.move(_to_do == 0, true)
+	_open_exit(_to_do == 0, true)
 	if _to_do == 0:
 		is_solved = true
 
@@ -97,8 +102,7 @@ func stand_open() -> void:
 	foes.left.clear()
 	_to_do = 0
 	is_solved = true
-	if _exit:
-		_exit.move(true, true)
+	_open_exit(true, true)
 
 
 func contains(at: Vector3) -> bool:
@@ -110,7 +114,10 @@ func _physics_process(_delta: float) -> void:
 		return
 	var away := _away(_team.active.global_position)
 	visible = away < SEEN
-	_light.visible = away < KEEPS
+	if _lights:
+		_lights.show_from(away)
+	else:
+		_light.visible = away < KEEPS
 	var is_awake := away < AWAKE
 	fittings.process_mode = Node.PROCESS_MODE_INHERIT if is_awake or (away < KEEPS and fittings.can_process()) else Node.PROCESS_MODE_DISABLED
 	if is_awake:
@@ -124,8 +131,25 @@ func _away(at: Vector3) -> float:
 	var here := to_local(at)
 	if absf(here.y) > PitWatch.DEPTH * -2.5:
 		return INF
-	var out := Vector2(absf(here.x) - _half, absf(here.z) - _half)
+	var out := Vector2(absf(here.x) - _half.x, absf(here.z) - _half.y)
 	return maxf(out.x, out.y) if maxf(out.x, out.y) < 0.0 else out.maxf(0.0).length()
+
+
+func _open_exit(open: bool, at_once := false) -> void:
+	if _exit:
+		_exit.move(open, at_once)
+	if _way_stone:
+		_way_stone.show_open(open, at_once)
+
+
+func _add_pale_light() -> void:
+	_light = OmniLight3D.new()
+	_light.position.y = 5.0
+	_light.light_color = _wing.light
+	_light.light_energy = 1.1
+	_light.omni_range = _half.x * 1.7
+	_light.omni_attenuation = 0.7
+	add_child(_light)
 
 
 func _finish(task: RoomDefinition.Task) -> void:
@@ -135,8 +159,8 @@ func _finish(task: RoomDefinition.Task) -> void:
 	if _to_do != 0:
 		return
 	is_solved = true
+	_open_exit(true)
 	if _exit:
-		_exit.move(true)
 		_exit.tell(RoomDevice.Deed.DONE)
 	solved.emit()
 

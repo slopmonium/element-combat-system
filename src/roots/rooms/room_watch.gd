@@ -5,15 +5,15 @@ extends Watch
 const DOORSTEP := 2.5
 
 var _place: Transform3D
-var _reach: float
+var _reach: Vector2
 
 
-## [param place] is the middle of the room in the world, and [param half] half its width.
-func _init(place: Transform3D, half: float) -> void:
+## [param place] is the middle of the room in the world, and [param half] half its width and depth.
+func _init(place: Transform3D, half: Vector2) -> void:
 	_place = place
-	_reach = half + DOORSTEP
+	_reach = half + Vector2.ONE * DOORSTEP
 
 
 func forbids(at: Vector3) -> bool:
 	var here := _place.affine_inverse() * at
-	return maxf(absf(here.x), absf(here.z)) > _reach
+	return absf(here.x) > _reach.x or absf(here.z) > _reach.y

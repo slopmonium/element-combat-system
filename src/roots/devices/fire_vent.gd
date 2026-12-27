@@ -7,24 +7,39 @@ const SHARE := 0.045
 const TICK := 0.4
 const FIRE := Color("ff7a2a")
 const GLOW := Color("ffc36a")
-const REACH := Vector3(RootsPlan.TILE / 2.0, 2.6, RootsPlan.TILE / 2.0)
+const HIGH := 2.6
+## How much the grate shines between two fires.
+const SMOULDER := 0.1
+## Seconds in which the fire shoots up, and in which it dies down.
+const RISES := 0.22
+const FALLS := 0.4
 
 ## Asked for the time, so that all vents of a room keep the same beat.
 var clock: Callable
 
 var _row: String
-var _skin := GlowSkin.new(FIRE, 0.0)
+var _half: Vector3
+var _skin := GlowSkin.new(FIRE, SMOULDER)
+var _fire: MeshInstance3D
 var _phase := VentRhythm.Phase.RESTING
 var _until_tick := 0.0
 
 
-func _init(row: String, seconds: Callable) -> void:
+## [param size] in metres.
+func _init(row: String, seconds: Callable, size: Vector2) -> void:
 	_row = row
+	_skin.material.albedo_color = Portcullis.IRON.darkened(0.55) # or torchlight alone makes it look hot
+	_half = Vector3(size.x / 2.0, HIGH, size.y / 2.0)
 	clock = seconds
 	var bars := PartMesh.new()
-	for index in 5:
-		bars.box(Vector3(1.7, 0.05, 0.16), Color.WHITE, Vector3(0, 0.03, (index - 2) * 0.34))
+	var count := roundi(size.y / 0.4)
+	for index in count:
+		bars.box(Vector3(size.x - 0.3, 0.05, 0.16), Color.WHITE, Vector3(0, 0.03, (index - (count - 1) / 2.0) * (size.y - 0.3) / count))
 	add_child(seen(bars.mesh(), _skin.material))
+	_fire = seen(FireCards.field(size - Vector2.ONE * 0.3, HIGH * 1.35), FireCards.paint(FIRE))
+	_fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_blaze(0.0)
+	add_child(_fire)
 
 
 func _physics_process(delta: float) -> void:
@@ -37,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	_until_tick -= delta
 	if _until_tick <= 0.0:
 		_until_tick = TICK
-		for victim in those_within(REACH):
+		for victim in those_within(_half):
 			Trap.hurt(battle, victim, SHARE)
 
 
@@ -48,5 +63,12 @@ func _enter(phase: VentRhythm.Phase) -> void:
 		VentRhythm.Phase.BURNING:
 			_until_tick = 0.0
 			tell(Deed.FIRE)
+			create_tween().tween_method(_blaze, 0.0, 1.0, RISES).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		VentRhythm.Phase.RESTING:
-			_skin.turn(0.0, self, 0.6)
+			_skin.turn(SMOULDER, self, 0.6)
+			create_tween().tween_method(_blaze, 1.0, 0.0, FALLS).set_ease(Tween.EASE_IN)
+
+
+func _blaze(share: float) -> void:
+	_fire.visible = share > 0.01
+	(_fire.material_override as ShaderMaterial).set_shader_parameter(&"rage", share)

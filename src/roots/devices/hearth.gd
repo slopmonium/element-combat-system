@@ -22,7 +22,7 @@ func _init(color: Color) -> void:
 ## A bowl that burns, to look at.
 static func lit_bowl(color: Color) -> Node3D:
 	var result := seen(bowl().mesh(), WorldMaterial.stone(0.0))
-	var flame := FlameLook.new(color, 11.0, 2.0)
+	var flame := FlameLook.new(color, 13.4, 2.8)
 	flame.position.y = 0.95
 	flame.size = 1.4
 	result.add_child(flame)

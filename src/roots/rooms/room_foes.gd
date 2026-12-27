@@ -16,7 +16,7 @@ var _beasts: Array[Inhabitant] = []
 var _definition: RoomDefinition
 var _wing: WingDefinition
 var _place: Transform3D
-var _half: float
+var _half: Vector2
 var _is_out := false
 
 

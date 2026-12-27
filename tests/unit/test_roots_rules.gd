@@ -67,7 +67,7 @@ func test_wings_are_whole() -> void:
 
 func _check_room(room: RoomDefinition, name: String) -> void:
 	var plan := room.plan()
-	check(plan.is_sound(), "%s is square" % name)
+	check(plan.is_sound(), "%s has even lines" % name)
 	check_equal(plan.tiles_of(RoomFittings.FOES).size(), room.foes.size(), "%s: foes" % name)
 	check_equal(plan.tiles_of(RoomFittings.STONE).size(), room.glyphs.size(), "%s: stones" % name)
 	check_equal(plan.has(RoomFittings.WORDS), room.words != "", "%s: words" % name)
@@ -83,20 +83,63 @@ func _check_room(room: RoomDefinition, name: String) -> void:
 ## Walks through every room on its tiles, pulling levers on the way.
 func test_every_room_can_be_got_through() -> void:
 	for wing in WingDefinition.all():
+		var layout := WingLayout.new(wing)
 		for index in RootsPlan.ROOMS:
 			var room := wing.rooms[index]
-			var start := RoomWays.door(RootsPlan.WAYS_IN[index])
+			var doors := layout.doors_of(index)
+			var start := doors[0].tile_before()
+			var out := doors[1].tile_before()
 			var ways := RoomWays.new(room.plan())
-			var pulls := ways.pulls_to(start, RoomWays.door(RootsPlan.WAYS_OUT[index]))
+			var pulls := ways.pulls_to(start, out)
 			check(pulls >= 0, "%s can be left" % room.title)
-			check(ways.is_never_stuck(start, RoomWays.door(RootsPlan.WAYS_OUT[index])), "%s has no dead end" % room.title)
+			check(ways.is_never_stuck(start, out), "%s has no dead end" % room.title)
 			check_equal(pulls > 0, room.plan().has("L"), "%s: levers are needed where there are any (%d)" % [room.title, pulls])
 			for tile in room.plan().tiles_of(RoomFittings.FOES + RoomFittings.LAMP + RoomFittings.STONE + "LMF?"):
 				check(ways.pulls_to(start, tile) >= 0, "%s: %s at %s can be reached" % [room.title, room.plan().at(tile), tile])
 			if index == RootsPlan.SIDE_DOOR_OF:
-				check(ways.pulls_to(start, RoomWays.door(RootsPlan.SIDE_DOOR)) >= 0, "%s: the way to the place to rest" % room.title)
+				check(ways.pulls_to(start, doors[2].tile_before()) >= 0, "%s: the way to the place to rest" % room.title)
 
 
 func test_two_keys_takes_both_levers() -> void:
-	var room := WingDefinition.all()[0].rooms[3]
-	check_equal(RoomWays.new(room.plan()).pulls_to(RoomWays.door(Edge.LEFT), RoomWays.door(Edge.NEAR)), 2, "fewest pulls")
+	var gaol := WingDefinition.all()[0]
+	var doors := WingLayout.new(gaol).doors_of(3)
+	check_equal(RoomWays.new(gaol.rooms[3].plan()).pulls_to(doors[0].tile_before(), doors[1].tile_before()), 2, "fewest pulls")
+
+
+func test_a_wing_leads_back_to_the_hall() -> void:
+	for wing in WingDefinition.all():
+		var layout := WingLayout.new(wing)
+		check(layout.end.is_equal_approx(RootsPlan.first_door() * Vector3(-1, 1, 1)), "%s ends at %s" % [wing.id, layout.end])
+
+
+func test_no_two_rooms_are_in_the_same_place() -> void:
+	var taken: Array[Rect2] = []
+	var names: Array[String] = []
+	for wing in WingDefinition.all():
+		var layout := WingLayout.new(wing)
+		var rooms: Array[RoomDefinition] = wing.rooms + ([wing.small_room] as Array[RoomDefinition])
+		for index in rooms.size():
+			var half := rooms[index].plan().half()
+			var corner := RootsPlan.wing(wing.place) * (layout.middles[index] - Vector3(half.x, 0, half.y))
+			var other := RootsPlan.wing(wing.place) * (layout.middles[index] + Vector3(half.x, 0, half.y))
+			var area := Rect2(corner.x, corner.z, other.x - corner.x, other.z - corner.z).abs()
+			for before in taken.size():
+				check(not taken[before].intersects(area), "%s and %s" % [names[before], rooms[index].title])
+			taken.append(area)
+			names.append(rooms[index].title)
+
+
+func test_walls_stand_around_a_drawn_floor() -> void:
+	var plan := RoomPlan.new("@....\n.....\n.....\n.....\n.....")
+	var outline := RoomOutline.new(plan, [RoomDoor.new(plan, Edge.NEAR)], RootsPlan.TILE)
+	var length := 0.0
+	for stretch in outline.stretches:
+		length += stretch.length
+		check(plan.contains(stretch.place.translated_local(Vector3(0, 0, 0.5)).origin), "faces the room: %s" % stretch.place)
+	check_near(length, 40.0 - RootsPlan.TILE, "as long as the edge of the floor, without the door", 0.01)
+
+
+func test_neighbouring_tiles_are_one_piece() -> void:
+	var plan := RoomPlan.new("aaaa.\naaaa.\n..b..\nGGG..\n.....")
+	check_equal(plan.pieces_of("ab", 2), [Rect2i(0, 0, 2, 2), Rect2i(2, 0, 2, 2), Rect2i(2, 2, 1, 1)] as Array[Rect2i], "vents")
+	check_equal(plan.pieces_of("G", 9), [Rect2i(0, 3, 3, 1)] as Array[Rect2i], "a wide gate")

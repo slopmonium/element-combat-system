@@ -9,6 +9,8 @@ extends Node3D
 ##   F  hearth with a flame to take      i  lamp         w  draught     n  niche
 ##   S  glyph stone    e  watching eye   ?  words        R  a place to rest
 ##   1-9  a foe
+##
+## Whatever only stands there has letters in [RoomPlan], and what gives light in [RoomLights].
 
 const HEARTH := "F"
 const LAMP := "i"
@@ -80,13 +82,14 @@ func _put(node: Node3D, spot: Vector3) -> void:
 
 
 func _add_gates() -> void:
-	for tile in _plan.tiles_of(GateWorks.GATES):
-		var gate := Portcullis.new(RootsPlan.TILE, _color_of_gate(_plan.at(tile)))
-		if _plan.at(tile + Vector2i.LEFT) != RoomPlan.WALL: # its walls are above and below it
+	for piece in _plan.pieces_of(GateWorks.GATES, RoomPlan.SIDES.y):
+		var tile := piece.position
+		var gate := Portcullis.new(maxi(piece.size.x, piece.size.y) * RootsPlan.TILE, _color_of_gate(_plan.at(tile)))
+		if not _plan.at(tile + Vector2i.LEFT) in RoomPlan.WALL + RoomPlan.LATTICE: # what it closes a gap in is above and below it
 			gate.rotation.y = PI / 2.0
 		gate.move(works.is_open(_plan.at(tile)), true)
 		gates[tile] = gate
-		_put(gate, _plan.spot(tile))
+		_put(gate, _plan.middle_of(piece))
 	for letter in GateWorks.SETS:
 		for spot in _plan.spots_of(letter):
 			var lever := Lever.new(LEVER_COLORS[letter])
@@ -106,9 +109,7 @@ static func _color_of_gate(letter: String) -> Color:
 
 
 func _add_traps() -> void:
-	for row in VentRhythm.ROWS:
-		for spot in _plan.spots_of(row):
-			_put(FireVent.new(row, func() -> float: return _age), spot)
+	_add_vents()
 	for spot in _plan.spots_of(RoomPlan.CRUMBLING):
 		_put(CrumblingTile.new(), spot)
 	if _plan.has(RoomPlan.PIT + RoomPlan.CRUMBLING):
@@ -117,6 +118,19 @@ func _add_traps() -> void:
 	for spot in _plan.spots_of(EYE):
 		_put(WatchingEye.new(turn), spot)
 		turn += EYES_APART
+
+
+func _add_vents() -> void:
+	const WIDEST := 2
+	var clock := func() -> float: return _age
+	var middles: Dictionary[String, Vector3] = {}
+	for row in VentRhythm.ROWS:
+		var pieces := _plan.pieces_of(row, WIDEST)
+		for piece in pieces:
+			_put(FireVent.new(row, clock, Vector2(piece.size) * RootsPlan.TILE), _plan.middle_of(piece))
+			middles[row] = middles.get(row, Vector3.ZERO) + _plan.middle_of(piece) / pieces.size()
+	if not middles.is_empty():
+		_put(VentGlow.new(middles, clock), Vector3.ZERO)
 
 
 func _add_flame() -> void:

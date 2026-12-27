@@ -4,19 +4,21 @@ extends RoomDevice
 
 const HIGH := 4.4
 const SECONDS := 0.8
-const IRON := Color("4d4757")
+const IRON := Color("6f6879")
 const BAR := 0.14
 
 var is_open := false
 
 var _wide: float
+var _high: float
 var _grate := AnimatableBody3D.new()
 var _slide: Tween
 
 
 ## It spans [param wide] metres along X.
-func _init(wide: float, crest := Color.TRANSPARENT) -> void:
+func _init(wide: float, crest := Color.TRANSPARENT, high := HIGH) -> void:
 	_wide = wide
+	_high = high
 	_grate.collision_layer = Ground.SOLID # the camera looks through it
 	_grate.collision_mask = 0
 	_grate.sync_to_physics = false
@@ -34,7 +36,7 @@ func move(open: bool, at_once := false) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not is_open and battle and not those_within(Vector3(_wide / 2.0, HIGH, 0.9)).is_empty():
+	if not is_open and battle and not those_within(Vector3(_wide / 2.0, _high, 0.9)).is_empty():
 		return
 	set_physics_process(false)
 	tell(Deed.GRIND)
@@ -45,23 +47,23 @@ func _physics_process(_delta: float) -> void:
 
 
 func _height() -> float:
-	return -HIGH - 0.1 if is_open else 0.0
+	return -_high - 0.1 if is_open else 0.0
 
 
 func _add_bars(crest: Color) -> void:
 	var bars := PartMesh.new()
 	var count := ceili(_wide / 0.42)
 	for index in count + 1:
-		bars.box(Vector3(BAR, HIGH, BAR), IRON, Vector3((float(index) / count - 0.5) * (_wide - BAR), HIGH / 2.0, 0))
-	for up: float in [0.5, 1.7, 2.9, 4.1]:
-		bars.box(Vector3(_wide, BAR, BAR * 1.3), IRON.lightened(0.1), Vector3(0, up, 0))
+		bars.box(Vector3(BAR, _high, BAR), IRON, Vector3((float(index) / count - 0.5) * (_wide - BAR), _high / 2.0, 0))
+	for rail in 4:
+		bars.box(Vector3(_wide, BAR, BAR * 1.3), IRON.lightened(0.1), Vector3(0, 0.5 + rail * (_high - 0.8) / 3.0, 0))
 	_grate.add_child(seen(bars.mesh(), WorldMaterial.stone(0.0)))
 	if crest.a > 0.0:
 		var plate := seen(PartMesh.new().box(Vector3(0.42, 0.42, BAR * 2.4), Color.WHITE, Vector3(0, 2.3, 0), Vector3(0, 0, 45)).mesh(), GlowSkin.new(crest, 0.9).material)
 		_grate.add_child(plate)
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(_wide, HIGH, 0.3)
+	shape.size = Vector3(_wide, _high, 0.3)
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
-	collider.position.y = HIGH / 2.0
+	collider.position.y = _high / 2.0
 	_grate.add_child(collider)

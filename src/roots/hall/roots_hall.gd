@@ -23,8 +23,8 @@ func _ready() -> void:
 
 func _raise(m: Masonry) -> void:
 	_lay_floor(m)
-	for index in RootsPlan.WINGS:
-		m.within(RootsPlan.wing(index), _wall_with_two_doors.bind(m))
+	for wing in WingDefinition.all():
+		m.within(RootsPlan.wing(wing.place), _wall_with_two_doors.bind(m, wing.door))
 	_stairs(m)
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:
@@ -46,20 +46,19 @@ func _lay_floor(m: Masonry) -> void:
 
 
 ## Away from the hall is -Z, as in a wing. Each door leads through a short passage.
-func _wall_with_two_doors(m: Masonry) -> void:
+func _wall_with_two_doors(m: Masonry, door: Vector2) -> void:
 	const HALF := RootsPlan.HALL
 	const DEEP := RootsPlan.WINGS_FROM - HALF
 	const HIGH := RootsPlan.WALL_HIGH
-	const DOOR := RootsPlan.DOOR_WIDE
-	const OUT := RootsPlan.PITCH / 2.0
+	const OUT := RootsPlan.DOORS
 	const Z := -HALF - DEEP / 2.0
-	const BETWEEN := OUT * 2.0 - DOOR
-	const BESIDE := HALF + DEEP - OUT - DOOR / 2.0
-	m.block(Vector3(BETWEEN, HIGH, DEEP), TONE, Vector3(0, HIGH / 2.0, Z))
+	var between := OUT * 2.0 - door.x
+	var beside := HALF + DEEP - OUT - door.x / 2.0
+	m.block(Vector3(between, HIGH, DEEP), TONE, Vector3(0, HIGH / 2.0, Z))
 	for side: float in [-1.0, 1.0]:
-		m.block(Vector3(BESIDE, HIGH, DEEP), TONE, Vector3(side * (OUT + DOOR / 2.0 + BESIDE / 2.0), HIGH / 2.0, Z))
-		m.block(Vector3(DOOR, HIGH - RootsPlan.DOOR_HIGH, DEEP), TONE, Vector3(side * OUT, (HIGH + RootsPlan.DOOR_HIGH) / 2.0, Z))
-		m.block(Vector3(DOOR, THICK, DEEP), GROUND, Vector3(side * OUT, -THICK / 2.0, Z))
+		m.block(Vector3(beside, HIGH, DEEP), TONE, Vector3(side * (OUT + door.x / 2.0 + beside / 2.0), HIGH / 2.0, Z))
+		m.block(Vector3(door.x, HIGH - door.y, DEEP), TONE, Vector3(side * OUT, (HIGH + door.y) / 2.0, Z))
+		m.block(Vector3(door.x, THICK, DEEP), GROUND, Vector3(side * OUT, -THICK / 2.0, Z))
 
 
 ## Where the way up begins and ends, seen from the middle of the hall.

@@ -16,15 +16,13 @@ func _init(wing: WingDefinition) -> void:
 	definition = wing
 	name = wing.title.to_pascal_case()
 	transform = RootsPlan.wing(wing.place)
+	var layout := WingLayout.new(wing)
 	for index in RootsPlan.ROOMS:
-		var doors: Array[RootsPlan.Edge] = [RootsPlan.WAYS_IN[index], RootsPlan.WAYS_OUT[index]]
-		if index == RootsPlan.SIDE_DOOR_OF:
-			doors.append(RootsPlan.SIDE_DOOR)
-		var room := RootsRoom.new("%s_%d" % [wing.id, index + 1], wing.rooms[index], wing, doors, RootsPlan.WAYS_OUT[index])
-		room.position = RootsPlan.room(index)
-		rooms.append(room)
-	small_room = RootsRoom.new("%s_rest" % wing.id, wing.small_room, wing, [RootsPlan.Edge.LEFT])
-	small_room.position = RootsPlan.small_room()
+		rooms.append(RootsRoom.new("%s_%d" % [wing.id, index + 1], wing.rooms[index], wing, layout.doors_of(index)))
+	small_room = RootsRoom.new("%s_rest" % wing.id, wing.small_room, wing, layout.doors_of(RootsPlan.ROOMS))
+	var all := all_rooms()
+	for index in all.size():
+		all[index].position = layout.middles[index]
 
 
 func _ready() -> void:

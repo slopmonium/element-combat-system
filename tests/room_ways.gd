@@ -11,12 +11,6 @@ func _init(plan: RoomPlan) -> void:
 	_plan = plan
 
 
-## The tile in front of a door.
-static func door(side: RootsPlan.Edge) -> Vector2i:
-	const LAST := RootsPlan.SIDE - 1
-	return [Vector2i(4, 0), Vector2i(LAST, 4), Vector2i(4, LAST), Vector2i(0, 4)][side]
-
-
 ## The fewest pulls of a lever with which one gets there, or -1.
 func pulls_to(from: Vector2i, to: Vector2i) -> int:
 	return _reached(Vector4i(from.x, from.y, 0, 0), to)
@@ -65,10 +59,10 @@ func _note(state: Vector4i, pulls: int, known: Dictionary[Vector4i, int], open: 
 func _is_free(state: Vector4i) -> bool:
 	var letter := _plan.at(Vector2i(state.x, state.y))
 	match letter:
-		"", RoomPlan.WALL, RoomPlan.PILLAR, RoomPlan.PIT:
+		"", RoomPlan.PIT:
 			return false
 		"G", "H":
 			return (letter == "G") != (state.z == 1)
 		"J", "K":
 			return (letter == "J") != (state.w == 1)
-	return true
+	return not letter in RoomPlan.IN_THE_WAY

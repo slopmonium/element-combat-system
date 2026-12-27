@@ -14,8 +14,6 @@ func listen_to(device: RoomDevice) -> void:
 func _show(deed: RoomDevice.Deed, at: Vector3) -> void:
 	const Deed := RoomDevice.Deed
 	match deed:
-		Deed.FIRE:
-			effects.pillar(at, RootsPlan.TILE * 0.42, FireVent.FIRE, SECOND_FIRE, VentRhythm.BURNING + 0.5)
 		Deed.STARE:
 			effects.shards(at, 1.6, WatchingEye.ANGRY)
 		Deed.CHIME, Deed.KINDLE:

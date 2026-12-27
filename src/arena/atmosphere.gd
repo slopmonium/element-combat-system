@@ -30,8 +30,15 @@ var dimming := 1.0:
 		dimming = value
 		_shine()
 
-## What the renderer and the quality make of the sun's light.
+## The share of the light that is left which comes from everywhere.
+var ambience := 1.0:
+	set(value):
+		ambience = value
+		_shine()
+
+## What the renderer and the quality make of the sun's light, and of the light from everywhere.
 var _strength := 1.0
+var _ambient_strength := 1.0
 
 @onready var _air: Environment = world.environment
 @onready var _sun_energy := sun.light_energy
@@ -85,9 +92,9 @@ func _show_global_light(global_light: GraphicsQuality.GlobalLight) -> void:
 	_air.sdfgi_energy = 1.05
 	_air.sdfgi_bounce_feedback = 0.6
 	_strength = BOUNCED_SUN if _air.sdfgi_enabled else ADVANCED_SUN
+	_ambient_strength = ADVANCED_AMBIENT * sky_share
 	_shine()
 	RenderingServer.global_shader_parameter_set(&"shade_fill", shade * (BOUNCED_SHADE if _air.sdfgi_enabled else 1.0))
-	_air.ambient_light_energy = _ambient_energy * ADVANCED_AMBIENT * sky_share
 	var fine := global_light == Kind.SDFGI_FINE
 	RenderingServer.gi_set_use_half_resolution(not fine)
 	RenderingServer.environment_set_sdfgi_ray_count(RenderingServer.ENV_SDFGI_RAY_COUNT_64 if fine else RenderingServer.ENV_SDFGI_RAY_COUNT_16)
@@ -95,6 +102,7 @@ func _show_global_light(global_light: GraphicsQuality.GlobalLight) -> void:
 
 func _shine() -> void:
 	sun.light_energy = _sun_energy * _strength * dimming
+	_air.ambient_light_energy = _ambient_energy * _ambient_strength * ambience
 
 
 ## A thin haze, thick enough for trees and stones to cast beams through it.

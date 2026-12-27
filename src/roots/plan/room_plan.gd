@@ -8,31 +8,46 @@ const PILLAR := "#"
 const WALL := "X"
 const PIT := "_"
 const CRUMBLING := "~"
+## Rock up to the ceiling. It gives a room its shape.
+const ROCK := "@"
+## Iron bars that one can look through.
+const LATTICE := "|"
+const TORCH := "t"
+const BRAZIER := "B"
+const LANTERN := "o"
+const OVEN := "u"
+const CLUTTER := "%"
+const TABLE := "="
+const STRAW := "&"
+## What cannot be walked on.
+const IN_THE_WAY := PILLAR + WALL + ROCK + LATTICE + BRAZIER + OVEN + CLUTTER + TABLE
+## Tiles along a side, at least and at most.
+const SIDES := Vector2i(5, 20)
 
-var side: int
+var size: Vector2i
 
 var _rows: PackedStringArray
 
 
 func _init(drawing: String) -> void:
 	_rows = drawing.strip_edges().split("\n")
-	side = _rows.size()
+	size = Vector2i(_rows[0].length(), _rows.size())
 
 
-## Whether it is a square of one of the sizes there are.
+## Whether all of its lines are as long, and it is neither too small nor too large.
 func is_sound() -> bool:
-	return side in [RootsPlan.SIDE, RootsPlan.SMALL_SIDE] and Array(_rows).all(func(row: String) -> bool: return row.length() == side)
+	return mini(size.x, size.y) >= SIDES.x and maxi(size.x, size.y) <= SIDES.y and Array(_rows).all(func(row: String) -> bool: return row.length() == size.x)
 
 
 func at(tile: Vector2i) -> String:
-	return _rows[tile.y][tile.x] if Rect2i(0, 0, side, side).has_point(tile) else ""
+	return _rows[tile.y][tile.x] if Rect2i(Vector2i.ZERO, size).has_point(tile) else ""
 
 
 ## Every tile with one of [param letters], line by line.
 func tiles_of(letters: String) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
-	for y in side:
-		for x in side:
+	for y in size.y:
+		for x in size.x:
 			if _rows[y][x] in letters:
 				result.append(Vector2i(x, y))
 	return result
@@ -44,7 +59,7 @@ func has(letters: String) -> bool:
 
 ## The middle of a tile, measured from the middle of the room.
 func spot(tile: Vector2i) -> Vector3:
-	return Vector3(tile.x - (side - 1) / 2.0, 0, tile.y - (side - 1) / 2.0) * RootsPlan.TILE
+	return Vector3(tile.x - (size.x - 1) / 2.0, 0, tile.y - (size.y - 1) / 2.0) * RootsPlan.TILE
 
 
 func spots_of(letters: String) -> Array[Vector3]:
@@ -55,17 +70,52 @@ func spots_of(letters: String) -> Array[Vector3]:
 
 ## The tile under a place, which may lie outside.
 func tile_under(place: Vector3) -> Vector2i:
-	return Vector2i(floori(place.x / RootsPlan.TILE + side / 2.0), floori(place.z / RootsPlan.TILE + side / 2.0))
+	return Vector2i(floori(place.x / RootsPlan.TILE + size.x / 2.0), floori(place.z / RootsPlan.TILE + size.y / 2.0))
 
 
 func is_firm(tile: Vector2i) -> bool:
-	return not at(tile) in ["", PIT, CRUMBLING, PILLAR, WALL]
+	return at(tile) != "" and not at(tile) in PIT + CRUMBLING + IN_THE_WAY
 
 
-func half() -> float:
-	return side * RootsPlan.TILE / 2.0
+## Whether there is nothing but rock, as around the room.
+func is_rock(tile: Vector2i) -> bool:
+	return at(tile) in ["", ROCK]
+
+
+## Neighbouring tiles with the same letter as one piece, for each of [param letters]. None is more than
+## [param most] tiles long or wide.
+func pieces_of(letters: String, most: int) -> Array[Rect2i]:
+	var result: Array[Rect2i] = []
+	for tile in tiles_of(letters):
+		if result.any(func(piece: Rect2i) -> bool: return piece.has_point(tile)):
+			continue
+		var piece := Rect2i(tile, Vector2i.ONE)
+		while piece.size.x < most and at(Vector2i(piece.end.x, tile.y)) == at(tile):
+			piece.size.x += 1
+		while piece.size.y < most and _is_all(Rect2i(tile.x, piece.end.y, piece.size.x, 1), at(tile)):
+			piece.size.y += 1
+		result.append(piece)
+	return result
+
+
+## The middle of a piece, measured from the middle of the room.
+func middle_of(piece: Rect2i) -> Vector3:
+	return (spot(piece.position) + spot(piece.end - Vector2i.ONE)) / 2.0
+
+
+func _is_all(piece: Rect2i, letter: String) -> bool:
+	for y in range(piece.position.y, piece.end.y):
+		for x in range(piece.position.x, piece.end.x):
+			if at(Vector2i(x, y)) != letter:
+				return false
+	return true
+
+
+## Half of its width and of its depth, in metres.
+func half() -> Vector2:
+	return Vector2(size) * RootsPlan.TILE / 2.0
 
 
 ## Whether a place, measured from the middle of the room, lies in it.
 func contains(place: Vector3) -> bool:
-	return absf(place.x) <= half() and absf(place.z) <= half()
+	return absf(place.x) <= half().x and absf(place.z) <= half().y

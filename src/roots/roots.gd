@@ -17,6 +17,7 @@ const FINISHED := &"finished_wings"
 var wings: Array[RootsWing] = []
 var lid: DeepLid
 
+var _mood: RootsMood
 var _battle: Battle
 var _team: Team
 var _is_leaving := false
@@ -37,6 +38,8 @@ func _ready() -> void:
 			if room.exit():
 				_attend(room.exit())
 		add_child(wing)
+	_mood = RootsMood.new(atmosphere, wings)
+	add_child(_mood)
 	chamber.left.connect(_climb_out)
 	for id: StringName in _finished():
 		for wing in wings:
@@ -52,6 +55,7 @@ func host(battle: Battle) -> void:
 
 func welcome(team: Team) -> void:
 	_team = team
+	_mood.follow(team)
 	_host_wings()
 
 
