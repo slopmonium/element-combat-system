@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Resource" path="res://data/statuses/bleeding.tres" id="bleeding"]
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="bite_cue_hit"]
+script = ExtResource("hit")
+damage = 1.1
+poise_damage = 20.0
+marks = true
+reach = 2.6
+arc = 80.0
+knockback = 2.0
+
+[sub_resource type="Resource" id="bite_cue"]
+script = ExtResource("strike")
+hit = SubResource("bite_cue_hit")
+time = 0.53
+
+[sub_resource type="Resource" id="undertext_bite"]
+script = ExtResource("ability")
+id = &"undertext_bite"
+cues = Array[ExtResource("cue")]([SubResource("bite_cue")])
+animation = &"bite"
+display_name = "Bite"
+duration = 1.3
+cancel_time = 1.1
+lunge_distance = 2.0
+lunge_gap = 0.9
+lunge_start = 0.34
+lunge_end = 0.52
+track_until = 0.32
+parry_from = 0.25
+parry_until = 0.53
+
+[sub_resource type="Resource" id="pounce_cue_hit"]
+script = ExtResource("hit")
+damage = 1.4
+savagery = 0.4
+inflicts = ExtResource("bleeding")
+poise_damage = 38.0
+heavy = true
+marks = true
+reach = 2.6
+arc = 110.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="pounce_cue"]
+script = ExtResource("strike")
+hit = SubResource("pounce_cue_hit")
+time = 1.07
+lane = 2.6
+
+[sub_resource type="Resource" id="undertext_pounce"]
+script = ExtResource("ability")
+id = &"undertext_pounce"
+cues = Array[ExtResource("cue")]([SubResource("pounce_cue")])
+animation = &"pounce"
+display_name = "Pounce"
+duration = 1.9
+cancel_time = 1.65
+cooldown = 3.0
+lunge_distance = 7.5
+lunge_gap = 0.9
+lunge_start = 0.7
+lunge_end = 1.05
+track_until = 0.55
+parry_from = 0.7
+parry_until = 1.07
+
+[sub_resource type="Resource" id="undertext_bite_choice"]
+script = ExtResource("attack")
+ability = SubResource("undertext_bite")
+maximum_distance = 3.0
+weight = 1.4
+
+[sub_resource type="Resource" id="undertext_pounce_choice"]
+script = ExtResource("attack")
+ability = SubResource("undertext_pounce")
+minimum_distance = 3.8
+maximum_distance = 9.0
+weight = 2.2
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 9
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("undertext_bite_choice"), SubResource("undertext_pounce_choice")])
+preferred_distance = 5.4
+waiting_pace = 0.5
+rest_minimum = 0.6
+rest_maximum = 1.4
+rally_chance = 0.0
+bloodthirst = 0.6
+id = &"undertext"
+display_name = "The Undertext"
+emblem = 2
+max_health = 2500.0
+max_poise = 110.0
+power = 94.0
+move_speed = 6.6
+radius = 0.6
+height = 1.5
+stagger_duration = 1.8
+figure = SubResource("look")

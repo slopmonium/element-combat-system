@@ -1,0 +1,220 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/page_1.ogg" id="page_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/page_2.ogg" id="page_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/whispers_1.ogg" id="whispers_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/whispers_2.ogg" id="whispers_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ghost_hiss_1.ogg" id="ghost_hiss_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/torn_1.ogg" id="torn_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/torn_2.ogg" id="torn_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_1.ogg" id="hoofbeat_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_2.ogg" id="hoofbeat_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hoofbeat_3.ogg" id="hoofbeat_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_roar_1.ogg" id="cat_roar_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_snarl_1.ogg" id="cat_snarl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_snarl_2.ogg" id="cat_snarl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_moan_1.ogg" id="cat_moan_1"]
+
+[sub_resource type="Resource" id="paper"]
+script = ExtResource("cue")
+resource_name = "paper"
+variations = Array[AudioStream]([ExtResource("page_1"), ExtResource("page_2")])
+volume = -4.0
+pitch = 0.9
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="whisper"]
+script = ExtResource("cue")
+resource_name = "whisper"
+variations = Array[AudioStream]([ExtResource("whispers_1"), ExtResource("whispers_2")])
+volume = -8.0
+pitch = 1.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="hiss"]
+script = ExtResource("cue")
+resource_name = "hiss"
+variations = Array[AudioStream]([ExtResource("ghost_hiss_1")])
+volume = -7.0
+pitch = 0.9
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="tear"]
+script = ExtResource("cue")
+resource_name = "tear"
+variations = Array[AudioStream]([ExtResource("torn_1"), ExtResource("torn_2")])
+volume = -3.0
+pitch = 0.8
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 16.0
+
+[sub_resource type="Resource" id="paw"]
+script = ExtResource("cue")
+resource_name = "paw"
+variations = Array[AudioStream]([ExtResource("hoofbeat_1"), ExtResource("hoofbeat_2"), ExtResource("hoofbeat_3")])
+volume = -11.0
+pitch = 1.2
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="roar"]
+script = ExtResource("cue")
+resource_name = "roar"
+variations = Array[AudioStream]([ExtResource("cat_roar_1")])
+volume = -6.0
+pitch = 0.8
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 16.0
+
+[sub_resource type="Resource" id="snarl"]
+script = ExtResource("cue")
+resource_name = "snarl"
+variations = Array[AudioStream]([ExtResource("cat_snarl_1"), ExtResource("cat_snarl_2")])
+volume = -8.0
+pitch = 0.85
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="moan"]
+script = ExtResource("cue")
+resource_name = "moan"
+variations = Array[AudioStream]([ExtResource("cat_moan_1")])
+volume = -8.0
+pitch = 0.8
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="palimpsest_charge_0"]
+script = ExtResource("timed")
+time = 0.1
+cue = SubResource("paper")
+
+[sub_resource type="Resource" id="palimpsest_charge_1"]
+script = ExtResource("timed")
+time = 0.55
+cue = SubResource("hiss")
+
+[sub_resource type="Resource" id="palimpsest_charge_2"]
+script = ExtResource("timed")
+time = 1.0
+cue = SubResource("paw")
+
+[sub_resource type="Resource" id="palimpsest_charge_3"]
+script = ExtResource("timed")
+time = 1.13
+cue = SubResource("paw")
+
+[sub_resource type="Resource" id="palimpsest_charge_4"]
+script = ExtResource("timed")
+time = 1.26
+cue = SubResource("paw")
+
+[sub_resource type="Resource" id="palimpsest_charge_5"]
+script = ExtResource("timed")
+time = 1.39
+cue = SubResource("paw")
+
+[sub_resource type="Resource" id="palimpsest_charge_6"]
+script = ExtResource("timed")
+time = 1.52
+cue = SubResource("paw")
+
+[sub_resource type="Resource" id="palimpsest_charge_7"]
+script = ExtResource("timed")
+time = 1.65
+cue = SubResource("paw")
+
+[sub_resource type="Resource" id="palimpsest_charge"]
+script = ExtResource("score")
+ability = &"palimpsest_charge"
+moments = Array[ExtResource("timed")]([SubResource("palimpsest_charge_0"), SubResource("palimpsest_charge_1"), SubResource("palimpsest_charge_2"), SubResource("palimpsest_charge_3"), SubResource("palimpsest_charge_4"), SubResource("palimpsest_charge_5"), SubResource("palimpsest_charge_6"), SubResource("palimpsest_charge_7")])
+
+[sub_resource type="Resource" id="palimpsest_lash_0"]
+script = ExtResource("timed")
+time = 0.35
+cue = SubResource("hiss")
+
+[sub_resource type="Resource" id="palimpsest_lash_1"]
+script = ExtResource("timed")
+time = 0.95
+cue = SubResource("paper")
+
+[sub_resource type="Resource" id="palimpsest_lash"]
+script = ExtResource("score")
+ability = &"palimpsest_lash"
+moments = Array[ExtResource("timed")]([SubResource("palimpsest_lash_0"), SubResource("palimpsest_lash_1")])
+
+[sub_resource type="Resource" id="palimpsest_break_out_0"]
+script = ExtResource("timed")
+time = 0.1
+cue = SubResource("paper")
+
+[sub_resource type="Resource" id="palimpsest_break_out_1"]
+script = ExtResource("timed")
+time = 0.6
+cue = SubResource("tear")
+
+[sub_resource type="Resource" id="palimpsest_break_out_2"]
+script = ExtResource("timed")
+time = 1.0
+cue = SubResource("roar")
+
+[sub_resource type="Resource" id="palimpsest_break_out"]
+script = ExtResource("score")
+ability = &"palimpsest_break_out"
+moments = Array[ExtResource("timed")]([SubResource("palimpsest_break_out_0"), SubResource("palimpsest_break_out_1"), SubResource("palimpsest_break_out_2")])
+
+[sub_resource type="Resource" id="undertext_bite_0"]
+script = ExtResource("timed")
+time = 0.25
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="undertext_bite"]
+script = ExtResource("score")
+ability = &"undertext_bite"
+moments = Array[ExtResource("timed")]([SubResource("undertext_bite_0")])
+
+[sub_resource type="Resource" id="undertext_pounce_0"]
+script = ExtResource("timed")
+time = 0.2
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="undertext_pounce_1"]
+script = ExtResource("timed")
+time = 0.72
+cue = SubResource("roar")
+
+[sub_resource type="Resource" id="undertext_pounce"]
+script = ExtResource("score")
+ability = &"undertext_pounce"
+moments = Array[ExtResource("timed")]([SubResource("undertext_pounce_0"), SubResource("undertext_pounce_1")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"palimpsest"
+calls = Array[ExtResource("score")]([SubResource("palimpsest_charge"), SubResource("palimpsest_lash"), SubResource("palimpsest_break_out"), SubResource("undertext_bite"), SubResource("undertext_pounce")])
+hurt = SubResource("moan")
+death = SubResource("moan")

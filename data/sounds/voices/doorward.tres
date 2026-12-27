@@ -1,0 +1,161 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/door_1.ogg" id="door_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_1.ogg" id="hit_heavy_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hit_heavy_2.ogg" id="hit_heavy_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/old_snort_1.ogg" id="old_snort_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/old_snort_2.ogg" id="old_snort_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/crash_1.ogg" id="crash_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/yelp_1.ogg" id="yelp_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/yelp_2.ogg" id="yelp_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/gust_1.ogg" id="gust_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/gust_2.ogg" id="gust_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/last_breath_1.ogg" id="last_breath_1"]
+
+[sub_resource type="Resource" id="wood"]
+script = ExtResource("cue")
+resource_name = "wood"
+variations = Array[AudioStream]([ExtResource("door_1")])
+volume = -3.0
+pitch = 0.8
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="knock"]
+script = ExtResource("cue")
+resource_name = "knock"
+variations = Array[AudioStream]([ExtResource("hit_heavy_1"), ExtResource("hit_heavy_2")])
+volume = -6.0
+pitch = 0.8
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="grunt"]
+script = ExtResource("cue")
+resource_name = "grunt"
+variations = Array[AudioStream]([ExtResource("old_snort_1"), ExtResource("old_snort_2")])
+volume = -9.0
+pitch = 1.1
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="crash"]
+script = ExtResource("cue")
+resource_name = "crash"
+variations = Array[AudioStream]([ExtResource("crash_1")])
+volume = -3.0
+pitch = 1.1
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 18.0
+
+[sub_resource type="Resource" id="gasp"]
+script = ExtResource("cue")
+resource_name = "gasp"
+variations = Array[AudioStream]([ExtResource("yelp_1"), ExtResource("yelp_2")])
+volume = -10.0
+pitch = 0.85
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="rush"]
+script = ExtResource("cue")
+resource_name = "rush"
+variations = Array[AudioStream]([ExtResource("gust_1"), ExtResource("gust_2")])
+volume = -7.0
+pitch = 1.2
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="end"]
+script = ExtResource("cue")
+resource_name = "end"
+variations = Array[AudioStream]([ExtResource("last_breath_1")])
+volume = -7.0
+pitch = 1.1
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="doorward_bash_0"]
+script = ExtResource("timed")
+time = 0.35
+cue = SubResource("grunt")
+
+[sub_resource type="Resource" id="doorward_bash_1"]
+script = ExtResource("timed")
+time = 0.83
+cue = SubResource("knock")
+
+[sub_resource type="Resource" id="doorward_bash"]
+script = ExtResource("score")
+ability = &"doorward_bash"
+moments = Array[ExtResource("timed")]([SubResource("doorward_bash_0"), SubResource("doorward_bash_1")])
+
+[sub_resource type="Resource" id="doorward_stab_0"]
+script = ExtResource("timed")
+time = 0.1
+cue = SubResource("wood")
+
+[sub_resource type="Resource" id="doorward_stab"]
+script = ExtResource("score")
+ability = &"doorward_stab"
+moments = Array[ExtResource("timed")]([SubResource("doorward_stab_0")])
+
+[sub_resource type="Resource" id="doorward_break_out_0"]
+script = ExtResource("timed")
+time = 0.05
+cue = SubResource("wood")
+
+[sub_resource type="Resource" id="doorward_break_out_1"]
+script = ExtResource("timed")
+time = 0.7
+cue = SubResource("crash")
+
+[sub_resource type="Resource" id="doorward_break_out"]
+script = ExtResource("score")
+ability = &"doorward_break_out"
+moments = Array[ExtResource("timed")]([SubResource("doorward_break_out_0"), SubResource("doorward_break_out_1")])
+
+[sub_resource type="Resource" id="leaver_dash_0"]
+script = ExtResource("timed")
+time = 0.68
+cue = SubResource("rush")
+
+[sub_resource type="Resource" id="leaver_dash"]
+script = ExtResource("score")
+ability = &"leaver_dash"
+moments = Array[ExtResource("timed")]([SubResource("leaver_dash_0")])
+
+[sub_resource type="Resource" id="leaver_prick_0"]
+script = ExtResource("timed")
+time = 0.4
+cue = SubResource("gasp")
+
+[sub_resource type="Resource" id="leaver_prick"]
+script = ExtResource("score")
+ability = &"leaver_prick"
+moments = Array[ExtResource("timed")]([SubResource("leaver_prick_0")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"doorward"
+calls = Array[ExtResource("score")]([SubResource("doorward_bash"), SubResource("doorward_stab"), SubResource("doorward_break_out"), SubResource("leaver_dash"), SubResource("leaver_prick")])
+hurt = SubResource("gasp")
+death = SubResource("end")

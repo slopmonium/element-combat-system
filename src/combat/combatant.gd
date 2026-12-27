@@ -14,9 +14,15 @@ signal launched(impulse: Vector3)
 signal overreached(seconds: float)
 signal cooldowns_shortened(seconds: float)
 signal defeated
+## It is on another side of the wheel from now on.
+signal emblem_changed
 
 var display_name := ""
-var emblem: Emblem.Id = Emblem.Id.NONE
+var emblem: Emblem.Id = Emblem.Id.NONE:
+	set(value):
+		if value != emblem:
+			emblem = value
+			emblem_changed.emit()
 var faction: Faction.Id = Faction.Id.ENEMY
 ## Base damage that every multiplier applies to.
 var power := 100.0
@@ -58,6 +64,8 @@ var energy := Energy.new()
 var streak := HitStreak.new()
 var statuses := StatusReceiver.new(stats)
 var ward := Ward.new()
+## What has to break before it can be hurt, or null.
+var shell: OuterShell
 var health: Health
 var poise: Poise
 

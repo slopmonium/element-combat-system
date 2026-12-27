@@ -125,6 +125,11 @@ func grow(_factor: float) -> void:
 	pass
 
 
+## Its outer part flies off, and whoever was inside goes on. [param tint] is the colour of their emblem.
+func shed(_tint: Color) -> void:
+	pass
+
+
 ## Tints the whole body briefly.
 func flash(_color: Color, _seconds: float) -> void:
 	pass

@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="CreatureVoice" format=3]
+
+[ext_resource type="Script" path="res://src/audio/effects/creature_voice.gd" id="voice"]
+[ext_resource type="Script" path="res://src/audio/effects/ability_score.gd" id="score"]
+[ext_resource type="Script" path="res://src/audio/effects/timed_cue.gd" id="timed"]
+[ext_resource type="Script" path="res://src/audio/effects/sound_cue.gd" id="cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/chain_1.ogg" id="chain_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_groan_1.ogg" id="deep_groan_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_groan_2.ogg" id="deep_groan_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_grunt_1.ogg" id="deep_grunt_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/deep_grunt_2.ogg" id="deep_grunt_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/crash_1.ogg" id="crash_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/shriek_1.ogg" id="shriek_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_1.ogg" id="snarl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_2.ogg" id="snarl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/snarl_3.ogg" id="snarl_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wail_1.ogg" id="wail_1"]
+
+[sub_resource type="Resource" id="chain"]
+script = ExtResource("cue")
+resource_name = "chain"
+variations = Array[AudioStream]([ExtResource("chain_1")])
+volume = -4.0
+pitch = 0.8
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="groan"]
+script = ExtResource("cue")
+resource_name = "groan"
+variations = Array[AudioStream]([ExtResource("deep_groan_1"), ExtResource("deep_groan_2")])
+volume = -9.0
+pitch = 0.9
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="grunt"]
+script = ExtResource("cue")
+resource_name = "grunt"
+variations = Array[AudioStream]([ExtResource("deep_grunt_1"), ExtResource("deep_grunt_2")])
+volume = -9.0
+pitch = 0.85
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 10.0
+
+[sub_resource type="Resource" id="crash"]
+script = ExtResource("cue")
+resource_name = "crash"
+variations = Array[AudioStream]([ExtResource("crash_1")])
+volume = -3.0
+pitch = 0.8
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 18.0
+
+[sub_resource type="Resource" id="shriek"]
+script = ExtResource("cue")
+resource_name = "shriek"
+variations = Array[AudioStream]([ExtResource("shriek_1")])
+volume = -7.0
+pitch = 0.9
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 18.0
+
+[sub_resource type="Resource" id="snarl"]
+script = ExtResource("cue")
+resource_name = "snarl"
+variations = Array[AudioStream]([ExtResource("snarl_1"), ExtResource("snarl_2"), ExtResource("snarl_3")])
+volume = -8.0
+pitch = 1.1
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 9.0
+
+[sub_resource type="Resource" id="wail"]
+script = ExtResource("cue")
+resource_name = "wail"
+variations = Array[AudioStream]([ExtResource("wail_1")])
+volume = -8.0
+pitch = 1.0
+pitch_spread = 0.06
+gap = 0.12
+voices = 3
+carry = 12.0
+
+[sub_resource type="Resource" id="oubliette_swing_0"]
+script = ExtResource("timed")
+time = 0.2
+cue = SubResource("chain")
+
+[sub_resource type="Resource" id="oubliette_swing_1"]
+script = ExtResource("timed")
+time = 0.75
+cue = SubResource("grunt")
+
+[sub_resource type="Resource" id="oubliette_swing"]
+script = ExtResource("score")
+ability = &"oubliette_swing"
+moments = Array[ExtResource("timed")]([SubResource("oubliette_swing_0"), SubResource("oubliette_swing_1")])
+
+[sub_resource type="Resource" id="oubliette_slam_0"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("chain")
+
+[sub_resource type="Resource" id="oubliette_slam_1"]
+script = ExtResource("timed")
+time = 1.0
+cue = SubResource("groan")
+
+[sub_resource type="Resource" id="oubliette_slam"]
+script = ExtResource("score")
+ability = &"oubliette_slam"
+moments = Array[ExtResource("timed")]([SubResource("oubliette_slam_0"), SubResource("oubliette_slam_1")])
+
+[sub_resource type="Resource" id="oubliette_break_out_0"]
+script = ExtResource("timed")
+time = 0.1
+cue = SubResource("chain")
+
+[sub_resource type="Resource" id="oubliette_break_out_1"]
+script = ExtResource("timed")
+time = 0.8
+cue = SubResource("crash")
+
+[sub_resource type="Resource" id="oubliette_break_out_2"]
+script = ExtResource("timed")
+time = 0.9
+cue = SubResource("shriek")
+
+[sub_resource type="Resource" id="oubliette_break_out"]
+script = ExtResource("score")
+ability = &"oubliette_break_out"
+moments = Array[ExtResource("timed")]([SubResource("oubliette_break_out_0"), SubResource("oubliette_break_out_1"), SubResource("oubliette_break_out_2")])
+
+[sub_resource type="Resource" id="forgotten_claw_0"]
+script = ExtResource("timed")
+time = 0.2
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="forgotten_claw"]
+script = ExtResource("score")
+ability = &"forgotten_claw"
+moments = Array[ExtResource("timed")]([SubResource("forgotten_claw_0")])
+
+[sub_resource type="Resource" id="forgotten_pounce_0"]
+script = ExtResource("timed")
+time = 0.3
+cue = SubResource("snarl")
+
+[sub_resource type="Resource" id="forgotten_pounce_1"]
+script = ExtResource("timed")
+time = 0.72
+cue = SubResource("shriek")
+
+[sub_resource type="Resource" id="forgotten_pounce"]
+script = ExtResource("score")
+ability = &"forgotten_pounce"
+moments = Array[ExtResource("timed")]([SubResource("forgotten_pounce_0"), SubResource("forgotten_pounce_1")])
+
+[resource]
+script = ExtResource("voice")
+creature = &"oubliette"
+calls = Array[ExtResource("score")]([SubResource("oubliette_swing"), SubResource("oubliette_slam"), SubResource("oubliette_break_out"), SubResource("forgotten_claw"), SubResource("forgotten_pounce")])
+hurt = SubResource("groan")
+death = SubResource("wail")

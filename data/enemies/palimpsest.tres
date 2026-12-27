@@ -1,0 +1,172 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/combat/onslaught/onslaught_definition.gd" id="onslaught"]
+[ext_resource type="Script" path="res://src/abilities/cues/onslaught_cue.gd" id="unleash"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/cues/sign_cue.gd" id="sign"]
+[ext_resource type="Resource" path="res://data/enemies/insides/undertext.tres" id="inside"]
+[ext_resource type="Script" path="res://src/actors/shell/shell_definition.gd" id="shell"]
+[ext_resource type="Script" path="res://src/actors/habits/listening_habit.gd" id="listening"]
+[ext_resource type="PackedScene" path="res://scenes/figures/palimpsest.tscn" id="visual"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="run_hit"]
+script = ExtResource("hit")
+damage = 1.6
+poise_damage = 60.0
+heavy = true
+marks = true
+reach = 1.7
+arc = 360.0
+forward_offset = 0.8
+knockback = 9.0
+lift = 5.0
+
+[sub_resource type="Resource" id="run"]
+script = ExtResource("onslaught")
+kind = 1
+duration = 0.8
+hit = SubResource("run_hit")
+interval = 0.0
+once_each = true
+
+[sub_resource type="Resource" id="charge_cue"]
+script = ExtResource("unleash")
+onslaught = SubResource("run")
+time = 1.0
+
+[sub_resource type="Resource" id="palimpsest_charge"]
+script = ExtResource("ability")
+id = &"palimpsest_charge"
+cues = Array[ExtResource("cue")]([SubResource("charge_cue")])
+animation = &"charge"
+display_name = "At the noise"
+duration = 2.8
+cancel_time = 2.5
+cooldown = 2.5
+lunge_distance = 11.2
+lunge_start = 1.0
+lunge_end = 1.8
+lunge_stops_at_target = false
+barges = true
+crash_stagger = 2.6
+track_until = 0.0
+steadfast = true
+
+[sub_resource type="Resource" id="lash_first_hit"]
+script = ExtResource("hit")
+damage = 0.95
+poise_damage = 22.0
+reach = 2.9
+arc = 200.0
+knockback = 2.0
+
+[sub_resource type="Resource" id="lash_first"]
+script = ExtResource("strike")
+hit = SubResource("lash_first_hit")
+time = 0.7
+
+[sub_resource type="Resource" id="lash_second_hit"]
+script = ExtResource("hit")
+damage = 1.05
+poise_damage = 28.0
+heavy = true
+reach = 2.9
+arc = 200.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="lash_second"]
+script = ExtResource("strike")
+hit = SubResource("lash_second_hit")
+time = 1.1
+
+[sub_resource type="Resource" id="palimpsest_lash"]
+script = ExtResource("ability")
+id = &"palimpsest_lash"
+cues = Array[ExtResource("cue")]([SubResource("lash_first"), SubResource("lash_second")])
+animation = &"lash"
+display_name = "Blind claws"
+duration = 1.8
+cancel_time = 1.6
+lunge_distance = 1.4
+lunge_gap = 1.0
+lunge_start = 0.55
+lunge_end = 1.08
+track_until = 0.0
+parry_from = 0.42
+parry_until = 0.7
+
+[sub_resource type="Resource" id="bursting_hit"]
+script = ExtResource("hit")
+damage = 1.0
+poise_damage = 45.0
+heavy = true
+is_scream = true
+reach = 4.4
+arc = 360.0
+knockback = 8.0
+lift = 3.0
+
+[sub_resource type="Resource" id="bursting"]
+script = ExtResource("strike")
+hit = SubResource("bursting_hit")
+time = 1.0
+marked = true
+
+[sub_resource type="Resource" id="out"]
+script = ExtResource("sign")
+title = &"out_of_shell"
+time = 1.0
+
+[sub_resource type="Resource" id="palimpsest_break_out"]
+script = ExtResource("ability")
+id = &"palimpsest_break_out"
+cues = Array[ExtResource("cue")]([SubResource("bursting"), SubResource("out")])
+animation = &"tear_loose"
+display_name = "Tearing itself loose"
+duration = 1.8
+cancel_time = 1.7
+track_until = 0.0
+steadfast = true
+
+[sub_resource type="Resource" id="parchment"]
+script = ExtResource("shell")
+toughness = 2100.0
+inside = ExtResource("inside")
+breaking_out = SubResource("palimpsest_break_out")
+
+[sub_resource type="Resource" id="hearing"]
+script = ExtResource("listening")
+charge = SubResource("palimpsest_charge")
+charge_from = 4.2
+charge_until = 12.0
+lash = SubResource("palimpsest_lash")
+lash_within = 3.2
+pace = 0.6
+rest = 1.2
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 9
+
+[resource]
+script = ExtResource("enemy")
+fights_by = SubResource("hearing")
+shell = SubResource("parchment")
+rally_chance = 0.0
+id = &"palimpsest"
+display_name = "Palimpsest"
+emblem = 5
+max_health = 2500.0
+max_poise = 150.0
+power = 98.0
+move_speed = 4.2
+radius = 0.65
+height = 1.55
+stagger_duration = 2.4
+visual = ExtResource("visual")
+figure = SubResource("look")

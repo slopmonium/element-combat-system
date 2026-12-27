@@ -1,0 +1,133 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/combat/onslaught/onslaught_definition.gd" id="onslaught"]
+[ext_resource type="Script" path="res://src/abilities/cues/onslaught_cue.gd" id="unleash"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="rush_hit"]
+script = ExtResource("hit")
+damage = 1.3
+poise_damage = 30.0
+heavy = true
+marks = true
+reach = 1.7
+arc = 360.0
+forward_offset = 0.5
+knockback = 3.0
+
+[sub_resource type="Resource" id="rush"]
+script = ExtResource("onslaught")
+kind = 1
+duration = 0.48
+hit = SubResource("rush_hit")
+interval = 0.0
+once_each = true
+
+[sub_resource type="Resource" id="dash_cue"]
+script = ExtResource("unleash")
+onslaught = SubResource("rush")
+time = 0.7
+
+[sub_resource type="Resource" id="leaver_dash"]
+script = ExtResource("ability")
+id = &"leaver_dash"
+cues = Array[ExtResource("cue")]([SubResource("dash_cue")])
+animation = &"dash"
+display_name = "In passing"
+duration = 1.87
+cancel_time = 1.6
+cooldown = 2.6
+lunge_distance = 9.0
+lunge_start = 0.7
+lunge_end = 1.18
+lunge_stops_at_target = false
+barges = true
+track_until = 0.55
+parry_from = 0.45
+parry_until = 0.8
+
+[sub_resource type="Resource" id="prick_first_hit"]
+script = ExtResource("hit")
+damage = 0.7
+poise_damage = 10.0
+reach = 2.7
+arc = 45.0
+knockback = 0.5
+
+[sub_resource type="Resource" id="prick_first"]
+script = ExtResource("strike")
+hit = SubResource("prick_first_hit")
+time = 0.53
+
+[sub_resource type="Resource" id="prick_second_hit"]
+script = ExtResource("hit")
+damage = 0.8
+poise_damage = 14.0
+reach = 2.9
+arc = 45.0
+knockback = 2.5
+
+[sub_resource type="Resource" id="prick_second"]
+script = ExtResource("strike")
+hit = SubResource("prick_second_hit")
+time = 0.87
+
+[sub_resource type="Resource" id="leaver_prick"]
+script = ExtResource("ability")
+id = &"leaver_prick"
+cues = Array[ExtResource("cue")]([SubResource("prick_first"), SubResource("prick_second")])
+animation = &"prick"
+display_name = "Two thrusts"
+duration = 1.47
+cancel_time = 1.25
+lunge_distance = 1.6
+lunge_gap = 1.1
+lunge_start = 0.36
+lunge_end = 0.85
+track_until = 0.6
+parry_from = 0.25
+parry_until = 0.53
+
+[sub_resource type="Resource" id="leaver_dash_choice"]
+script = ExtResource("attack")
+ability = SubResource("leaver_dash")
+minimum_distance = 3.6
+maximum_distance = 7.5
+weight = 2.4
+
+[sub_resource type="Resource" id="leaver_prick_choice"]
+script = ExtResource("attack")
+ability = SubResource("leaver_prick")
+maximum_distance = 2.8
+weight = 1.0
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 4
+size = 1.05
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("leaver_dash_choice"), SubResource("leaver_prick_choice")])
+preferred_distance = 5.8
+waiting_pace = 0.85
+rest_minimum = 0.5
+rest_maximum = 1.3
+rally_chance = 0.0
+id = &"leaver"
+display_name = "The Leaver"
+emblem = 4
+max_health = 1900.0
+max_poise = 70.0
+power = 88.0
+move_speed = 7.2
+radius = 0.42
+height = 1.75
+stagger_duration = 1.6
+figure = SubResource("look")

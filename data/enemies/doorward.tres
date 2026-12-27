@@ -1,0 +1,154 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/abilities/cues/sign_cue.gd" id="sign"]
+[ext_resource type="Resource" path="res://data/enemies/insides/leaver.tres" id="inside"]
+[ext_resource type="Script" path="res://src/actors/shell/shell_definition.gd" id="shell"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="PackedScene" path="res://scenes/figures/doorward.tscn" id="visual"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="bash_cue_hit"]
+script = ExtResource("hit")
+damage = 1.2
+poise_damage = 45.0
+heavy = true
+marks = true
+reach = 2.5
+arc = 110.0
+knockback = 11.0
+lift = 2.0
+
+[sub_resource type="Resource" id="bash_cue"]
+script = ExtResource("strike")
+hit = SubResource("bash_cue_hit")
+time = 0.83
+
+[sub_resource type="Resource" id="doorward_bash"]
+script = ExtResource("ability")
+id = &"doorward_bash"
+cues = Array[ExtResource("cue")]([SubResource("bash_cue")])
+animation = &"bash"
+display_name = "Slam the door"
+duration = 1.77
+cancel_time = 1.6
+lunge_distance = 1.8
+lunge_gap = 0.6
+lunge_start = 0.62
+lunge_end = 0.82
+track_until = 0.55
+parry_from = 0.5
+parry_until = 0.83
+
+[sub_resource type="Resource" id="stab_cue_hit"]
+script = ExtResource("hit")
+damage = 1.15
+poise_damage = 22.0
+reach = 3.3
+arc = 40.0
+knockback = 2.0
+
+[sub_resource type="Resource" id="stab_cue"]
+script = ExtResource("strike")
+hit = SubResource("stab_cue_hit")
+time = 0.93
+
+[sub_resource type="Resource" id="doorward_stab"]
+script = ExtResource("ability")
+id = &"doorward_stab"
+cues = Array[ExtResource("cue")]([SubResource("stab_cue")])
+animation = &"stab"
+display_name = "Over the door"
+duration = 1.87
+cancel_time = 1.7
+lunge_distance = 0.8
+lunge_gap = 1.2
+lunge_start = 0.75
+lunge_end = 0.92
+track_until = 0.6
+parry_from = 0.6
+parry_until = 0.93
+
+[sub_resource type="Resource" id="bursting_hit"]
+script = ExtResource("hit")
+damage = 1.0
+poise_damage = 45.0
+heavy = true
+is_scream = true
+reach = 3.4
+arc = 360.0
+knockback = 9.0
+lift = 3.0
+
+[sub_resource type="Resource" id="bursting"]
+script = ExtResource("strike")
+hit = SubResource("bursting_hit")
+time = 0.7
+marked = true
+
+[sub_resource type="Resource" id="out"]
+script = ExtResource("sign")
+title = &"out_of_shell"
+time = 0.7
+
+[sub_resource type="Resource" id="doorward_break_out"]
+script = ExtResource("ability")
+id = &"doorward_break_out"
+cues = Array[ExtResource("cue")]([SubResource("bursting"), SubResource("out")])
+animation = &"break_out"
+display_name = "Breaking out"
+duration = 1.53
+cancel_time = 1.43
+track_until = 0.0
+steadfast = true
+
+[sub_resource type="Resource" id="door"]
+script = ExtResource("shell")
+toughness = 1500.0
+inside = ExtResource("inside")
+breaking_out = SubResource("doorward_break_out")
+guards_front = true
+
+[sub_resource type="Resource" id="doorward_bash_choice"]
+script = ExtResource("attack")
+ability = SubResource("doorward_bash")
+maximum_distance = 2.8
+weight = 1.2
+
+[sub_resource type="Resource" id="doorward_stab_choice"]
+script = ExtResource("attack")
+ability = SubResource("doorward_stab")
+maximum_distance = 3.4
+weight = 1.4
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 4
+size = 1.05
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("doorward_bash_choice"), SubResource("doorward_stab_choice")])
+shell = SubResource("door")
+preferred_distance = 3.4
+waiting_pace = 0.6
+rest_minimum = 1.0
+rest_maximum = 2.0
+rally_chance = 0.0
+id = &"doorward"
+display_name = "Doorward"
+emblem = 1
+max_health = 1900.0
+max_poise = 140.0
+power = 94.0
+move_speed = 2.9
+turn_speed = 1.4
+radius = 0.6
+height = 1.9
+stagger_duration = 2.0
+visual = ExtResource("visual")
+figure = SubResource("look")

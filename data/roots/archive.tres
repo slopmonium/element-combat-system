@@ -4,9 +4,8 @@
 [ext_resource type="Script" path="res://src/roots/plan/room_definition.gd" id="room"]
 [ext_resource type="Script" path="res://src/roots/plan/room_foe.gd" id="foe"]
 [ext_resource type="Resource" path="res://data/enemies/caster.tres" id="caster"]
-[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
 [ext_resource type="Resource" path="res://data/enemies/hound.tres" id="hound"]
-[ext_resource type="Resource" path="res://data/enemies/rumour.tres" id="rumour"]
+[ext_resource type="Resource" path="res://data/enemies/palimpsest.tres" id="palimpsest"]
 [ext_resource type="Resource" path="res://data/enemies/stalker.tres" id="stalker"]
 
 [sub_resource type="Resource" id="hound_hidden"]
@@ -18,18 +17,14 @@ is_hidden_side = true
 script = ExtResource("foe")
 definition = ExtResource("caster")
 
-[sub_resource type="Resource" id="grunt"]
+[sub_resource type="Resource" id="palimpsest"]
 script = ExtResource("foe")
-definition = ExtResource("grunt")
+definition = ExtResource("palimpsest")
 
 [sub_resource type="Resource" id="stalker_hidden"]
 script = ExtResource("foe")
 definition = ExtResource("stalker")
 is_hidden_side = true
-
-[sub_resource type="Resource" id="rumour"]
-script = ExtResource("foe")
-definition = ExtResource("rumour")
 
 [sub_resource type="Resource" id="room_1"]
 script = ExtResource("room")
@@ -79,7 +74,7 @@ drawing = ".........
 ...2#4...
 ........."
 tasks = 1
-foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("grunt"), SubResource("hound_hidden"), SubResource("hound_hidden")])
+foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("palimpsest"), SubResource("hound_hidden"), SubResource("hound_hidden")])
 
 [sub_resource type="Resource" id="room_4"]
 script = ExtResource("room")
@@ -116,7 +111,7 @@ e.......e
 .........
 ........."
 tasks = 1
-foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("rumour"), SubResource("hound_hidden"), SubResource("stalker_hidden")])
+foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("palimpsest"), SubResource("hound_hidden"), SubResource("stalker_hidden")])
 words = "The eyes do not know their own. Let them look at
 whoever you want."
 

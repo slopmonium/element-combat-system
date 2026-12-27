@@ -38,6 +38,7 @@ func _on_prepared() -> void:
 	actor.motor.hauled.connect(func() -> void: visual.stop_action())
 	actor.combatant.hit_taken.connect(_on_hit_taken)
 	actor.fell.connect(_on_fell)
+	actor.transformed.connect(func() -> void: visual.shed(EmblemCatalog.color_of(actor.combatant.emblem)))
 
 
 func _process(_delta: float) -> void:

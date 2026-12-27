@@ -7,6 +7,8 @@ const PATIENCE := 4.0
 ## How far ahead there has to be ground for whoever keeps to a place.
 const CARE := 0.9
 const LOST := 14.0
+## How far to the side a foe may be for whoever turns slowly, as a cosine.
+const AHEAD := 0.9
 
 @export var actor: Actor
 
@@ -40,6 +42,8 @@ var _reflexes: Reflexes
 var _rest := 1.0
 var _plan: EnemyAttack
 var _plan_left := 0.0
+## What it does in a fight instead of making plans, or null.
+var _manner: Duty
 ## The attack to go on with after a reflex, or null.
 var _next: EnemyAttack
 ## Whether its next attack waits for nobody.
@@ -55,13 +59,10 @@ static func of(enemy: Actor) -> EnemyBrain:
 
 
 func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) -> void:
-	_definition = definition
 	_battle = battle
 	_tokens = tokens
 	_circle_direction = 1.0 if randf() < 0.5 else -1.0
-	if definition.fright:
-		_fright = Fright.new(definition.fright, actor, battle.registry)
-	_reflexes = Reflexes.new(definition.reflexes, actor, battle.dealer)
+	_learn(definition)
 	territory = Territory.new(definition, actor.global_position)
 	_rouse(not territory.is_bound())
 	_rest = randf_range(0.6, definition.rest_maximum)
@@ -75,6 +76,21 @@ func setup(definition: EnemyDefinition, battle: Battle, tokens: AttackTokens) ->
 	battle.combatant_left.connect(func(who: Combatant) -> void:
 		if who == actor.combatant:
 			_tokens.release(self))
+
+
+## Fights on as somebody else, and at once.
+func take_on(definition: EnemyDefinition) -> void:
+	_learn(definition)
+	_take_rest()
+	_rouse(true)
+	_rest = definition.rest_minimum
+
+
+func _learn(definition: EnemyDefinition) -> void:
+	_definition = definition
+	_fright = Fright.new(definition.fright, actor, _battle.registry) if definition.fright else null
+	_reflexes = Reflexes.new(definition.reflexes, actor, _battle.dealer)
+	_manner = definition.fights_by.duty_from(actor.global_position) if definition.fights_by else null
 
 
 func _exit_tree() -> void:
@@ -121,7 +137,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _obey_reflexes(target):
 		return
-	if _fulfils(duty, target):
+	if _fulfils(duty, target) or _fulfils(_manner, target):
 		return
 	if line and line.is_led_by(actor):
 		line.march(target.position, delta)
@@ -291,10 +307,18 @@ func _pursue(target: Combatant, delta: float) -> void:
 
 
 func _strike(target: Combatant) -> void:
-	if actor.can_use(_plan.ability):
+	if not _is_ahead(target):
+		_walk(Vector3.ZERO)
+		actor.motor.face(_toward(target))
+	elif actor.can_use(_plan.ability):
 		var ability := _plan.ability
 		_plan = null
 		actor.use(ability, _toward(target), target)
+
+
+## Whoever turns slowly has to look at somebody first.
+func _is_ahead(target: Combatant) -> bool:
+	return actor.motor.is_nimble() or _toward(target).dot(-actor.global_basis.z) > AHEAD
 
 
 ## Goes [param way] to its place, and leaves that only for a blow that reaches from there.

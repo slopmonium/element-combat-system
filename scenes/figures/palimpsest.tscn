@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/visuals/sculpted/sculpted_visual.gd" id="1_visual"]
+[ext_resource type="PackedScene" path="res://assets/figures/palimpsest.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/visuals/sway/sway_fabric.gd" id="3_fabric"]
+
+[sub_resource type="Resource" id="scrap"]
+script = ExtResource("3_fabric")
+title = &"scrap"
+stiffness = 0.45
+drag = 0.3
+gravity = 0.5
+thickness = 0.03
+
+[sub_resource type="Resource" id="fold"]
+script = ExtResource("3_fabric")
+title = &"fold"
+stiffness = 0.6
+drag = 0.3
+gravity = 0.5
+thickness = 0.03
+
+[node name="Palimpsest" type="Node3D"]
+script = ExtResource("1_visual")
+model = ExtResource("2_model")
+cloth = Array[ExtResource("3_fabric")]([SubResource("scrap"), SubResource("fold")])
+strikers = Dictionary[StringName, float]({
+&"head": 0.5,
+&"hand_l": 0.15,
+&"hand_r": 0.15
+})
+on_all_fours = true
+give = 0.5

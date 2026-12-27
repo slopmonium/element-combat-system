@@ -17,6 +17,8 @@ signal fell
 ## It turned into loose pages, or came out of them, which hides where it went.
 @warning_ignore("unused_signal")
 signal scattered
+## It goes on as somebody else, see [method become].
+signal transformed
 
 const JUMP_SPEED := 10.0
 const WORLD_LAYER := Ground.SOLID
@@ -51,20 +53,9 @@ var _growing: Tween
 ## Call once it is in the tree.
 func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.Id, emblem: Emblem.Id) -> void:
 	_battle = battle
-	definition = actor_definition
-	var capsule := CapsuleShape3D.new()
-	capsule.radius = definition.radius
-	capsule.height = definition.height
-	_shape.shape = capsule
-	_shape.position.y = definition.height / 2.0
-	combatant.display_name = definition.display_name
+	_embody(actor_definition)
 	combatant.emblem = emblem
 	combatant.faction = faction
-	combatant.power = definition.power
-	combatant.radius = definition.radius
-	combatant.height = definition.height
-	combatant.fallen_height = definition.fallen_height
-	combatant.tumble = definition.tumble
 	combatant.hollow = definition.hollow
 	combatant.setup(definition.max_health, definition.max_poise)
 	combatant.poise_broken.connect(stagger)
@@ -74,6 +65,32 @@ func setup(battle: Battle, actor_definition: ActorDefinition, faction: Faction.I
 	combatant.defeated.connect(_on_defeated)
 	battle.join(combatant)
 	prepared.emit()
+
+
+## Goes on as somebody else, on the spot and as hurt as it is.
+func become(another: ActorDefinition) -> void:
+	_embody(another)
+	combatant.poise = Poise.new(another.max_poise)
+	if another.emblem != Emblem.Id.NONE:
+		combatant.emblem = another.emblem
+	transformed.emit()
+
+
+## What its body is like.
+func _embody(as_defined: ActorDefinition) -> void:
+	definition = as_defined
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = definition.radius
+	capsule.height = definition.height
+	_shape.shape = capsule
+	_shape.position.y = definition.height / 2.0
+	motor.turn_speed = definition.turn_speed
+	combatant.display_name = definition.display_name
+	combatant.power = definition.power
+	combatant.radius = definition.radius
+	combatant.height = definition.height
+	combatant.fallen_height = definition.fallen_height
+	combatant.tumble = definition.tumble
 
 
 func _physics_process(delta: float) -> void:
@@ -121,7 +138,11 @@ func use(ability: AbilityDefinition, aim: Vector3, target: Combatant = null) -> 
 	performance.target = target
 	cooldowns.start(ability)
 	combatant.energy.drain(ability.energy_cost)
-	motor.face_now(performance.aim)
+	if motor.is_nimble():
+		motor.face_now(performance.aim)
+	else:
+		motor.face(performance.aim)
+		performance.aim = -global_basis.z
 	motor.slam_down()
 	abilities.start(performance)
 
@@ -194,6 +215,13 @@ func stagger(duration := -1.0) -> void:
 	staggered.emit()
 
 
+## Is itself again at once, instead of reeling on.
+func recover() -> void:
+	if _stagger_left > 0.0:
+		_stagger_left = 0.0
+		recovered.emit()
+
+
 ## Steps onto or off the field, for party members.
 func set_on_field(value: bool) -> void:
 	combatant.on_field = value
@@ -227,8 +255,8 @@ func _apply_ability_state() -> void:
 	if performance.has_target() and abilities.elapsed < performance.ability.track_until:
 		var toward := (performance.target.position - global_position) * Vector3(1, 0, 1)
 		if not toward.is_zero_approx():
-			performance.aim = toward.normalized()
-			motor.face(performance.aim)
+			motor.face(toward)
+			performance.aim = toward.normalized() if motor.is_nimble() else -global_basis.z
 	motor.lunge = _lunge_velocity(performance)
 
 

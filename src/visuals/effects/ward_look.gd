@@ -20,16 +20,19 @@ var _paint := ShaderMaterial.new()
 var _pulse := 0.0
 var _fade: Tween
 var _size: float
+var _is_standing: bool
 var _tone: Color
 
 
-## [param size] is that of whoever it stands before, next to an ordinary fighter.
-func _init(ward: Ward, color: Color, size: float) -> void:
+## [param size] is that of whoever it stands before, next to an ordinary fighter. One that is not
+## [param standing] is seen only under blows, for whoever holds something in front that shows already.
+func _init(ward: Ward, color: Color, size: float, standing := true) -> void:
 	_ward = ward
 	mesh = _shape()
 	_paint.shader = FieldLook.DOME
 	_paint.set_shader_parameter(&"color", Color(color.darkened(DEEPER), 0.0))
 	_paint.set_shader_parameter(&"body", BODY)
+	_is_standing = standing
 	_paint.set_shader_parameter(&"paleness", 0.35)
 	material_override = _paint
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -42,6 +45,8 @@ func _init(ward: Ward, color: Color, size: float) -> void:
 func _process(delta: float) -> void:
 	_pulse = move_toward(_pulse, 0.0, delta * FADING)
 	_paint.set_shader_parameter(&"pulse", _pulse)
+	if not _is_standing:
+		_paint.set_shader_parameter(&"color", Color(_tone, minf(_pulse, 1.0)))
 	global_basis = Basis.looking_at(_ward.facing).scaled_local(Vector3.ONE * _size)
 
 
@@ -55,6 +60,9 @@ func light_up() -> void:
 
 
 func _on_changed(is_up: bool) -> void:
+	if not _is_standing:
+		visible = is_up
+		return
 	if _fade:
 		_fade.kill()
 	_fade = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

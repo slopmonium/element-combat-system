@@ -46,6 +46,7 @@ func _physics_process(delta: float) -> void:
 func join(combatant: Combatant) -> void:
 	registry.add(combatant)
 	_law_enforcer.enforce_on(combatant)
+	combatant.emblem_changed.connect(_law_enforcer.enforce_on.bind(combatant))
 	combatant.statuses.ticked.connect(_on_status_ticked.bind(combatant))
 	combatant_joined.emit(combatant)
 

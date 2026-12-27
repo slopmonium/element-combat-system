@@ -50,6 +50,7 @@ var _drapes: Array[SculptedDrape] = []
 var _look: FigureDefinition
 var _face: FaceShapes # null for a face that is drawn
 var _asked: StringName # an expression somebody asked for
+var _shell: SculptedShell # null for whoever has none
 var _shade: GroundShade # null for whoever stands on the ground
 var _away: Array[int] = [] # joints that are not in their place now
 
@@ -60,6 +61,8 @@ func prepare() -> void:
 	for shape: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		if not _is_face(shape):
 			ShadowShape.of(shape.mesh, _title(shape))
+		if SculptedShell.is_shell(shape):
+			ShellPieces.of(shape)
 	body.free()
 
 
@@ -81,6 +84,8 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 		shape.material_override = _material
 		_throw_shadow(shape)
 	_face = FaceShapes.found_in(_body)
+	_shell = SculptedShell.found_in(_body)
+	_bearing.shell = _shell
 	_grip = SculptedGrip.new(_skeleton)
 	_shown = _moves.find(SculptedMoves.READY).sample(0.0)
 	_pose_skeleton(_shown as JointPose)
@@ -114,6 +119,15 @@ func let_go() -> void:
 	_grip.let_go(next_at_hand)
 
 
+func shed(tint: Color) -> void:
+	if _shell == null or _shell.is_gone:
+		return
+	var heart := joint(JointTree.TORSO) * HEART
+	for piece in _shell.burst(heart, _carried_from_rest, FigureMaterial.for_prop(_material.get_shader_parameter(&"tint"))):
+		add_child(piece)
+	_material.tinge(tint)
+
+
 func throw_no_shadow() -> void:
 	if _shade:
 		_shade.hide()
@@ -145,6 +159,11 @@ func mouth() -> Vector3:
 ## Where a point of the modelled body is now that moves along with a joint.
 func _carried_by(title: StringName, at: Vector3) -> Vector3:
 	return joint(title) * (_moves.joints.place_of(_moves.joints.rest(), title).affine_inverse() * at)
+
+
+## Where the whole skeleton would be if it had moved along with one joint.
+func _carried_from_rest(title: StringName) -> Transform3D:
+	return joint(title) * _moves.joints.place_in_skeleton(_moves.joints.rest(), title).affine_inverse()
 
 
 ## Faces throw none: they are inside the shadow of the hair, and have many triangles.
@@ -183,7 +202,7 @@ static func _title_of(fabric: Resource) -> StringName:
 func _find(animation: StringName) -> Clip:
 	if animation == DEFEAT and _carriage.reeled > 0.5 and _moves.has(DEFEAT_LYING):
 		return _moves.find(DEFEAT_LYING)
-	return _moves.find(animation)
+	return _moves.find(_shell.name_of(animation, _moves) if _shell else animation)
 
 
 func _idle(delta: float) -> Pose:

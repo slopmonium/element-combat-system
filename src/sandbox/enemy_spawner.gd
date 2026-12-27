@@ -115,6 +115,8 @@ func _place_at(at: Vector3, definition: EnemyDefinition, emblem: Emblem.Id) -> A
 	EnemyBrain.of(enemy).setup(definition, _battle, _tokens)
 	(enemy.get_node(^"Keg") as PowderKeg).setup(_battle, definition.keg)
 	(enemy.get_node(^"Shelter") as Shelter).setup(_battle, definition.shelter)
+	(enemy.get_node(^"Moult") as Moult).setup(_battle, definition.shell)
+	(enemy.get_node(^"FrontGuard") as FrontGuard).setup(definition.shell)
 	(enemy.get_node(^"Doubles") as Doubles).setup(_battle, definition.doubles, _add_double)
 	enemy.fell.connect(_on_enemy_fell.bind(enemy))
 	count_changed.emit(living_count())

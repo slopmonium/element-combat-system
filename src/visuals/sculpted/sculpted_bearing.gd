@@ -5,6 +5,9 @@ extends RefCounted
 ## A foot came down on the ground.
 signal stepped
 
+## What of its outer part changes how it moves, or null.
+var shell: SculptedShell
+
 var _moves: SculptedMoves
 var _carriage: Carriage
 var _seconds := randf() * 10.0
@@ -32,8 +35,8 @@ func pose(speed: float, delta: float) -> JointPose:
 
 ## Steps are timed by the ground covered, so feet do not slide.
 func _stride(speed: float, delta: float) -> JointPose:
-	var walk := _moves.find(&"walk")
-	var run := _moves.find(&"run")
+	var walk := _clip(&"walk")
+	var run := _clip(&"run")
 	var flight := _moves.find(&"flee") if _carriage.panicked > 0.0 and _moves.has(&"flee") else null
 	var running := smoothstep(Gait.WALK, Gait.RUN, speed)
 	var before := _phase
@@ -49,5 +52,9 @@ func _stride(speed: float, delta: float) -> JointPose:
 
 
 func _round(title: StringName) -> JointPose:
-	var clip := _moves.find(title)
+	var clip := _clip(title)
 	return clip.sample(fposmod(_seconds / clip.length, 1.0))
+
+
+func _clip(title: StringName) -> SculptedClip:
+	return _moves.find(shell.name_of(title, _moves) if shell else title)

@@ -30,6 +30,12 @@ static func for_prop(tinted := Color.WHITE) -> ShaderMaterial:
 	return material
 
 
+## Takes on the colour of another emblem.
+func tinge(tint: Color) -> void:
+	set_shader_parameter(&"tint", tint)
+	(next_pass as ShaderMaterial).set_shader_parameter(&"tint", tint)
+
+
 func flash(color: Color, seconds: float) -> void:
 	_flash_left = seconds
 	set_shader_parameter(&"flash", color)

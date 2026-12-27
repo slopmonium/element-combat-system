@@ -25,7 +25,7 @@ func _on_changed(is_up: bool, combatant: Combatant) -> void:
 	var actor := combatant.body as Actor
 	if not is_up or combatant.ward.holder or _looks.has(combatant) or actor == null:
 		return
-	var look := WardLook.new(combatant.ward, EmblemCatalog.color_of(combatant.emblem), actor.definition.height / ORDINARY)
+	var look := WardLook.new(combatant.ward, EmblemCatalog.color_of(combatant.emblem), actor.definition.height / ORDINARY, combatant.shell == null)
 	_looks[combatant] = look
 	actor.add_child(look)
 	look.appear()

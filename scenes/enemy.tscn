@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/actor.tscn" id="1"]
 [ext_resource type="Script" path="res://src/actors/enemy_brain.gd" id="2"]
 [ext_resource type="Script" path="res://src/actors/powder_keg.gd" id="3"]
 [ext_resource type="Script" path="res://src/actors/shelter/shelter.gd" id="4"]
 [ext_resource type="Script" path="res://src/actors/doubles/doubles.gd" id="5"]
+[ext_resource type="Script" path="res://src/actors/shell/moult.gd" id="6"]
+[ext_resource type="Script" path="res://src/actors/shell/front_guard.gd" id="7"]
 
 [node name="Enemy" instance=ExtResource("1")]
 
@@ -22,4 +24,12 @@ actor = NodePath("..")
 
 [node name="Doubles" type="Node" parent="." node_paths=PackedStringArray("actor")]
 script = ExtResource("5")
+actor = NodePath("..")
+
+[node name="Moult" type="Node" parent="." node_paths=PackedStringArray("actor")]
+script = ExtResource("6")
+actor = NodePath("..")
+
+[node name="FrontGuard" type="Node" parent="." node_paths=PackedStringArray("actor")]
+script = ExtResource("7")
 actor = NodePath("..")

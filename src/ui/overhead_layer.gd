@@ -33,11 +33,20 @@ func _draw_plate(camera: Camera3D, combatant: Combatant) -> void:
 	ArcanePaint.bar(self, bar, combatant.health.ratio(), Arcane.SUCCESS if tamed else Arcane.HEALTH)
 	if combatant.health.shield > 0.0:
 		ArcanePaint.bar(self, bar, minf(combatant.health.shield / combatant.health.maximum, 1.0), Color(Arcane.RARE, 0.85), Color.TRANSPARENT)
+	if combatant.shell:
+		_draw_shell(combatant.shell, bar)
 	if combatant.emblem != Emblem.Id.NONE:
 		ArcanePaint.emblem_tile(self, combatant.emblem, bar.position + Vector2(-15, 3), 22.0)
 	_draw_mark(combatant, at + Vector2(0, -26))
 	_draw_announcement(actor, at + Vector2(0, -56))
 	_draw_conditions(combatant, at + Vector2(0, 20))
+
+
+## What has to break first is a bar of its own on top.
+func _draw_shell(shell: OuterShell, health: Rect2) -> void:
+	var bar := Rect2(health.position - Vector2(0, 9), Vector2(health.size.x, 5))
+	ArcanePaint.box(self, bar.grow(2.0), Color(Arcane.BACKGROUND, 0.75), Color.TRANSPARENT, 5, 0)
+	ArcanePaint.bar(self, bar, shell.ratio(), Arcane.FOREGROUND)
 
 
 ## The mark, with a ring that empties as it fades.

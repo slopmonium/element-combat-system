@@ -7,14 +7,15 @@
 [ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="grunt"]
 [ext_resource type="Resource" path="res://data/enemies/heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://data/enemies/hound.tres" id="hound"]
+[ext_resource type="Resource" path="res://data/enemies/oubliette.tres" id="oubliette"]
 
 [sub_resource type="Resource" id="grunt"]
 script = ExtResource("foe")
 definition = ExtResource("grunt")
 
-[sub_resource type="Resource" id="heavy"]
+[sub_resource type="Resource" id="oubliette"]
 script = ExtResource("foe")
-definition = ExtResource("heavy")
+definition = ExtResource("oubliette")
 
 [sub_resource type="Resource" id="grunt_hidden"]
 script = ExtResource("foe")
@@ -25,6 +26,10 @@ is_hidden_side = true
 script = ExtResource("foe")
 definition = ExtResource("caster")
 is_hidden_side = true
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("foe")
+definition = ExtResource("heavy")
 
 [sub_resource type="Resource" id="caster"]
 script = ExtResource("foe")
@@ -84,7 +89,7 @@ drawing = ".........
 ...2.4...
 ........."
 tasks = 1
-foes = Array[ExtResource("foe")]([SubResource("grunt"), SubResource("heavy"), SubResource("grunt_hidden"), SubResource("caster_hidden")])
+foes = Array[ExtResource("foe")]([SubResource("grunt"), SubResource("oubliette"), SubResource("grunt_hidden"), SubResource("caster_hidden")])
 
 [sub_resource type="Resource" id="room_4"]
 script = ExtResource("room")
@@ -132,7 +137,7 @@ bbbX.L...
 XXX.3.4..
 .......2."
 tasks = 1
-foes = Array[ExtResource("foe")]([SubResource("heavy"), SubResource("grunt"), SubResource("caster_hidden"), SubResource("hound_hidden")])
+foes = Array[ExtResource("foe")]([SubResource("oubliette"), SubResource("grunt"), SubResource("caster_hidden"), SubResource("hound_hidden")])
 words = "The last cell has no prisoner. The guards have
 never told anybody."
 

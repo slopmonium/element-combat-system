@@ -1,0 +1,151 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/abilities/cues/sign_cue.gd" id="sign"]
+[ext_resource type="Resource" path="res://data/enemies/insides/forgotten.tres" id="inside"]
+[ext_resource type="Script" path="res://src/actors/shell/shell_definition.gd" id="shell"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="PackedScene" path="res://scenes/figures/oubliette.tscn" id="visual"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="swing_cue_hit"]
+script = ExtResource("hit")
+damage = 1.45
+poise_damage = 42.0
+heavy = true
+marks = true
+reach = 3.3
+arc = 210.0
+knockback = 7.0
+
+[sub_resource type="Resource" id="swing_cue"]
+script = ExtResource("strike")
+hit = SubResource("swing_cue_hit")
+time = 1.07
+
+[sub_resource type="Resource" id="oubliette_swing"]
+script = ExtResource("ability")
+id = &"oubliette_swing"
+cues = Array[ExtResource("cue")]([SubResource("swing_cue")])
+animation = &"swing"
+display_name = "Iron swing"
+duration = 2.1
+cancel_time = 1.95
+lunge_distance = 1.4
+lunge_gap = 0.9
+lunge_start = 0.8
+lunge_end = 1.05
+track_until = 0.7
+parry_from = 0.7
+parry_until = 1.07
+
+[sub_resource type="Resource" id="slam_cue_hit"]
+script = ExtResource("hit")
+damage = 1.8
+poise_damage = 60.0
+heavy = true
+shakes_ground = true
+reach = 4.0
+arc = 360.0
+knockback = 6.0
+lift = 5.0
+
+[sub_resource type="Resource" id="slam_cue"]
+script = ExtResource("strike")
+hit = SubResource("slam_cue_hit")
+time = 1.4
+marked = true
+
+[sub_resource type="Resource" id="oubliette_slam"]
+script = ExtResource("ability")
+id = &"oubliette_slam"
+cues = Array[ExtResource("cue")]([SubResource("slam_cue")])
+animation = &"slam"
+display_name = "Slam"
+duration = 2.5
+cancel_time = 2.3
+cooldown = 6.0
+track_until = 0.9
+steadfast = true
+
+[sub_resource type="Resource" id="bursting_hit"]
+script = ExtResource("hit")
+damage = 1.2
+poise_damage = 50.0
+heavy = true
+is_scream = true
+reach = 4.2
+arc = 360.0
+knockback = 10.0
+lift = 4.0
+
+[sub_resource type="Resource" id="bursting"]
+script = ExtResource("strike")
+hit = SubResource("bursting_hit")
+time = 0.8
+marked = true
+
+[sub_resource type="Resource" id="out"]
+script = ExtResource("sign")
+title = &"out_of_shell"
+time = 0.8
+
+[sub_resource type="Resource" id="oubliette_break_out"]
+script = ExtResource("ability")
+id = &"oubliette_break_out"
+cues = Array[ExtResource("cue")]([SubResource("bursting"), SubResource("out")])
+animation = &"break_out"
+display_name = "Breaking out"
+duration = 1.67
+cancel_time = 1.5699999999999998
+track_until = 0.0
+steadfast = true
+
+[sub_resource type="Resource" id="cage"]
+script = ExtResource("shell")
+toughness = 2600.0
+inside = ExtResource("inside")
+breaking_out = SubResource("oubliette_break_out")
+
+[sub_resource type="Resource" id="oubliette_swing_choice"]
+script = ExtResource("attack")
+ability = SubResource("oubliette_swing")
+maximum_distance = 3.6
+weight = 1.5
+
+[sub_resource type="Resource" id="oubliette_slam_choice"]
+script = ExtResource("attack")
+ability = SubResource("oubliette_slam")
+maximum_distance = 3.8
+weight = 1.0
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 8
+size = 1.42
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("oubliette_swing_choice"), SubResource("oubliette_slam_choice")])
+shell = SubResource("cage")
+preferred_distance = 4.4
+waiting_pace = 0.6
+rest_minimum = 1.2
+rest_maximum = 2.4
+rally_chance = 0.0
+id = &"oubliette"
+display_name = "Oubliette"
+emblem = 0
+max_health = 2200.0
+max_poise = 170.0
+power = 100.0
+move_speed = 2.8
+radius = 0.75
+height = 2.45
+stagger_duration = 2.2
+visual = ExtResource("visual")
+figure = SubResource("look")

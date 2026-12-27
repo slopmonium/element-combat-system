@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/combat/hit_definition.gd" id="hit"]
+[ext_resource type="Script" path="res://src/abilities/cues/strike_cue.gd" id="strike"]
+[ext_resource type="Script" path="res://src/abilities/ability_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://src/abilities/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://src/actors/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://src/visuals/figure/figure_definition.gd" id="figure"]
+[ext_resource type="Script" path="res://src/actors/enemy_definition.gd" id="enemy"]
+
+[sub_resource type="Resource" id="claw_first_hit"]
+script = ExtResource("hit")
+damage = 0.75
+poise_damage = 14.0
+reach = 2.5
+arc = 120.0
+knockback = 1.0
+
+[sub_resource type="Resource" id="claw_first"]
+script = ExtResource("strike")
+hit = SubResource("claw_first_hit")
+time = 0.53
+
+[sub_resource type="Resource" id="claw_second_hit"]
+script = ExtResource("hit")
+damage = 0.85
+poise_damage = 18.0
+marks = true
+reach = 2.5
+arc = 120.0
+knockback = 3.0
+
+[sub_resource type="Resource" id="claw_second"]
+script = ExtResource("strike")
+hit = SubResource("claw_second_hit")
+time = 0.9
+
+[sub_resource type="Resource" id="forgotten_claw"]
+script = ExtResource("ability")
+id = &"forgotten_claw"
+cues = Array[ExtResource("cue")]([SubResource("claw_first"), SubResource("claw_second")])
+animation = &"claw"
+display_name = "Claws"
+duration = 1.53
+cancel_time = 1.35
+lunge_distance = 2.6
+lunge_gap = 0.6
+lunge_start = 0.36
+lunge_end = 0.88
+track_until = 0.6
+parry_from = 0.24
+parry_until = 0.53
+
+[sub_resource type="Resource" id="leap_cue_hit"]
+script = ExtResource("hit")
+damage = 1.35
+poise_damage = 36.0
+heavy = true
+marks = true
+reach = 2.5
+arc = 130.0
+knockback = 5.0
+
+[sub_resource type="Resource" id="leap_cue"]
+script = ExtResource("strike")
+hit = SubResource("leap_cue_hit")
+time = 1.07
+lane = 2.4
+
+[sub_resource type="Resource" id="forgotten_pounce"]
+script = ExtResource("ability")
+id = &"forgotten_pounce"
+cues = Array[ExtResource("cue")]([SubResource("leap_cue")])
+animation = &"pounce"
+display_name = "Leap"
+duration = 1.97
+cancel_time = 1.75
+cooldown = 4.0
+lunge_distance = 6.5
+lunge_gap = 0.7
+lunge_start = 0.72
+lunge_end = 1.05
+track_until = 0.58
+parry_from = 0.7
+parry_until = 1.07
+
+[sub_resource type="Resource" id="forgotten_claw_choice"]
+script = ExtResource("attack")
+ability = SubResource("forgotten_claw")
+maximum_distance = 3.0
+weight = 1.6
+
+[sub_resource type="Resource" id="forgotten_pounce_choice"]
+script = ExtResource("attack")
+ability = SubResource("forgotten_pounce")
+minimum_distance = 3.6
+maximum_distance = 8.0
+weight = 2.0
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("figure")
+weapon = 2
+size = 1.42
+
+[resource]
+script = ExtResource("enemy")
+attacks = Array[ExtResource("attack")]([SubResource("forgotten_claw_choice"), SubResource("forgotten_pounce_choice")])
+preferred_distance = 4.0
+waiting_pace = 0.6
+rest_minimum = 0.5
+rest_maximum = 1.2
+rally_chance = 0.0
+id = &"forgotten"
+display_name = "The Forgotten"
+emblem = 3
+max_health = 2200.0
+max_poise = 90.0
+power = 92.0
+move_speed = 6.0
+radius = 0.5
+height = 2.1
+stagger_duration = 1.8
+figure = SubResource("look")

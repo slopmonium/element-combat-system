@@ -21,6 +21,7 @@ var walk := Vector3.ZERO
 ## Horizontal velocity that overrides walking while an ability moves the body.
 var lunge := Vector3.ZERO
 var heading := Vector3.FORWARD
+var turn_speed := TURN_SPEED
 ## What the air does to it while it is off the ground: how fast it takes it along, and which
 ## share of its weight it bears.
 var drift := Vector3.ZERO
@@ -102,6 +103,11 @@ func face_now(direction: Vector3) -> void:
 	body.global_basis = Basis.looking_at(heading)
 
 
+## Whether it can look anywhere at once.
+func is_nimble() -> bool:
+	return turn_speed >= TURN_SPEED
+
+
 func advance(delta: float) -> void:
 	if is_hauling():
 		_advance_haul(delta)
@@ -146,4 +152,4 @@ func _advance_haul(delta: float) -> void:
 
 func _turn(delta: float) -> void:
 	var wanted := Basis.looking_at(heading)
-	body.global_basis = body.global_basis.orthonormalized().slerp(wanted, minf(TURN_SPEED * delta, 1.0))
+	body.global_basis = body.global_basis.orthonormalized().slerp(wanted, minf(turn_speed * delta, 1.0))

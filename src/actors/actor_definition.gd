@@ -10,6 +10,8 @@ extends Resource
 @export var max_poise := 40.0
 @export var power := 100.0
 @export var move_speed := 5.5
+## How fast it turns around. Whoever is slower than usual can only strike where it is looking.
+@export var turn_speed := ActorMotor.TURN_SPEED
 @export var radius := 0.45
 @export var height := 1.7
 ## For whoever flies: how tall it still is when it has been brought down. 0 for whoever keeps standing.

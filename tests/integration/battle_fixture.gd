@@ -49,6 +49,8 @@ func add_minded(id: String, emblem: Emblem.Id, at: Vector3) -> Actor:
 func _wake(enemy: Actor) -> Actor:
 	(enemy.get_node(^"Brain") as EnemyBrain).setup(enemy.definition as EnemyDefinition, battle, AttackTokens.new())
 	(enemy.get_node(^"Shelter") as Shelter).setup(battle, (enemy.definition as EnemyDefinition).shelter)
+	(enemy.get_node(^"Moult") as Moult).setup(battle, (enemy.definition as EnemyDefinition).shell)
+	(enemy.get_node(^"FrontGuard") as FrontGuard).setup((enemy.definition as EnemyDefinition).shell)
 	(enemy.get_node(^"Doubles") as Doubles).setup(battle, (enemy.definition as EnemyDefinition).doubles, _make_double)
 	return enemy
 

@@ -247,9 +247,15 @@ What each emblem hides under its land: a darker version of what it believes in. 
 - **Nothing locks anybody in, and nothing is lost for good.** The way back is always open. No lever can be pulled into a dead end (a test tries every state), a flame can be fetched again, and a wrong stone wakes a beast instead of ending the riddle.
 - **Traps take no sides.** They take a share of a victim's health, so one can fight foes with them: lure them into the fire, make the floor give way under them, let an eye look at them. Foes that fall into a pit do not come back. Foes never break the floor themselves.
 - **Complexity comes from choices.** Running with a flame is quicker, but eats it up. An eye can be avoided, or struck, and is shut for six seconds then. Blows never carry the team into a pit, dodging does.
-- **The three new enemies hide their opposite inside.** Each holds one emblem until its outside is broken, and turns into the other then, with other moves: the Oubliette's prisoner breaks out, the Doorward drops the door and runs, the Palimpsest tears off the writing. That answers the plan for breakable beliefs below. So far there are only their models, waiting for the owner's word. Ordinary enemies take their places.
+- **The three new enemies hide their opposite inside.** Each holds one emblem until its outside is broken, and turns into the other then, with other moves: the Oubliette's prisoner breaks out, the Doorward drops the door and runs, the Palimpsest tears off the writing. That answers the plan for breakable beliefs below. The owner approved the models and how they fight, and chose that the outside has a toughness of its own: any blow wears it down before the health of what is inside, the opposite emblem two and a half times as fast and a trap four times as fast, so luring one into the fire is worth it. A second bar above the health shows what is left.
 
-**What is rough:** walls and floors are plain, the foes are stand-ins, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
+| Enemy | Outside | Broken open |
+|---|---|---|
+| Oubliette | Crown. Slow, swings its iron fists wide and slams the ground | Torch. The bars fly off, and the Forgotten leaps and claws |
+| Doorward | Cradle. The door stops blows from the front. It turns slowly, bashes with the door and stabs over it | Swift. The Leaver sprints past and stabs in passing |
+| Palimpsest | Veil. Blind: it charges at the last noise it heard, so it can be lured into traps and into the beasts it is at odds with | Fang. The Undertext sees, bites and pounces |
+
+**What is rough:** walls and floors are plain, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
 
 ### Not Yet
 
@@ -385,5 +391,5 @@ The ultimates of Verity, Isolde, Oma and Wren are staged as scenes of three and 
 ## Decided for later
 
 - **Voices** for the characters.
-- **Breakable beliefs** for bosses and tougher enemies: the emblem works as a shield, its opposite cracks it fastest, its neighbours barely work, and breaking it staggers.
+- **Breakable beliefs** for bosses and tougher enemies: the emblem works as a shield, its opposite cracks it fastest, its neighbours barely work, and breaking it staggers. The three enemies of the Roots are the first of the kind, the bosses are still to come.
 - Waves or runs, after the sandbox.

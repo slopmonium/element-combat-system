@@ -18,7 +18,11 @@ extends ActorDefinition
 @export var doubles: DoublesDefinition
 ## What it does as one of several who fight over a crown, or null.
 @export var claim: ClaimDefinition
+## What has to break before anybody can hurt it, and who comes out then, or null.
+@export var shell: ShellDefinition
 @export_group("Behaviour")
+## What it does in a fight instead of choosing among its attacks, or null.
+@export var fights_by: Habit
 ## For those who are only brave in company. Null never loses its courage.
 @export var fright: FrightDefinition
 ## What it does without waiting for its turn. The first ones go first.
@@ -75,6 +79,12 @@ func abilities() -> Array[AbilityDefinition]:
 		known[fright.giving_up] = true
 	if claim:
 		for ability in claim.abilities():
+			known[ability] = true
+	if fights_by:
+		for ability in fights_by.abilities():
+			known[ability] = true
+	if shell:
+		for ability in shell.abilities():
 			known[ability] = true
 	return known.keys()
 

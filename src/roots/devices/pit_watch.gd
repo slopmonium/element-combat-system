@@ -24,7 +24,7 @@ func _physics_process(_delta: float) -> void:
 		var at := to_local(victim.position)
 		if victim.faction == Faction.Id.ENEMY and victim.is_alive() and at.y < DEPTH and plan.contains(at):
 			happened.emit(Deed.FALL, victim.position)
-			Trap.hurt(battle, victim, 1.5)
+			Trap.swallow(battle, victim)
 
 
 ## Whether there is a pit, or a tile that has just gone.
