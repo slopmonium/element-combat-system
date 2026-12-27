@@ -6,6 +6,7 @@ Her book lies on the palm. Its left edge is where the hand's aim points, its pag
 and the upper end of its spine is where the fingers are."""
 from characters.drinking import DOWN, LAST, UP, held, scooping
 from kit.moves.gait import Gait
+from kit.moves.hanging import swinging
 from kit.moves.loops import breathing, drifting
 from kit.moves.poses import HIT, REST, Keyed, by
 
@@ -42,19 +43,15 @@ READY = Keyed(0, still(READING | {
 
 ## Goes on reading, but strolls: long steps from the hips, shoulders that swing against them, and one
 ## arm that swings along. The book goes where her chest goes.
-WALK = Gait(stride=1.52, stance=0.58, reach=0.41, width=0.045, height=0.872, bounce=0.015, sway=0.017, twist=8, turn=5, drop=4.5, bend=2.5,
-            hips_lean=1, lean=0, head=-8, nod=1.2, follow=0.3, aside=-3, lift=0.045, push=46, kick=16, toe_out=5).keyed(still(READING | {"free": 0, "pages": 0, "shut": 0}) | {
-    "hand": [(2, (0.235, 0.845, -0.150)), (10, (0.265, 0.815, -0.02)), (18, (0.270, 0.835, 0.115)), (26, (0.270, 0.815, -0.01))],
-    "aim": [(5, (-0.20, -0.25, -0.95)), (21, (-0.05, -0.55, -0.85))], "flat": [(5, (0.15, 0.95, -0.15)), (21, (0.10, 0.85, -0.50))],
-    "elbow_r": [(0, (0.55, 0.0, 0.85))], "curl": [(5, 0.12), (21, 0.02)]},
+WALK = Gait(stride=1.52, stance=0.55, reach=0.41, width=0.045, height=0.872, bounce=0.015, sway=0.017, twist=8, turn=5, drop=4.5, bend=2.5,
+            hips_lean=1, lean=0, head=-8, nod=1.2, follow=0.3, aside=-3, lift=0.045, push=56, kick=16, toe_out=5).keyed(still(READING | {"free": 0, "pages": 0, "shut": 0}) | {
+    "hang_r": swinging(32, ahead=(-24, 14), bend=(12, 38), out=13, wrist=14, begin=0.5), "flat": [(0, (1.0, 0.1, 0.1))], "curl": [(5, 0.12), (21, 0.02)]},
     carried={part: READING[part] for part in ("left", "left_aim", "left_flat")})
 
 ## Shuts the book against her chest and runs, light and leaning into it, on the balls of her feet.
-RUN = Gait(stride=3.25, stance=0.25, reach=0.29, width=0.04, height=0.885, bounce=0.035, lowest=0.14, sway=0.013, forward=-0.03, twist=13, turn=11, drop=5, bend=3,
-           hips_lean=-13, lean=-24, head=-3, nod=2.2, follow=0.3, lift=0.27, highest=0.36, toes=8, push=57, kick=38, toe_out=3).keyed(still(HUGGED | {"free": 0, "pages": 0}) | {
-    "hand": [(1, (0.19, 1.13, -0.42)), (9, (0.35, 0.93, -0.11)), (17, (0.38, 0.99, 0.21)), (25, (0.36, 0.93, -0.10))],
-    "aim": [(2, (-0.30, 0.75, -0.60)), (18, (0.0, 0.05, -1.0))], "flat": [(2, (0.10, 0.60, 0.80)), (18, (0.25, 0.90, 0.05))],
-    "elbow_r": [(1, (0.55, -0.55, 0.60)), (17, (0.55, 0.10, 0.80))], "curl": [(0, 0.30)]},
+RUN = Gait(stride=3.25, stance=0.24, reach=0.29, width=0.04, height=0.838, bounce=0.035, lowest=0.14, sway=0.013, forward=-0.03, twist=13, turn=11, drop=5, bend=3,
+           hips_lean=-13, lean=-24, head=-3, nod=2.2, follow=0.3, lift=0.27, highest=0.36, toes=8, push=64, kick=38, toe_out=3).keyed(still(HUGGED | {"free": 0, "pages": 0}) | {
+    "hang_r": swinging(32, ahead=(-54, 14), bend=(40, 84), out=16, wrist=10, begin=0.5, late=0.02, gives=0.08), "flat": [(0, (1.0, 0.1, 0.1))], "curl": [(0, 0.30)]},
     carried={"left": (-0.06, 1.06, -0.303), "left_aim": HUGGED["left_aim"], "left_flat": HUGGED["left_flat"]})
 
 ## Comes down as if on a breath of air, one knee drawn up, with the book open above her palm.

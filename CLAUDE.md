@@ -97,6 +97,7 @@ Dependencies point downward only.
 - Oma's shield is strapped to her forearm: `left_aim` says where its top points, `elbow_l` turns its face, and `strap` lays it along the arm after everything that moves the arm. Moves that strike with it say `left_blows=True`, and their traces are read from the shield.
 - A sword with two edges looks the same after half a turn. Whatever turns or blends one has to go the short way (`JointPose`, `figure.py roll`), or it spins.
 - Moves that blend into each other for long, such as walk and run, have to hold a sword with two edges turned alike. A quarter turn apart, neither way is shorter, and the blade jumps between both in every step (`test_a_blade_does_not_flip_between_walk_and_run`).
+- A free arm in a walk or run is thrown by its shoulder (`swinging`), never led along places, or its elbow snaps or bends twice in a round. `figure.py still <name> walk run` finds that, and legs that are pulled straight. The enemies' runs still have some of it.
 - Speed changes within a few pictures, so `SculptedBearing` lets a walk become a run more slowly than that (`CHANGING_PACE`).
 - The trace of a blow is drawn from a `Sweep`, the weapon's own path at the beat, which `SweepFinder` reads from the clip. Never choose its direction by hand. A weapon is swung along its X axis: edges and hammer faces lie there.
 - The weapon turns the short way between two poses. If they are nearly opposite, add a pose in between, or it passes under the arm instead of over the head.

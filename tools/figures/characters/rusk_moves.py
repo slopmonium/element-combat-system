@@ -7,6 +7,7 @@ import numpy as np
 
 from characters.drinking import LAST
 from kit.moves.gait import Gait
+from kit.moves.hanging import swinging
 from kit.moves.loops import breathing, drifting
 from kit.moves.pendulum import pendulum
 from kit.moves.poses import HIT, REST, Altered, Keyed
@@ -70,12 +71,19 @@ def swung(side, behind, low, ahead, late=2.5):
     return [(frame, at, points[frame], (0.85 * side, 0.0, -0.45)) for frame, at in place]
 
 
+def dangling(side):
+    """An arm that hangs from the shoulder like a rope and is thrown by it, claws down."""
+    hand, prefix, name = (right, "", "r") if side > 0 else (left, "left_", "l")
+    points = hand(*swung(side, (0, 0, 0), (0, 0, 0), (0, 0, 0)))
+    return {f"hang_{name}": swinging(32, ahead=(-36, 10), bend=(16, 46), out=12, begin=0.5 if side > 0 else 0.0)} | {part: points[part] for part in (f"{prefix}aim", f"{prefix}flat")}
+
+
 ## She strolls: long slow steps, the head low between the shoulders, arms that swing like ropes.
 WALK = Gait(stride=1.58, stance=0.56, reach=0.40, width=0.040, height=0.930, bounce=0.020, sway=0.026, twist=11, turn=9, drop=5.0, bend=3.5,
             hips_lean=-6, lean=-22, head=2, nod=2.4, follow=0.2, lift=0.050, toes=16, push=58, kick=18, toe_out=5).keyed({
     "hold": [(0, 0)],
-    **right(*swung(1, (0.290, 0.810, 0.060), (0.300, 0.770, -0.170), (0.265, 0.840, -0.400))), "elbow_r": [(0, (0.45, 0.0, 0.90))], "curl": [(0, 0.2)],
-    **left(*swung(-1, (-0.290, 0.810, 0.060), (-0.300, 0.770, -0.170), (-0.265, 0.840, -0.400))), "elbow_l": [(0, (-0.45, 0.0, 0.90))], "left_curl": [(0, 0.2)],
+    **dangling(1), "curl": [(0, 0.2)],
+    **dangling(-1), "left_curl": [(0, 0.2)],
 })
 
 ## She runs like something that has seen its meal: long low bounds on two legs, the back nearly level, the

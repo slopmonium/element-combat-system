@@ -40,8 +40,8 @@ WALK = Gait(stride=1.55, stance=0.55, reach=0.42, width=0.060, height=0.862, bou
 ## Drives herself forward with long strides that leave the ground, her shoulders set against her hips.
 ## The sword flies behind her, held off her side at arm's length, and lies in her hand as in the walk: a quarter
 ## turn between the two, and the game could not tell which way is shorter. Her free arm pumps from the shoulder.
-RUN = Gait(stride=3.10, stance=0.265, reach=0.335, width=0.055, height=0.855, bounce=0.036, lowest=0.14, sway=0.015, forward=-0.02, twist=14, turn=13, drop=5, bend=3.5,
-           hips_lean=-11, lean=-24, head=0, nod=2.5, follow=0.25, aside=0, lift=0.25, highest=0.38, toes=8, push=54, kick=34, toe_out=4).keyed({
+RUN = Gait(stride=3.10, stance=0.255, reach=0.335, width=0.055, height=0.818, bounce=0.036, lowest=0.14, sway=0.015, forward=-0.02, twist=14, turn=13, drop=5, bend=3.5,
+           hips_lean=-11, lean=-24, head=0, nod=2.5, follow=0.25, aside=0, lift=0.25, highest=0.38, toes=8, push=62, kick=34, toe_out=4).keyed({
     "hold": [(0, 0)],
     "aim": [(5, (0.35, 0.02, 0.94)), (13, (0.32, -0.10, 0.94)), (21, (0.27, 0.02, 0.95)), (29, (0.31, -0.10, 0.94))],
     "elbow_r": [(0, (0.85, 0.1, 0.50))],
