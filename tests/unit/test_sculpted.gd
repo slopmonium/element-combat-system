@@ -453,8 +453,11 @@ func test_they_walk_on_the_ground_they_cover() -> void:
 		var carriage := Carriage.new()
 		var bearing := SculptedBearing.new(_moves_of(definition), carriage)
 		var steps := [0]
-		bearing.stepped.connect(func() -> void: steps[0] += 1)
 		carriage.is_walking = true
+		for picture in 30: # until it runs, with shorter steps
+			carriage.advance(1.0 / 60.0)
+			bearing.pose(5.4, 1.0 / 60.0)
+		bearing.stepped.connect(func() -> void: steps[0] += 1)
 		for picture in 120:
 			carriage.advance(1.0 / 60.0)
 			bearing.pose(5.4, 1.0 / 60.0)
