@@ -37,7 +37,7 @@ def planted(x, z, speed, first, last):
 
 ## An easy walk with the hammer on her shoulder: her feet fall almost on one line, the hips roll over
 ## them, and the free arm swings from the shoulder.
-WALK = Gait(stride=1.38, stance=0.54, reach=0.37, width=0.030, height=0.875, bounce=0.014, sway=0.020, twist=10, turn=10, drop=5.0, bend=3.5,
+WALK = Gait(stride=1.38, stance=0.54, reach=0.37, width=0.030, height=0.875, bounce=0.014, sway=0.017, twist=10, turn=10, drop=5.0, bend=1.4,
             hips_lean=0, lean=-1, head=1, nod=1.8, follow=0.25, lift=0.055, toes=18, push=60, kick=20, toe_out=3).keyed({
     "hold": [(0, 0)],
     "aim": [(3, (0.10, 0.60, 0.79)), (11, (0.12, 0.65, 0.76)), (19, (0.10, 0.60, 0.79)), (27, (0.08, 0.65, 0.76))],
@@ -46,13 +46,13 @@ WALK = Gait(stride=1.38, stance=0.54, reach=0.37, width=0.030, height=0.875, bou
 }, carried={"hand": (0.215, 1.228, -0.250), "flat": (0.995, -0.06, -0.08)})
 
 ## Head down and through the middle. The hammer lies on her shoulder and jolts, the free arm pumps.
-RUN = Gait(stride=2.90, stance=0.265, reach=0.30, width=0.065, height=0.815, bounce=0.040, lowest=0.14, sway=0.020, forward=-0.02, twist=14, turn=11, drop=6, bend=3.5,
+RUN = Gait(stride=2.90, stance=0.265, reach=0.30, width=0.065, height=0.815, bounce=0.040, lowest=0.14, sway=0.014, forward=-0.02, twist=14, turn=11, drop=6, bend=1.5,
            hips_lean=-10, lean=-21, head=0, nod=3.0, follow=0.25, aside=0, lift=0.24, highest=0.38, toes=8, push=62, kick=34, toe_out=6).keyed({
     "hold": [(0, 0)],
     "aim": [(6, (0.16, 0.42, 0.89)), (14, (0.16, 0.54, 0.83)), (22, (0.14, 0.42, 0.89)), (30, (0.14, 0.54, 0.83))],
     "elbow_r": [(0, (0.60, -0.70, 0.35))],
     "hang_l": swinging(32, ahead=(-56, 16), bend=(40, 86), out=18, wrist=6, late=0.02, gives=0.08), "left_flat": [(0, (1.0, 0.1, 0.1))], "left_curl": [(0, 1.0)],
-}, carried={"hand": (0.262, 1.158, -0.350), "flat": (0.99, -0.10, -0.05)})
+}, carried={"hand": (0.272, 1.166, -0.352), "flat": (0.99, -0.10, -0.05)})
 
 ## Where the first two blows of the combo end. The next one begins there, when the first is cut short.
 SWUNG = {

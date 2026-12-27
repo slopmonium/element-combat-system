@@ -43,7 +43,7 @@ def gently(last, before, after, late):
 
 
 ## Upright and unhurried, the lantern held out to see by, the shield at her side.
-WALK = Gait(sole=GROUND, stride=1.34, stance=0.56, reach=0.35, width=0.036, height=0.880, bounce=0.013, sway=0.018, twist=8, turn=7, drop=4.0, bend=2.5,
+WALK = Gait(sole=GROUND, stride=1.34, stance=0.56, reach=0.35, width=0.036, height=0.880, bounce=0.013, sway=0.016, twist=8, turn=7, drop=4.0, bend=1.2,
             hips_lean=0, lean=-1, head=0, nod=1.4, follow=0.2, lift=0.05, toes=17, push=55, kick=18, toe_out=4).keyed({
     "hold": [(0, 0)],
     "hand": gently(32, (0.315, 1.010, -0.330), (0.300, 0.985, -0.235), 1.5), "aim": gently(32, (0.02, 0.96, -0.30), (0.02, 0.97, -0.12), 5), "flat": [(0, (0.0, 0.2, 0.98))], "elbow_r": [(0, (0.60, -0.55, 0.60))],
@@ -52,10 +52,10 @@ WALK = Gait(sole=GROUND, stride=1.34, stance=0.56, reach=0.35, width=0.036, heig
 })
 
 ## Behind her shield even now: it leads, a little open, and the lantern swings beside her.
-RUN = Gait(sole=GROUND, stride=2.75, stance=0.275, reach=0.30, width=0.060, height=0.820, bounce=0.036, lowest=0.14, sway=0.018, forward=-0.02, twist=12, turn=9, drop=5, bend=3.0,
+RUN = Gait(sole=GROUND, stride=2.75, stance=0.275, reach=0.30, width=0.060, height=0.820, bounce=0.036, lowest=0.14, sway=0.014, forward=-0.02, twist=12, turn=9, drop=5, bend=1.4,
            hips_lean=-8, lean=-17, head=0, nod=2.6, follow=0.2, lift=0.22, highest=0.38, toes=8, push=52, kick=32, toe_out=5).keyed({
     "hold": [(0, 0)],
-    "hand": gently(32, (0.330, 1.080, -0.400), (0.430, 0.950, 0.010), 1), "aim": gently(32, (0.12, 0.88, -0.46), (0.42, 0.88, 0.20), 4), "flat": [(0, (0.0, 0.2, 0.98))], "elbow_r": [(0, (0.65, -0.35, 0.70))],
+    "hand": gently(32, (0.330, 1.080, -0.400), (0.440, 0.945, 0.000), 1), "aim": gently(32, (0.12, 0.88, -0.46), (0.42, 0.88, 0.20), 4), "flat": [(0, (0.0, 0.2, 0.98))], "elbow_r": [(0, (0.65, -0.35, 0.70))],
     "left": gently(32, (-0.245, 1.060, -0.300), (-0.215, 1.090, -0.385), 1), "left_aim": gently(32, (0.05, 0.97, -0.16), (0.02, 0.95, -0.28), 4), "left_flat": [(0, (-0.5, 0.0, 0.87))],
     "elbow_l": [(0, (-0.85, -0.25, 0.45))], "left_curl": [(0, 1.0)],
 })

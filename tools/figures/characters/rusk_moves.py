@@ -79,7 +79,7 @@ def dangling(side):
 
 
 ## She strolls: long slow steps, the head low between the shoulders, arms that swing like ropes.
-WALK = Gait(stride=1.58, stance=0.56, reach=0.40, width=0.040, height=0.930, bounce=0.020, sway=0.026, twist=11, turn=9, drop=5.0, bend=3.5,
+WALK = Gait(stride=1.58, stance=0.56, reach=0.40, width=0.040, height=0.930, bounce=0.020, sway=0.021, twist=11, turn=9, drop=5.0, bend=1.6,
             hips_lean=-6, lean=-22, head=2, nod=2.4, follow=0.2, lift=0.050, toes=16, push=58, kick=18, toe_out=5).keyed({
     "hold": [(0, 0)],
     **dangling(1), "curl": [(0, 0.2)],
@@ -88,11 +88,11 @@ WALK = Gait(stride=1.58, stance=0.56, reach=0.40, width=0.040, height=0.930, bou
 
 ## She runs like something that has seen its meal: long low bounds on two legs, the back nearly level, the
 ## head up, and claws that swing ahead of her as if to catch the ground.
-RUN = Gait(stride=3.30, stance=0.25, reach=0.33, width=0.050, height=0.850, bounce=0.040, lowest=0.13, sway=0.018, forward=0.02, twist=14, turn=14, drop=5, bend=4.0,
+RUN = Gait(stride=3.30, stance=0.25, reach=0.33, width=0.050, height=0.850, bounce=0.040, lowest=0.13, sway=0.014, forward=0.02, twist=14, turn=14, drop=5, bend=1.6,
            hips_lean=-20, lean=-42, head=6, nod=3.5, follow=0.2, lift=0.27, highest=0.36, toes=6, push=60, kick=38, toe_out=4).keyed({
     "hold": [(0, 0)],
-    **right(*swung(1, (0.330, 0.900, 0.100), (0.310, 0.780, -0.260), (0.210, 0.980, -0.680), 1.5)), "elbow_r": [(0, (0.35, 0.25, 0.90))], "curl": [(0, 0.25)],
-    **left(*swung(-1, (-0.330, 0.900, 0.100), (-0.310, 0.780, -0.260), (-0.210, 0.980, -0.680), 1.5)), "elbow_l": [(0, (-0.35, 0.25, 0.90))], "left_curl": [(0, 0.25)],
+    **right(*swung(1, (0.330, 0.900, 0.100), (0.310, 0.780, -0.260), (0.210, 0.940, -0.690), 1.5)), "elbow_r": [(0, (0.35, 0.25, 0.90))], "curl": [(0, 0.25)],
+    **left(*swung(-1, (-0.330, 0.900, 0.100), (-0.310, 0.780, -0.260), (-0.210, 0.940, -0.690), 1.5)), "elbow_l": [(0, (-0.35, 0.25, 0.90))], "left_curl": [(0, 0.25)],
 })
 
 SPEED = 3.30 / 32 ## metres in a frame of her run

@@ -29,7 +29,7 @@ def planted(x, z, speed, first, last):
 
 ## A measured march: her shoulders answer her hips a little, and her free arm hangs from them and swings
 ## from the shoulder. The sword stands against her shoulder as on parade and nods along.
-WALK = Gait(stride=1.55, stance=0.55, reach=0.42, width=0.060, height=0.862, bounce=0.017, sway=0.019, twist=9, turn=8, drop=4.5, bend=2.8,
+WALK = Gait(stride=1.55, stance=0.55, reach=0.42, width=0.060, height=0.862, bounce=0.017, sway=0.016, twist=9, turn=8, drop=4.5, bend=1.2,
             hips_lean=0, lean=2, head=2, nod=1.4, follow=0.3, lift=0.06, toes=20, push=56, kick=18, toe_out=6).keyed({
     "hold": [(0, 0)],
     "aim": [(3, (0.07, 0.985, 0.0)), (11, (0.11, 0.985, 0.08)), (19, (0.07, 0.985, 0.05)), (27, (0.11, 0.985, 0.10))],
@@ -40,7 +40,7 @@ WALK = Gait(stride=1.55, stance=0.55, reach=0.42, width=0.060, height=0.862, bou
 ## Drives herself forward with long strides that leave the ground, her shoulders set against her hips.
 ## The sword flies behind her, held off her side at arm's length, and lies in her hand as in the walk: a quarter
 ## turn between the two, and the game could not tell which way is shorter. Her free arm pumps from the shoulder.
-RUN = Gait(stride=3.10, stance=0.255, reach=0.335, width=0.055, height=0.818, bounce=0.036, lowest=0.14, sway=0.015, forward=-0.02, twist=14, turn=13, drop=5, bend=3.5,
+RUN = Gait(stride=3.10, stance=0.255, reach=0.335, width=0.055, height=0.818, bounce=0.036, lowest=0.14, sway=0.012, forward=-0.02, twist=14, turn=13, drop=5, bend=1.5,
            hips_lean=-11, lean=-24, head=0, nod=2.5, follow=0.25, aside=0, lift=0.25, highest=0.38, toes=8, push=62, kick=34, toe_out=4).keyed({
     "hold": [(0, 0)],
     "aim": [(5, (0.35, 0.02, 0.94)), (13, (0.32, -0.10, 0.94)), (21, (0.27, 0.02, 0.95)), (29, (0.31, -0.10, 0.94))],

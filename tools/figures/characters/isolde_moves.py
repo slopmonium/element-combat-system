@@ -43,16 +43,16 @@ READY = Keyed(0, still(READING | {
 
 ## Goes on reading, but strolls: long steps from the hips, shoulders that swing against them, and one
 ## arm that swings along. The book goes where her chest goes.
-WALK = Gait(stride=1.52, stance=0.55, reach=0.41, width=0.045, height=0.872, bounce=0.015, sway=0.017, twist=8, turn=5, drop=4.5, bend=2.5,
-            hips_lean=1, lean=0, head=-8, nod=1.2, follow=0.3, aside=-3, lift=0.045, push=56, kick=16, toe_out=5).keyed(still(READING | {"free": 0, "pages": 0, "shut": 0}) | {
+WALK = Gait(stride=1.52, stance=0.55, reach=0.41, width=0.045, height=0.872, bounce=0.015, sway=0.015, twist=8, turn=5, drop=4.5, bend=1.0,
+            hips_lean=1, lean=0, head=-8, nod=1.2, follow=0.3, aside=-3, lift=0.045, push=56, kick=16, toe_out=5).keyed(still({"elbow_l": READING["elbow_l"], "left_curl": READING["left_curl"], "free": 0, "pages": 0, "shut": 0}) | {
     "hang_r": swinging(32, ahead=(-24, 14), bend=(12, 38), out=13, wrist=14, begin=0.5), "flat": [(0, (1.0, 0.1, 0.1))], "curl": [(5, 0.12), (21, 0.02)]},
     carried={part: READING[part] for part in ("left", "left_aim", "left_flat")})
 
 ## Shuts the book against her chest and runs, light and leaning into it, on the balls of her feet.
-RUN = Gait(stride=3.25, stance=0.24, reach=0.29, width=0.04, height=0.838, bounce=0.035, lowest=0.14, sway=0.013, forward=-0.03, twist=13, turn=11, drop=5, bend=3,
-           hips_lean=-13, lean=-24, head=-3, nod=2.2, follow=0.3, lift=0.27, highest=0.36, toes=8, push=64, kick=38, toe_out=3).keyed(still(HUGGED | {"free": 0, "pages": 0}) | {
+RUN = Gait(stride=3.25, stance=0.24, reach=0.29, width=0.04, height=0.838, bounce=0.035, lowest=0.14, sway=0.011, forward=-0.03, twist=13, turn=11, drop=5, bend=1.4,
+           hips_lean=-13, lean=-24, head=-3, nod=2.2, follow=0.3, lift=0.27, highest=0.36, toes=8, push=64, kick=38, toe_out=3).keyed(still({"elbow_l": HUGGED["elbow_l"], "left_curl": HUGGED["left_curl"], "shut": 1, "free": 0, "pages": 0}) | {
     "hang_r": swinging(32, ahead=(-54, 14), bend=(40, 84), out=16, wrist=10, begin=0.5, late=0.02, gives=0.08), "flat": [(0, (1.0, 0.1, 0.1))], "curl": [(0, 0.30)]},
-    carried={"left": (-0.06, 1.06, -0.303), "left_aim": HUGGED["left_aim"], "left_flat": HUGGED["left_flat"]})
+    carried={part: HUGGED[part] for part in ("left", "left_aim", "left_flat")})
 
 ## Comes down as if on a breath of air, one knee drawn up, with the book open above her palm.
 FALL = [Keyed(0, still({

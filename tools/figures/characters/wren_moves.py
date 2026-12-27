@@ -31,7 +31,7 @@ def still(pose):
 
 ## He strolls as if the ground were a little too light to hold him, with loose arms: the shoulders swing, the elbows give
 ## way after them, and the hands come last. The trunk stays calm, or he would seem to throw his arms with it.
-WALK = Gait(stride=1.46, stance=0.54, reach=0.36, width=0.040, height=0.923, bounce=0.017, lowest=0.07, sway=0.026, twist=9, turn=8, drop=5.0, bend=3.5,
+WALK = Gait(stride=1.46, stance=0.54, reach=0.36, width=0.058, height=0.923, bounce=0.017, lowest=0.07, sway=0.017, twist=9, turn=9, drop=4.5, bend=1.2,
             hips_lean=-2, lean=1, head=2, nod=2.0, follow=0.30, lag=0.05, shrug=3, lift=0.060, toes=20, push=60, kick=20, toe_out=7).keyed({
     "hold": [(0, 0)],
     "hang_r": swinging(32, ahead=(-20, 14), bend=(12, 40), out=13, begin=0.5),
@@ -41,7 +41,7 @@ WALK = Gait(stride=1.46, stance=0.54, reach=0.36, width=0.040, height=0.923, bou
 
 ## What he is made for: long, light leaps. Every step throws him up, and the arms pump loosely from the shoulder,
 ## close at his sides.
-RUN = Gait(stride=3.25, stance=0.245, reach=0.31, width=0.040, height=0.868, bounce=0.055, lowest=0.13, sway=0.020, forward=-0.03, twist=13, turn=11, drop=6, bend=4.0,
+RUN = Gait(stride=3.25, stance=0.245, reach=0.31, width=0.040, height=0.868, bounce=0.055, lowest=0.13, sway=0.013, forward=-0.03, twist=13, turn=12, drop=5, bend=1.5,
            hips_lean=-10, lean=-20, head=3, nod=3.5, follow=0.30, lag=0.04, shrug=4, aside=0, lift=0.29, highest=0.36, toes=8, push=62, kick=40, toe_out=5).keyed({
     "hold": [(0, 0)],
     "hang_r": swinging(32, ahead=(-44, 6), bend=(22, 51), out=15, begin=0.5, late=0.02, gives=0.08),
