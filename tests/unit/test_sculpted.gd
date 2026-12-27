@@ -418,7 +418,7 @@ func test_what_hangs_behind_stays_behind() -> void:
 func test_they_walk_on_the_ground_they_cover() -> void:
 	for definition in _sculpted():
 		var carriage := Carriage.new()
-		var bearing := SculptedBearing.new(_moves_of(definition), carriage)
+		var bearing := SculptedBearing.new(_moves_of(definition), carriage, Sidling.new(_moves_of(definition).joints, []))
 		var steps := [0]
 		bearing.stepped.connect(func() -> void: steps[0] += 1)
 		carriage.is_walking = true

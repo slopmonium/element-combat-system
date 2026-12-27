@@ -47,6 +47,15 @@ func walk_speed() -> float:
 	return _walk_velocity.length()
 
 
+## The angle to the left between where it looks and where it walks, in radians. Whoever looks anywhere at
+## once does not count as looking elsewhere while it still turns.
+func course() -> float:
+	if walk.is_zero_approx():
+		return 0.0
+	var ahead := heading if is_nimble() else -body.global_basis.z
+	return ahead.signed_angle_to(walk, Vector3.UP)
+
+
 func jump(speed: float) -> void:
 	_fall_velocity = speed
 

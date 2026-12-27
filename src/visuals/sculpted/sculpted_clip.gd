@@ -4,6 +4,8 @@ extends Clip
 
 ## A joint that moves further than this from its place has left it. Metres.
 const LEFT := 0.004
+## In how many places a round of steps is looked at.
+const PLACES := 16
 
 ## In seconds.
 var length: float
@@ -17,6 +19,7 @@ var _animation: Animation
 var _rest: JointPose
 var _hips_track := -1
 var _tracks: PackedInt32Array = [] # for each joint, or -1 if it stays at rest
+var _middles: Dictionary[StringName, Vector3] = {}
 var _away: Dictionary[int, int] = {} # tracks of the joints that leave their place
 
 
@@ -57,6 +60,16 @@ func sample(time: float) -> JointPose:
 	for joint in _away:
 		pose.away[joint] = _animation.position_track_interpolate(_away[joint], at)
 	return pose
+
+
+## Around which place in the skeleton a joint moves, on average.
+func middle_of(joint: StringName) -> Vector3:
+	if not _middles.has(joint):
+		var sum := Vector3.ZERO
+		for place in PLACES:
+			sum += _rest.joints.place_in_skeleton(sample(float(place) / PLACES), joint).origin
+		_middles[joint] = sum / PLACES
+	return _middles[joint]
 
 
 func _leaves(track: int, place: Vector3) -> bool:

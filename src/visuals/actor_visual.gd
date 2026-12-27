@@ -49,6 +49,11 @@ func set_motion(_pace: float, _airborne: bool) -> void:
 	pass
 
 
+## [param course] is the angle to the left between where it looks and where it walks, in radians.
+func set_course(_course: float) -> void:
+	pass
+
+
 ## Runs for its life instead of just running.
 func set_panicking(_panicking: bool) -> void:
 	pass

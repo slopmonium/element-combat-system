@@ -44,6 +44,7 @@ var _body: Node3D
 var _skeleton: Skeleton3D
 var _bearing: SculptedBearing
 var _give: JointGive
+var _sidling: Sidling
 var _sway: SculptedSway
 var _grip: SculptedGrip
 var _drapes: Array[SculptedDrape] = []
@@ -70,7 +71,8 @@ func configure(definition: ActorDefinition, tint: Color) -> void:
 	_look = definition.figure if definition.figure else FigureDefinition.new()
 	_moves = moves()
 	_give = JointGive.new(_moves.joints, planted(), give)
-	_bearing = SculptedBearing.new(_moves, _carriage)
+	_sidling = Sidling.new(_moves.joints, planted())
+	_bearing = SculptedBearing.new(_moves, _carriage, _sidling)
 	if not floats:
 		_bearing.stepped.connect(stepped.emit)
 	else:
@@ -207,11 +209,12 @@ func _find(animation: StringName) -> Clip:
 
 func _idle(delta: float) -> Pose:
 	var velocity := _inertia.velocity / (_look.size * _growth)
+	_sidling.advance(_carriage.course, _carriage.treads(), delta)
 	return _bearing.pose(Vector2(velocity.x, velocity.z).length(), delta)
 
 
 func _show(pose: Pose, offset: Vector3, delta: float) -> void:
-	_pose_skeleton(_give.applied(pose as JointPose, _inertia))
+	_pose_skeleton(_give.applied(_sidling.turned(pose as JointPose), _inertia))
 	_body.position = offset
 	_grip.advance(delta)
 	_sway.advance(delta)

@@ -308,6 +308,7 @@ Four pages: Team, Places, Codex and Settings. What is only for trying things out
 - Whoever moves against a wall in the air climbs onto it, if its edge is no more than a little above the head. Low steps are taken without stopping.
 - Whoever falls out of the world comes back where they last stood firmly.
 
+- Whoever circles a foe or backs off from one steps where they really go: feet may not slide. Hips turn into the movement, eyes stay on the foe, and a beast circles side-on.
 - Every blow has a wind-up, a fast strike and a held follow-through, each with its own silhouette. Weapons are held in two hands where they are heavy enough to need it.
 - A blow that the player deals or takes freezes the world for a few frames: 0.045 s for a light one, 0.09 s for a heavy one, 0.13 s for the last. Light blows in quick succession freeze it only once, so a flurry keeps its pace.
 - The camera is shoved the way a blow goes and then rumbles, more for heavy blows and most when the player is hit. It keeps moving during the freeze.

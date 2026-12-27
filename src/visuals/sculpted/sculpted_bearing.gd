@@ -10,14 +10,16 @@ var shell: SculptedShell
 
 var _moves: SculptedMoves
 var _carriage: Carriage
+var _sidling: Sidling
 var _seconds := randf() * 10.0
 ## Where in its steps it is, from 0 to 1. The left foot lands at 0 and the right at 0.5.
 var _phase := randf()
 
 
-func _init(moves: SculptedMoves, carriage: Carriage) -> void:
+func _init(moves: SculptedMoves, carriage: Carriage, sidling: Sidling) -> void:
 	_moves = moves
 	_carriage = carriage
+	_sidling = sidling
 
 
 ## [param speed] is over the ground, as if the body were of ordinary size.
@@ -40,9 +42,16 @@ func _stride(speed: float, delta: float) -> JointPose:
 	var flight := _moves.find(&"flee") if _carriage.panicked > 0.0 and _moves.has(&"flee") else null
 	var running := smoothstep(Gait.WALK, Gait.RUN, speed)
 	var before := _phase
-	_phase = fposmod(_phase + delta * speed / lerpf(walk.stride, run.stride, running), 1.0)
-	if _carriage.treads() and (_phase < before or (before < 0.5 and _phase >= 0.5)):
+	var ground := delta * speed / (lerpf(walk.stride, run.stride, running) * _sidling.shortened())
+	_phase = fposmod(_phase + ground * signf(_sidling.order), 1.0)
+	if _carriage.treads() and (before < 0.5) != (_phase < 0.5):
 		stepped.emit()
+	var middle := func(foot: StringName) -> Vector3:
+		return walk.middle_of(foot).lerp(run.middle_of(foot), running)
+	return _sidling.stepping(_going(walk, run, running, flight), middle)
+
+
+func _going(walk: SculptedClip, run: SculptedClip, running: float, flight: SculptedClip) -> JointPose:
 	if running <= 0.0:
 		return walk.sample(_phase)
 	var fast := run.sample(_phase) as JointPose

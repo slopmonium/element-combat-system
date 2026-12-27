@@ -9,6 +9,8 @@ const BUCKLING := 0.14
 const PANICKING := 0.25
 
 var is_walking := false
+## The angle to the left between where it looks and where it walks, in radians.
+var course := 0.0
 var airborne := false
 var reeling := false
 ## Lies there instead of standing. Actions lead from one to the other.
