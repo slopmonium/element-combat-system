@@ -18,12 +18,12 @@ var _plan: RoomPlan
 func _init(title: String, plan: RoomPlan) -> void:
 	_title = title
 	_plan = plan
-	collision_layer = Ground.SOLID # the camera looks through it
+	collision_layer = Ground.SOLID | Barrier.LAYER # the camera looks through it
 	collision_mask = 0
 
 
 func _ready() -> void:
-	Stonework.show(self, _title + "_lattice", Stonework.once(_forge), WorldMaterial.stone(0.0))
+	Stonework.show(self, _title + "_lattice", Stonework.once(_forge), WorldMaterial.bars())
 	for tile in _plan.tiles_of(RoomPlan.LATTICE):
 		for arm in _arms(tile):
 			var box := BoxShape3D.new()

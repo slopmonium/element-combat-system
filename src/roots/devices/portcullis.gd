@@ -6,6 +6,7 @@ const HIGH := 4.4
 const SECONDS := 0.8
 const IRON := Color("6f6879")
 const BAR := 0.14
+const PLATE_SHINE := 0.9
 
 var is_open := false
 
@@ -19,7 +20,7 @@ var _slide: Tween
 func _init(wide: float, crest := Color.TRANSPARENT, high := HIGH) -> void:
 	_wide = wide
 	_high = high
-	_grate.collision_layer = Ground.SOLID # the camera looks through it
+	_grate.collision_layer = Ground.SOLID | Barrier.LAYER # the camera looks through it
 	_grate.collision_mask = 0
 	_grate.sync_to_physics = false
 	_add_bars(crest)
@@ -57,9 +58,9 @@ func _add_bars(crest: Color) -> void:
 		bars.box(Vector3(BAR, _high, BAR), IRON, Vector3((float(index) / count - 0.5) * (_wide - BAR), _high / 2.0, 0))
 	for rail in 4:
 		bars.box(Vector3(_wide, BAR, BAR * 1.3), IRON.lightened(0.1), Vector3(0, 0.5 + rail * (_high - 0.8) / 3.0, 0))
-	_grate.add_child(seen(bars.mesh(), WorldMaterial.stone(0.0)))
+	_grate.add_child(seen(bars.mesh(), WorldMaterial.bars()))
 	if crest.a > 0.0:
-		var plate := seen(PartMesh.new().box(Vector3(0.42, 0.42, BAR * 2.4), Color.WHITE, Vector3(0, 2.3, 0), Vector3(0, 0, 45)).mesh(), GlowSkin.new(crest, 0.9).material)
+		var plate := seen(PartMesh.new().box(Vector3(0.42, 0.42, BAR * 2.4), crest, Vector3(0, 2.3, 0), Vector3(0, 0, 45)).mesh(), WorldMaterial.bars(PLATE_SHINE))
 		_grate.add_child(plate)
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(_wide, _high, 0.3)

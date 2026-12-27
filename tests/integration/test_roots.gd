@@ -172,13 +172,35 @@ func test_an_eye_burns_whoever_it_sees() -> void:
 	check_equal(health.current, before, "a shut eye sees nothing")
 
 
+func test_no_blow_gets_through_a_shut_gate() -> void:
+	await _open()
+	var room := _wing(&"gaol").rooms[0]
+	var gate := _spot(room, Vector2i(6, 3))
+	await _fixture.put(gate - Vector3(1.2, 0, 0))
+	var foe := _fixture.game.spawner.spawn(load("res://data/enemies/heavy.tres") as EnemyDefinition, Emblem.Id.CROWN, gate)
+	foe.global_position = gate + Vector3(1.2, 0, 0) # and not where there was room
+	foe.set_physics_process(false)
+	EnemyBrain.of(foe).set_physics_process(false)
+	await _fixture.pass_time(0.1)
+	var hit := HitDefinition.new()
+	hit.reach = 5.0
+	var battle := _fixture.game.battle
+	check(battle.swing(_fixture.walker.combatant, hit, Vector3.RIGHT).is_empty(), "stopped by the bars")
+	room.fittings.works.pull("L")
+	await _fixture.pass_time(Portcullis.SECONDS + 0.2)
+	check(not battle.swing(_fixture.walker.combatant, hit, Vector3.RIGHT).is_empty(), "and by nothing once it is open")
+
+
 func test_opposites_fight_each_other_and_traps_hurt_them_too() -> void:
 	await _open()
 	var room := _wing(&"gaol").rooms[2]
 	await _fixture.put(_spot(room, Vector2i(4, 8)))
 	check_equal(_foes().size(), 4, "all of them come")
-	await _fixture.pass_time(8.0)
-	check(_foes().any(func(foe: Combatant) -> bool: return foe.health.ratio() < 1.0), "nobody of the team struck a blow")
+	var is_hurt := func(foe: Combatant) -> bool: return foe.health.ratio() < 1.0 or foe.shell and foe.shell.ratio() < 1.0
+	for second in 20:
+		if not _foes().any(is_hurt):
+			await _fixture.pass_time(1.0)
+	check(_foes().any(is_hurt), "nobody of the team struck a blow")
 	check(not room.is_solved, "they do not do the work alone")
 
 

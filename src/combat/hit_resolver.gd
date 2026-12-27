@@ -22,11 +22,11 @@ func _init(
 	_truce = truce
 
 
-## Lands [param hit] on every hostile combatant inside its shape.
+## Lands [param hit] on every hostile combatant inside its shape, unless a [Barrier] is in between.
 func strike(attacker: Combatant, hit: HitDefinition, origin: Vector3, forward: Vector3) -> Array[HitReport]:
 	var reports: Array[HitReport] = []
 	for victim in _registry.hostile_to(attacker):
-		if hit.contains(origin, forward, victim.position, victim.radius):
+		if hit.contains(origin, forward, victim.position, victim.radius) and not Barrier.is_between(origin, victim):
 			var report := land(attacker, victim, hit, origin)
 			if report:
 				reports.append(report)

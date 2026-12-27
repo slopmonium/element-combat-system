@@ -708,6 +708,7 @@ training={
 3d_physics/layer_1="world"
 3d_physics/layer_2="actors"
 3d_physics/layer_3="opaque"
+3d_physics/layer_4="barrier"
 
 [physics]
 

@@ -29,6 +29,7 @@ func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Arr
 func _ready() -> void:
 	var look := RoomLook.of(_room, _wing, _doors)
 	Stonework.fill(self, _title, Stonework.once(look.raise), WorldMaterial.stone(0.0))
+	collision_layer |= Barrier.LAYER
 	for edge: RootsPlan.Edge in RootsPlan.Edge.values():
 		_close_side(edge)
 	for door in _doors:

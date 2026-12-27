@@ -6,6 +6,7 @@ const FLOOR := preload("res://assets/shaders/world/floor.gdshader")
 const STONE := preload("res://assets/shaders/world/stone.gdshader")
 const GROUND := preload("res://assets/shaders/world/ground.gdshader")
 const GRASS := preload("res://assets/shaders/world/grass.gdshader")
+const BARS := preload("res://assets/shaders/world/bars.gdshader")
 
 const ROCK: Texture2D = preload("res://assets/textures/surfaces/rock.png")
 const BARK: Texture2D = preload("res://assets/textures/surfaces/bark.png")
@@ -64,6 +65,13 @@ static func grass() -> ShaderMaterial:
 
 static func bark() -> ShaderMaterial:
 	return _rough(STONE, BARK, 1.6, 0.0)
+
+
+## Iron bars that the camera looks through, and what hangs on them. That may [param shine] by itself.
+static func bars(shine := 0.0) -> ShaderMaterial:
+	var material := of(BARS)
+	material.set_shader_parameter(&"shine", shine)
+	return material
 
 
 static func paving() -> ShaderMaterial:
