@@ -29,14 +29,12 @@ def planted(x, z, speed, first, last):
 
 ## A measured march: her shoulders answer her hips a little, and her free arm hangs from them and swings
 ## from the shoulder. The sword stands against her shoulder as on parade and nods along.
-WALK = Gait(stride=1.55, stance=0.58, reach=0.42, width=0.060, height=0.862, bounce=0.017, sway=0.019, twist=9, turn=8, drop=4.5, bend=2.8,
-            hips_lean=0, lean=2, head=2, nod=1.4, follow=0.3, lift=0.06, toes=20, push=46, kick=18, toe_out=6).keyed({
+WALK = Gait(stride=1.55, stance=0.55, reach=0.42, width=0.060, height=0.862, bounce=0.017, sway=0.019, twist=9, turn=8, drop=4.5, bend=2.8,
+            hips_lean=0, lean=2, head=2, nod=1.4, follow=0.3, lift=0.06, toes=20, push=56, kick=18, toe_out=6).keyed({
     "hold": [(0, 0)],
     "aim": [(3, (0.07, 0.985, 0.0)), (11, (0.11, 0.985, 0.08)), (19, (0.07, 0.985, 0.05)), (27, (0.11, 0.985, 0.10))],
     "elbow_r": [(0, (0.45, 0.0, 0.90))],
-    "left": [(1, (-0.290, 0.802, 0.11)), (9, (-0.305, 0.796, -0.01)), (17, (-0.280, 0.808, -0.13)), (25, (-0.305, 0.796, -0.01))],
-    "left_aim": [(4, (0.10, -0.15, -0.98)), (20, (0.20, 0.20, -0.96))], "left_flat": [(0, (1.0, 0.1, 0.1))],
-    "elbow_l": [(0, (-0.50, 0.0, 0.85))], "left_curl": [(0, 0.75)],
+    "hang_l": swinging(32, ahead=(-26, 16), bend=(12, 34), out=12, wrist=8), "left_flat": [(0, (1.0, 0.1, 0.1))], "left_curl": [(0, 0.75)],
 }, carried={"hand": (0.300, 0.945, -0.195), "flat": (0.75, -0.06, -0.65)})
 
 ## Drives herself forward with long strides that leave the ground, her shoulders set against her hips.
