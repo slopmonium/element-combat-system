@@ -15,8 +15,8 @@ lies_on = Array[StringName]([&"thigh_l", &"thigh_r", &"calf_l", &"calf_r", &"ank
 spread = 0.12
 sewn = 0.85
 thickness = -0.004
-flared = 0.015
-widest = 1.25
+flared = 0.01
+widest = 1.12
 gravity = 18.0
 steepest = 0.05
 
