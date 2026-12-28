@@ -388,6 +388,39 @@ func test_an_even_blade_does_not_spin() -> void:
 				check(absf(_roll(moves.joints.place_of(ready, JointTree.ITEM_R).basis, place)) < 60.0, "%s at %d of 8 follows on without a spin" % [title, step])
 
 
+## If the blade lies a quarter turn apart in both, neither way is shorter, and it jumps from one to the other in every step.
+func test_a_blade_does_not_flip_between_walk_and_run() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		if moves.joints.even_items.is_empty():
+			continue
+		var most := 0.0
+		for step in STEPS:
+			var walking := moves.joints.place_of(moves.find(&"walk").sample(float(step) / STEPS), JointTree.ITEM_R).basis
+			var running := moves.joints.place_of(moves.find(&"run").sample(float(step) / STEPS), JointTree.ITEM_R).basis
+			most = maxf(most, absf(wrapf(_roll(walking, running), -90.0, 90.0)))
+		check(most < 60.0, "%s turns the blade %.0f degrees between walk and run" % [definition.id, most])
+
+
+func test_a_blade_does_not_snap_over_when_the_pace_changes() -> void:
+	for definition in _sculpted():
+		var moves := _moves_of(definition)
+		if moves.joints.even_items.is_empty():
+			continue
+		var carriage := Carriage.new()
+		var bearing := SculptedBearing.new(moves, carriage, Sidling.new(moves.joints, []))
+		carriage.is_walking = true
+		var most := 0.0
+		var before := Vector3.ZERO
+		for picture in 120:
+			carriage.advance(1.0 / 60.0)
+			var along := moves.joints.place_of(bearing.pose(1.7 if picture < 40 or picture > 80 else 5.4, 1.0 / 60.0), JointTree.ITEM_R).basis.y
+			if picture > 30:
+				most = maxf(most, rad_to_deg(before.angle_to(along)))
+			before = along
+		check(most < 16.0, "%s turns the blade %.0f degrees in one picture" % [definition.id, most])
+
+
 func test_what_hangs_behind_stays_behind() -> void:
 	for definition in _sculpted():
 		var visual := _visual_of(definition)
@@ -420,8 +453,11 @@ func test_they_walk_on_the_ground_they_cover() -> void:
 		var carriage := Carriage.new()
 		var bearing := SculptedBearing.new(_moves_of(definition), carriage, Sidling.new(_moves_of(definition).joints, []))
 		var steps := [0]
-		bearing.stepped.connect(func() -> void: steps[0] += 1)
 		carriage.is_walking = true
+		for picture in 30: # until it runs, with shorter steps
+			carriage.advance(1.0 / 60.0)
+			bearing.pose(5.4, 1.0 / 60.0)
+		bearing.stepped.connect(func() -> void: steps[0] += 1)
 		for picture in 120:
 			carriage.advance(1.0 / 60.0)
 			bearing.pose(5.4, 1.0 / 60.0)

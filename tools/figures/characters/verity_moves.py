@@ -9,6 +9,7 @@ import numpy as np
 
 from characters.drinking import DOWN, LAST, UP, scooping
 from kit.moves.gait import Gait
+from kit.moves.hanging import swinging
 from kit.moves.loops import drifting
 from kit.moves.poses import HIT, REST, Keyed
 
@@ -28,27 +29,24 @@ def planted(x, z, speed, first, last):
 
 ## A measured march: her shoulders answer her hips a little, and her free arm hangs from them and swings
 ## from the shoulder. The sword stands against her shoulder as on parade and nods along.
-WALK = Gait(stride=1.55, stance=0.58, reach=0.42, width=0.060, height=0.862, bounce=0.017, sway=0.019, twist=9, turn=8, drop=4.5, bend=2.8,
-            hips_lean=0, lean=2, head=2, nod=1.4, follow=0.3, lift=0.06, toes=20, push=46, kick=18, toe_out=6).keyed({
+WALK = Gait(stride=1.55, stance=0.55, reach=0.42, width=0.060, height=0.862, bounce=0.017, sway=0.019, twist=9, turn=8, drop=4.5, bend=2.8,
+            hips_lean=0, lean=2, head=2, nod=1.4, follow=0.3, lift=0.06, toes=20, push=56, kick=18, toe_out=6).keyed({
     "hold": [(0, 0)],
     "aim": [(3, (0.07, 0.985, 0.0)), (11, (0.11, 0.985, 0.08)), (19, (0.07, 0.985, 0.05)), (27, (0.11, 0.985, 0.10))],
     "elbow_r": [(0, (0.45, 0.0, 0.90))],
-    "left": [(1, (-0.290, 0.802, 0.11)), (9, (-0.305, 0.796, -0.01)), (17, (-0.280, 0.808, -0.13)), (25, (-0.305, 0.796, -0.01))],
-    "left_aim": [(4, (0.10, -0.15, -0.98)), (20, (0.20, 0.20, -0.96))], "left_flat": [(0, (1.0, 0.1, 0.1))],
-    "elbow_l": [(0, (-0.50, 0.0, 0.85))], "left_curl": [(0, 0.75)],
+    "hang_l": swinging(32, ahead=(-26, 16), bend=(12, 34), out=12, wrist=8), "left_flat": [(0, (1.0, 0.1, 0.1))], "left_curl": [(0, 0.75)],
 }, carried={"hand": (0.300, 0.945, -0.195), "flat": (0.75, -0.06, -0.65)})
 
 ## Drives herself forward with long strides that leave the ground, her shoulders set against her hips.
-## The sword flies behind her, held off her side at arm's length.
+## The sword flies behind her, held off her side at arm's length, and lies in her hand as in the walk: a quarter
+## turn between the two, and the game could not tell which way is shorter. Her free arm pumps from the shoulder.
 RUN = Gait(stride=3.10, stance=0.265, reach=0.335, width=0.055, height=0.855, bounce=0.036, lowest=0.14, sway=0.015, forward=-0.02, twist=14, turn=13, drop=5, bend=3.5,
            hips_lean=-11, lean=-24, head=0, nod=2.5, follow=0.25, aside=0, lift=0.25, highest=0.38, toes=8, push=54, kick=34, toe_out=4).keyed({
     "hold": [(0, 0)],
     "aim": [(5, (0.35, 0.02, 0.94)), (13, (0.32, -0.10, 0.94)), (21, (0.27, 0.02, 0.95)), (29, (0.31, -0.10, 0.94))],
     "elbow_r": [(0, (0.85, 0.1, 0.50))],
-    "left": [(1, (-0.31, 0.96, 0.18)), (9, (-0.34, 0.93, -0.10)), (17, (-0.18, 1.17, -0.43)), (25, (-0.34, 0.93, -0.10))],
-    "left_aim": [(3, (0.15, -0.35, -0.95)), (19, (0.50, 0.75, -0.40))], "left_flat": [(3, (1.0, 0.1, 0.0)), (19, (0.80, -0.55, 0.1))],
-    "elbow_l": [(1, (-0.45, 0.25, 0.85)), (17, (-0.70, -0.60, 0.35))], "left_curl": [(0, 1.0)],
-}, carried={"hand": (0.395, 0.895, 0.12), "flat": (-0.45, 0.90, 0.1)})
+    "hang_l": swinging(32, ahead=(-58, 12), bend=(38, 80), out=15, wrist=6, late=0.02, gives=0.08), "left_flat": [(0, (1.0, 0.1, 0.1))], "left_curl": [(0, 1.0)],
+}, carried={"hand": (0.395, 0.895, 0.12), "flat": (0.84, 0.50, -0.27)})
 
 ## Where the first two cuts of the combo end. The next one begins there, when the first is cut short.
 LOW_LEFT = {

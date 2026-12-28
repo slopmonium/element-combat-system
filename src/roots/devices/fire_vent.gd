@@ -2,7 +2,8 @@ class_name FireVent
 extends RoomDevice
 ## A grate in the floor out of which fire comes in a steady rhythm. It glows before it does.
 
-const SHARE := 0.045
+## Whoever runs through a row without waiting loses about a fifth of their health.
+const SHARE := 0.09
 ## Seconds between two times that the same fire hurts.
 const TICK := 0.4
 const FIRE := Color("ff7a2a")
