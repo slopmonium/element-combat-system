@@ -15,6 +15,10 @@ func pillar_high() -> float:
 	return wing.high
 
 
+func wall_depth() -> float:
+	return ThresholdWalls.DEPTH
+
+
 func material() -> Material:
 	return WorldMaterial.living_wood()
 
@@ -85,8 +89,8 @@ func _frame_door(m: Masonry, door: RoomDoor) -> void:
 	m.block(Vector3(wide, FLOOR_THICK, WALL), wing.ground.darkened(0.2), Vector3(0, -FLOOR_THICK / 2.0, -WALL / 2.0))
 	for hand: float in [-1.0, 1.0]:
 		var side := hand * wide / 2.0
-		RootWork.root(m, [Vector3(side + hand * 0.6, -0.2, 0.5), Vector3(side + hand * 0.15, 1.6, 0.25), Vector3(side + hand * 0.05, high * 0.72, 0.2), Vector3(side * 0.62, high - 0.1, 0.25), Vector3(-hand * 0.5, high + 0.5, 0.3)] as Array[Vector3], 0.46, 0.24, _chance)
-		RootWork.root(m, [Vector3(side + hand * 1.0, 0, 0.55), Vector3(side + hand * 0.3, 2.2, 0.55), Vector3(side - hand * 0.1, high * 0.8, 0.45), Vector3(-hand * 0.8, high + 1.0, 0.35)] as Array[Vector3], 0.2, 0.1, _chance, RootWork.BARK.lightened(0.08))
+		RootWork.root(m, [Vector3(side + hand * 0.6, -0.2, 0.3), Vector3(side + hand * 0.15, 1.6, 0.1), Vector3(side + hand * 0.05, high * 0.72, 0.1), Vector3(side * 0.62, high - 0.1, 0.25), Vector3(-hand * 0.5, high + 0.5, 0.3)] as Array[Vector3], 0.46, 0.24, _chance)
+		RootWork.root(m, [Vector3(side + hand * 1.0, 0, 0.45), Vector3(side + hand * 0.3, 2.2, 0.4), Vector3(side - hand * 0.1, high * 0.8, 0.4), Vector3(-hand * 0.8, high + 1.0, 0.35)] as Array[Vector3], 0.2, 0.1, _chance, RootWork.BARK.lightened(0.08))
 
 
 func raise_passage(m: Masonry, door: RoomDoor) -> void:

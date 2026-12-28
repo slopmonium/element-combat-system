@@ -7,6 +7,8 @@ extends RefCounted
 const SKY := Color("2f5f8f")
 const PALE_SKY := Color("8cc3dc")
 const BULGE := 0.38
+## How far roots and beds reach into the room at the height of the camera.
+const DEPTH := 0.5
 ## How many points a tear has on either side.
 const JAGS := 9
 ## Of the bays of a room that is broken through and through.
@@ -53,10 +55,10 @@ func raise(m: Masonry, stretch: RoomOutline.Stretch) -> void:
 ## A thick root as a post, with a thinner one around it. Higher up they arch into the room.
 func _raise_root(m: Masonry, along: float) -> void:
 	var sway := _chance.randf_range(-0.35, 0.35)
-	var foot := Vector3(along - sway, -0.2, 0.62)
-	RootWork.root(m, [foot, Vector3(along - sway * 0.4, 1.2, 0.34), Vector3(along + sway * 0.5, 3.6, 0.3), Vector3(along + sway, SPRING + 0.3, 0.42)] as Array[Vector3], 0.5, 0.3, _chance)
+	var foot := Vector3(along - sway, -0.2, 0.42)
+	RootWork.root(m, [foot, Vector3(along - sway * 0.4, 1.2, 0.2), Vector3(along + sway * 0.5, 3.6, 0.2), Vector3(along + sway, SPRING + 0.3, 0.36)] as Array[Vector3], 0.48, 0.3, _chance)
 	var turn := signf(_chance.randf() - 0.5)
-	RootWork.root(m, [foot + Vector3(turn * 0.75, 0, -0.1), Vector3(along + turn * 0.3, 1.5, 0.5), Vector3(along - turn * 0.25, 3.2, 0.52), Vector3(along + turn * 0.45, 5.4, 0.3)] as Array[Vector3], 0.2, 0.1, _chance, RootWork.BARK.lightened(0.08))
+	RootWork.root(m, [foot + Vector3(turn * 0.75, 0, -0.1), Vector3(along + turn * 0.3, 1.5, 0.44), Vector3(along - turn * 0.25, 3.2, 0.44), Vector3(along + turn * 0.45, 5.4, 0.3)] as Array[Vector3], 0.2, 0.1, _chance, RootWork.BARK.lightened(0.08))
 	m.up_close(func() -> void:
 		var arch: Array[Vector3] = [Vector3(along + sway * 0.8, SPRING - 1.2, 0.3), Vector3(along + sway, SPRING, 0.45)]
 		for step: float in [0.35, 0.7, 1.0]:
@@ -84,9 +86,9 @@ func _fill_bay(m: Masonry, wide: float) -> void:
 			_hollow(m)
 		Bay.POD:
 			var high := _chance.randf_range(1.9, 2.5)
-			m.at(Vector3(0, 4.9, 0.72), 0.0, func() -> void:
+			m.at(Vector3(0, 4.9, 0.2), 0.0, func() -> void:
 				RootWork.pod(m, high, _chance)
-				RootWork.root(m, [Vector3(0, -0.1, 0), Vector3(0.05, 0.6, -0.1), Vector3(0.1, 1.5, -0.4)] as Array[Vector3], 0.07, 0.1, _chance))
+				RootWork.root(m, [Vector3(0, -0.1, 0), Vector3(0.05, 0.6, 0.12), Vector3(0.1, 1.5, 0.1)] as Array[Vector3], 0.07, 0.1, _chance))
 		Bay.SHELF:
 			_shelf(m, minf(wide, 2.6))
 		Bay.WASHING:
@@ -119,8 +121,8 @@ func _hollow(m: Masonry) -> void:
 	m.shape(PartMesh.new().ball(WIDE, RootWork.DARK, MIDDLE, Vector3(1, 0.92, 0.09)))
 	m.glow.merge(PartMesh.new().ball(0.13, RootWork.DIM_GLOW.lightened(0.15), MIDDLE + Vector3(0.3, 0.45, 0.16)), m.place)
 	RootWork.twig(m, MIDDLE + Vector3(0.3, 0.95, 0.12), MIDDLE + Vector3(0.3, 0.55, 0.16), 0.03, RootWork.TWIGS[0])
-	m.shape(PartMesh.new().ball(0.8, RootWork.CLOTHS[_chance.randi() % RootWork.CLOTHS.size()], MIDDLE + Vector3(-0.1, -0.72, 0.12), Vector3(1.05, 0.4, 0.34)))
-	m.shape(PartMesh.new().ball(0.34, RootWork.CLOTHS[1].lightened(0.2), MIDDLE + Vector3(0.52, -0.42, 0.16), Vector3(1, 0.62, 0.5)))
+	m.shape(PartMesh.new().ball(0.8, RootWork.CLOTHS[_chance.randi() % RootWork.CLOTHS.size()], MIDDLE + Vector3(-0.1, -0.72, 0.08), Vector3(1.05, 0.4, 0.28)))
+	m.shape(PartMesh.new().ball(0.34, RootWork.CLOTHS[1].lightened(0.2), MIDDLE + Vector3(0.52, -0.42, 0.12), Vector3(1, 0.62, 0.45)))
 	var rim: Array[Vector3] = []
 	for step in 9:
 		rim.append(MIDDLE + Vector3(cos(TAU * step / 8.0), sin(TAU * step / 8.0) * 0.92, 0.1) * WIDE * _chance.randf_range(0.97, 1.08))
@@ -135,17 +137,17 @@ func _hollow(m: Masonry) -> void:
 func _shelf(m: Masonry, wide: float) -> void:
 	for level in 2:
 		var high := 1.9 + level * 1.15
-		m.trim(Vector3(wide, 0.09, 0.5), RootWork.TWIGS[0], Vector3(0, high, 0.6), Vector3(0, 0, _chance.randf_range(-2.0, 2.0)))
+		m.trim(Vector3(wide, 0.09, 0.44), RootWork.TWIGS[0], Vector3(0, high, 0.45), Vector3(0, 0, _chance.randf_range(-2.0, 2.0)))
 		for hand: float in [-1.0, 1.0]:
-			RootWork.root(m, [Vector3(hand * wide * 0.4, high - 0.5, 0.35), Vector3(hand * wide * 0.41, high - 0.3, 0.55), Vector3(hand * wide * 0.42, high, 0.78)] as Array[Vector3], 0.08, 0.05, _chance)
+			RootWork.root(m, [Vector3(hand * wide * 0.4, high - 0.5, 0.35), Vector3(hand * wide * 0.41, high - 0.3, 0.48), Vector3(hand * wide * 0.42, high, 0.64)] as Array[Vector3], 0.08, 0.05, _chance)
 		var at := -wide / 2.0 + 0.3
 		while at < wide / 2.0 - 0.2:
 			var tone := RootWork.CLOTHS[_chance.randi() % RootWork.CLOTHS.size()].darkened(0.12)
 			if _chance.randf() < 0.65:
 				var tall := _chance.randf_range(0.28, 0.5)
-				m.shape(PartMesh.new().loft([[0.0, 0.13, 0.13], [tall * 0.6, 0.17, 0.17], [tall, 0.09, 0.09], [tall + 0.05, 0.12, 0.12]], tone, 8), Transform3D(Basis.IDENTITY, Vector3(at, high + 0.04, 0.6)))
+				m.shape(PartMesh.new().loft([[0.0, 0.13, 0.13], [tall * 0.6, 0.17, 0.17], [tall, 0.09, 0.09], [tall + 0.05, 0.12, 0.12]], tone, 8), Transform3D(Basis.IDENTITY, Vector3(at, high + 0.04, 0.46)))
 			else:
-				m.shape(PartMesh.new().ball(0.18, tone, Vector3(at, high + 0.17, 0.6), Vector3(1, 0.85, 1)))
+				m.shape(PartMesh.new().ball(0.18, tone, Vector3(at, high + 0.17, 0.46), Vector3(1, 0.85, 1)))
 			at += _chance.randf_range(0.36, 0.6)
 
 

@@ -45,7 +45,7 @@ static func nest(m: Masonry, radius: float, high: float, twigs: int, chance: Ran
 ## A woven pod that hangs from 0 downward, with a round door toward +Z.
 static func pod(m: Masonry, high: float, chance: RandomNumberGenerator) -> void:
 	const BANDS := 8
-	var wide := high * 0.36
+	var wide := high * 0.31
 	var rows := []
 	var tones: Array[Color] = []
 	for band in BANDS + 1:

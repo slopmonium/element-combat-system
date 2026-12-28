@@ -11,9 +11,9 @@ static var _shapes: Dictionary[StringName, ArrayMesh] = {}
 
 func torch() -> Node3D:
 	return _bearing(_grown(&"bough", func(m: Masonry, chance: RandomNumberGenerator) -> void:
-		RootWork.root(m, [Vector3(0.1, 2.3, -0.1), Vector3(0.05, 3.1, 0.25), Vector3(0, BOUGH_HIGH + 0.2, 0.6), Vector3(0, BOUGH_HIGH, 0.95)] as Array[Vector3], 0.13, 0.05, chance)
-		RootWork.root(m, [Vector3(0.02, 3.2, 0.3), Vector3(-0.35, 3.7, 0.5), Vector3(-0.6, 3.6, 0.75)] as Array[Vector3], 0.06, 0.02, chance)),
-		FruitLook.new(4, 0.36, 11.0, LampStrength.of(13.0)), Vector3(0, BOUGH_HIGH, 0.92))
+		RootWork.root(m, [Vector3(0.1, 2.3, -0.1), Vector3(0.05, 3.1, 0.1), Vector3(0, BOUGH_HIGH + 0.2, 0.25), Vector3(0, BOUGH_HIGH, 0.45)] as Array[Vector3], 0.13, 0.05, chance)
+		RootWork.root(m, [Vector3(0.02, 3.2, 0.15), Vector3(-0.35, 3.7, 0.25), Vector3(-0.6, 3.6, 0.4)] as Array[Vector3], 0.06, 0.02, chance)),
+		FruitLook.new(4, 0.36, 11.0, LampStrength.of(13.0)), Vector3(0, BOUGH_HIGH, 0.44))
 
 
 func bowl() -> Node3D:

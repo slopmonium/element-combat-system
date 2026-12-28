@@ -42,6 +42,12 @@ func raise_passage(_m: Masonry, _door: RoomDoor) -> void:
 @abstract func pillar_high() -> float
 
 
+## How far what grows on a wall reaches into the room, in metres. That much of it is solid, or the
+## camera would end up behind it.
+func wall_depth() -> float:
+	return 0.0
+
+
 ## What all of it is made of.
 func material() -> Material:
 	return WorldMaterial.stone(0.0)

@@ -16,6 +16,7 @@ var _room: RoomDefinition
 var _plan: RoomPlan
 var _wing: WingDefinition
 var _doors: Array[RoomDoor]
+var _depth: float
 
 
 func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Array[RoomDoor]) -> void:
@@ -28,6 +29,7 @@ func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Arr
 
 func _ready() -> void:
 	var look := RoomLook.of(_room, _wing, _doors)
+	_depth = look.wall_depth()
 	Stonework.fill(self, _title, Stonework.once(look.raise), look.material())
 	var moving := look.moving()
 	if moving:
@@ -39,8 +41,10 @@ func _ready() -> void:
 		if door.passage > 0.0:
 			_close_passage(door)
 			_add_passage(look, door)
-	for piece in _plan.pieces_of(RoomPlan.WALL + RoomPlan.ROCK, RoomPlan.SIDES.y):
-		_fill_piece(piece, INNER_HIGH if _plan.at(piece.position) == RoomPlan.WALL else _wing.high)
+	for piece in _plan.pieces_of(RoomPlan.WALL, RoomPlan.SIDES.y):
+		_fill_piece(piece, INNER_HIGH)
+	for piece in _plan.pieces_of(RoomPlan.ROCK, RoomPlan.SIDES.y):
+		_fill_piece(piece, _wing.high, _depth)
 	for spot in _plan.spots_of(RoomPlan.PILLAR):
 		_add_box(Vector3(PILLAR_WIDE, look.pillar_high(), PILLAR_WIDE), Transform3D(Basis.IDENTITY, spot + Vector3.UP * look.pillar_high() / 2.0))
 	for letter in HEIGHTS:
@@ -76,13 +80,13 @@ func _gaps_in(edge: RootsPlan.Edge, turned: Transform3D) -> Array[Vector2]:
 
 
 func _add_wall(turned: Transform3D, from: float, to: float, out: float) -> void:
-	_add_box(Vector3(to - from, _wing.high, RootsPlan.WALL), turned.translated_local(Vector3((from + to) / 2.0, _wing.high / 2.0, -out)))
+	_add_box(Vector3(to - from, _wing.high, RootsPlan.WALL + _depth), turned.translated_local(Vector3((from + to) / 2.0, _wing.high / 2.0, -out + _depth / 2.0)))
 
 
 func _close_passage(door: RoomDoor) -> void:
 	for side: float in [-1.0, 1.0]:
-		var middle := Vector3(side * (_wing.door.x + RootsPlan.WALL) / 2.0, _wing.door.y / 2.0, -RootsPlan.WALL - door.passage / 2.0)
-		_add_box(Vector3(RootsPlan.WALL, _wing.door.y, door.passage), door.place().translated_local(middle))
+		var middle := Vector3(side * (_wing.door.x + RootsPlan.WALL - _depth) / 2.0, _wing.door.y / 2.0, -RootsPlan.WALL - door.passage / 2.0)
+		_add_box(Vector3(RootsPlan.WALL + _depth, _wing.door.y, door.passage), door.place().translated_local(middle))
 
 
 func _add_passage(look: RoomLook, door: RoomDoor) -> void:
@@ -93,8 +97,8 @@ func _add_passage(look: RoomLook, door: RoomDoor) -> void:
 	add_child(passage)
 
 
-func _fill_piece(piece: Rect2i, high: float) -> void:
-	_add_box(Vector3(piece.size.x * RootsPlan.TILE, high, piece.size.y * RootsPlan.TILE), Transform3D(Basis.IDENTITY, _plan.middle_of(piece) + Vector3.UP * high / 2.0))
+func _fill_piece(piece: Rect2i, high: float, more := 0.0) -> void:
+	_add_box(Vector3(piece.size.x * RootsPlan.TILE + more * 2.0, high, piece.size.y * RootsPlan.TILE + more * 2.0), Transform3D(Basis.IDENTITY, _plan.middle_of(piece) + Vector3.UP * high / 2.0))
 
 
 func _add_box(size: Vector3, placed: Transform3D) -> void:

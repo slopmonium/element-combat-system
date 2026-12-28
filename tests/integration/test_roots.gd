@@ -48,8 +48,9 @@ func test_every_room_has_floor_walls_and_doors() -> void:
 					is_open = room.is_solved
 				check_equal(Ground.is_clear(_roots, from, to), is_open, "%s, door %d" % [title, door.edge])
 				check_near(Ground.under(_roots, to).y, 0.0, "%s, door %d: a floor beyond" % [title, door.edge], 0.05)
+			var depth := RoomLook.of(room.definition, wing.definition, layout.doors_of(index)).wall_depth()
 			for stretch in RoomOutline.new(room.definition.plan(), layout.doors_of(index), wing.definition.door.x).stretches:
-				var beside := room.to_global(stretch.place * Vector3(0, 0, 0.1))
+				var beside := room.to_global(stretch.place * Vector3(0, 0, depth + 0.1))
 				var behind := room.to_global(stretch.place * Vector3(0, 0, -0.6))
 				check(not Ground.is_clear(_roots, beside, behind), "%s: a wall at %s" % [title, stretch.place.origin])
 
