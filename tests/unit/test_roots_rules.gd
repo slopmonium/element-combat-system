@@ -55,6 +55,26 @@ func test_vents_leave_time_between_rows() -> void:
 		check(burning <= 1, "one row at a time at %.2f" % (step * 0.01))
 
 
+## Fire that ran along with whoever runs would never catch them.
+func test_running_past_the_vents_without_looking_is_a_gamble() -> void:
+	const SPEED := 5.4
+	const STEP := 0.1
+	var gaol := WingDefinition.all()[0]
+	var plan := gaol.rooms[1].plan()
+	var doors := WingLayout.new(gaol).doors_of(1)
+	var from := plan.spot(doors[0].tile_before())
+	var to := plan.spot(doors[1].tile_before())
+	var caught := 0
+	var starts := roundi(VentRhythm.PERIOD / STEP)
+	for start in starts:
+		var steps := range(roundi(from.distance_to(to) / SPEED / STEP))
+		if steps.any(func(step: int) -> bool:
+			var row := plan.at(plan.tile_under(from.move_toward(to, step * STEP * SPEED)))
+			return row in VentRhythm.ROWS and VentRhythm.phase(row, (start + step) * STEP) == VentRhythm.Phase.BURNING):
+			caught += 1
+	check(caught > starts * 0.6, "caught %d of %d times" % [caught, starts])
+
+
 func test_wings_are_whole() -> void:
 	var wings := WingDefinition.all()
 	check_equal(wings.size(), RootsPlan.WINGS, "wings")
