@@ -1,15 +1,14 @@
 class_name CrumblingTile
 extends RoomDevice
-## A tile over a pit that holds the team for a moment only. Foes know better than to break it, but
-## they fall with it. After a while another one slides into its place.
+## A woven mat over a pit that holds the team for a moment only. Foes know better than to break it, but
+## they fall with it. After a while it has grown back.
 
 const HOLDS := 0.75
 const GONE := 4.5
 const THICK := 0.45
 const SHAKE := 0.045
 const DROP := 7.0
-const TONE := Color("8d7466")
-const CRACK := Color("4a3b3f")
+const TONE := Color("a9835f")
 
 enum State { WHOLE, CRACKING, GONE }
 
@@ -26,11 +25,8 @@ static var _shape: ArrayMesh
 func _init() -> void:
 	var size := Vector3(RootsPlan.TILE - 0.06, THICK, RootsPlan.TILE - 0.06)
 	if _shape == null:
-		var part := PartMesh.new().box(size, TONE, Vector3.DOWN * THICK / 2.0)
-		for crack: Array in [[1.5, 0.3, 0.2, 28.0], [0.9, -0.4, 0.35, -50.0], [0.8, 0.35, -0.5, 75.0], [0.7, -0.5, -0.45, 10.0]]:
-			part.box(Vector3(crack[0], 0.02, 0.05), CRACK, Vector3(crack[1], 0.0, crack[2]), Vector3(0, crack[3], 0))
-		_shape = part.mesh()
-	_slab = seen(_shape, WorldMaterial.stone(0.0))
+		_shape = _woven(size)
+	_slab = seen(_shape, WorldMaterial.living_wood())
 	add_child(_slab)
 	var box := BoxShape3D.new()
 	box.size = size
@@ -77,3 +73,18 @@ func _come_back() -> void:
 	_collider.disabled = false
 	_slab.show()
 	create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_property(_slab, "position", Vector3.ZERO, 0.3).from(Vector3.DOWN * 1.5)
+
+
+## Rods one way and the other, over and under each other, with gaps through which one sees the dark.
+static func _woven(size: Vector3) -> ArrayMesh:
+	const RODS := 6
+	var part := PartMesh.new().box(Vector3(size.x - 0.1, 0.05, size.z - 0.1), TONE.darkened(0.62), Vector3.DOWN * 0.2)
+	var wide := size.x / RODS
+	for rod in RODS:
+		var at := (rod + 0.5) * wide - size.x / 2.0
+		part.box(Vector3(size.x, 0.09, wide * 0.72), TONE.darkened(0.12 * (rod % 3)), Vector3(0, -0.12, at))
+		for piece in RODS:
+			var along := (piece + 0.5) * wide - size.z / 2.0
+			var over := (rod + piece) % 2 == 0
+			part.box(Vector3(wide * 0.72, 0.09, wide * 1.04), TONE.lightened(0.1).darkened(0.1 * ((rod + piece * 2) % 3)), Vector3(at, -0.05 if over else -0.17, along))
+	return part.mesh()

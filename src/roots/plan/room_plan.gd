@@ -21,6 +21,8 @@ const TABLE := "="
 const STRAW := "&"
 ## What cannot be walked on.
 const IN_THE_WAY := PILLAR + WALL + ROCK + LATTICE + BRAZIER + OVEN + CLUTTER + TABLE
+## The steps to the four tiles around one.
+const BESIDE: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 ## Tiles along a side, at least and at most.
 const SIDES := Vector2i(5, 20)
 

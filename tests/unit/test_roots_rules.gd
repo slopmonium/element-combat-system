@@ -16,6 +16,22 @@ func test_gates_trade_places() -> void:
 	check(works.is_open("G") and not works.is_open("H"), "and back")
 
 
+func test_only_rooms_along_the_way_are_within_reach() -> void:
+	var here := Whereabouts.new()
+	var reached := func() -> Array: return range(RootsPlan.ROOMS + 1).filter(here.reaches)
+	check_equal(reached.call(), [0, 5], "both doors of the hall")
+	here.enter(2)
+	check_equal(reached.call(), [1, 2, 3], "in the middle")
+	here.enter(RootsPlan.SIDE_DOOR_OF)
+	check_equal(reached.call(), [2, 3, 4, 6], "beside the small room")
+	here.enter(RootsPlan.ROOMS)
+	check_equal(reached.call(), [3, 6], "in the small room")
+	here.enter(5)
+	check_equal(reached.call(), [4, 5], "at the end")
+	here.leave()
+	check_equal(reached.call(), [0, 5], "back in the hall")
+
+
 func test_stones_want_their_order() -> void:
 	var riddle := StoneRiddle.new([E.FANG, E.CROWN, E.VEIL])
 	var failures := [0]

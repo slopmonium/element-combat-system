@@ -14,6 +14,9 @@ const KEEPS := 13.0
 const SEEN := 30.0
 
 var definition: RoomDefinition
+## Whether one can get here from where the team is without going through another room. A room on the
+## other side of a wall stays dark and asleep, however near it is.
+var is_within_reach := true
 var is_solved := false
 var foes: RoomFoes
 var fittings: RoomFittings
@@ -29,6 +32,7 @@ var _team: Team
 ## The fires in here, or one pale light in rooms that nobody has furnished yet.
 var _lights: RoomLights
 var _light: OmniLight3D
+var _warmth: RoomWarmth
 var _way_stone: WayStone
 
 
@@ -41,7 +45,7 @@ func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Arr
 	_doors = doors
 	_half = room.plan().half()
 	if doors.size() > 1:
-		_exit = Portcullis.new(wing.door.x, wing.light, wing.door.y + 0.4)
+		_exit = Portcullis.new(wing.door.x, wing.light, wing.door.y + 0.4, wing.bars)
 		_exit.transform = doors[1].place().translated_local(Vector3(0, 0, -RootsPlan.WALL / 2.0))
 
 
@@ -50,6 +54,7 @@ func _ready() -> void:
 	var plan := definition.plan()
 	if RoomLights.are_in(plan):
 		_lights = RoomLights.new(plan, _wing, _doors)
+		_warmth = RoomWarmth.new(_lights)
 		add_child(_lights)
 	else:
 		_add_pale_light()
@@ -92,6 +97,8 @@ func begin() -> void:
 	furnished.emit(fittings)
 	if _battle:
 		fittings.host(_battle, _team)
+	if _warmth:
+		_warmth.begin(fittings.lamps, _to_do == 0)
 	_open_exit(_to_do == 0, true)
 	if _to_do == 0:
 		is_solved = true
@@ -103,6 +110,8 @@ func stand_open() -> void:
 	_to_do = 0
 	is_solved = true
 	_open_exit(true, true)
+	if _warmth:
+		_warmth.finish()
 
 
 func contains(at: Vector3) -> bool:
@@ -114,6 +123,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var away := _away(_team.active.global_position)
 	visible = away < SEEN
+	if not is_within_reach:
+		away = INF
 	if _lights:
 		_lights.show_from(away)
 	else:
@@ -122,6 +133,8 @@ func _physics_process(_delta: float) -> void:
 	fittings.process_mode = Node.PROCESS_MODE_INHERIT if is_awake or (away < KEEPS and fittings.can_process()) else Node.PROCESS_MODE_DISABLED
 	if is_awake:
 		foes.call_up()
+		if _warmth:
+			_warmth.pass_by(to_local(_team.active.global_position))
 	elif away > KEEPS:
 		foes.send_home()
 
@@ -160,6 +173,8 @@ func _finish(task: RoomDefinition.Task) -> void:
 		return
 	is_solved = true
 	_open_exit(true)
+	if _warmth:
+		_warmth.finish()
 	if _exit:
 		_exit.tell(RoomDevice.Deed.DONE)
 	solved.emit()

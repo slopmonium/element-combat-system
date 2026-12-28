@@ -30,6 +30,10 @@ static func wing(index: int) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, PI / 2.0 * (index - 1)), Vector3.ZERO)
 
 
+static func is_in_hall(at: Vector3) -> bool:
+	return maxf(absf(at.x), absf(at.z)) < HALL
+
+
 ## Where the way into a wing leaves the hall, in the measures of the wing.
 static func first_door() -> Vector3:
 	return Vector3(-DOORS, 0, -WINGS_FROM)

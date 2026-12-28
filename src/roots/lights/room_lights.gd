@@ -4,29 +4,31 @@ extends Node3D
 ## come up as one gets nearer, so that a room does not suddenly turn bright behind its gate.
 
 const LETTERS := RoomPlan.TORCH + RoomPlan.BRAZIER + RoomPlan.LANTERN + RoomPlan.OVEN
-const FIRE := Color("ff9440")
-const EMBERS := Color("ff6e2c")
 ## Metres to the walls at which they are fully seen, and not at all.
 const FULL := 6.0
-const NONE := 26.0
+const NONE := 19.0
 
-var _flames: Array[FlameLook] = []
+var _lamps: Array[RoomLamp] = []
+## Those in the passages, which nobody has to wake.
+var _awake: Array[RoomLamp] = []
 
 
 func _init(plan: RoomPlan, wing: WingDefinition, doors: Array[RoomDoor]) -> void:
+	var stands := LightStands.of(wing)
 	var outline := RoomOutline.new(plan, doors, wing.door.x)
 	for tile in plan.tiles_of(RoomPlan.TORCH):
-		_put(FireStands.torch(FIRE), outline.post_near(tile).translated_local(Vector3(0, 0, 0.42)))
+		_lamps.append(_put(stands.torch(), outline.post_near(tile).translated_local(Vector3(0, 0, 0.42))))
 	for spot in plan.spots_of(RoomPlan.BRAZIER):
-		_put(FireStands.bowl(FIRE), Transform3D(Basis.IDENTITY, spot))
+		_lamps.append(_put(stands.bowl(), Transform3D(Basis.IDENTITY, spot)))
 	for spot in plan.spots_of(RoomPlan.LANTERN):
-		_put(FireStands.lantern(FIRE, wing.high), Transform3D(Basis.IDENTITY, spot))
+		_lamps.append(_put(stands.lantern(wing.high), Transform3D(Basis.IDENTITY, spot)))
 	for tile in plan.tiles_of(RoomPlan.OVEN):
-		_put(FireStands.oven(EMBERS), GaolGoods.facing(plan, tile))
+		_lamps.append(_put(stands.oven(), GaolGoods.facing(plan, tile)))
 	for door in doors:
 		if door.passage > 0.0:
 			var beside := Vector3(-wing.door.x / 2.0 + 0.32, 0, -RootsPlan.WALL - door.passage / 2.0)
-			_put(FireStands.torch(FIRE), door.place() * Transform3D(Basis(Vector3.UP, PI / 2.0), beside))
+			_awake.append(_put(stands.torch(), door.place() * Transform3D(Basis(Vector3.UP, PI / 2.0), beside)))
+	cool()
 
 
 ## Whether a room has any light of its own.
@@ -37,11 +39,26 @@ static func are_in(plan: RoomPlan) -> bool:
 ## [param away] is how many metres it is to the walls.
 func show_from(away: float) -> void:
 	var share := 1.0 - smoothstep(FULL, NONE, away)
-	for flame in _flames:
-		flame.share = share
+	for lamp in _lamps + _awake:
+		lamp.share = share
 
 
-func _put(stand: Node3D, place: Transform3D) -> void:
+## Nobody has been here for long.
+func cool() -> void:
+	for lamp in _lamps:
+		lamp.warm(false, true)
+	for lamp in _awake:
+		lamp.warm(true, true)
+
+
+## Wakes those for which [param asked] says yes. It is given their place in the room.
+func warm(asked: Callable) -> void:
+	for lamp in _lamps:
+		if asked.call(lamp.get_parent().position):
+			lamp.warm(true)
+
+
+func _put(stand: Node3D, place: Transform3D) -> RoomLamp:
 	stand.transform = place
 	add_child(stand)
-	_flames.append(stand.get_child(0))
+	return stand.get_child(0)

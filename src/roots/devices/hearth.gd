@@ -9,8 +9,9 @@ const IRON := Portcullis.IRON
 var _usable := Usable.new()
 
 
-func _init(color: Color) -> void:
-	add_child(lit_bowl(color))
+## [param strength] of its light, see [LampStrength].
+func _init(color: Color, strength := 2.8) -> void:
+	add_child(lit_bowl(color, strength))
 	_usable.prompt = "Take a flame"
 	_usable.position.y = 1.0
 	_usable.used.connect(func() -> void:
@@ -20,9 +21,9 @@ func _init(color: Color) -> void:
 
 
 ## A bowl that burns, to look at.
-static func lit_bowl(color: Color) -> Node3D:
+static func lit_bowl(color: Color, strength := 2.8) -> Node3D:
 	var result := seen(bowl().mesh(), WorldMaterial.stone(0.0))
-	var flame := FlameLook.new(color, 13.4, 2.8)
+	var flame := FlameLook.new(color, 13.4, strength)
 	flame.position.y = 0.95
 	flame.size = 1.4
 	result.add_child(flame)

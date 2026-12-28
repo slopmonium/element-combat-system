@@ -154,16 +154,20 @@ func _add_flame() -> void:
 				lamp.light())
 	_put(carrier, Vector3.ZERO)
 	for spot in _plan.spots_of(HEARTH):
-		var hearth := Hearth.new(_wing.light)
+		var hearth := Hearth.new(_wing.light, LampStrength.of(18.0))
 		hearth.taken.connect(carrier.take)
 		_put(hearth, spot)
 
 
-## A warm tile, on which a flame recovers.
+## Warm stones, on which a flame recovers.
 static func _niche(spot: Vector3) -> Node3D:
-	var tile := RoomDevice.seen(PartMesh.new().box(Vector3(1.7, 0.04, 1.7), Color.WHITE, Vector3.UP * 0.02).mesh(), GlowSkin.new(NICHE_TONE, 0.7).material)
-	tile.position = spot
-	return tile
+	var stones := PartMesh.new().cone(0.3, 0.5, 0.08, Color.WHITE, Vector3.UP * 0.04)
+	for index in 6:
+		var way := Vector2.from_angle(TAU * index / 6.0) * 0.74
+		stones.cone(0.16 + 0.05 * (index % 3), 0.28 + 0.05 * (index % 3), 0.08, Color(0.8, 0.8, 0.8), Vector3(way.x, 0.04, way.y))
+	var result := RoomDevice.seen(stones.mesh(), GlowSkin.new(NICHE_TONE, 0.32).material)
+	result.position = spot
+	return result
 
 
 func _add_stones() -> void:

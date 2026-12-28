@@ -25,13 +25,31 @@ static func of(for_room: RoomDefinition, in_wing: WingDefinition, with_doors: Ar
 	match in_wing.look:
 		WingDefinition.Look.GAOL:
 			return GaolLook.new(for_room, in_wing, with_doors)
+		WingDefinition.Look.THRESHOLD:
+			return ThresholdLook.new(for_room, in_wing, with_doors)
 	return PlainLook.new(for_room, in_wing, with_doors)
 
 
 @abstract func raise(m: Masonry) -> void
 
 
+## The passage behind a door, within whose frame -Z leads out. It is a piece of its own, or the lamps
+## at both of its ends would add up on the walls of the room.
+func raise_passage(_m: Masonry, _door: RoomDoor) -> void:
+	pass
+
+
 @abstract func pillar_high() -> float
+
+
+## What all of it is made of.
+func material() -> Material:
+	return WorldMaterial.stone(0.0)
+
+
+## Whatever is in the air there, or null.
+func moving() -> Node3D:
+	return null
 
 
 ## How thick the floor is, which is seen at the edge of a pit.

@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 	if _team == null or _team.active == null:
 		return
 	var at := _team.active.global_position
-	if maxf(absf(at.x), absf(at.z)) < RootsPlan.HALL:
+	if RootsPlan.is_in_hall(at):
 		_wanted = 1.0
 	for wing in _wings: # in a passage it stays as it was
 		if wing.contains(at):

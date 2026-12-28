@@ -28,13 +28,17 @@ func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Arr
 
 func _ready() -> void:
 	var look := RoomLook.of(_room, _wing, _doors)
-	Stonework.fill(self, _title, Stonework.once(look.raise), WorldMaterial.stone(0.0))
+	Stonework.fill(self, _title, Stonework.once(look.raise), look.material())
+	var moving := look.moving()
+	if moving:
+		add_child(moving)
 	collision_layer |= Barrier.LAYER
 	for edge: RootsPlan.Edge in RootsPlan.Edge.values():
 		_close_side(edge)
 	for door in _doors:
 		if door.passage > 0.0:
 			_close_passage(door)
+			_add_passage(look, door)
 	for piece in _plan.pieces_of(RoomPlan.WALL + RoomPlan.ROCK, RoomPlan.SIDES.y):
 		_fill_piece(piece, INNER_HIGH if _plan.at(piece.position) == RoomPlan.WALL else _wing.high)
 	for spot in _plan.spots_of(RoomPlan.PILLAR):
@@ -79,6 +83,14 @@ func _close_passage(door: RoomDoor) -> void:
 	for side: float in [-1.0, 1.0]:
 		var middle := Vector3(side * (_wing.door.x + RootsPlan.WALL) / 2.0, _wing.door.y / 2.0, -RootsPlan.WALL - door.passage / 2.0)
 		_add_box(Vector3(RootsPlan.WALL, _wing.door.y, door.passage), door.place().translated_local(middle))
+
+
+func _add_passage(look: RoomLook, door: RoomDoor) -> void:
+	var passage := StaticBody3D.new()
+	passage.transform = door.place()
+	Stonework.fill(passage, "%s_passage_%d" % [_title, door.edge], Stonework.once(look.raise_passage.bind(door)), look.material())
+	passage.collision_layer |= Barrier.LAYER
+	add_child(passage)
 
 
 func _fill_piece(piece: Rect2i, high: float) -> void:

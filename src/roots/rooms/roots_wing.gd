@@ -11,6 +11,9 @@ var rooms: Array[RootsRoom] = []
 var small_room: RootsRoom
 var is_finished := false
 
+var _whereabouts := Whereabouts.new()
+var _team: Team
+
 
 func _init(wing: WingDefinition) -> void:
 	definition = wing
@@ -42,8 +45,23 @@ func all_rooms() -> Array[RootsRoom]:
 
 
 func host(battle: Battle, team: Team) -> void:
+	_team = team
 	for room in all_rooms():
 		room.host(battle, team)
+
+
+func _physics_process(_delta: float) -> void:
+	if _team == null or _team.active == null:
+		return
+	var at := _team.active.global_position
+	var all := all_rooms()
+	if RootsPlan.is_in_hall(at):
+		_whereabouts.leave()
+	for index in all.size():
+		if all[index].contains(at):
+			_whereabouts.enter(index)
+	for index in all.size():
+		all[index].is_within_reach = _whereabouts.reaches(index)
 
 
 ## Nothing in it has been done.

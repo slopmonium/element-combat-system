@@ -67,6 +67,13 @@ static func bark() -> ShaderMaterial:
 	return _rough(STONE, BARK, 1.6, 0.0)
 
 
+## Roots and the earth around them, with moss where it lies flat.
+static func living_wood() -> ShaderMaterial:
+	var material := _rough(STONE, BARK, 2.4, 0.3)
+	material.set_shader_parameter(&"rounded", true)
+	return material
+
+
 ## Iron bars that the camera looks through, and what hangs on them. That may [param shine] by itself.
 static func bars(shine := 0.0) -> ShaderMaterial:
 	var material := of(BARS)

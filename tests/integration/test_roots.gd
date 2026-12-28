@@ -107,17 +107,19 @@ func test_vents_burn_whoever_stands_in_them() -> void:
 
 
 func test_a_tile_gives_way_and_comes_back() -> void:
+	const FIRM := Vector2i(6, 11)
+	const MAT := Vector2i(6, 13)
 	await _open()
 	var room := _wing(&"threshold").rooms[1]
-	await _fixture.put(_spot(room, Vector2i(4, 4)))
+	await _fixture.put(_spot(room, FIRM))
 	await _fixture.pass_time(0.1)
 	_fixture.walker.protected = false
-	await _fixture.put(_spot(room, Vector2i(4, 3)))
-	var tiles := room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is CrumblingTile and device.global_position.distance_to(_spot(room, Vector2i(4, 3))) < 0.1)
+	await _fixture.put(_spot(room, MAT))
+	var tiles := room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is CrumblingTile and device.global_position.distance_to(_spot(room, MAT)) < 0.1)
 	await _fixture.pass_time(CrumblingTile.HOLDS + 0.3)
 	check_equal(tiles[0].state, CrumblingTile.State.GONE, "it broke")
 	await _fixture.pass_time(1.5)
-	check(_fixture.walker.global_position.distance_to(_spot(room, Vector2i(4, 4))) < 0.5, "back on firm ground: %s" % _fixture.walker.global_position)
+	check(_fixture.walker.global_position.distance_to(_spot(room, FIRM)) < 0.5, "back on firm ground: %s" % _fixture.walker.global_position)
 	check_near(1.0 - _fixture.walker.combatant.health.ratio(), PitWatch.SHARE, "a fall costs", 0.03)
 	await _fixture.pass_time(CrumblingTile.GONE)
 	check_equal(tiles[0].state, CrumblingTile.State.WHOLE, "it came back")
@@ -126,18 +128,33 @@ func test_a_tile_gives_way_and_comes_back() -> void:
 func test_a_flame_lights_the_lamps() -> void:
 	await _open()
 	var room := _wing(&"threshold").rooms[0]
-	await _fixture.put(_spot(room, Vector2i(4, 6)))
+	await _fixture.put(_spot(room, Vector2i(7, 7)))
 	var carrier: FlameCarrier = room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is FlameCarrier)[0]
 	carrier.take()
 	check(not room.is_solved, "nothing is lit yet")
-	for tile: Vector2i in [Vector2i(1, 0), Vector2i(7, 0)]:
-		await _fixture.put(_spot(room, tile))
+	for lamp in room.fittings.lamps:
+		await _fixture.put(lamp.global_position + Vector3.BACK)
 	check(room.is_solved, "both lamps burn")
-	await _fixture.put(_spot(room, Vector2i(0, 2)))
+	await _fixture.put(_spot(room, Vector2i(2, 5)))
 	await _fixture.pass_time(FlameLife.SECONDS / FlameLife.DRAUGHT + 0.3)
 	check(not carrier.life.is_burning(), "a draught puts it out")
 	await _fixture.pass_time(Portcullis.SECONDS)
 	check(room.exit().is_open, "the way on is open")
+
+
+func test_light_comes_back_to_a_burrow() -> void:
+	await _open()
+	var room := _wing(&"threshold").rooms[0]
+	await _fixture.put(_spot(room, Vector2i(7, 7)))
+	var fruits := room.find_children("*", "FruitLook", true, false).filter(func(fruit: FruitLook) -> bool: return room.definition.plan().tile_under(room.to_local(fruit.global_position)).clamp(Vector2i.ZERO, Vector2i(15, 13)) == room.definition.plan().tile_under(room.to_local(fruit.global_position)))
+	var awake := func() -> int: return fruits.filter(func(fruit: FruitLook) -> bool: return fruit.is_warm()).size()
+	check(fruits.size() >= 4 and awake.call() == 0, "all of them sleep: %d" % fruits.size())
+	room.fittings.lamps[0].light()
+	check(awake.call() > 0 and awake.call() < fruits.size(), "one lamp wakes those around it: %d" % awake.call())
+	room.fittings.lamps[1].light()
+	check_equal(awake.call(), fruits.size(), "both wake all")
+	room.begin()
+	check_equal(awake.call(), 0, "and it is cold again when the room begins anew")
 
 
 func test_stones_answer_to_blows_and_wake_a_beast() -> void:

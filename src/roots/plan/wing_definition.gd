@@ -6,7 +6,7 @@ extends Resource
 const FOLDER := "res://data/roots"
 
 ## What its rooms are built like, see [RoomLook].
-enum Look { PLAIN, GAOL }
+enum Look { PLAIN, GAOL, THRESHOLD }
 
 @export var id: StringName
 @export var title := ""
@@ -26,6 +26,8 @@ enum Look { PLAIN, GAOL }
 @export var walls := Color("7d6c78")
 @export var ground := Color("a8958f")
 @export var light := Color("ffb070")
+## What the gates of its rooms are made of.
+@export var bars := Portcullis.IRON
 @export var rooms: Array[RoomDefinition] = []
 @export var small_room: RoomDefinition
 

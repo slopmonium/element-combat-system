@@ -17,13 +17,13 @@ var _slide: Tween
 
 
 ## It spans [param wide] metres along X.
-func _init(wide: float, crest := Color.TRANSPARENT, high := HIGH) -> void:
+func _init(wide: float, crest := Color.TRANSPARENT, high := HIGH, tone := IRON) -> void:
 	_wide = wide
 	_high = high
 	_grate.collision_layer = Ground.SOLID | Barrier.LAYER # the camera looks through it
 	_grate.collision_mask = 0
 	_grate.sync_to_physics = false
-	_add_bars(crest)
+	_add_bars(crest, tone)
 	add_child(_grate)
 	set_physics_process(false)
 
@@ -51,13 +51,13 @@ func _height() -> float:
 	return -_high - 0.1 if is_open else 0.0
 
 
-func _add_bars(crest: Color) -> void:
+func _add_bars(crest: Color, tone: Color) -> void:
 	var bars := PartMesh.new()
 	var count := ceili(_wide / 0.42)
 	for index in count + 1:
-		bars.box(Vector3(BAR, _high, BAR), IRON, Vector3((float(index) / count - 0.5) * (_wide - BAR), _high / 2.0, 0))
+		bars.box(Vector3(BAR, _high, BAR), tone, Vector3((float(index) / count - 0.5) * (_wide - BAR), _high / 2.0, 0))
 	for rail in 4:
-		bars.box(Vector3(_wide, BAR, BAR * 1.3), IRON.lightened(0.1), Vector3(0, 0.5 + rail * (_high - 0.8) / 3.0, 0))
+		bars.box(Vector3(_wide, BAR, BAR * 1.3), tone.lightened(0.1), Vector3(0, 0.5 + rail * (_high - 0.8) / 3.0, 0))
 	_grate.add_child(seen(bars.mesh(), WorldMaterial.bars()))
 	if crest.a > 0.0:
 		var plate := seen(PartMesh.new().box(Vector3(0.42, 0.42, BAR * 2.4), crest, Vector3(0, 2.3, 0), Vector3(0, 0, 45)).mesh(), WorldMaterial.bars(PLATE_SHINE))

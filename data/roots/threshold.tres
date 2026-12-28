@@ -34,15 +34,24 @@ definition = ExtResource("homestead")
 [sub_resource type="Resource" id="room_1"]
 script = ExtResource("room")
 title = "The hearth"
-drawing = ".i.....i.
-.........
-wwwwnwwww
-.........
-.........
-.........
-wwn...nww
-....F....
-..?......"
+drawing = "@@@....t..t.@@@@
+@@............@@
+@..i........i..@
+................
+....#......#....
+wwwwwwwnnwwwwwww
+................
+................
+wwnnwwwwwwwwnnww
+................
+t..............t
+....&..F.....&..
+@...........?...
+@@@...........@@"
+door_in = 11
+door_out = 8
+passage = 4.0
+broken = 0.05
 tasks = 2
 words = "Bring them the fire from home. It dies in a
 draught, and sooner if you run. On the warm stones
@@ -51,45 +60,78 @@ it rests."
 [sub_resource type="Resource" id="room_2"]
 script = ExtResource("room")
 title = "No way to stand still"
-drawing = ".........
-.........
-___~~~___
-___~~~___
-.........
-___~_~___
-___~_~___
-....?....
-........."
-words = "Whoever stays on these stones goes down with them.
+drawing = "@@@.t..t.@@@
+@..........@
+............
+__~~____~~__
+__~~____~~__
+__~~____~~__
+__..~~~~..__
+__o.____.o__
+__~~____~~__
+__~~____~~__
+__~~....~~__
+____....____
+____....____
+_____~~_____
+_____~~_____
+............
+@...?......@
+@@..t..t..@@"
+door_in = 6
+door_out = 4
+passage = 4.0
+broken = 0.3
+words = "Whoever stays on these mats goes down with them.
 They grow back. Nobody waits for that."
 
 [sub_resource type="Resource" id="room_3"]
 script = ExtResource("room")
 title = "Those who stayed and those who left"
-drawing = "__.....__
-_..1.3.._
-.........
-...~~~...
-...~_~...
-...~~~...
-.........
-_..2.4.._
-__.....__"
+drawing = "@@@@.t...t...@@@@
+@__....1...3..__@
+___...........___
+_..............._
+........o........
+......~~~~~......
+......~___~......
+......~___~......
+......~~~~~......
+........o........
+_..............._
+___...........___
+@__....2...4..__@
+@@@@.t.....t.@@@@"
+door_in = 5
+door_out = 7
+passage = 4.0
+broken = 0.6
 tasks = 1
 foes = Array[ExtResource("foe")]([SubResource("doorward"), SubResource("caster"), SubResource("hound_hidden"), SubResource("hound_hidden")])
 
 [sub_resource type="Resource" id="room_4"]
 script = ExtResource("room")
 title = "Lights in the windows"
-drawing = "i.~~~~~.i
-..____w..
-.._XX_w..
-n.~~~.w..
-F...~.n..
-..?.~.w..
-.._XX_w..
-..____w..
-i.......i"
+drawing = "@@....t..t....@@
+@.i.___~___.ww.@
+....___~___.wwi.
+....___~___.ww..
+~~~~___~___.nn..
+~~~~........____
+................
+.n..F....o......
+................
+....____........
+....www____~~___
+.n..www____~~___
+....www.........
+@.i.www..?...i.@
+@@...t....t...@@"
+door_in = 10
+door_out = 10
+door_aside = 7
+passage = 6.0
+broken = 0.3
 tasks = 2
 words = "Four windows, one fire. Those who left looked back
 for these."
@@ -97,15 +139,23 @@ for these."
 [sub_resource type="Resource" id="room_5"]
 script = ExtResource("room")
 title = "The thin floor"
-drawing = ".........
-.........
-.~~~~~~~.
-.~1~~~3~.
-.~~~.~~~.
-.~2~~~4~.
-.~~~~~~~.
-....?....
-........."
+drawing = "@@@.t.....t.@@@
+@.............@
+...............
+.~~~~~~~~~~~~~.
+.~~1~~~~~~~3~~.
+.~~~~~...~~~~~.
+.~~~~..#..~~~~.
+.~~~~~...~~~~~.
+.~~2~~~~~~~4~~.
+.~~~~~~~~~~~~~.
+...............
+@....?........@
+@@@.t.....t.@@@"
+door_in = 9
+door_out = 4
+passage = 5.0
+broken = 0.75
 tasks = 1
 foes = Array[ExtResource("foe")]([SubResource("doorward"), SubResource("caster"), SubResource("hound_hidden"), SubResource("harrier_hidden")])
 words = "They are afraid of the floor and will not break
@@ -114,15 +164,27 @@ it. You are heavier than you think."
 [sub_resource type="Resource" id="room_6"]
 script = ExtResource("room")
 title = "The door that stands open"
-drawing = "....F....
-....?....
-w~~w.w~~w
-w~~w.w~~w
-i.2.n.3.i
-.........
-~~~www~~~
-~~~www~~~
-.i..1...."
+drawing = "@@@.t.....t.@@@
+@......F......@
+....?..........
+...............
+___~~wwwww~~___
+___~~wwwww~~___
+...............
+.i...2.n.3...i.
+...............
+...............
+~~~___www___~~~
+~~~___www___~~~
+...............
+..i....1....i..
+...............
+..............@
+@@..t.....t.@@@"
+door_in = 10
+door_out = 4
+passage = 4.0
+broken = 0.9
 tasks = 3
 foes = Array[ExtResource("foe")]([SubResource("homestead"), SubResource("hound_hidden"), SubResource("hound_hidden")])
 words = "She left the door open for them every night. They
@@ -131,11 +193,14 @@ never told her that it was cold."
 [sub_resource type="Resource" id="room_7"]
 script = ExtResource("room")
 title = "A place to rest"
-drawing = ".....
-.....
-..R..
-.....
-..?.."
+drawing = "@t...t@
+&.....&
+...R...
+.......
+&.....%
+..?...&
+@.....@"
+passage = 4.0
 words = "Somebody kept this room warm for those who left.
 The beds are still made."
 
@@ -146,8 +211,14 @@ title = "The Threshold"
 place = 1
 shown = 1
 hidden = 4
-walls = Color(0.7098, 0.6039, 0.6118, 1)
-ground = Color(0.7843, 0.7098, 0.6588, 1)
+look = 2
+high = 9.0
+door = Vector2(6, 5)
+way_back = 11.0
+daylight = 0.65
+walls = Color(0.56, 0.44, 0.43, 1)
+ground = Color(0.62, 0.5, 0.45, 1)
 light = Color(1, 0.7725, 0.5412, 1)
+bars = Color(0.62, 0.48, 0.42, 1)
 rooms = Array[ExtResource("room")]([SubResource("room_1"), SubResource("room_2"), SubResource("room_3"), SubResource("room_4"), SubResource("room_5"), SubResource("room_6")])
 small_room = SubResource("room_7")

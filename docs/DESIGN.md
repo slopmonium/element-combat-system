@@ -263,7 +263,16 @@ What each emblem hides under its land: a darker version of what it believes in. 
 - **What breaks out shows more and more.** The Crown's walls are straight, with gold bands and banners. The Torch glows through cracks in them, which get wider from room to room.
 - **Bars instead of walls** divide the rooms, so one sees the foe, the lever and the way out from the start. No blow gets through them on either side, but shots do.
 
-**What is rough:** walls and floors of the Threshold and the Archive are plain, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
+- **The fire of the breathing floor comes toward whoever runs.** When its rows followed each other in the way one walks, it could be passed without looking. Now that costs a share of the health that one notices, but does not kill by itself.
+
+**How the Threshold looks:** the owner chose roots and nests, less like a home and more like a burrow, close to the hearth tree in the Cradle's Garden.
+
+- **Roots hold it up.** They grow along the walls and meet overhead, and two of them make each door. Between them are beds in the wall, woven pods, shelves and washing, for a family that is far too large.
+- **It has been torn open.** From room to room there are more rifts through which a cold sky looks in, with feathers on the floor before them and in the air.
+- **Rooms warm up as one goes.** One comes into a cold, violet room in which only the hearth burns. Every lamp that one lights wakes the glowing fruit around it, and once everything is done the whole room is warm. Where there is nothing to do, the fruit wakes as one walks past. Foes, pits and the floor can be made out before that.
+- **What gives way is woven.** Mats of sticks lie over the pits, so one knows where not to stand still.
+
+**What is rough:** walls and floors of the Archive are plain, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
 
 ### Not Yet
 

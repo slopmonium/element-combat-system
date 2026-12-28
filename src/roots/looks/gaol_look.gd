@@ -68,7 +68,7 @@ func _frame_door(m: Masonry, door: RoomDoor) -> void:
 	const WALL := RootsPlan.WALL
 	var over := wing.high - high
 	m.trim(Vector3(wide, over, WALL), wing.walls, Vector3(0, high + over / 2.0, -WALL / 2.0))
-	m.block(Vector3(wide, FLOOR_THICK, WALL + door.passage), wing.ground.darkened(0.12), Vector3(0, -FLOOR_THICK / 2.0, -(WALL + door.passage) / 2.0))
+	m.block(Vector3(wide, FLOOR_THICK, WALL), wing.ground.darkened(0.12), Vector3(0, -FLOOR_THICK / 2.0, -WALL / 2.0))
 	for hand: float in [-1.0, 1.0]:
 		m.trim(Vector3(0.7, high + 0.5, 0.5), wing.walls.lightened(0.08), Vector3(hand * (wide / 2.0 + 0.3), (high + 0.5) / 2.0, 0.15))
 		m.trim(Vector3(0.9, 0.6, 0.7), wing.walls.darkened(0.25), Vector3(hand * (wide / 2.0 + 0.3), 0.3, 0.2))
@@ -76,15 +76,15 @@ func _frame_door(m: Masonry, door: RoomDoor) -> void:
 	m.trim(Vector3(wide + 1.6, 0.7, 0.6), wing.walls.lightened(0.08), Vector3(0, high + 0.35, 0.15))
 	m.trim(Vector3(wide + 1.7, 0.1, 0.66), WorldMaterial.GOLD, Vector3(0, high + 0.75, 0.15))
 	m.trim(Vector3(0.9, 1.1, 0.75), wing.walls.lightened(0.16), Vector3(0, high + 0.45, 0.2))
-	if door.passage > 0.0:
-		_raise_passage(m, door.passage)
 
 
-func _raise_passage(m: Masonry, long: float) -> void:
+func raise_passage(m: Masonry, door: RoomDoor) -> void:
+	var long := door.passage
 	var wide := wing.door.x
 	var high := wing.door.y
 	const WALL := RootsPlan.WALL
 	var middle := -WALL - long / 2.0
+	m.block(Vector3(wide, FLOOR_THICK, long), wing.ground.darkened(0.12), Vector3(0, -FLOOR_THICK / 2.0, middle))
 	for hand: float in [-1.0, 1.0]:
 		m.trim(Vector3(WALL, high, long), wing.walls.darkened(0.12), Vector3(hand * (wide + WALL) / 2.0, high / 2.0, middle))
 		m.trim(Vector3(0.25, 0.6, long), SOOT, Vector3(hand * (wide / 2.0 - 0.1), 0.3, middle))

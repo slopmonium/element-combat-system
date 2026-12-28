@@ -16,7 +16,7 @@ var _flame: FlameLook
 
 func _init(plan: RoomPlan, color: Color) -> void:
 	_plan = plan
-	_flame = FlameLook.new(color, 8.0, 1.6)
+	_flame = FlameLook.new(color, 11.0, LampStrength.of(9.0))
 	_flame.hide()
 	add_child(_flame)
 

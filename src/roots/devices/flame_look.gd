@@ -1,13 +1,11 @@
 class_name FlameLook
-extends Node3D
+extends RoomLamp
 ## A flame with the light that it throws. Its size says how much of it is left.
 
 const FLICKER := 11.0
 const REACH := 9.0
 
 var size := 1.0
-## How much of its light is seen, for what is far away.
-var share := 1.0
 
 var _light := OmniLight3D.new()
 var _tongue: MeshInstance3D
