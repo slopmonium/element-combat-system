@@ -27,6 +27,9 @@ const LONGEST_STEP := 1.0 / 30.0
 ## What the air does, in metres a second for each second.
 const WIND_CAUGHT := 1.6
 
+## A direction shorter than this says nothing.
+const MEANT := 0.2
+
 var weave: Weave
 ## From 0 to 1, how far its wings are open, if it has any.
 var opened := 0.0
@@ -41,6 +44,7 @@ var _to_parent: Transform3D # from the skeleton to the parent joint, both as mod
 var _shape: PackedVector3Array = [] # as modelled, seen from the parent joint
 var _wings: PackedVector3Array = [] # the same with its wings open, or empty
 var _outward: PackedVector3Array = [] # the same for each column's way out
+var _faces: PackedVector3Array = [] # where the cloth faces at each joint, seen from the joint
 var _limbs: Array[LimbLayer] = []
 var _ends: Array[PackedInt32Array] = []
 var _layers: Array[DrapeLayer] = []
@@ -61,6 +65,8 @@ func _init(skeleton: Skeleton3D, fabric: DrapeFabric, bulk: float, under: Sculpt
 	var columns := _read_shape(skeleton)
 	var modelled := PackedVector3Array(Array(_shape).map(func(place: Vector3) -> Vector3: return _to_parent.affine_inverse() * place))
 	weave = Weave.new(fabric, modelled, columns, _is_closed(columns))
+	if fabric.widest > 0.0:
+		_read_faces(skeleton)
 	if fabric.wings:
 		for place in fabric.wings.opened(modelled, columns):
 			_wings.append(_to_parent * place)
@@ -151,8 +157,26 @@ func _turn_joints(skeleton: Skeleton3D, parent: Transform3D) -> void:
 		var hanging := (joint.basis * _ends_at[bone]).normalized()
 		var wanted := (weave.points[point + 1] - weave.points[point]).normalized()
 		joint.basis = Basis(Quaternion(hanging, wanted)) * joint.basis
+		if _faces:
+			var facing := joint.basis * _faces[bone]
+			joint.basis = Basis(wanted, _turned(facing, weave.facing(point), wanted)) * joint.basis
 		skeleton.set_bone_pose_rotation(_bones[bone], (above.basis.inverse() * joint.basis).get_rotation_quaternion())
 		above = joint
+
+
+## How far to turn a joint around its own direction, so that it faces where the cloth does. Without
+## this a fold would only bend, and what is sewn on its inside would come out on the other side.
+static func _turned(facing: Vector3, cloth: Vector3, along: Vector3) -> float:
+	var from := facing.slide(along)
+	var to := cloth.slide(along)
+	return from.signed_angle_to(to, along) if from.length() > MEANT and to.length() > MEANT else 0.0
+
+
+## Where the cloth faces as it was modelled. Goes after the weave, which has not moved yet.
+func _read_faces(skeleton: Skeleton3D) -> void:
+	var rows := weave.size - 1
+	for bone in _bones.size():
+		_faces.append(skeleton.get_bone_global_rest(_bones[bone]).basis.inverse() * weave.facing(bone + bone / rows))
 
 
 ## Fills in bones, shape and ways out. Returns the number of columns.

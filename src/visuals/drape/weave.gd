@@ -92,6 +92,16 @@ func step(delta: float, shape: PackedVector3Array, shift: Transform3D, push: Vec
 		_speeds[point] = (points[point] - before[point] - _pushed[point] * (1.0 - BOUNCE)) / delta
 
 
+## Which way the cloth faces between a point and the one below it, by what hangs beside them.
+func facing(point: int) -> Vector3:
+	var column := point / size
+	var row := point % size
+	var one := (posmod(column - 1, columns) if _closed else maxi(column - 1, 0)) * size + row
+	var other := ((column + 1) % columns if _closed else mini(column + 1, columns - 1)) * size + row
+	var across := points[other] + points[other + 1] - points[one] - points[one + 1]
+	return across.cross(points[point + 1] - points[point]).normalized()
+
+
 ## Where the points are before anything pulls at them, as the body now sees them.
 func _carried_along(shape: PackedVector3Array, shift: Transform3D) -> PackedVector3Array:
 	var before := points.duplicate()

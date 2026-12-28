@@ -30,7 +30,7 @@ PALETTE = palette(skin=rgb("f0cdbf"), hair=rgb("62548f"), cloth=rgb("6153a0"), u
                    pale=rgb("e2daf0"), stocking=rgb("453c72"), page=rgb("f4ead2"), ink=rgb("8d7f9c"), inner=rgb("9a88d2"), **TINTED)
 
 B = BODY.bulk
-SKIRT, MANTLE, HAIR = robes.gown_sheet(B), robes.mantle_sheet(B), tresses.sheet(0.68)
+SKIRT, MANTLE, HAIR = robes.gown_sheet(B, columns=14), robes.mantle_sheet(B), tresses.sheet(0.68)
 HAIRLINE = [(0, 0.180), (25, 0.178), (45, 0.164), (58, 0.138), (66, 0.105), (74, 0.075), (84, 0.090), (97, 0.112), (112, 0.095), (126, 0.055), (145, 0.036), (180, 0.026)]
 KNOT = (0.0, 0.176, 0.112)
 FLARE = 1.12

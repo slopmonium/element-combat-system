@@ -266,6 +266,33 @@ func test_a_skirt_rests_on_bent_legs() -> void:
 		visual.free()
 
 
+## In a run the thigh comes up under the dress in every step. Cloth that hangs down past the knee has
+## to stay there, and joints have to turn with their folds, or the petticoat comes through the dress.
+func test_a_dress_goes_along_with_a_run() -> void:
+	for id: String in ["isolde", "oma"]:
+		var visual := _visual_of(load("res://data/characters/%s.tres" % id))
+		tree.root.add_child(visual)
+		var skirt := _drape_of(visual, &"skirt")
+		var jumps: Array[float] = []
+		var seen: Array[PackedVector3Array] = []
+		var aside := [0.0]
+		skirt.modification_processed.connect(func() -> void:
+			seen.append(skirt.weave.points.duplicate())
+			aside[0] = maxf(aside[0], _turned_from_cloth(visual._skeleton, skirt)))
+		for frame in 90:
+			visual.set_motion(5.4, false)
+			visual.position.z += 5.4 / 60.0
+			await tree.process_frame
+		for frame in range(30, seen.size()):
+			for point in seen[frame].size():
+				jumps.append((seen[frame][point] - 2.0 * seen[frame - 1][point] + seen[frame - 2][point]).length())
+		jumps.sort()
+		var most := jumps[jumps.size() * 99 / 100]
+		check(most < 0.08, "%s: the skirt jumps by %.3f m" % [id, most])
+		check(aside[0] < 5.0, "%s: a joint faces %.0f degrees away from its cloth" % [id, aside[0]])
+		visual.free()
+
+
 ## It would where two things pull it to different places, and that looks torn.
 func test_a_skirt_does_not_flutter() -> void:
 	var visual := _visual_of(load("res://data/characters/isolde.tres"))
@@ -330,6 +357,20 @@ func _drape_of(visual: SculptedVisual, title: StringName) -> SculptedDrape:
 		if drape._fabric.title == title:
 			return drape
 	return null
+
+
+## The most that any joint faces to another side than the cloth it carries, in degrees.
+func _turned_from_cloth(skeleton: Skeleton3D, drape: SculptedDrape) -> float:
+	var most := 0.0
+	var rows := drape.weave.size - 1
+	for bone in drape._bones.size():
+		var point := bone + bone / rows
+		var along := (drape.weave.points[point + 1] - drape.weave.points[point]).normalized()
+		var cloth := drape.weave.facing(point).slide(along)
+		var joint := (skeleton.get_bone_global_pose(drape._bones[bone]).basis * drape._faces[bone]).slide(along)
+		if cloth.length() > 0.5 and joint.length() > 0.5:
+			most = maxf(most, rad_to_deg(cloth.angle_to(joint)))
+	return most
 
 
 func _play(visual: SculptedVisual, title: StringName) -> void:

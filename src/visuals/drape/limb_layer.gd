@@ -13,6 +13,13 @@ const POINTS_AWAY := -0.75
 const BESIDE := 0.8
 ## Over this much of a turn a limb stops to concern a piece of cloth. All at once it would jump.
 const FADING := 0.3
+## How much further than it is an end of a limb seems for cloth that would get free past it. The end
+## where it begins has more of the body above it. Lower, and cloth under a raised leg stays there.
+const FROM_START := 3.0
+const FROM_END := 1.5
+## Over this many times its thickness a limb lets go of such cloth. If that ended sooner the cloth
+## would flutter between lying on the limb and hanging free.
+const LETTING_GO := 3.0
 
 var _deepest: float
 var _between: bool
@@ -72,7 +79,16 @@ func way_out(place: Vector3, column: int, thickness: float) -> Vector3:
 		if past >= 1.0:
 			return Vector3.ZERO
 		way = way.lerp(_around_end(place - _from - _way * within, side, thick), past)
+	if not _between:
+		var length := sqrt(_length_squared)
+		way *= _still_on(way.length(), thick + length * minf(share * FROM_START, (1.0 - share) * FROM_END), thick)
 	return way * _shares[column]
+
+
+## From 1 to 0 for cloth that gets free sooner past an end of the limb than over its side: it hangs
+## there, as in front of a raised knee, and is up to the limb that goes on from there.
+static func _still_on(way: float, room: float, thick: float) -> float:
+	return clampf((room - way) / (thick * LETTING_GO) + 1.0, 0.0, 1.0)
 
 
 ## Out to the side that the cloth hangs on. What is beside the limb is held less the further away it
