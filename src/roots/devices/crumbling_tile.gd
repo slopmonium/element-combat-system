@@ -77,7 +77,7 @@ func _come_back() -> void:
 
 ## Rods one way and the other, over and under each other, with gaps through which one sees the dark.
 static func _woven(size: Vector3) -> ArrayMesh:
-	const RODS := 6
+	const RODS := 4
 	var part := PartMesh.new().box(Vector3(size.x - 0.1, 0.05, size.z - 0.1), TONE.darkened(0.62), Vector3.DOWN * 0.2)
 	var wide := size.x / RODS
 	for rod in RODS:

@@ -9,7 +9,7 @@ const FEATHERS: Array[Color] = [Color("dfe9ec"), Color("a9c7d6"), Color("8fa3c4"
 const DARK := Color("33242f")
 const DIM_GLOW := Color("b0582c")
 ## Points of a root between two of those that it was given.
-const FINE := 3
+const FINE := 2
 
 
 ## A root along a few points, thinner toward its end, with a knot here and there.
@@ -24,11 +24,11 @@ static func root(m: Masonry, points: Array[Vector3], thick: float, thin: float, 
 	var widths: PackedFloat32Array = []
 	for index in path.size():
 		widths.append(lerpf(thick, thin, float(index) / (path.size() - 1)) * chance.randf_range(0.86, 1.14))
-	_lay(m, PartMesh.new().sweep(path, widths, tone.darkened(chance.randf() * 0.2), _across(path), 0.9, 7 if thick > 0.12 else 5))
+	_lay(m, PartMesh.new().sweep(path, widths, tone.darkened(chance.randf() * 0.2), _across(path), 0.9, 6 if thick > 0.12 else 4))
 
 
 static func twig(m: Masonry, from: Vector3, to: Vector3, thick: float, tone: Color) -> void:
-	_lay(m, PartMesh.new().sweep([from, to], [thick, thick * 0.6], tone, _across([from, to]), 0.8, 4))
+	_lay(m, PartMesh.new().sweep([from, to], [thick, thick * 0.6], tone, _across([from, to]), 0.8, 3))
 
 
 ## A ring of twigs with its middle at 0, laid around and around, higher at the rim.

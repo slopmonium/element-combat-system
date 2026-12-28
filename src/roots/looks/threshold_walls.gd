@@ -45,8 +45,8 @@ func raise(m: Masonry, stretch: RoomOutline.Stretch) -> void:
 		var wide := posts[index + 1] - posts[index]
 		m.at(Vector3((posts[index] + posts[index + 1]) / 2.0, 0, 0), 0.0, func() -> void:
 			_foot(m, wide)
-			if wide > 2.8:
-				_fill_bay(m, wide - 1.0))
+			if wide > 2.8: # what hangs on a wall needs no shadow
+				m.up_close(_fill_bay.bind(m, wide - 1.0)))
 	m.up_close(_lean_in.bind(m, stretch))
 
 

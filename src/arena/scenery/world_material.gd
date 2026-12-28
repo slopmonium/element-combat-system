@@ -67,11 +67,10 @@ static func bark() -> ShaderMaterial:
 	return _rough(STONE, BARK, 1.6, 0.0)
 
 
-## Roots and the earth around them, with moss where it lies flat.
+## Roots and the earth around them, with moss where it lies flat. Its pattern is the simple one:
+## these are whole rooms, and the round one takes a third longer to draw.
 static func living_wood() -> ShaderMaterial:
-	var material := _rough(STONE, BARK, 2.4, 0.3)
-	material.set_shader_parameter(&"rounded", true)
-	return material
+	return _rough(STONE, BARK, 2.4, 0.3)
 
 
 ## Iron bars that the camera looks through, and what hangs on them. That may [param shine] by itself.
