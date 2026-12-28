@@ -52,7 +52,7 @@ WALK = Gait(stride=1.52, stance=0.55, reach=0.41, width=0.045, height=0.872, bou
 RUN = Gait(stride=3.25, stance=0.24, reach=0.29, width=0.04, height=0.838, bounce=0.035, lowest=0.14, sway=0.011, forward=-0.03, twist=13, turn=11, drop=5, bend=1.4,
            hips_lean=-13, lean=-24, head=-3, nod=2.2, follow=0.3, lift=0.27, highest=0.36, toes=8, push=64, kick=38, toe_out=3).keyed(still({"elbow_l": HUGGED["elbow_l"], "left_curl": HUGGED["left_curl"], "shut": 1, "free": 0, "pages": 0}) | {
     "hang_r": swinging(32, ahead=(-54, 14), bend=(40, 84), out=16, wrist=10, begin=0.5, late=0.02, gives=0.08), "flat": [(0, (1.0, 0.1, 0.1))], "curl": [(0, 0.30)]},
-    carried={part: HUGGED[part] for part in ("left", "left_aim", "left_flat")})
+    carried={"left": (-0.06, 1.06, -0.303), "left_aim": HUGGED["left_aim"], "left_flat": HUGGED["left_flat"]}) # further out, as her chest leans over it
 
 ## Comes down as if on a breath of air, one knee drawn up, with the book open above her palm.
 FALL = [Keyed(0, still({
