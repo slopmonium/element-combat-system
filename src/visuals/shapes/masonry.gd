@@ -61,6 +61,11 @@ func light(size: Vector3, color: Color, where: Vector3, turned := Vector3.ZERO) 
 	glow.merge(PartMesh.new().box(size, color, where, turned), place)
 
 
+## Any other shape that shines.
+func gleam(other: PartMesh, moved := Transform3D.IDENTITY) -> void:
+	glow.merge(other, place * moved)
+
+
 ## Any other shape that is only seen. Unless it has a pattern laid on it already, it gets a
 ## piece of its own, along its longest side.
 func shape(other: PartMesh, moved := Transform3D.IDENTITY) -> void:

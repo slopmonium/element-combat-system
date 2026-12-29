@@ -23,6 +23,11 @@ func is_lit(stone: Emblem.Id) -> bool:
 	return order.find(stone) in range(_done)
 
 
+## The number of claw marks that stand for a stone: its place in the order, from 1 on, or 0 for one that lies.
+func marks_of(stone: Emblem.Id) -> int:
+	return order.find(stone) + 1
+
+
 ## Striking one that is lit already changes nothing.
 func strike(stone: Emblem.Id) -> void:
 	if is_solved() or is_lit(stone):

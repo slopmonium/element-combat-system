@@ -23,11 +23,11 @@ func _init(of_room: RoomDefinition, in_wing: WingDefinition, with_doors: Array[R
 
 static func of(for_room: RoomDefinition, in_wing: WingDefinition, with_doors: Array[RoomDoor]) -> RoomLook:
 	match in_wing.look:
-		WingDefinition.Look.GAOL:
-			return GaolLook.new(for_room, in_wing, with_doors)
 		WingDefinition.Look.THRESHOLD:
 			return ThresholdLook.new(for_room, in_wing, with_doors)
-	return PlainLook.new(for_room, in_wing, with_doors)
+		WingDefinition.Look.ARCHIVE:
+			return ArchiveLook.new(for_room, in_wing, with_doors)
+	return GaolLook.new(for_room, in_wing, with_doors)
 
 
 @abstract func raise(m: Masonry) -> void

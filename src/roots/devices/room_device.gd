@@ -3,7 +3,7 @@ extends Node3D
 ## Something in a room of the Roots that does something. It rests while nobody is near.
 
 ## What it does that can be seen or heard. [RootsSounds] and [RootsVfx] know how.
-enum Deed { CLANK, GRIND, FIRE, KINDLE, OUT, CRACK, CRASH, CHIME, WRONG, STARE, BLINK, FALL, DONE }
+enum Deed { CLANK, GRIND, FIRE, KINDLE, OUT, CRACK, CRASH, CHIME, WRONG, STARE, BLINK, FALL, DONE, RUSTLE }
 
 @warning_ignore("unused_signal")
 signal happened(deed: Deed, at: Vector3)

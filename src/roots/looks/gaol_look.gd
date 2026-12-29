@@ -10,7 +10,6 @@ const JOINT := 0.08
 ## Where the walls begin to lean in, and how far they do until they meet the ceiling.
 const SPRING := 7.0
 const LEAN := 2.8
-const BEAMS_APART := 6.0
 
 var _walls: GaolWalls
 var _goods: GaolGoods
@@ -33,7 +32,7 @@ func raise(m: Masonry) -> void:
 	for piece in plan.pieces_of(RoomPlan.WALL, RoomPlan.SIDES.y):
 		_raise_inner_wall(m, piece)
 	_goods.put(m, plan)
-	m.up_close(_close_ceiling.bind(m)) # what is over the head throws no shadow, or all would lie in it
+	m.up_close(VaultWork.close.bind(m, plan.half(), wing.high, LEAN, VAULT)) # what is over the head throws no shadow, or all would lie in it
 
 
 func _lay_floor(m: Masonry) -> void:
@@ -116,16 +115,3 @@ func _raise_inner_wall(m: Masonry, piece: Rect2i) -> void:
 		m.trim(Vector3(size.x - 0.2, HIGH, size.y - 0.2), wing.walls.darkened(0.06), Vector3.UP * HIGH / 2.0)
 		m.trim(Vector3(size.x, 0.7, size.y), wing.walls.darkened(0.28), Vector3.UP * 0.35)
 		m.trim(Vector3(size.x, 0.35, size.y), wing.walls.lightened(0.1), Vector3.UP * (HIGH - 0.1)))
-
-
-## The flat part in the middle, and beams across. Where the walls lean in is up to [GaolWalls].
-func _close_ceiling(m: Masonry) -> void:
-	var half := plan.half()
-	m.trim(Vector3(half.x * 2.0, 0.4, half.y * 2.0), VAULT.darkened(0.35), Vector3.UP * (wing.high + 0.2))
-	for axis: int in [0, 1]:
-		var reach := half[axis]
-		var count := floori((reach - LEAN) / BEAMS_APART)
-		for index in range(-count, count + 1):
-			var at := Vector3(index * BEAMS_APART, wing.high - 0.2, 0) if axis == 0 else Vector3(0, wing.high - 0.2, index * BEAMS_APART)
-			var size := Vector3(0.6, 0.5, half.y * 2.0) if axis == 0 else Vector3(half.x * 2.0, 0.4, 0.6)
-			m.trim(size, VAULT, at)

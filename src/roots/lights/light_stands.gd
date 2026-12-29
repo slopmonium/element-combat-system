@@ -5,7 +5,12 @@ extends RefCounted
 
 
 static func of(wing: WingDefinition) -> LightStands:
-	return FruitStands.new() if wing.look == WingDefinition.Look.THRESHOLD else FireStands.new()
+	match wing.look:
+		WingDefinition.Look.THRESHOLD:
+			return FruitStands.new()
+		WingDefinition.Look.ARCHIVE:
+			return CandleStands.new()
+	return FireStands.new()
 
 
 ## Hangs on a wall, with +Z leading away from it.
@@ -22,3 +27,8 @@ static func of(wing: WingDefinition) -> LightStands:
 
 ## Burns in the mouth of an oven, with +Z leading out of it.
 @abstract func oven() -> Node3D
+
+
+## Stands on the face of a wall, with +Z leading away from it. Few places have writing that glows.
+func writing() -> Node3D:
+	return torch()

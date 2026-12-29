@@ -29,9 +29,7 @@ var _to_do := 0
 var _half: Vector2
 var _battle: Battle
 var _team: Team
-## The fires in here, or one pale light in rooms that nobody has furnished yet.
 var _lights: RoomLights
-var _light: OmniLight3D
 var _warmth: RoomWarmth
 var _way_stone: WayStone
 
@@ -51,16 +49,11 @@ func _init(title: String, room: RoomDefinition, wing: WingDefinition, doors: Arr
 
 func _ready() -> void:
 	add_child(RoomShell.new("roots_" + _title, definition, _wing, _doors))
-	var plan := definition.plan()
-	if RoomLights.are_in(plan):
-		_lights = RoomLights.new(plan, _wing, _doors)
-		_warmth = RoomWarmth.new(_lights)
-		add_child(_lights)
-	else:
-		_add_pale_light()
+	_lights = RoomLights.new(definition, _wing, _doors)
+	_warmth = RoomWarmth.new(_lights)
+	add_child(_lights)
 	if _exit:
 		add_child(_exit)
-	if _exit and _lights:
 		_way_stone = WayStone.new(_wing.light)
 		_way_stone.transform = _doors[1].place().translated_local(Vector3(0, _wing.door.y + 1.7, 0.6))
 		add_child(_way_stone)
@@ -93,12 +86,13 @@ func begin() -> void:
 	fittings.lamps_lit.connect(_finish.bind(RoomDefinition.Task.LAMPS))
 	fittings.stones_solved.connect(_finish.bind(RoomDefinition.Task.STONES))
 	fittings.mistaken.connect(foes.let_loose)
+	fittings.mistaken.connect(_warmth.quench)
+	fittings.kindled.connect(_warmth.kindle)
 	add_child(fittings)
 	furnished.emit(fittings)
 	if _battle:
 		fittings.host(_battle, _team)
-	if _warmth:
-		_warmth.begin(fittings.lamps, _to_do == 0)
+	_warmth.begin(fittings.hearts(), _to_do == 0)
 	_open_exit(_to_do == 0, true)
 	if _to_do == 0:
 		is_solved = true
@@ -110,8 +104,7 @@ func stand_open() -> void:
 	_to_do = 0
 	is_solved = true
 	_open_exit(true, true)
-	if _warmth:
-		_warmth.finish()
+	_warmth.finish()
 
 
 func contains(at: Vector3) -> bool:
@@ -125,16 +118,12 @@ func _physics_process(_delta: float) -> void:
 	visible = away < SEEN
 	if not is_within_reach:
 		away = INF
-	if _lights:
-		_lights.show_from(away)
-	else:
-		_light.visible = away < KEEPS
+	_lights.show_from(away)
 	var is_awake := away < AWAKE
 	fittings.process_mode = Node.PROCESS_MODE_INHERIT if is_awake or (away < KEEPS and fittings.can_process()) else Node.PROCESS_MODE_DISABLED
 	if is_awake:
 		foes.call_up()
-		if _warmth:
-			_warmth.pass_by(to_local(_team.active.global_position))
+		_warmth.pass_by(to_local(_team.active.global_position))
 	elif away > KEEPS:
 		foes.send_home()
 
@@ -155,16 +144,6 @@ func _open_exit(open: bool, at_once := false) -> void:
 		_way_stone.show_open(open, at_once)
 
 
-func _add_pale_light() -> void:
-	_light = OmniLight3D.new()
-	_light.position.y = 5.0
-	_light.light_color = _wing.light
-	_light.light_energy = 1.1
-	_light.omni_range = _half.x * 1.7
-	_light.omni_attenuation = 0.7
-	add_child(_light)
-
-
 func _finish(task: RoomDefinition.Task) -> void:
 	if is_solved:
 		return
@@ -173,8 +152,7 @@ func _finish(task: RoomDefinition.Task) -> void:
 		return
 	is_solved = true
 	_open_exit(true)
-	if _warmth:
-		_warmth.finish()
+	_warmth.finish()
 	if _exit:
 		_exit.tell(RoomDevice.Deed.DONE)
 	solved.emit()

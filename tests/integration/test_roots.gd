@@ -161,7 +161,7 @@ func test_light_comes_back_to_a_burrow() -> void:
 func test_stones_answer_to_blows_and_wake_a_beast() -> void:
 	await _open()
 	var room := _wing(&"archive").rooms[0]
-	await _fixture.put(_spot(room, Vector2i(4, 5)))
+	await _fixture.put(_spot(room, Vector2i(5, 7)))
 	var stones: Dictionary[Emblem.Id, GlyphStone] = {}
 	for stone in room.fittings.stones:
 		stones[stone.emblem] = stone
@@ -171,6 +171,60 @@ func test_stones_answer_to_blows_and_wake_a_beast() -> void:
 	for emblem in room.definition.order:
 		stones[emblem].struck.emit()
 	check(room.is_solved, "read in order")
+
+
+func test_writing_lights_up_with_the_stones() -> void:
+	await _open()
+	for index: int in [0, 3, 5]:
+		var room := _wing(&"archive").rooms[index]
+		await _fixture.put(_spot(room, room.definition.plan().tiles_of("n.")[0]))
+		var lines := room.find_children("*", "ScriptLook", true, false)
+		var awake := func() -> int: return lines.filter(func(line: ScriptLook) -> bool: return line.is_warm()).size()
+		check(lines.size() >= room.definition.order.size() and awake.call() == 0, "%s: dark at first (%d)" % [room.definition.title, lines.size()])
+		var before := 0
+		for emblem in room.definition.order:
+			for stone in room.fittings.stones:
+				if stone.emblem == emblem:
+					stone.struck.emit()
+			check(awake.call() > before, "%s: brighter with every stone (%d)" % [room.definition.title, awake.call()])
+			before = awake.call()
+			if emblem == room.definition.order[0]:
+				room.fittings.riddle.strike(room.definition.order[2])
+				check_equal(awake.call(), 0, "a mistake puts it out")
+				room.fittings.riddle.strike(emblem)
+
+
+func test_a_cloth_falls_at_a_blow() -> void:
+	await _open()
+	var room := _wing(&"archive").rooms[3]
+	var page: CluePage = room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is CluePage and device.is_covered)[0]
+	await _fixture.put(page.to_global(Vector3(0, 0, 1.6)))
+	var heard: Array[RoomDevice.Deed] = []
+	page.happened.connect(func(deed: RoomDevice.Deed, _at: Vector3) -> void: heard.append(deed))
+	_fixture.walker.use((_fixture.walker.definition as CharacterDefinition).combo[0], (page.global_position - _fixture.walker.global_position) * Vector3(1, 0, 1))
+	await _fixture.pass_time(1.2)
+	check(not page.is_covered, "it can be read now")
+	check_equal(heard, [Deed.RUSTLE] as Array[RoomDevice.Deed], "and one hears it")
+
+
+## Nobody could solve a riddle whose ink lies where no eye looks.
+func test_some_eye_shows_every_hidden_word() -> void:
+	await _open()
+	for index: int in [1, 3, 5]:
+		var room := _wing(&"archive").rooms[index]
+		var inks := room.fittings.devices.filter(func(device: RoomDevice) -> bool: return device is HiddenInk)
+		check(not inks.is_empty(), "%s hides something" % room.definition.title)
+		await _fixture.put(_spot(room, room.definition.plan().tiles_of("n.")[0]))
+		var read: Array[HiddenInk] = []
+		var hidden := false
+		for moment in 110:
+			await _fixture.pass_time(0.1)
+			for ink: HiddenInk in inks:
+				if ink.is_legible() and ink not in read:
+					read.append(ink)
+				hidden = hidden or not ink.is_legible()
+		check_equal(read.size(), inks.size(), "%s: all of it shows within one turn" % room.definition.title)
+		check(hidden, "%s: but not all the time" % room.definition.title)
 
 
 func test_an_eye_burns_whoever_it_sees() -> void:

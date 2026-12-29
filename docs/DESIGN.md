@@ -239,7 +239,7 @@ What each emblem hides under its land: a darker version of what it believes in. 
 |---|---|---|---|
 | Emblems | Crown, hiding the Torch | Cradle, hiding the Swift | Veil, hiding the Fang |
 | What is buried | Order needs prisoners, and is afraid of them | A home that one may not leave, and those who left it | What was struck out: a beast with its eyes bound |
-| Puzzle | Levers whose gates trade places: what one opens, it shuts elsewhere | Carry a flame from the hearth to cold lamps before it dies | Strike the stones in the order that a riddle about the wheel gives |
+| Puzzle | Levers whose gates trade places: what one opens, it shuts elsewhere | Carry a flame from the hearth to cold lamps before it dies | Find out in which order to strike the stones: clues for that are all over the room |
 | Trap | Vents that breathe fire, row after row | Tiles that hold for a moment, over pits | Eyes that look around, and burn whoever they see for long |
 | New enemy | The Oubliette, a cell that walks | The Doorward, behind their own front door | The Palimpsest, a beast wrapped in writing |
 
@@ -272,7 +272,15 @@ What each emblem hides under its land: a darker version of what it believes in. 
 - **Rooms warm up as one goes.** One comes into a cold, violet room in which only the hearth burns. Every lamp that one lights wakes the glowing fruit around it, and once everything is done the whole room is warm. Where there is nothing to do, the fruit wakes as one walks past. Foes, pits and the floor can be made out before that.
 - **What gives way is woven.** Mats of sticks lie over the pits, so one knows where not to stand still.
 
-**What is rough:** walls and floors of the Archive are plain, the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. A bot that knows every answer needs about two minutes for a wing, so the 40 minutes are not reached yet.
+**How the Archive looks:** a sunken library, which the owner chose. Shelves reach up to the vault, and whole lines are struck out.
+
+- **Riddles are read off the room.** The owner wanted less text and more looking around. Each stone has one clue somewhere: its emblem, with as many claw marks as its place in the order. One that is struck out belongs to a stone that lies. No number is ever written.
+- **Clues hide in three ways.** Some hang in the open, some under a cloth that any blow brings down, and some are ink that only shows while an eye looks at it. So an eye struck shut is safe, but shows nothing: the trap of this wing is also its lamp.
+- **Writing lights up.** The rooms are dim violet, with candles where one goes in and out. Every right stone makes the lines on the walls around it glow, a mistake puts them all out, and a finished room is bright.
+- **An eye's gaze is light.** It falls on exactly the ground that the eye sees, yellow while it looks around and red once it has somebody.
+- **The Fang claws its way through.** From room to room more shelves are torn, with books on the floor in front of them and now and then a pair of eyes behind. These marks are dark and long, so nobody takes them for a clue.
+
+**What is rough:** the music is borrowed from Not Yet, and the chamber under the lid is empty. The Roots are in the menu's list of places for trying them out. That has to go once they are done, or nobody frees the lands. Bots need three to five minutes for a wing, so the 40 minutes are not reached yet.
 
 ### Not Yet
 

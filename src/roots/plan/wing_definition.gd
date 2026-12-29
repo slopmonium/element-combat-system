@@ -6,7 +6,7 @@ extends Resource
 const FOLDER := "res://data/roots"
 
 ## What its rooms are built like, see [RoomLook].
-enum Look { PLAIN, GAOL, THRESHOLD }
+enum Look { GAOL, THRESHOLD, ARCHIVE }
 
 @export var id: StringName
 @export var title := ""
@@ -15,7 +15,7 @@ enum Look { PLAIN, GAOL, THRESHOLD }
 ## The emblem that this wing shows, and the one that hides beneath it.
 @export var shown := Emblem.Id.CROWN
 @export var hidden := Emblem.Id.TORCH
-@export var look := Look.PLAIN
+@export var look := Look.GAOL
 ## How high its walls are, in metres, and how wide and high its doors.
 @export var high := RootsPlan.WALL_HIGH
 @export var door := Vector2(4, 4)

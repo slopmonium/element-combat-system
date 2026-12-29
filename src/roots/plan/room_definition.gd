@@ -23,6 +23,11 @@ enum Task { FOES = 1, LAMPS = 2, STONES = 4 }
 @export var glyphs: Array[Emblem.Id] = []
 ## In which order they want to be struck.
 @export var order: Array[Emblem.Id] = []
+## Whose stone each clue of the drawing tells of. How many claw marks it bears follows from the order,
+## and one that has no place in it is struck out.
+@export var clues: Array[Emblem.Id] = []
+## What hidden ink says in a room without clues.
+@export_multiline var ink := ""
 ## Who comes when a wrong stone is struck.
 @export var beast: RoomFoe
 ## What can be read there.

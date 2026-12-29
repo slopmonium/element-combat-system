@@ -48,6 +48,23 @@ func test_stones_want_their_order() -> void:
 	check(riddle.is_solved() and failures[0] == 1, "for good")
 
 
+func test_claw_marks_count_the_order() -> void:
+	var riddle := StoneRiddle.new([E.VEIL, E.CROWN])
+	check_equal(riddle.marks_of(E.VEIL), 1, "the first one")
+	check_equal(riddle.marks_of(E.CROWN), 2, "the second one")
+	check_equal(riddle.marks_of(E.FANG), 0, "one that lies is struck out")
+
+
+func test_a_page_hangs_on_what_is_beside_it() -> void:
+	var plan := RoomPlan.new("s...\n..X.\n....")
+	var on_wall := plan.wall_beside(Vector2i(0, 0))
+	check(on_wall.basis.z.is_equal_approx(Vector3.BACK), "it looks away from the wall: %s" % on_wall.basis.z)
+	check_equal(on_wall.origin, plan.spot(Vector2i(0, 0)) + Vector3.FORWARD, "and hangs at it")
+	var on_shelf := plan.wall_beside(Vector2i(1, 1))
+	check(on_shelf.basis.z.is_equal_approx(Vector3.LEFT), "away from the shelf: %s" % on_shelf.basis.z)
+	check(plan.is_at_edge(Vector2i(0, 0)) and not plan.is_at_edge(Vector2i(1, 1)), "a shelf is not the edge of the room")
+
+
 func test_a_flame_minds_running_and_draughts() -> void:
 	var life := FlameLife.new()
 	life.light()
@@ -114,6 +131,19 @@ func _check_room(room: RoomDefinition, name: String) -> void:
 	check_equal(room.tasks & RoomDefinition.Task.STONES != 0, room.order != ([] as Array[E]), "%s: an order" % name)
 	for stone in room.order:
 		check(stone in room.glyphs, "%s has every stone it wants" % name)
+	_check_clues(room, name)
+
+
+## Whoever looks around has to find out about every stone, and never twice.
+func _check_clues(room: RoomDefinition, name: String) -> void:
+	var clues := room.plan().tiles_of(RoomFittings.PAGE + RoomFittings.COVERED + RoomFittings.INK)
+	if room.order.is_empty():
+		check_equal(room.clues.is_empty(), true, "%s has nothing to tell of stones" % name)
+		check_equal(not clues.is_empty(), room.ink != "", "%s: hidden words" % name)
+		return
+	check_equal(clues.size(), room.clues.size(), "%s: clues" % name)
+	for stone in room.glyphs:
+		check_equal(room.clues.count(stone), 1, "%s: a clue about %s" % [name, E.find_key(stone)])
 
 
 ## Walks through every room on its tiles, pulling levers on the way.
@@ -130,7 +160,7 @@ func test_every_room_can_be_got_through() -> void:
 			check(pulls >= 0, "%s can be left" % room.title)
 			check(ways.is_never_stuck(start, out), "%s has no dead end" % room.title)
 			check_equal(pulls > 0, room.plan().has("L"), "%s: levers are needed where there are any (%d)" % [room.title, pulls])
-			for tile in room.plan().tiles_of(RoomFittings.FOES + RoomFittings.LAMP + RoomFittings.STONE + "LMF?"):
+			for tile in room.plan().tiles_of(RoomFittings.FOES + RoomFittings.LAMP + RoomFittings.STONE + "LMF?CDI"):
 				check(ways.pulls_to(start, tile) >= 0, "%s: %s at %s can be reached" % [room.title, room.plan().at(tile), tile])
 			if index == RootsPlan.SIDE_DOOR_OF:
 				check(ways.pulls_to(start, doors[2].tile_before()) >= 0, "%s: the way to the place to rest" % room.title)

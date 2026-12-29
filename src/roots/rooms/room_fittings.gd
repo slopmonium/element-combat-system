@@ -8,6 +8,7 @@ extends Node3D
 ##   L  lever for gates G (open at first) and H (shut)   M  the same for J and K
 ##   F  hearth with a flame to take      i  lamp         w  draught     n  niche
 ##   S  glyph stone    e  watching eye   ?  words        R  a place to rest
+##   C  a clue on the wall               D  one under a cloth         I  one in ink that only an eye shows
 ##   1-9  a foe
 ##
 ## Whatever only stands there has letters in [RoomPlan], and what gives light in [RoomLights].
@@ -19,6 +20,9 @@ const NICHE := "n"
 const STONE := "S"
 const EYE := "e"
 const WORDS := "?"
+const PAGE := "C"
+const COVERED := "D"
+const INK := "I"
 const REST := "R"
 const FOES := "123456789"
 const LEVER_COLORS: Dictionary[String, Color] = { "L": Color("ffc24a"), "M": Color("5fd0ff") }
@@ -27,6 +31,8 @@ const EYES_APART := 130.0
 const NICHE_TONE := Color("ff9a3c")
 
 signal lamps_lit
+## Something was lit, at that place in the room.
+signal kindled(at: Vector3)
 signal stones_solved
 ## Somebody struck a wrong stone.
 signal mistaken
@@ -54,12 +60,24 @@ func _init(definition: RoomDefinition, wing: WingDefinition) -> void:
 	_add_traps()
 	_add_flame()
 	_add_stones()
+	_add_clues()
 	for spot in _plan.spots_of(WORDS):
 		_add_words(spot)
 	for spot in _plan.spots_of(REST):
 		refuge = Refuge.new(4.2, 5.0)
 		_put(refuge, spot)
 		_put(Hearth.new(wing.light), spot + Vector3(0, 0, -3.4))
+
+
+## Where everything is that can be lit, and has to be.
+func hearts() -> Array[Vector3]:
+	var result: Array[Vector3] = []
+	for lamp in lamps:
+		result.append(lamp.position)
+	for stone in stones:
+		if riddle.marks_of(stone.emblem) > 0:
+			result.append(stone.position)
+	return result
 
 
 func host(battle: Battle, team: Team) -> void:
@@ -138,6 +156,7 @@ func _add_flame() -> void:
 		var lamp := FireLamp.new(_wing.light)
 		lamps.append(lamp)
 		lamp.lit.connect(func() -> void:
+			kindled.emit(spot)
 			if lamps.all(func(other: FireLamp) -> bool: return other.is_lit):
 				lamps_lit.emit())
 		_put(lamp, spot)
@@ -183,13 +202,35 @@ func _add_stones() -> void:
 		for stone in stones:
 			if stone.emblem == emblem:
 				stone.show_lit(true)
-				stone.tell(RoomDevice.Deed.CHIME))
+				stone.tell(RoomDevice.Deed.CHIME)
+				kindled.emit(stone.position))
 	riddle.failed.connect(func() -> void:
 		for stone in stones:
 			stone.show_lit(false)
 		stones[0].tell(RoomDevice.Deed.WRONG)
 		mistaken.emit())
 	riddle.solved.connect(stones_solved.emit)
+
+
+func _add_clues() -> void:
+	var tiles := _plan.tiles_of(PAGE + COVERED + INK)
+	var depth := RoomLook.of(_definition, _wing, []).wall_depth()
+	for index in tiles.size():
+		var tile := tiles[index]
+		if _plan.at(tile) == INK:
+			_add_ink(index, _plan.spot(tile))
+			continue
+		var page := CluePage.new(_definition.clues[index], riddle.marks_of(_definition.clues[index]), _plan.at(tile) == COVERED)
+		page.transform = _plan.wall_beside(tile).translated_local(Vector3(0, 0, depth if _plan.is_at_edge(tile) else 0.0))
+		add_child(page)
+		devices.append(page)
+
+
+func _add_ink(clue: int, spot: Vector3) -> void:
+	var ink := HiddenInk.words(_definition.ink) if _definition.clues.is_empty() else HiddenInk.clue(_definition.clues[clue], riddle.marks_of(_definition.clues[clue]))
+	ink.eyes.assign(devices.filter(func(device: RoomDevice) -> bool: return device is WatchingEye))
+	_put(ink, spot)
+	ink.face_nearest_eye()
 
 
 func _add_words(spot: Vector3) -> void:

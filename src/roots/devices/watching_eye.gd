@@ -13,16 +13,20 @@ const PATIENCE := 0.7
 const SHARE := 0.1
 const REST := 1.2
 const SHUT := 6.0
+const STONE := Color("6f6879")
+const BRASS := Color("b08d57")
 const CALM := Color("ffd84a")
 const ANGRY := Color("ff5a7a")
 
 signal stared(at: Vector3)
 
+static var _column: ArrayMesh
+static var _socket: ArrayMesh
+
 var is_shut := false
 
 var _skin := GlowSkin.new(CALM, 1.2)
-var _fan_skin := sight_paint()
-var _fan := MeshInstance3D.new()
+var _beam := EyeBeam.new(Vector3.UP * HIGH)
 var _ball := Node3D.new()
 var _strikable := Strikable.new(Strikable.Stuff.WOOD, 1.1)
 var _yaw := 0.0
@@ -35,29 +39,20 @@ var _reaches: PackedFloat32Array = []
 ## Begins looking toward [param degrees].
 func _init(degrees: float) -> void:
 	_yaw = deg_to_rad(degrees)
-	add_child(seen(PartMesh.new().cone(0.28, 0.42, HIGH - 0.4, Portcullis.IRON, Vector3.UP * (HIGH - 0.4) / 2.0).mesh(), WorldMaterial.stone(0.0)))
+	if _column == null:
+		_column = _turned()
+		_socket = _lidded()
+	add_child(seen(_column, WorldMaterial.stone(0.0)))
 	_ball.position.y = HIGH
-	_ball.add_child(seen(PartMesh.new().ball(0.5, Color("8f879c"), Vector3.ZERO).mesh(), WorldMaterial.stone(0.0)))
+	_ball.add_child(seen(_socket, WorldMaterial.stone(0.0)))
 	_ball.add_child(seen(PartMesh.new().ball(0.3, Color.WHITE, Vector3(0, 0, -0.3), Vector3(1, 1, 0.8)).mesh(), _skin.material))
 	add_child(_ball)
-	_fan.mesh = ImmediateMesh.new()
-	_fan.material_override = _fan_skin
-	_fan.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_fan)
+	add_child(_beam)
 	_strikable.position.y = 1.2
 	_strikable.struck.connect(func(_hit: HitDefinition) -> void: shut())
 	add_child(_strikable)
 	_add_post()
 	_reaches.resize(RAYS)
-
-
-## What its sight is painted with on the floor.
-static func sight_paint() -> StandardMaterial3D:
-	var paint := StandardMaterial3D.new()
-	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return paint
 
 
 func host(in_battle: Battle, for_team: Team) -> void:
@@ -71,7 +66,7 @@ func shut() -> void:
 	is_shut = true
 	_shut_left = SHUT
 	_seen_for.clear()
-	_fan.hide()
+	_beam.hide()
 	_ball.scale.y = 0.35
 	_skin.turn(0.1, self)
 
@@ -124,25 +119,21 @@ func _has_somebody() -> bool:
 func _open() -> void:
 	is_shut = false
 	_ball.scale.y = 1.0
-	_fan.show()
+	_beam.show()
 	_skin.turn(1.2, self)
 
 
-## Finds out how far it sees, and paints exactly that on the floor.
+## Finds out how far it sees, and has exactly that shown.
 func _look() -> void:
 	var space := get_world_3d().direct_space_state
-	var mesh := _fan.mesh as ImmediateMesh
-	mesh.clear_surfaces()
-	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	var ways: PackedVector3Array = []
 	for index in RAYS:
 		var way := Vector3.FORWARD.rotated(Vector3.UP, -(_yaw + HALF_SIGHT * (2.0 * index / (RAYS - 1) - 1.0)))
 		var from := global_position + Vector3.UP * 1.1
 		var found := space.intersect_ray(PhysicsRayQueryParameters3D.create(from + global_basis * way * 0.6, from + global_basis * way * REACH, Ground.OPAQUE))
 		_reaches[index] = from.distance_to(found.position) if found else REACH
-		mesh.surface_add_vertex(way * 0.5 + Vector3.UP * 0.06)
-		mesh.surface_add_vertex(way * _reaches[index] + Vector3.UP * 0.06)
-	mesh.surface_end()
-	_fan_skin.albedo_color = Color(ANGRY if _has_somebody() else CALM, 0.5)
+		ways.append(way * _reaches[index])
+	_beam.show_gaze(ways, ANGRY if _has_somebody() else CALM)
 
 
 ## Nobody walks through the post.
@@ -158,3 +149,21 @@ func _add_post() -> void:
 	post.collision_mask = 0
 	post.add_child(collider)
 	add_child(post)
+
+
+## A post like the leg of a table, on a step.
+static func _turned() -> ArrayMesh:
+	var part := PartMesh.new().cone(0.62, 0.7, 0.24, STONE.darkened(0.3), Vector3.UP * 0.12).cone(0.24, 0.42, HIGH - 0.6, STONE, Vector3.UP * (HIGH - 0.36) / 2.0)
+	for ring: Vector2 in [Vector2(0.34, 0.45), Vector2(1.3, 0.38), Vector2(2.35, 0.36)]:
+		part.cone(ring.y, ring.y, 0.12, BRASS, Vector3.UP * ring.x)
+	return part.mesh()
+
+
+## An eyeball between two lids, held by a ring of brass. It looks along -Z.
+static func _lidded() -> ArrayMesh:
+	var part := PartMesh.new().ball(0.48, Color("cfc6d6"), Vector3.ZERO)
+	for side: float in [-1.0, 1.0]:
+		part.ball(0.56, STONE.darkened(0.12), Vector3(0, side * 0.2, 0.05), Vector3(1.0, 0.72, 1.0))
+	for lash in 5:
+		part.box(Vector3(0.05, 0.3, 0.05), BRASS, Vector3((lash - 2) * 0.2, 0.62 - 0.05 * absi(lash - 2), -0.12), Vector3(-24, 0, (2 - lash) * 14.0))
+	return part.mesh()

@@ -32,7 +32,7 @@ func raise(m: Masonry, stretch: RoomOutline.Stretch) -> void:
 		var wide := posts[index + 1] - posts[index] - POST_WIDE
 		if wide > 2.2:
 			m.at(Vector3((posts[index] + posts[index + 1]) / 2.0, 0, 0), 0.0, _fill_bay.bind(m, wide))
-	m.up_close(_lean_in.bind(m, stretch))
+	m.up_close(VaultWork.lean_in.bind(m, stretch, GaolLook.SPRING, _wing.high, GaolLook.LEAN, GaolLook.VAULT))
 
 
 func _raise_face(m: Masonry, long: float) -> void:
@@ -123,15 +123,3 @@ func _crack(m: Masonry, wide: float) -> void:
 		m.light(Vector3(0.11, long, 0.05), EMBER, Vector3(middle.x, middle.y, 0.11), Vector3(0, 0, lean))
 		at += Vector2(-sin(turned), cos(turned)) * long
 		lean = -lean + _chance.randf_range(-18.0, 18.0)
-
-
-## The lower part of the vault: a slope from the top of the wall to the ceiling, with a rib over each post.
-func _lean_in(m: Masonry, stretch: RoomOutline.Stretch) -> void:
-	const LEAN := GaolLook.LEAN
-	var rise := _wing.high - GaolLook.SPRING
-	var long := Vector2(LEAN, rise).length()
-	var turned := Vector3(-rad_to_deg(atan2(rise, LEAN)), 0, 0)
-	var middle := Vector3(0, GaolLook.SPRING + rise / 2.0, LEAN / 2.0)
-	m.trim(Vector3(stretch.length, 0.3, long + 0.2), GaolLook.VAULT.darkened(0.2), middle + Vector3(0, 0.15, -0.15), turned)
-	for along in stretch.posts():
-		m.trim(Vector3(0.55, 0.4, long + 0.3), GaolLook.VAULT.lightened(0.12), middle + Vector3(along, -0.12, 0.12), turned)

@@ -29,87 +29,138 @@ is_hidden_side = true
 [sub_resource type="Resource" id="room_1"]
 script = ExtResource("room")
 title = "The reading stones"
-drawing = ".........
-.S.....S.
-.........
-.S.....S.
-.........
-..#...#..
-....?....
-.........
-........."
+drawing = "@@t......s..t@@
+@......C......@
+...S..XXX..S..C
+......XXX......
+s......C.......
+.%...........&.
+..XX...B...XX..
+..XX.......XX..
+s.............s
+C..S.......S...
+@.............@
+@t...?.......t@
+@@...........@@"
+door_in = 10
+door_out = 4
+passage = 4.0
+broken = 0.12
 tasks = 4
 glyphs = Array[int]([5, 0, 4, 2])
 order = Array[int]([0, 2, 4, 5])
+clues = Array[int]([4, 2, 0, 5])
 beast = SubResource("hound_hidden")
-words = "First whoever rules. Then whoever bites. Then
-whoever runs. And last, whoever saw it all. Strike
-them so."
+words = "Somebody has numbered them. Not with a pen."
 
 [sub_resource type="Resource" id="room_2"]
 script = ExtResource("room")
 title = "What is seen"
-drawing = ".........
-..#...#..
-e...#...e
-..#...#..
-.........
-.#..e..#.
-...#.#...
-....?....
-........."
+drawing = "@@........@@
+@t........t@
+............
+..XX....XX..
+............
+e...I......e
+............
+....XXXX....
+............
+%..........&
+..XX....XX..
+............
+...#....#...
+.....e......
+............
+.....I......
+@t?.......t@
+@@........@@"
+door_in = 8
+door_out = 6
+passage = 7.0
+broken = 0.3
+ink = "IT SHOWS
+WHAT IT SEES"
 words = "They only look. But nobody bears it for long. Stay
-behind the pillars, or strike an eye and it shuts."
+behind the shelves, or strike an eye and it shuts."
 
 [sub_resource type="Resource" id="room_3"]
 script = ExtResource("room")
 title = "Readers and beasts"
-drawing = ".........
-...1#3...
-.........
-..#...#..
-....e....
-..#...#..
-.........
-...2#4...
-........."
+drawing = "@@@@..s...s..@@@@
+@@@t.........t@@@
+@@.............@@
+@...1.......3...@
+....#.......#....
+......XX.XX......
+.................
+..&....e..o..%...
+.................
+......XX.XX......
+....#.......#....
+@...2.......4...@
+@@.............@@
+@@@t.........t@@@
+@@@@.........@@@@"
+door_in = 6
+door_out = 6
+passage = 4.0
+broken = 0.5
 tasks = 1
 foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("palimpsest"), SubResource("hound_hidden"), SubResource("hound_hidden")])
 
 [sub_resource type="Resource" id="room_4"]
 script = ExtResource("room")
 title = "The wheel of stones"
-drawing = "..S...S..
-.........
-S..#.#..S
-.........
-....e....
-?........
-S..#.#..S
-.........
-........."
+drawing = "@@t.C..s...C.t@@
+@..............@
+s......S.......s
+................
+...S........S...
+.....XX..XX.....
+.....D....D.....
+.......e........
+......I.........
+..........I.....
+........e.......
+.....XX..XX.....
+...S........S...
+s..............s
+@...?...S......@
+@@t...s......t@@"
+door_in = 10
+door_out = 10
+door_aside = 4
+passage = 4.0
+broken = 0.35
 tasks = 4
 glyphs = Array[int]([0, 1, 5, 2, 4, 3])
 order = Array[int]([5, 2, 0, 3, 1, 4])
+clues = Array[int]([0, 4, 3, 2, 5, 1])
 beast = SubResource("stalker_hidden")
-words = "Crown, Cradle, Fang, Torch, Swift, Veil: so the
-wheel turns. Begin with whoever hides, and then
-strike whoever sits across from them. Go one
-further on the wheel and do the same, and once
-more."
+words = "Some of it hangs in the open. Some of it is covered.
+And some of it is only there while it is looked at."
 
 [sub_resource type="Resource" id="room_5"]
 script = ExtResource("room")
 title = "Under observation"
-drawing = "....?....
-.........
-.#.1.3.#.
-e.......e
-..#...#..
-.........
-.#.2.4.#.
-.........
-........."
+drawing = "@@t.....?.....t@@
+@...............@
+...e.........e...
+.................
+..XXXX.....XXXX..
+.................
+s....1..o..3....s
+.................
+..XXXX.....XXXX..
+.................
+.....e.2...4.e...
+.................
+@%.............&@
+@@t...........t@@"
+door_in = 3
+door_out = 5
+passage = 4.0
+broken = 0.7
 tasks = 1
 foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("palimpsest"), SubResource("hound_hidden"), SubResource("stalker_hidden")])
 words = "The eyes do not know their own. Let them look at
@@ -118,32 +169,47 @@ whoever you want."
 [sub_resource type="Resource" id="room_6"]
 script = ExtResource("room")
 title = "The struck-out page"
-drawing = ".........
-.S..?..S.
-...#.#...
-e...1...e
-.S.#.#.S.
-...2.3...
-......S..
-.#.....#.
-........."
+drawing = "@@t..........t@@
+@......?.......@
+..S..........S..
+....XX....XX....
+s...C......D...s
+................
+.....1....2.....
+..#...e.........
+.....I.....#....
+................
+..........e.....
+....#....I......
+...........3....
+s...XX....XX...s
+..S..D.......S..
+.......S........
+@@t..........t@@"
+door_in = 12
+door_out = 4
+passage = 4.0
+broken = 0.9
 tasks = 5
 foes = Array[ExtResource("foe")]([SubResource("caster"), SubResource("hound_hidden"), SubResource("hound_hidden")])
 glyphs = Array[int]([4, 5, 1, 0, 3])
 order = Array[int]([1, 3, 5])
+clues = Array[int]([4, 1, 3, 0, 5])
 beast = SubResource("hound_hidden")
-words = "Two of these stones lie. Begin at home, and pass
-over one on the wheel each time, until you would
-be home again."
+words = "Whoever is struck out was never here. So nobody
+may ask them anything."
 
 [sub_resource type="Resource" id="room_7"]
 script = ExtResource("room")
 title = "A place to rest"
-drawing = ".....
-.....
-..R..
-.....
-..?.."
+drawing = "@t...t@
+&.....&
+...R...
+.......
+%.....&
+..?....
+@.....@"
+passage = 4.0
 words = "Nothing is written here. That is why one can rest."
 
 [resource]
@@ -153,8 +219,13 @@ title = "The Archive"
 place = 2
 shown = 5
 hidden = 2
-walls = Color(0.6039, 0.5882, 0.7216, 1)
-ground = Color(0.702, 0.6863, 0.7686, 1)
-light = Color(0.7176, 0.6118, 1, 1)
+look = 2
+high = 10.0
+door = Vector2(6, 5)
+way_back = 13.0
+daylight = 0.6
+walls = Color(0.56, 0.53, 0.67, 1)
+ground = Color(0.6, 0.57, 0.68, 1)
+light = Color(1, 0.8, 0.52, 1)
 rooms = Array[ExtResource("room")]([SubResource("room_1"), SubResource("room_2"), SubResource("room_3"), SubResource("room_4"), SubResource("room_5"), SubResource("room_6")])
 small_room = SubResource("room_7")

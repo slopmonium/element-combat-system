@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/sounds/roots/grind.tres" id="grind"]
 [ext_resource type="Resource" path="res://data/sounds/roots/kindle.tres" id="kindle"]
 [ext_resource type="Resource" path="res://data/sounds/roots/out.tres" id="out"]
+[ext_resource type="Resource" path="res://data/sounds/roots/rustle.tres" id="rustle"]
 [ext_resource type="Resource" path="res://data/sounds/roots/stare.tres" id="stare"]
 [ext_resource type="Resource" path="res://data/sounds/roots/wrong.tres" id="wrong"]
 
@@ -107,7 +108,8 @@ cues = Dictionary[int, ExtResource("cue_script")]({
 9: ExtResource("stare"),
 10: ExtResource("lid_shut"),
 11: ExtResource("fall"),
-12: ExtResource("bell")
+12: ExtResource("bell"),
+13: ExtResource("rustle")
 })
 mending = ExtResource("mending")
 

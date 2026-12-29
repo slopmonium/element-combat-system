@@ -16,6 +16,8 @@ const TORCH := "t"
 const BRAZIER := "B"
 const LANTERN := "o"
 const OVEN := "u"
+## Writing on the wall that glows once it is woken.
+const SCRIPT := "s"
 const CLUTTER := "%"
 const TABLE := "="
 const STRAW := "&"
@@ -111,6 +113,20 @@ func _is_all(piece: Rect2i, letter: String) -> bool:
 			if at(Vector2i(x, y)) != letter:
 				return false
 	return true
+
+
+## The wall or shelf that a tile lies at: a place on its face, with +Z leading away from it.
+func wall_beside(tile: Vector2i) -> Transform3D:
+	for solid: Array in [["", ROCK], [WALL]]:
+		for edge: RootsPlan.Edge in RootsPlan.Edge.values():
+			if at(tile + RootsPlan.step(edge)) in solid:
+				return Transform3D(Basis(Vector3.UP, -PI / 2.0 * edge), spot(tile) + RootsPlan.outward(edge) * RootsPlan.TILE / 2.0)
+	return Transform3D(Basis.IDENTITY, spot(tile))
+
+
+## Whether that is a wall around the room, and not a shelf within it.
+func is_at_edge(tile: Vector2i) -> bool:
+	return BESIDE.any(func(step: Vector2i) -> bool: return is_rock(tile + step))
 
 
 ## Half of its width and of its depth, in metres.

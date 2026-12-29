@@ -9,7 +9,7 @@ const SPECK := 0.01
 func _ready() -> void:
 	var box := BoxMesh.new()
 	box.size = Vector3.ONE * SPECK
-	var paints: Array[Material] = [WatchingEye.sight_paint(), Draught.paint(), WorldMaterial.bars()]
+	var paints: Array[Material] = [EyeBeam.paint(), Draught.paint(), WorldMaterial.bars()]
 	for index in paints.size():
 		var speck := RoomDevice.seen(box, paints[index])
 		speck.position = Vector3(index * 0.3, 0.1, 6.0)
