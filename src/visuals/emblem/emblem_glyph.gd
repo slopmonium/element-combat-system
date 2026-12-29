@@ -30,6 +30,7 @@ static func mesh(emblem: Emblem.Id) -> ArrayMesh:
 	for polygon: PackedVector2Array in polygons(emblem):
 		for index in _triangulate(polygon):
 			tool.add_vertex(Vector3(polygon[index].x, -polygon[index].y, 0.0))
+	tool.index()
 	_meshes[emblem] = tool.commit()
 	return _meshes[emblem]
 

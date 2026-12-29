@@ -42,7 +42,7 @@ func _init(degrees: float) -> void:
 	if _column == null:
 		_column = _turned()
 		_socket = _lidded()
-	add_child(seen(_column, WorldMaterial.stone(0.0)))
+	add_child(seen(_column, WorldMaterial.bars()))
 	_ball.position.y = HIGH
 	_ball.add_child(seen(_socket, WorldMaterial.stone(0.0)))
 	_ball.add_child(seen(PartMesh.new().ball(0.3, Color.WHITE, Vector3(0, 0, -0.3), Vector3(1, 1, 0.8)).mesh(), _skin.material))

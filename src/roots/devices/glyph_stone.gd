@@ -1,6 +1,7 @@
 class_name GlyphStone
 extends RoomDevice
 ## A stone with an emblem on it, that can be struck. Writing around its foot shines as long as it is lit.
+## Between the lens and the fighter it thins out, because one fights right beside it.
 
 signal struck
 
@@ -18,6 +19,8 @@ var emblem: Emblem.Id
 
 var _strikable := Strikable.new(Strikable.Stuff.WOOD, 1.1)
 var _skin: GlowSkin
+var _sign: ShaderMaterial
+var _tween: Tween
 
 
 func _init(shows: Emblem.Id) -> void:
@@ -28,17 +31,13 @@ func _init(shows: Emblem.Id) -> void:
 		var chance := RandomNumberGenerator.new()
 		chance.seed = 4
 		_ring = ScriptWork.ring(RING, WRITING, chance).mesh()
-	add_child(seen(_slab, WorldMaterial.stone(0.0)))
+	add_child(seen(_slab, WorldMaterial.bars()))
 	var writing := seen(_ring, _skin.material)
 	writing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	writing.position.y = 0.05
 	add_child(writing)
-	for turn: float in [0.0, PI]:
-		var glyph := seen(EmblemGlyph.mesh(shows), _skin.material)
-		glyph.rotation.y = turn
-		glyph.scale = Vector3.ONE * 0.85
-		glyph.position = Vector3(0, 1.4, 0.38 * cos(turn))
-		add_child(glyph)
+	_sign = WorldMaterial.bars(DARK)
+	add_child(seen(_painted(shows), _sign))
 	_strikable.position.y = 1.0
 	_strikable.struck.connect(func(_hit: HitDefinition) -> void: struck.emit())
 	add_child(_strikable)
@@ -60,7 +59,20 @@ func host(in_battle: Battle, for_team: Team) -> void:
 
 
 func show_lit(is_lit: bool) -> void:
-	_skin.turn(LIT if is_lit else DARK, self)
+	var strength := LIT if is_lit else DARK
+	_skin.turn(strength, self)
+	if _tween:
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(_sign, "shader_parameter/shine", strength, GlowSkin.SECONDS)
+
+
+## Its emblem on both sides.
+static func _painted(shows: Emblem.Id) -> ArrayMesh:
+	var part := PartMesh.new()
+	for side: float in [-1.0, 1.0]:
+		part.add(EmblemGlyph.mesh(shows), EmblemCatalog.color_of(shows), Vector3(0, 1.4, side * 0.38), Vector3(0, 90.0 - side * 90.0, 0), Vector3.ONE * 0.85)
+	return part.mesh()
 
 
 ## A slab with a gable, framed on both sides.
