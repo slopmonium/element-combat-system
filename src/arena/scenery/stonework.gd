@@ -54,7 +54,7 @@ static func shine() -> StandardMaterial3D:
 
 
 static func _cells(title: String, part: Callable) -> Array[ArrayMesh]:
-	return (ReadyMade.take(title + "_cells", func() -> Resource: return MeshCells.cut(part.call())) as MeshCells).meshes
+	return (ReadyMade.take(title + "_cells", func() -> Resource: return MeshCells.cut(part.call()).with_detail_levels()) as MeshCells).meshes
 
 
 static func _show_trifles(body: Node3D, mesh: Mesh, material: Material) -> void:

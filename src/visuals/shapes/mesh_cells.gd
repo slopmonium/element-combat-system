@@ -38,6 +38,14 @@ static func _halved(triangles: Array, middles: PackedVector2Array) -> Array[Arra
 	return _halved(triangles.slice(0, half), middles) + _halved(triangles.slice(half), middles)
 
 
+## The same with simpler versions of each piece for further away.
+func with_detail_levels() -> MeshCells:
+	var result := MeshCells.new()
+	for mesh in meshes:
+		result.meshes.append(DetailLevels.added_to(mesh))
+	return result
+
+
 static func _picked(part: PartMesh, triangles: Array) -> PartMesh:
 	if triangles.size() * 3 == part.indices.size():
 		return part

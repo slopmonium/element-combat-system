@@ -12,6 +12,7 @@ var _glows: Dictionary[Emblem.Id, StandardMaterial3D] = {}
 
 func _ready() -> void:
 	var stone := WorldMaterial.stone(0.0)
+	var shards := FloatingShards.new(WorldMaterial.WORN, stone)
 	for emblem in Emblem.ALL:
 		var segment := Node3D.new()
 		# Seen from the court, Crown is on top and the rest follow clockwise.
@@ -23,7 +24,8 @@ func _ready() -> void:
 		segment.add_child(beam)
 		segment.add_child(_crest(emblem))
 		segment.add_child(Hover.new(0.7, 17.0, 0.35, emblem * 1.1))
-		_add_shards(segment.basis, emblem, stone)
+		_add_shards(shards, segment.basis, emblem)
+	add_child(shards)
 
 
 func show_ruler(ruler: Emblem.Id) -> void:
@@ -49,18 +51,15 @@ func _beam(emblem: Emblem.Id) -> ArrayMesh:
 
 
 ## Pieces that broke off and float beside their segment, each at its own pace.
-func _add_shards(turned: Basis, emblem: Emblem.Id, stone: Material) -> void:
+static func _add_shards(shards: FloatingShards, turned: Basis, emblem: Emblem.Id) -> void:
 	var side := RADIUS / cos(PI / 6.0)
 	var chance := RandomNumberGenerator.new()
 	chance.seed = emblem + 40
 	for index in 5:
 		var at := Vector3(chance.randf_range(-side / 2.0, side / 2.0), RADIUS + chance.randf_range(-4.5, 4.5), chance.randf_range(-2.0, 2.0))
-		var part := PartMesh.new()
-		part.box(Vector3(1.0, chance.randf_range(0.6, 1.0), chance.randf_range(0.6, 1.0)) * chance.randf_range(0.5, 1.7), WorldMaterial.WORN, Vector3.ZERO, Vector3(chance.randf() * 90, chance.randf() * 90, 0))
-		var shard := part.faceted().build(stone)
-		shard.position = turned * at
-		add_child(shard)
-		shard.add_child(Hover.new(chance.randf_range(1.0, 2.2), chance.randf_range(6.0, 11.0), 9.0, chance.randf() * TAU))
+		var size := Vector3(1.0, chance.randf_range(0.6, 1.0), chance.randf_range(0.6, 1.0)) * chance.randf_range(0.5, 1.7)
+		var lying := Vector3(chance.randf() * 90, chance.randf() * 90, 0)
+		shards.add(size, turned * at, lying, Drift.new(chance.randf_range(1.0, 2.2), chance.randf_range(6.0, 11.0), 9.0, chance.randf() * TAU))
 
 
 func _crest(emblem: Emblem.Id) -> MeshInstance3D:

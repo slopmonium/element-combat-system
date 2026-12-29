@@ -10,7 +10,7 @@ static func cut(grid: HeightGrid) -> MeshCells:
 		for column in range(0, HeightGrid.CELLS, HeightGrid.TILE):
 			var part := _tile(grid, column, row)
 			if not part.indices.is_empty():
-				result.meshes.append(_with_simpler_versions(part.mesh()))
+				result.meshes.append(DetailLevels.added_to(part.mesh()))
 	return result
 
 
@@ -51,9 +51,3 @@ static func _holds_land(column: int, row: int) -> bool:
 		if at.length() < CommonsPlan.shape().edge(at.angle()):
 			return true
 	return false
-
-
-static func _with_simpler_versions(mesh: ArrayMesh) -> ArrayMesh:
-	var levels := ImporterMesh.from_mesh(mesh)
-	levels.generate_lods(60, 25, [])
-	return levels.get_mesh()

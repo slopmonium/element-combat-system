@@ -46,4 +46,13 @@ static func clothe(masses: Array[Vector4], clumps: int, chance: RandomNumberGene
 ## One clump. [param give] is how far it leans in the wind, and [param turned] whether it has
 ## the other colours.
 static func add(leaves: Crowd, at: Vector3, wide: float, outward: Vector3, light: float, give := 0.0, turned := false) -> void:
-	leaves.add(Transform3D(Basis.from_scale(Vector3.ONE * wide), at), Color(outward.x * 0.5 + 0.5, outward.y * 0.5 + 0.5, outward.z * 0.5 + 0.5, light), Color(give / wide, 1.0 if turned else 0.0, 0))
+	_hang(leaves, at, wide, outward, light, Color(give / wide, 1.0 if turned else 0.0, 0))
+
+
+## One clump of [DistantTrees], which is left out while the camera is near [param mark].
+static func add_distant(leaves: Crowd, at: Vector3, wide: float, outward: Vector3, light: float, give: float, mark: Vector3) -> void:
+	_hang(leaves, at, wide, outward, light, Color(give / wide, mark.x, mark.y, mark.z))
+
+
+static func _hang(leaves: Crowd, at: Vector3, wide: float, outward: Vector3, light: float, rest: Color) -> void:
+	leaves.add(Transform3D(Basis.from_scale(Vector3.ONE * wide), at), Color(outward.x * 0.5 + 0.5, outward.y * 0.5 + 0.5, outward.z * 0.5 + 0.5, light), rest)

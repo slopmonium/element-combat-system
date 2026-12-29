@@ -1,11 +1,13 @@
 shader_type spatial;
 render_mode specular_disabled;
 // Cut stone, rock and bark: painted grain, relief from a scan, moss where it faces up. The
-// grain is fixed to the thing itself, so that it stays in place on what floats.
+// grain is fixed to the thing itself, so that it stays in place on what floats. Where trunks step
+// aside, INSTANCE_CUSTOM.xyz is the place from which their distance counts.
 
 #include "res://assets/shaders/toon.gdshaderinc"
 #include "res://assets/shaders/wind.gdshaderinc"
 #include "res://assets/shaders/world/surface.gdshaderinc"
+#include "res://assets/shaders/world/distant.gdshaderinc"
 
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform vec4 moss : source_color = vec4(0.52, 0.56, 0.27, 1.0);
@@ -30,6 +32,9 @@ void vertex() {
 	if (give > 0.0) {
 		vec3 lean = wind_lean((MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz, TIME) * give * VERTEX.y * VERTEX.y;
 		VERTEX += transpose(mat3(MODEL_MATRIX)) * lean / size.y;
+	}
+	if (has_stepped_aside(INSTANCE_CUSTOM.xyz, CAMERA_POSITION_WORLD)) {
+		VERTEX = vec3(0.0);
 	}
 	NORMAL = normalize(NORMAL);
 	side = NORMAL;

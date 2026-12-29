@@ -3,10 +3,12 @@ render_mode cull_disabled, specular_disabled;
 // Clumps of leaves that face the camera but are lit as one round canopy, so that a tree
 // reads as soft painted masses. INSTANCE_CUSTOM.rgb is the direction out of the canopy.
 // COLOR.r is how far its branch gives way to the wind, for a clump of size 1, and COLOR.g is
-// 1 where leaves have the other colours.
+// 1 where leaves have the other colours. Where they step aside, COLOR.gba is instead the place
+// from which their distance counts.
 
 #include "res://assets/shaders/toon.gdshaderinc"
 #include "res://assets/shaders/wind.gdshaderinc"
+#include "res://assets/shaders/world/distant.gdshaderinc"
 
 uniform sampler2D leaves : filter_linear_mipmap, repeat_disable;
 uniform vec4 shade : source_color = vec4(0.72, 0.30, 0.38, 1.0);
@@ -24,12 +26,12 @@ void vertex() {
 	float size = length(MODEL_MATRIX[0].xyz);
 	outward = normalize(INSTANCE_CUSTOM.rgb * 2.0 - 1.0);
 	depth = INSTANCE_CUSTOM.a;
-	turned = COLOR.g;
+	turned = steps_aside > 0.0 ? 0.0 : COLOR.g;
 	vec3 lean = wind_lean(origin, TIME);
 	float rustle = sin(TIME * 3.1 + dot(origin, vec3(1.7, 2.3, 1.1))) * dot(lean, WIND_TOWARD) * wind_life(origin);
 	float turn = INSTANCE_CUSTOM.a * 40.0 + rustle * 0.07;
 	mat2 spin = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn)));
-	vec2 corner = spin * VERTEX.xy * size;
+	vec2 corner = spin * VERTEX.xy * (has_stepped_aside(COLOR.gba, CAMERA_POSITION_WORLD) ? 0.0 : size);
 	vec3 at = origin + INV_VIEW_MATRIX[0].xyz * corner.x + INV_VIEW_MATRIX[1].xyz * corner.y + lean * COLOR.r * size + vec3(0.0, rustle * 0.02 * size, 0.0);
 	MODELVIEW_MATRIX = VIEW_MATRIX;
 	VERTEX = at;

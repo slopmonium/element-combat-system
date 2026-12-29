@@ -12,6 +12,8 @@ const ISLANDS: Array[Vector4] = [
 	Vector4(-24, 120, 6, 15), Vector4(41, 95, -4, 9), Vector4(63, 180, 16, 22), Vector4(118, 110, 2, 12),
 	Vector4(172, 160, 10, 20), Vector4(-128, 100, -3, 10), Vector4(-70, 170, 12, 18), Vector4(8, 230, 24, 26),
 ]
+## Clumps of leaves on each tree of an island.
+const CLUMPS := 36
 
 @export var sun: DirectionalLight3D
 @export var sea_level := -30.0
@@ -78,12 +80,13 @@ func _add_island(place: Vector4, index: int) -> void:
 	var shape := IslandShape.new(place.w, place.w * 1.25, 40 + index)
 	_place(ReadyMade.take("isle_%d_turf" % index, shape.turf), WorldMaterial.turf(), Vector3.ZERO, island)
 	_place(ReadyMade.take("isle_%d_rock" % index, shape.rock), WorldMaterial.cliff(0.4, 16.0), Vector3.ZERO, island)
-	for grown in 2 + index % 2:
-		var tree := BlossomTree.new(60 + index * 4 + grown, 36)
+	var trees: Array[Vector4] = []
+	for tree in 2 + index % 2:
 		var out := Vector2.from_angle(_chance.randf() * TAU) * place.w * _chance.randf_range(0.2, 0.6)
-		tree.position = Vector3(out.x, 0, out.y)
-		tree.scale = Vector3.ONE * place.w * 0.14
-		island.add_child(tree)
+		trees.append(Vector4(out.x, out.y, 0.0, place.w * 0.14))
+	for grown in Copse.new(60 + index * 4, trees).shapes("isle_%d_trees" % index, CLUMPS, Canopy.material(BlossomTree.SHADE, BlossomTree.BRIGHT), WorldMaterial.bark()):
+		grown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		island.add_child(grown)
 	_place(_ruin(place.w, index), WorldMaterial.stone(0.2), Vector3.ZERO, island)
 
 
